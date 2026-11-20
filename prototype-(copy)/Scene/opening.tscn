@@ -1,12 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bakxatpqrysgb"]
 
-[ext_resource type="Script" path="res://Script/opening.gd" id="1_t52o3"]
-[ext_resource type="Texture2D" path="res://CraftPix/Clouds/Clouds 3/1.png" id="2_emxwb"]
-[ext_resource type="Texture2D" path="res://CraftPix/Clouds/Clouds 3/2.png" id="3_wep7f"]
-[ext_resource type="Texture2D" path="res://CraftPix/Clouds/Clouds 3/3.png" id="4_gnxbj"]
-[ext_resource type="Texture2D" path="res://CraftPix/Clouds/Clouds 3/4.png" id="5_8wpmx"]
-[ext_resource type="FontFile" path="res://OriginTech personal use.ttf" id="6_m5aml"]
-[ext_resource type="FontFile" path="res://Digital Glitch Demo.ttf" id="7_eh1y6"]
+[ext_resource type="Script" uid="uid://bt41y0lphs605" path="res://Script/opening.gd" id="1_t52o3"]
+[ext_resource type="Texture2D" uid="uid://b0ps500nsvd6k" path="res://CraftPix/Clouds/Clouds 3/1.png" id="2_emxwb"]
+[ext_resource type="Texture2D" uid="uid://bel2jmidtk1a4" path="res://CraftPix/Clouds/Clouds 3/2.png" id="3_wep7f"]
+[ext_resource type="Texture2D" uid="uid://6epk4ktnu0aq" path="res://CraftPix/Clouds/Clouds 3/3.png" id="4_gnxbj"]
+[ext_resource type="Texture2D" uid="uid://dgjgfkpnb18vj" path="res://CraftPix/Clouds/Clouds 3/4.png" id="5_8wpmx"]
+[ext_resource type="FontFile" uid="uid://bbm7g7kihvorj" path="res://OriginTech personal use.ttf" id="6_m5aml"]
+[ext_resource type="FontFile" uid="uid://bvdillf2j5sk3" path="res://Digital Glitch Demo.ttf" id="7_eh1y6"]
 
 [sub_resource type="Environment" id="Environment_nxcy4"]
 background_mode = 3
@@ -136,6 +136,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="SplashBG" type="ColorRect" parent="UI/Splash" unique_id=1234148568]
 layout_mode = 0
@@ -154,17 +156,17 @@ theme_override_constants/separation = 8
 
 [node name="StudioLabel" type="Label" parent="UI/Splash/CenterContainer/VBoxContainer" unique_id=544842932]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 text = "CHILL CHAMBER"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="UI/Splash/CenterContainer/VBoxContainer" unique_id=824621895]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 text = "MEMPERSEMBAHKAN"
 horizontal_alignment = 1
 
@@ -181,9 +183,9 @@ offset_left = 1.0
 offset_top = 1.0
 offset_right = 577.0
 offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.1, 0.25, 0.55, 0.6)
 theme_override_fonts/font = ExtResource("7_eh1y6")
 theme_override_font_sizes/font_size = 36
-theme_override_colors/font_color = Color(0.1, 0.25, 0.55, 0.6)
 text = "A K S A R A"
 horizontal_alignment = 1
 
@@ -191,21 +193,10 @@ horizontal_alignment = 1
 layout_mode = 0
 offset_right = 576.0
 offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 theme_override_fonts/font = ExtResource("7_eh1y6")
 theme_override_font_sizes/font_size = 36
-theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 text = "A K S A R A"
-horizontal_alignment = 1
-
-[node name="GenreLabel" type="Label" parent="UI/TitleContainer" unique_id=1579603583]
-layout_mode = 0
-offset_top = 48.0
-offset_right = 576.0
-offset_bottom = 71.0
-theme_override_fonts/font = ExtResource("6_m5aml")
-theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
-text = "NUSANTARA SCI-FI ADVENTURE"
 horizontal_alignment = 1
 
 [node name="Menu" type="VBoxContainer" parent="UI" unique_id=187535070]
@@ -217,67 +208,67 @@ theme_override_constants/separation = 4
 
 [node name="BtnMulai" type="Button" parent="UI/Menu" unique_id=1958761910]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 theme_override_colors/font_focus_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_colors/font_hover_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "◆ MULAI"
 
 [node name="BtnLanjutkan" type="Button" parent="UI/Menu" unique_id=96039515]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 theme_override_colors/font_focus_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_colors/font_hover_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "   LANJUTKAN"
 
 [node name="BtnJurnal" type="Button" parent="UI/Menu" unique_id=1259156982]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 theme_override_colors/font_focus_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_colors/font_hover_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "   JURNAL"
 
 [node name="BtnPengaturan" type="Button" parent="UI/Menu" unique_id=1042611692]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 theme_override_colors/font_focus_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_colors/font_hover_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "   PENGATURAN"
 
 [node name="BtnKeluar" type="Button" parent="UI/Menu" unique_id=295726467]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
 theme_override_colors/font_focus_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_colors/font_hover_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "   KELUAR"
 
 [node name="VersionLabel" type="Label" parent="UI" unique_id=125087169]
@@ -285,9 +276,9 @@ offset_left = 12.0
 offset_top = 304.0
 offset_right = 160.0
 offset_bottom = 320.0
+theme_override_colors/font_color = Color(0.31, 0.6, 0.66, 0.7)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 7
-theme_override_colors/font_color = Color(0.31, 0.6, 0.66, 0.7)
 text = "v0.1.0 • PROTOTYPE"
 
 [node name="ModalPopup" type="Control" parent="UI" unique_id=1634386848]
@@ -295,6 +286,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ModalBG" type="ColorRect" parent="UI/ModalPopup" unique_id=474084575]
 layout_mode = 0
@@ -320,29 +313,29 @@ theme_override_constants/separation = 10
 
 [node name="ModalTitle" type="Label" parent="UI/ModalPopup/Panel/VBoxContainer" unique_id=1173118036]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 text = "INFO"
 horizontal_alignment = 1
 
 [node name="ModalBody" type="Label" parent="UI/ModalPopup/Panel/VBoxContainer" unique_id=570939509]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 text = "Konten informasi dialog modal."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="BtnModalTutup" type="Button" parent="UI/ModalPopup/Panel/VBoxContainer" unique_id=1254730355]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 theme_override_colors/font_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
 theme_override_fonts/font = ExtResource("6_m5aml")
 theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "◆ KEMBALI"
 
 [node name="Fade" type="ColorRect" parent="UI" unique_id=1687377780]

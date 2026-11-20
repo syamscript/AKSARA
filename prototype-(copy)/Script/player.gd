@@ -1,7 +1,9 @@
 extends CharacterBody2D
 
 
-const SPEED = 250.0
+const SPEED = 120.0
+const RUN_SPEED = 200.0
+const DOUBLE_TAP_TIME = 0.3
 const JUMP_VELOCITY = -550.0
 const MAX_JUMPS = 2
 
@@ -9,6 +11,10 @@ const MAX_JUMPS = 2
 
 var jump_count := 0
 var facing := "walk_R"
+var is_running := false
+var last_tap_time := 0.0
+var last_tap_direction := 0.0
+
 
 func _physics_process(delta: float) -> void:
 	
@@ -29,18 +35,34 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("kiri", "kanan")
+	
+	# Handle double tap untuk lari.
+	if Input.is_action_just_pressed("kiri") or Input.is_action_just_pressed("kanan"):
+		var current_time := Time.get_ticks_msec() / 500.0
+		is_running = direction == last_tap_direction and current_time - last_tap_time <= DOUBLE_TAP_TIME
+		last_tap_time = current_time
+		last_tap_direction = direction
+		
+	if direction == 0:
+		is_running = false
+	
+	var current_speed := RUN_SPEED if is_running else SPEED
+	
 	if direction < 0:
 		facing = "walk_L"
 		player_ui.play("walk_L")
-		velocity.x = direction * SPEED
+		player_ui.speed_scale = 1.3 if is_running else 1.0
+		velocity.x = direction * current_speed
 	elif direction > 0:
 		facing = "walk_R"
 		player_ui.play("walk_R")
-		velocity.x = direction * SPEED
+		player_ui.speed_scale = 1.3 if is_running else 1.0
+		velocity.x = direction * current_speed
 	else:
 		player_ui.animation = facing
 		player_ui.stop()
 		player_ui.frame = 0
+		player_ui.speed_scale = 1.0
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
