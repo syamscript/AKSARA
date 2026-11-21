@@ -1,0 +1,372 @@
+{
+ "tile_size": 32,
+ "texture": "props_urban.png",
+ "props": [
+  {
+   "name": "streetlight",
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 4,
+   "collision": "none"
+  },
+  {
+   "name": "streetlight_bent",
+   "x": 1,
+   "y": 0,
+   "w": 2,
+   "h": 4,
+   "collision": "none"
+  },
+  {
+   "name": "traffic_light",
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 4,
+   "collision": "none"
+  },
+  {
+   "name": "sign_warning",
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "sign_direction",
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "sign_round",
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "bus_stop",
+   "x": 7,
+   "y": 0,
+   "w": 3,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "electric_pole",
+   "x": 10,
+   "y": 0,
+   "w": 2,
+   "h": 5,
+   "collision": "none"
+  },
+  {
+   "name": "cable_hanging",
+   "x": 12,
+   "y": 0,
+   "w": 2,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "street_ad_board",
+   "x": 14,
+   "y": 0,
+   "w": 2,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "billboard_broken",
+   "x": 0,
+   "y": 5,
+   "w": 4,
+   "h": 4,
+   "collision": "oneway_top",
+   "roof_y": 4
+  },
+  {
+   "name": "subway_entrance",
+   "x": 4,
+   "y": 5,
+   "w": 4,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "fence_chainlink",
+   "x": 8,
+   "y": 5,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "fence_chainlink_torn",
+   "x": 10,
+   "y": 5,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "car_blue",
+   "x": 12,
+   "y": 5,
+   "w": 3,
+   "h": 2,
+   "collision": "oneway_top",
+   "roof_y": 17
+  },
+  {
+   "name": "car_red_crushed",
+   "x": 0,
+   "y": 9,
+   "w": 3,
+   "h": 2,
+   "collision": "oneway_top",
+   "roof_y": 11
+  },
+  {
+   "name": "bus_wreck",
+   "x": 3,
+   "y": 9,
+   "w": 6,
+   "h": 3,
+   "collision": "oneway_top",
+   "roof_y": 9
+  },
+  {
+   "name": "motorcycle",
+   "x": 9,
+   "y": 9,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "vehicle_rusted_wreck",
+   "x": 11,
+   "y": 9,
+   "w": 3,
+   "h": 2,
+   "collision": "oneway_top",
+   "roof_y": 23
+  },
+  {
+   "name": "vehicle_debris",
+   "x": 14,
+   "y": 9,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "holo_ad_f0",
+   "x": 0,
+   "y": 12,
+   "w": 2,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "holo_ad_f1",
+   "x": 2,
+   "y": 12,
+   "w": 2,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "display_damaged",
+   "x": 4,
+   "y": 12,
+   "w": 2,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "security_terminal",
+   "x": 6,
+   "y": 12,
+   "w": 1,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "surveillance_camera",
+   "x": 7,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "robot_head_parts",
+   "x": 8,
+   "y": 12,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "robot_arm_broken",
+   "x": 10,
+   "y": 12,
+   "w": 2,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "neon_sign_f0",
+   "x": 12,
+   "y": 12,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "neon_sign_f1",
+   "x": 14,
+   "y": 12,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "power_generator",
+   "x": 0,
+   "y": 15,
+   "w": 3,
+   "h": 2,
+   "collision": "oneway_top",
+   "roof_y": 4
+  },
+  {
+   "name": "broken_glass",
+   "x": 3,
+   "y": 15,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "concrete_fragments_a",
+   "x": 4,
+   "y": 15,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "concrete_fragments_b",
+   "x": 5,
+   "y": 15,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "rusted_metal_sheet",
+   "x": 6,
+   "y": 15,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "pipes_broken",
+   "x": 7,
+   "y": 15,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "ac_unit",
+   "x": 9,
+   "y": 15,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "debris_pile_small",
+   "x": 10,
+   "y": 15,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "debris_pile_large",
+   "x": 12,
+   "y": 15,
+   "w": 3,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "sofa_ruined",
+   "x": 0,
+   "y": 17,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "chair_broken",
+   "x": 2,
+   "y": 17,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "desk_office",
+   "x": 3,
+   "y": 17,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "shelf_fallen",
+   "x": 5,
+   "y": 17,
+   "w": 1,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "poster_a",
+   "x": 6,
+   "y": 17,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "poster_b",
+   "x": 7,
+   "y": 17,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "poster_c",
+   "x": 8,
+   "y": 17,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  }
+ ]
+}

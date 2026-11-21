@@ -15,6 +15,8 @@ var is_running := false
 var last_tap_time := 0.0
 var last_tap_direction := 0.0
 
+func _ready() -> void:
+	add_to_group("player")
 
 func _physics_process(delta: float) -> void:
 	
@@ -39,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	# Handle double tap untuk lari.
 	if Input.is_action_just_pressed("kiri") or Input.is_action_just_pressed("kanan"):
 		var current_time := Time.get_ticks_msec() / 500.0
+
 		is_running = direction == last_tap_direction and current_time - last_tap_time <= DOUBLE_TAP_TIME
 		last_tap_time = current_time
 		last_tap_direction = direction

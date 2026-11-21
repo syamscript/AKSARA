@@ -1,0 +1,2111 @@
+{
+ "tile_size": 32,
+ "texture": "building_city.png",
+ "terrains": [
+  {
+   "id": 0,
+   "name": "wall_facade",
+   "color": "c4"
+  },
+  {
+   "id": 1,
+   "name": "wall_interior",
+   "color": "n2"
+  },
+  {
+   "id": 2,
+   "name": "wall_underground",
+   "color": "b4"
+  }
+ ],
+ "tiles": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": 0,
+   "mask": 28,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "terrain": 0,
+   "mask": 124,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": 0,
+   "mask": 112,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "terrain": 0,
+   "mask": 16,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "terrain": 0,
+   "mask": 31,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "terrain": 0,
+   "mask": 241,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": 0,
+   "mask": 17,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": 0,
+   "mask": 7,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "terrain": 0,
+   "mask": 199,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": 0,
+   "mask": 193,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "terrain": 0,
+   "mask": 1,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "terrain": 0,
+   "mask": 4,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": 0,
+   "mask": 68,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "terrain": 0,
+   "mask": 64,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": 0,
+   "mask": 0,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": 0,
+   "mask": 5,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "terrain": 0,
+   "mask": 20,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": 0,
+   "mask": 21,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "terrain": 0,
+   "mask": 23,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "terrain": 0,
+   "mask": 29,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": 0,
+   "mask": 65,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "terrain": 0,
+   "mask": 69,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": 0,
+   "mask": 71,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": 0,
+   "mask": 80,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "terrain": 0,
+   "mask": 81,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": 0,
+   "mask": 84,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "terrain": 0,
+   "mask": 85,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "terrain": 0,
+   "mask": 87,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": 0,
+   "mask": 92,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "terrain": 0,
+   "mask": 93,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": 0,
+   "mask": 95,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": 0,
+   "mask": 113,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "terrain": 0,
+   "mask": 116,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": 0,
+   "mask": 117,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "terrain": 0,
+   "mask": 119,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": 0,
+   "mask": 125,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "terrain": 0,
+   "mask": 127,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": 0,
+   "mask": 197,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 4,
+   "terrain": 0,
+   "mask": 209,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "terrain": 0,
+   "mask": 213,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": 0,
+   "mask": 215,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "terrain": 0,
+   "mask": 221,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": 0,
+   "mask": 223,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "terrain": 0,
+   "mask": 245,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": 0,
+   "mask": 247,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "terrain": 0,
+   "mask": 253,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 1,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 4,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": 0,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": 1,
+   "mask": 28,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "terrain": 1,
+   "mask": 124,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": 1,
+   "mask": 112,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "terrain": 1,
+   "mask": 16,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "terrain": 1,
+   "mask": 31,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 10,
+   "y": 1,
+   "terrain": 1,
+   "mask": 241,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": 1,
+   "mask": 17,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": 1,
+   "mask": 7,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "terrain": 1,
+   "mask": 199,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": 1,
+   "mask": 193,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 11,
+   "y": 2,
+   "terrain": 1,
+   "mask": 1,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "terrain": 1,
+   "mask": 4,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": 1,
+   "mask": 68,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 10,
+   "y": 3,
+   "terrain": 1,
+   "mask": 64,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": 1,
+   "mask": 0,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": 1,
+   "mask": 5,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "terrain": 1,
+   "mask": 20,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": 1,
+   "mask": 21,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "terrain": 1,
+   "mask": 23,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 12,
+   "y": 1,
+   "terrain": 1,
+   "mask": 29,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": 1,
+   "mask": 65,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 14,
+   "y": 1,
+   "terrain": 1,
+   "mask": 69,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": 1,
+   "mask": 71,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": 1,
+   "mask": 80,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 13,
+   "y": 2,
+   "terrain": 1,
+   "mask": 81,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": 1,
+   "mask": 84,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "terrain": 1,
+   "mask": 85,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 12,
+   "y": 3,
+   "terrain": 1,
+   "mask": 87,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": 1,
+   "mask": 92,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 14,
+   "y": 3,
+   "terrain": 1,
+   "mask": 93,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": 1,
+   "mask": 95,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": 1,
+   "mask": 113,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "terrain": 1,
+   "mask": 116,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": 1,
+   "mask": 117,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 11,
+   "y": 4,
+   "terrain": 1,
+   "mask": 119,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": 1,
+   "mask": 125,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 13,
+   "y": 4,
+   "terrain": 1,
+   "mask": 127,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": 1,
+   "mask": 197,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 15,
+   "y": 4,
+   "terrain": 1,
+   "mask": 209,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 8,
+   "y": 5,
+   "terrain": 1,
+   "mask": 213,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": 1,
+   "mask": 215,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "terrain": 1,
+   "mask": 221,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": 1,
+   "mask": 223,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "terrain": 1,
+   "mask": 245,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": 1,
+   "mask": 247,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "terrain": 1,
+   "mask": 253,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 13,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": 1,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": 2,
+   "mask": 28,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 8,
+   "terrain": 2,
+   "mask": 124,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": 2,
+   "mask": 112,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 8,
+   "terrain": 2,
+   "mask": 16,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "terrain": 2,
+   "mask": 31,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 9,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 9,
+   "terrain": 2,
+   "mask": 241,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 9,
+   "terrain": 2,
+   "mask": 17,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "terrain": 2,
+   "mask": 7,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 10,
+   "terrain": 2,
+   "mask": 199,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 10,
+   "terrain": 2,
+   "mask": 193,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 10,
+   "terrain": 2,
+   "mask": 1,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 11,
+   "terrain": 2,
+   "mask": 4,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "terrain": 2,
+   "mask": 68,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 11,
+   "terrain": 2,
+   "mask": 64,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 11,
+   "terrain": 2,
+   "mask": 0,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": 2,
+   "mask": 5,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "terrain": 2,
+   "mask": 20,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": 2,
+   "mask": 21,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "terrain": 2,
+   "mask": 23,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 9,
+   "terrain": 2,
+   "mask": 29,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 9,
+   "terrain": 2,
+   "mask": 65,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 9,
+   "terrain": 2,
+   "mask": 69,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "terrain": 2,
+   "mask": 71,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "terrain": 2,
+   "mask": 80,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 10,
+   "terrain": 2,
+   "mask": 81,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 10,
+   "terrain": 2,
+   "mask": 84,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "terrain": 2,
+   "mask": 85,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 11,
+   "terrain": 2,
+   "mask": 87,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "terrain": 2,
+   "mask": 92,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "terrain": 2,
+   "mask": 93,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "terrain": 2,
+   "mask": 95,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "terrain": 2,
+   "mask": 113,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 12,
+   "terrain": 2,
+   "mask": 116,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "terrain": 2,
+   "mask": 117,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 12,
+   "terrain": 2,
+   "mask": 119,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "terrain": 2,
+   "mask": 125,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 12,
+   "terrain": 2,
+   "mask": 127,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 12,
+   "terrain": 2,
+   "mask": 197,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 12,
+   "terrain": 2,
+   "mask": 209,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "terrain": 2,
+   "mask": 213,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 1,
+   "y": 13,
+   "terrain": 2,
+   "mask": 215,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 2,
+   "y": 13,
+   "terrain": 2,
+   "mask": 221,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "terrain": 2,
+   "mask": 223,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 4,
+   "y": 13,
+   "terrain": 2,
+   "mask": 245,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 5,
+   "y": 13,
+   "terrain": 2,
+   "mask": 247,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 6,
+   "y": 13,
+   "terrain": 2,
+   "mask": 253,
+   "collision": "none",
+   "prob": 1.0,
+   "kind": "blob"
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 1,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 2,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 3,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 4,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 5,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 6,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 7,
+   "y": 14,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 1,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 2,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 3,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 4,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 5,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 6,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 7,
+   "y": 15,
+   "terrain": 2,
+   "mask": 255,
+   "collision": "none",
+   "prob": 0.012,
+   "kind": "fill_variant"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "window_dark",
+   "kind": "detail"
+  },
+  {
+   "x": 9,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "window_broken",
+   "kind": "detail"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "window_boarded",
+   "kind": "detail"
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "window_lit",
+   "kind": "detail"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "window_vines",
+   "kind": "detail"
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "w": 1,
+   "h": 2,
+   "collision": "none",
+   "name": "shopfront_window_tall",
+   "kind": "detail"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "w": 1,
+   "h": 2,
+   "collision": "none",
+   "name": "doorway_tall",
+   "kind": "detail"
+  },
+  {
+   "x": 8,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pillar_top",
+   "kind": "detail"
+  },
+  {
+   "x": 9,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pillar_mid",
+   "kind": "detail"
+  },
+  {
+   "x": 10,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pillar_bottom",
+   "kind": "detail"
+  },
+  {
+   "x": 11,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pillar_broken",
+   "kind": "detail"
+  },
+  {
+   "x": 12,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pillar_cracked",
+   "kind": "detail"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "steel_beam_v_top",
+   "kind": "detail"
+  },
+  {
+   "x": 9,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "steel_beam_v_mid",
+   "kind": "detail"
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "steel_beam_v_bottom",
+   "kind": "detail"
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "steel_beam_v_snapped",
+   "kind": "detail"
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "oneway",
+   "name": "steel_beam_h_L",
+   "kind": "detail"
+  },
+  {
+   "x": 13,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "oneway",
+   "name": "steel_beam_h_M",
+   "kind": "detail"
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "oneway",
+   "name": "steel_beam_h_R",
+   "kind": "detail"
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "steel_brace_diag",
+   "kind": "detail"
+  },
+  {
+   "x": 8,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "oneway_low",
+   "name": "balcony_L",
+   "kind": "detail"
+  },
+  {
+   "x": 9,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "oneway_low",
+   "name": "balcony_M",
+   "kind": "detail"
+  },
+  {
+   "x": 10,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "oneway_low",
+   "name": "balcony_R",
+   "kind": "detail"
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "full",
+   "name": "rooftop_parapet_L",
+   "kind": "detail"
+  },
+  {
+   "x": 12,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "full",
+   "name": "rooftop_parapet_M",
+   "kind": "detail"
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "full",
+   "name": "rooftop_parapet_R",
+   "kind": "detail"
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "rebar_mesh",
+   "kind": "detail"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "slope_R",
+   "name": "stairs_up_R",
+   "kind": "detail"
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "slope_L",
+   "name": "stairs_up_L",
+   "kind": "detail"
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "stairs_underside_R",
+   "kind": "detail"
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "wall_broken_edge_R",
+   "kind": "detail"
+  },
+  {
+   "x": 12,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "wall_broken_edge_L",
+   "kind": "detail"
+  },
+  {
+   "x": 13,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "wall_broken_edge_T",
+   "kind": "detail"
+  },
+  {
+   "x": 14,
+   "y": 12,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "wall_hole",
+   "kind": "detail"
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "w": 2,
+   "h": 2,
+   "collision": "none",
+   "name": "underground_blast_door",
+   "kind": "detail"
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "cable_bundle_0",
+   "kind": "detail"
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "cable_bundle_1",
+   "kind": "detail"
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pipe_h",
+   "kind": "detail"
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pipe_v",
+   "kind": "detail"
+  },
+  {
+   "x": 14,
+   "y": 13,
+   "w": 1,
+   "h": 1,
+   "collision": "none",
+   "name": "pipe_elbow",
+   "kind": "detail"
+  }
+ ]
+}

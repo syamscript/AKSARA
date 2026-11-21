@@ -1,0 +1,150 @@
+{
+ "tile_size": 32,
+ "texture": "nature.png",
+ "props": [
+  {
+   "name": "tree_through_building",
+   "x": 0,
+   "y": 0,
+   "w": 4,
+   "h": 6,
+   "collision": "none"
+  },
+  {
+   "name": "tree_around_car",
+   "x": 4,
+   "y": 0,
+   "w": 4,
+   "h": 4,
+   "collision": "none"
+  },
+  {
+   "name": "roots_wall_a",
+   "x": 8,
+   "y": 0,
+   "w": 2,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "roots_wall_b",
+   "x": 10,
+   "y": 0,
+   "w": 2,
+   "h": 2,
+   "collision": "none"
+  },
+  {
+   "name": "vines_a",
+   "x": 0,
+   "y": 6,
+   "w": 1,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "vines_b",
+   "x": 1,
+   "y": 6,
+   "w": 1,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "vines_c",
+   "x": 2,
+   "y": 6,
+   "w": 1,
+   "h": 3,
+   "collision": "none"
+  },
+  {
+   "name": "moss_patch_floor",
+   "x": 3,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "moss_patch_ceiling",
+   "x": 4,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "moss_patch_wall",
+   "x": 5,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "bush_small",
+   "x": 6,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "bush_small_b",
+   "x": 7,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "bush_wide",
+   "x": 8,
+   "y": 6,
+   "w": 2,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "grass_tuft_a",
+   "x": 10,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "grass_tuft_b",
+   "x": 11,
+   "y": 6,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "grass_tuft_flower",
+   "x": 0,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "rooftop_plant_pot",
+   "x": 1,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  },
+  {
+   "name": "rooftop_sapling",
+   "x": 2,
+   "y": 9,
+   "w": 1,
+   "h": 1,
+   "collision": "none"
+  }
+ ]
+}

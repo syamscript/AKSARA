@@ -5,8 +5,9 @@ extends Node2D
 
 enum State { SPLASH, INTRO, TITLE, MENU, MODAL, LEAVING }
 
-const NEXT_SCENE := "res://scenes/prolog/ruang_kapsul.tscn"
+const NEXT_SCENE := "res://Environment/CityRuins/Scenes/city_ruins_level.tscn"
 const FALLBACK_SCENE := "res://Scene/aksara.tscn"
+
 
 const CAM_START_Y := -130.0
 const CAM_END_Y := 0.0
@@ -55,6 +56,7 @@ var last_focused_btn: Button
 @onready var fade: ColorRect = $UI/Fade
 
 
+
 func _ready() -> void:
 	# Inisialisasi posisi awal kamera di atas langit
 	cam.position.y = CAM_START_Y
@@ -73,6 +75,8 @@ func _ready() -> void:
 
 	# Jalankan sekuens splash studio
 	_play_splash()
+	
+
 
 
 func _process(delta: float) -> void:

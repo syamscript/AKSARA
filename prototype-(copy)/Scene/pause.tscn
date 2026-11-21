@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cf4siif0pust7"]
+
+[ext_resource type="Script" uid="uid://dyalo6acbto8x" path="res://Scene/pause.gd" id="1_5rio5"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=895576780]
+process_mode = 3
+script = ExtResource("1_5rio5")
