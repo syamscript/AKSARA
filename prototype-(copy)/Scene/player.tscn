@@ -363,7 +363,7 @@ shape = SubResource("CapsuleShape2D_iuy3w")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=188101892]
 texture_filter = 1
-position = Vector2(118.333336, 149.99998)
+position = Vector2(118.33333, 76.666664)
 zoom = Vector2(1.2, 1.2)
 limit_left = -9999998
 limit_right = 10000002
