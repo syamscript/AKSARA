@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dgjgfkpnb18vj" path="res://CraftPix/Clouds/Clouds 3/4.png" id="5_8wpmx"]
 [ext_resource type="FontFile" uid="uid://bbm7g7kihvorj" path="res://OriginTech personal use.ttf" id="6_m5aml"]
 [ext_resource type="FontFile" uid="uid://bvdillf2j5sk3" path="res://Digital Glitch Demo.ttf" id="7_eh1y6"]
+[ext_resource type="AudioStream" uid="uid://g3qxovuy148t" path="res://AKSARA_Musik/AKSARA_Musik/BGM/menu_biolumina.ogg" id="8_biolm"]
 
 [sub_resource type="Environment" id="Environment_nxcy4"]
 background_mode = 3
@@ -64,6 +65,10 @@ corner_radius_bottom_left = 3
 
 [node name="Opening" type="Node2D" unique_id=1828580336]
 script = ExtResource("1_t52o3")
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_biolm")
+volume_db = -40.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=85635345]
 environment = SubResource("Environment_nxcy4")

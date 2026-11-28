@@ -37,3 +37,5 @@ Teks kredit siap tempel untuk layar kredit:
 "The Boss Approaches" – Umplix (OpenGameArt.org, CC0)
 "Space Echo" – Centurion_of_war (OpenGameArt.org, CC0)
 ```
+
+"Biolumina" – Tsorthan Grove (OpenGameArt.org, CC0) – https://opengameart.org/content/biolumina – dipakai sebagai musik menu (node BGM di opening.tscn).

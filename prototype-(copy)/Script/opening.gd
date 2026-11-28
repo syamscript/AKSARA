@@ -17,8 +17,12 @@ const COLOR_TEXT_FOCUS := Color("4FF0F5")
 const COLOR_TEXT_DISABLED := Color(0.18, 0.32, 0.36, 0.7)
 const COLOR_MOON_BASE := Color(1.3, 1.8, 2.0, 1.0)
 
+const BGM_VOLUME_DB := -4.0
+const BGM_SILENT_DB := -40.0
+
 var state: State = State.SPLASH
 var tween: Tween
+var bgm_tween: Tween
 var ambient_time: float = 0.0
 var is_transitioning: bool = false
 var last_focused_btn: Button
@@ -55,6 +59,8 @@ var last_focused_btn: Button
 
 @onready var fade: ColorRect = $UI/Fade
 
+@onready var bgm: AudioStreamPlayer = $BGM
+
 
 
 func _ready() -> void:
@@ -73,10 +79,21 @@ func _ready() -> void:
 	# Setup tombol menu
 	_setup_buttons()
 
+	# Musik menu
+	_bgm_fade_in(3.0)
+
 	# Jalankan sekuens splash studio
 	_play_splash()
-	
 
+
+
+func _bgm_fade_in(duration: float) -> void:
+	if not bgm.playing:
+		bgm.volume_db = BGM_SILENT_DB
+		bgm.play()
+	# Tween terpisah dari `tween`, supaya tidak ikut di-kill saat splash di-skip.
+	bgm_tween = create_tween()
+	bgm_tween.tween_property(bgm, "volume_db", BGM_VOLUME_DB, duration)
 
 
 func _process(delta: float) -> void:
@@ -269,6 +286,9 @@ func _on_btn_mulai_pressed() -> void:
 	tween = create_tween().set_parallel(true)
 	tween.tween_property(cam, "position:y", 110.0, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_property(fade, "modulate:a", 1.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	if bgm_tween:
+		bgm_tween.kill()  # hentikan fade-in yang mungkin masih berjalan
+	tween.tween_property(bgm, "volume_db", -60.0, 1.3)
 	tween.chain().tween_callback(_pindah_ke_gameplay)
 
 
@@ -284,6 +304,7 @@ func _pindah_ke_gameplay() -> void:
 		state = State.MENU
 		fade.modulate.a = 0.0
 		cam.position.y = CAM_END_Y
+		_bgm_fade_in(1.0)
 
 
 func _on_btn_lanjutkan_pressed() -> void:
@@ -337,6 +358,9 @@ func _on_btn_keluar_pressed() -> void:
 	is_transitioning = true
 	state = State.LEAVING
 
-	tween = create_tween()
+	tween = create_tween().set_parallel(true)
 	tween.tween_property(fade, "modulate:a", 1.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(func(): get_tree().quit())
+	if bgm_tween:
+		bgm_tween.kill()
+	tween.tween_property(bgm, "volume_db", -60.0, 0.4)
+	tween.chain().tween_callback(func(): get_tree().quit())
