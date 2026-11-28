@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Prototype (copy)"
-run/main_scene="uid://bakxatpqrysgb"
+run/main_scene="uid://b2udlc8jciy2t"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -55,18 +55,19 @@ func _physics_process(delta: float) -> void:
 	
 	if direction < 0:
 		facing = "walk_L"
+		player_ui.flip_h = false
 		player_ui.play("walk_L")
 		player_ui.speed_scale = 1.3 if is_running or shift_running else 1.0
 		velocity.x = direction * current_speed
 	elif direction > 0:
 		facing = "walk_R"
+		player_ui.flip_h = false
 		player_ui.play("walk_R")
 		player_ui.speed_scale = 1.3 if is_running or shift_running else 1.0
 		velocity.x = direction * current_speed
 	else:
-		player_ui.animation = facing
-		player_ui.stop()
-		player_ui.frame = 0
+		player_ui.flip_h = facing == "walk_L"
+		player_ui.play("idle")
 		player_ui.speed_scale = 1.0
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
