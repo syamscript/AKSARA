@@ -55,9 +55,9 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 | `Player/footstep_wood_01.wav` | Impact Sounds | footstep_wood_000.ogg |
 | `Player/footstep_wood_02.wav` | Impact Sounds | footstep_wood_001.ogg |
 | `Player/footstep_wood_03.wav` | Impact Sounds | footstep_wood_002.ogg |
-| `Player/jump_01.wav` | Digital Audio | phase_jump_1.ogg |
-| `Player/jump_02.wav` | Digital Audio | phase_jump_3.ogg |
-| `Player/double_jump.wav` | Digital Audio | phase_jump_5.ogg |
+| `Player/jump_01.wav` | Kenney RPG Audio (CC0) | cloth_1.ogg (dipotong + fade) |
+| `Player/jump_02.wav` | Kenney RPG Audio (CC0) | cloth_2.ogg (dipotong + fade) |
+| `Player/double_jump.wav` | Gamelão da Casa da Música (Digitopia, Artistic License 2.0) + Kenney RPG Audio (CC0) | GENDER/GBPL6.wav + cloth_1.ogg (dicampur) |
 | `Player/land_01.wav` | Impact Sounds | impact_soft_medium_000.ogg |
 | `Player/land_02.wav` | Impact Sounds | impact_soft_medium_001.ogg |
 | `Player/land_03.wav` | Impact Sounds | impact_soft_medium_002.ogg |
@@ -103,8 +103,8 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 | `Interaction/nara_comm_close.wav` | Digital Audio | high_down.ogg |
 | `Interaction/book_page_01.wav` | RPG Audio | book_flip_1.ogg |
 | `Interaction/book_page_02.wav` | RPG Audio | book_flip_2.ogg |
-| `UI/hover_01.wav` | UI Audio | rollover1.wav |
-| `UI/hover_02.wav` | UI Audio | rollover3.wav |
+| `UI/hover_01.wav` | Kenney Interface Sounds (CC0) | tick_001.wav |
+| `UI/hover_02.wav` | Kenney Interface Sounds (CC0) | tick_002.wav |
 | `UI/select_01.wav` | Interface Sounds | select_001.wav |
 | `UI/select_02.wav` | Interface Sounds | select_003.wav |
 | `UI/confirm_01.wav` | Interface Sounds | select_004.wav |

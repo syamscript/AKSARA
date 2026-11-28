@@ -20,12 +20,19 @@ const COLOR_MOON_BASE := Color(1.3, 1.8, 2.0, 1.0)
 const BGM_VOLUME_DB := -4.0
 const BGM_SILENT_DB := -40.0
 
+const SFX_HOVER := preload("res://SFX/UI/hover_01.wav")
+const SFX_CONFIRM := preload("res://SFX/UI/confirm_01.wav")
+const SFX_BACK := preload("res://SFX/UI/back_01.wav")
+
 var state: State = State.SPLASH
 var tween: Tween
 var bgm_tween: Tween
 var ambient_time: float = 0.0
 var is_transitioning: bool = false
 var last_focused_btn: Button
+var sfx_hover: AudioStreamPlayer
+var sfx_click: AudioStreamPlayer
+var mute_hover := false
 
 # Node References
 @onready var cam: Camera2D = $Camera2D
@@ -75,6 +82,15 @@ func _ready() -> void:
 	menu.modulate.a = 0.0
 	menu.visible = false
 	modal_popup.visible = false
+
+	# Pemutar suara tombol (dipisah agar hover tidak memotong suara klik)
+	sfx_hover = AudioStreamPlayer.new()
+	sfx_hover.stream = SFX_HOVER
+	sfx_hover.volume_db = 2.0
+	add_child(sfx_hover)
+	sfx_click = AudioStreamPlayer.new()
+	sfx_click.volume_db = -6.0
+	add_child(sfx_click)
 
 	# Setup tombol menu
 	_setup_buttons()
@@ -202,7 +218,7 @@ func _show_menu() -> void:
 	tween.tween_property(menu, "modulate:a", 1.0, 0.5)
 
 	# Fokus otomatis ke tombol MULAI
-	btn_mulai.grab_focus()
+	_focus_silently(btn_mulai)
 
 
 func _skip_to_menu() -> void:
@@ -257,6 +273,8 @@ func _clean_btn_title(text: String) -> String:
 func _on_btn_focus_entered(btn: Button) -> void:
 	if btn.disabled:
 		return
+	if not mute_hover:
+		sfx_hover.play()
 	var raw_title := _clean_btn_title(btn.text)
 	btn.text = "◆ " + raw_title
 	btn.add_theme_color_override("font_color", COLOR_TEXT_FOCUS)
@@ -276,9 +294,21 @@ func _on_btn_mouse_entered(btn: Button) -> void:
 		btn.grab_focus()
 
 
+# Fokus yang diatur oleh kode tidak perlu bersuara.
+func _focus_silently(btn: Button) -> void:
+	mute_hover = true
+	btn.grab_focus()
+	mute_hover = false
+
+
+func _play_click(_stream: AudioStream) -> void:
+	pass  # suara klik dimatikan
+
+
 func _on_btn_mulai_pressed() -> void:
 	if is_transitioning:
 		return
+	_play_click(SFX_CONFIRM)
 	is_transitioning = true
 	state = State.LEAVING
 
@@ -315,11 +345,13 @@ func _on_btn_lanjutkan_pressed() -> void:
 
 
 func _on_btn_jurnal_pressed() -> void:
+	_play_click(SFX_CONFIRM)
 	last_focused_btn = btn_jurnal
 	_show_modal("JURNAL AKSARA", "Belum ada rekaman ekspedisi yang tersimpan.\nJelajahi reruntuhan Nusantara untuk membuka fragmen arsip kapsul.")
 
 
 func _on_btn_pengaturan_pressed() -> void:
+	_play_click(SFX_CONFIRM)
 	last_focused_btn = btn_pengaturan
 	_show_modal(
 		"PENGATURAN",
@@ -336,25 +368,27 @@ func _show_modal(title_text: String, body_text: String) -> void:
 
 	var modal_tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	modal_tween.tween_property(modal_popup, "modulate:a", 1.0, 0.25)
-	btn_modal_tutup.grab_focus()
+	_focus_silently(btn_modal_tutup)
 
 
 func _on_modal_tutup_pressed() -> void:
+	_play_click(SFX_BACK)
 	var modal_tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	modal_tween.tween_property(modal_popup, "modulate:a", 0.0, 0.2)
 	modal_tween.tween_callback(func():
 		modal_popup.visible = false
 		state = State.MENU
 		if last_focused_btn and is_instance_valid(last_focused_btn):
-			last_focused_btn.grab_focus()
+			_focus_silently(last_focused_btn)
 		else:
-			btn_mulai.grab_focus()
+			_focus_silently(btn_mulai)
 	)
 
 
 func _on_btn_keluar_pressed() -> void:
 	if is_transitioning:
 		return
+	_play_click(SFX_CONFIRM)
 	is_transitioning = true
 	state = State.LEAVING
 
