@@ -5,7 +5,7 @@ extends Node2D
 
 enum State { SPLASH, INTRO, TITLE, MENU, MODAL, LEAVING }
 
-const NEXT_SCENE := "res://Environment/CityRuins/Scenes/city_ruins_level.tscn"
+const NEXT_SCENE := "res://Scene/city_ruins_level.tscn"
 const FALLBACK_SCENE := "res://Scene/aksara.tscn"
 
 
