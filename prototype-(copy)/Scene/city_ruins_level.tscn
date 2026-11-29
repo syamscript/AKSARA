@@ -8,12 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://dqv3hpsxjx8h6" path="res://Environment/CityRuins/Backgrounds/fg_4_foreground.png" id="6_tnbac"]
 [ext_resource type="TileSet" uid="uid://b1ntqbvfyq5qs" path="res://Environment/CityRuins/city_ruins_tileset.tres" id="7_xsp8y"]
 [ext_resource type="Script" uid="uid://bvk4p4rmgh3wo" path="res://Environment/CityRuins/Scripts/secret_wall_layer.gd" id="8_3yede"]
-[ext_resource type="Texture2D" uid="uid://tthl7gyolp40" path="res://Environment/CityRuins/Lights/light_cyan.png" id="9_e1a3c"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Lights/cahaya_radial.tres" id="9_e1a3c"]
 [ext_resource type="Script" uid="uid://mjg6l1q077ws" path="res://Environment/CityRuins/Scripts/flicker_light.gd" id="10_br80v"]
 [ext_resource type="Script" uid="uid://cc17xyddrur6h" path="res://Environment/CityRuins/Scripts/chapter_end.gd" id="11_xs0iu"]
 [ext_resource type="Texture2D" uid="uid://cxd1pn8g6v413" path="res://Environment/CityRuins/Backgrounds/dust_particle.png" id="12_ubkqs"]
 [ext_resource type="PackedScene" uid="uid://c7yo6cwk0b13u" path="res://Scene/player.tscn" id="13_crsrg"]
 [ext_resource type="PackedScene" uid="uid://cf4siif0pust7" path="res://Scene/pause.tscn" id="14_hbk1b"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/dekor_ananta.tscn" id="20_dekor"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17h70"]
 size = Vector2(128, 160)
@@ -36,7 +37,7 @@ centered = false
 [node name="Skyline" type="Parallax2D" parent="Parallax" unique_id=109175280]
 z_index = -99
 scroll_scale = Vector2(0.08, 0)
-repeat_size = Vector2(1152, 0)
+repeat_size = Vector2(1000, 0)
 repeat_times = 3
 
 [node name="Sprite" type="Sprite2D" parent="Parallax/Skyline" unique_id=1252352460]
@@ -273,6 +274,8 @@ gravity = Vector2(0, 2)
 initial_velocity_min = 3.0
 initial_velocity_max = 10.0
 color = Color(1, 1, 1, 0.55)
+
+[node name="DekorAnanta" parent="." unique_id=730215501 instance=ExtResource("20_dekor")]
 
 [node name="Player" parent="." unique_id=84508408 instance=ExtResource("13_crsrg")]
 position = Vector2(0, 1)
