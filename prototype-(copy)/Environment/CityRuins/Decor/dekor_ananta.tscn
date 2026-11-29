@@ -1,0 +1,341 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/akar_plafon.png" id="1_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/bingkai_relief.png" id="2_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/buku_rak.png" id="3_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/buku_tumpuk.png" id="4_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/cangkir.png" id="5_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/jendela_broken.png" id="6_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/jendela_dark.png" id="7_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/jendela_lit.png" id="8_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/jendela_vines.png" id="9_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/lampu_dinding.png" id="10_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/lampu_neon_plafon.png" id="11_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/lemari_kaca.png" id="12_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/lemari_laci.png" id="13_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/meja.png" id="14_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/monitor.png" id="15_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/panel_evakuasi_kanan.png" id="16_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/panel_peringatan.png" id="17_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/pc.png" id="18_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/pintu_hunian_emas.png" id="19_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/pot_1.png" id="20_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/pot_2.png" id="21_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/server.png" id="22_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/sulur_gantung.png" id="23_t"]
+[ext_resource type="Texture2D" path="res://Environment/CityRuins/Decor/tempat_sampah.png" id="24_t"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/Interaktif/echo_hologram.tscn" id="1_s"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/Interaktif/kapsul_energi.tscn" id="2_s"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/Interaktif/lampu_plafon.tscn" id="3_s"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/Interaktif/papan_arsip.tscn" id="4_s"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/Interaktif/pintu_terkunci.tscn" id="5_s"]
+[ext_resource type="PackedScene" path="res://Environment/CityRuins/Decor/Interaktif/terminal_resonansi.tscn" id="6_s"]
+
+[node name="DekorAnanta" type="Node2D"]
+z_index = -4
+
+[node name="Dekorasi" type="Node2D" parent="."]
+
+[node name="Interaktif" type="Node2D" parent="."]
+z_index = 1
+
+[node name="pintu_hunian_emas_0" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4376, 720)
+texture = ExtResource("19_t")
+
+[node name="meja_1" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4528, 748)
+texture = ExtResource("14_t")
+
+[node name="cangkir_2" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4502, 716)
+texture = ExtResource("5_t")
+
+[node name="buku_tumpuk_3" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4550, 708)
+texture = ExtResource("4_t")
+
+[node name="pot_1_4" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4628, 740)
+texture = ExtResource("20_t")
+
+[node name="lemari_laci_5" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4842, 736)
+texture = ExtResource("13_t")
+
+[node name="buku_rak_6" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4842, 687)
+texture = ExtResource("3_t")
+
+[node name="lemari_kaca_7" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5080, 736)
+texture = ExtResource("12_t")
+
+[node name="pot_2_8" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5338, 744)
+texture = ExtResource("21_t")
+
+[node name="meja_9" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5648, 748)
+texture = ExtResource("14_t")
+
+[node name="monitor_10" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5664, 702)
+texture = ExtResource("15_t")
+
+[node name="cangkir_11" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5626, 716)
+texture = ExtResource("5_t")
+
+[node name="pintu_hunian_emas_12" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5774, 720)
+texture = ExtResource("19_t")
+
+[node name="tempat_sampah_13" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5884, 746)
+texture = ExtResource("24_t")
+
+[node name="pot_1_14" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(6032, 740)
+texture = ExtResource("20_t")
+
+[node name="lampu_neon_plafon_15" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4528, 388)
+texture = ExtResource("11_t")
+
+[node name="lampu_neon_plafon_16" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5072, 388)
+texture = ExtResource("11_t")
+
+[node name="lampu_neon_plafon_17" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5648, 388)
+texture = ExtResource("11_t")
+
+[node name="lampu_neon_plafon_18" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(6064, 388)
+texture = ExtResource("11_t")
+
+[node name="akar_plafon_19" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4736, 422)
+texture = ExtResource("1_t")
+
+[node name="sulur_gantung_20" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4688, 417)
+texture = ExtResource("23_t")
+
+[node name="sulur_gantung_21" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4790, 417)
+texture = ExtResource("23_t")
+
+[node name="akar_plafon_22" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5504, 422)
+texture = ExtResource("1_t")
+
+[node name="sulur_gantung_23" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5456, 417)
+texture = ExtResource("23_t")
+
+[node name="sulur_gantung_24" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5552, 417)
+texture = ExtResource("23_t")
+
+[node name="jendela_dark_25" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4496, 500)
+texture = ExtResource("7_t")
+
+[node name="jendela_lit_26" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4880, 500)
+texture = ExtResource("8_t")
+
+[node name="jendela_broken_27" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5072, 500)
+texture = ExtResource("6_t")
+
+[node name="jendela_dark_28" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5264, 500)
+texture = ExtResource("7_t")
+
+[node name="jendela_vines_29" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5456, 500)
+texture = ExtResource("9_t")
+
+[node name="jendela_lit_30" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5840, 500)
+texture = ExtResource("8_t")
+
+[node name="panel_evakuasi_kanan_31" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4880, 980)
+texture = ExtResource("16_t")
+
+[node name="panel_peringatan_32" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5296, 980)
+texture = ExtResource("17_t")
+
+[node name="panel_evakuasi_kanan_33" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5968, 980)
+texture = ExtResource("16_t")
+
+[node name="pc_34" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5896, 1066)
+texture = ExtResource("18_t")
+
+[node name="server_35" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5958, 1066)
+texture = ExtResource("22_t")
+
+[node name="pot_2_36" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4966, 1064)
+texture = ExtResource("21_t")
+
+[node name="akar_plafon_37" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5176, 870)
+texture = ExtResource("1_t")
+
+[node name="sulur_gantung_38" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5136, 865)
+texture = ExtResource("23_t")
+
+[node name="sulur_gantung_39" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5818, 865)
+texture = ExtResource("23_t")
+
+[node name="sulur_gantung_40" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4624, 865)
+texture = ExtResource("23_t")
+
+[node name="jendela_dark_41" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5008, 900)
+texture = ExtResource("7_t")
+
+[node name="jendela_broken_42" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5520, 900)
+texture = ExtResource("6_t")
+
+[node name="jendela_dark_43" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5904, 900)
+texture = ExtResource("7_t")
+
+[node name="lampu_dinding_44" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4976, 592)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_45" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5168, 656)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_46" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4528, 848)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_47" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5072, 976)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_48" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5424, 1008)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_49" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(8592, 848)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_50" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(8976, 848)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_51" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(9360, 848)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_52" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(9360, 1232)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_53" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(9200, 1232)
+texture = ExtResource("10_t")
+
+[node name="lampu_dinding_54" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(9456, 1168)
+texture = ExtResource("10_t")
+
+[node name="bingkai_relief_55" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(4688, 590)
+texture = ExtResource("2_t")
+
+[node name="bingkai_relief_56" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5456, 590)
+texture = ExtResource("2_t")
+
+[node name="bingkai_relief_57" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5232, 900)
+texture = ExtResource("2_t")
+
+[node name="bingkai_relief_58" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(5744, 905)
+texture = ExtResource("2_t")
+
+[node name="bingkai_relief_59" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(8784, 1020)
+texture = ExtResource("2_t")
+
+[node name="bingkai_relief_60" type="Sprite2D" parent="Dekorasi"]
+position = Vector2(8976, 1020)
+texture = ExtResource("2_t")
+
+[node name="ReliefAksara_1" type="Sprite2D" parent="."]
+position = Vector2(4688, 590)
+metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
+
+[node name="ReliefAksara_2" type="Sprite2D" parent="."]
+position = Vector2(5456, 590)
+metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
+
+[node name="ReliefAksara_3" type="Sprite2D" parent="."]
+position = Vector2(5232, 900)
+metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
+
+[node name="ReliefAksara_4" type="Sprite2D" parent="."]
+position = Vector2(5744, 905)
+metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
+
+[node name="ReliefAksara_5" type="Sprite2D" parent="."]
+position = Vector2(8784, 1020)
+metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
+
+[node name="ReliefAksara_6" type="Sprite2D" parent="."]
+position = Vector2(8976, 1020)
+metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
+
+[node name="PintuUnit07" parent="Interaktif" instance=ExtResource("5_s")]
+position = Vector2(4952, 768)
+
+[node name="EchoWarga" parent="Interaktif" instance=ExtResource("1_s")]
+position = Vector2(5232, 768)
+
+[node name="PapanEvakuasi" parent="Interaktif" instance=ExtResource("4_s")]
+position = Vector2(5072, 950)
+
+[node name="KapsulA" parent="Interaktif" instance=ExtResource("2_s")]
+position = Vector2(5424, 1088)
+
+[node name="TerminalDistrik" parent="Interaktif" instance=ExtResource("6_s")]
+position = Vector2(5600, 1088)
+
+[node name="KapsulB" parent="Interaktif" instance=ExtResource("2_s")]
+position = Vector2(5768, 1088)
+
+[node name="Lampu152" parent="Interaktif" instance=ExtResource("3_s")]
+position = Vector2(4880, 832)
+
+[node name="Lampu160" parent="Interaktif" instance=ExtResource("3_s")]
+position = Vector2(5136, 832)
+
+[node name="Lampu168" parent="Interaktif" instance=ExtResource("3_s")]
+position = Vector2(5392, 832)
+
+[node name="Lampu176" parent="Interaktif" instance=ExtResource("3_s")]
+position = Vector2(5648, 832)
+
+[node name="Lampu184" parent="Interaktif" instance=ExtResource("3_s")]
+position = Vector2(5904, 832)
