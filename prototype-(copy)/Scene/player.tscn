@@ -358,8 +358,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jqtso"]
-radius = 24.999992
-height = 157.56
+radius = 15.3
+height = 96.5
 
 [node name="Player" type="CharacterBody2D" unique_id=84508408]
 texture_filter = 1
@@ -368,8 +368,8 @@ script = ExtResource("1_nohji")
 
 [node name="Aksa" type="AnimatedSprite2D" parent="." unique_id=390679368]
 texture_filter = 1
-position = Vector2(116.666664, 160)
-scale = Vector2(2.7083328, 2.4501493)
+position = Vector2(116.666664, 190.4)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6sywf")
 animation = &"idle"
 autoplay = "idle"
@@ -384,7 +384,7 @@ animation = &"jump"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814921988]
-position = Vector2(116.66666, 158.33333)
+position = Vector2(116.66666, 188.9)
 shape = SubResource("CapsuleShape2D_jqtso")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=188101892]
