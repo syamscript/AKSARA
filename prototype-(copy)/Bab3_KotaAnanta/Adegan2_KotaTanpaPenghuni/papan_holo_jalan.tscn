@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/papan_holo_jalan.gd" id="1_p"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan1_GerbangKota/Gambar/papan_holo_3.png" id="2_p"]
+[ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="3_p"]
+
+[node name="PapanHoloJalan" type="Node2D"]
+z_index = -2
+script = ExtResource("1_p")
+metadata/catatan = "Papan holo jalan distrik: menyala sesekali. Simbol kota = tugas tim (papan_holo_1-2.png)."
+
+[node name="Papan" type="Sprite2D" parent="."]
+texture = ExtResource("2_p")
+
+[node name="Cahaya" type="PointLight2D" parent="."]
+color = Color(0.45, 0.95, 1, 1)
+energy = 0.0
+texture = ExtResource("3_p")
+texture_scale = 1.8

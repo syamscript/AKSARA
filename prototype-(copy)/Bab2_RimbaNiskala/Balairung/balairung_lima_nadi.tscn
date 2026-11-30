@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/Balairung/balairung.gd" id="1_b"]
+[ext_resource type="PackedScene" path="res://Scene/player.tscn" id="2_p"]
+[ext_resource type="PackedScene" path="res://Umum/Nara/nara.tscn" id="3_n"]
+[ext_resource type="PackedScene" path="res://Umum/Alya/alya_pendamping.tscn" id="4_a"]
+
+[node name="BalairungLimaNadi" type="Node2D"]
+script = ExtResource("1_b")
+metadata/catatan = "PROTOTIPE puzzle THE LAST CONSENSUS (akhir Bab 2). Script dibantu AI. Lihat SPEK_BALAIRUNG.md"
+
+[node name="Player" parent="." instance=ExtResource("2_p")]
+position = Vector2(60, 112)
+
+[node name="Alya" parent="." instance=ExtResource("4_a")]
+position = Vector2(90, 230)
+
+[node name="Nara" parent="." instance=ExtResource("3_n")]
+position = Vector2(40, 150)

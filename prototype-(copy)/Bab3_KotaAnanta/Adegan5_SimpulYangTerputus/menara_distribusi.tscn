@@ -1,0 +1,520 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Umum/Alya/alya_pendamping.gd" id="18_rivhy"]
+[ext_resource type="Script" path="res://Umum/Nara/nara.gd" id="20_jvke2"]
+[ext_resource type="Script" path="res://Script/player.gd" id="22_vibiq"]
+[ext_resource type="Script" path="res://Script/pause.gd" id="25_2bgwv"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/akar_plafon.png" id="akar"]
+[ext_resource type="PackedScene" path="res://Umum/Alya/alya_pendamping.tscn" id="alya"]
+[ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="cahaya"]
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan3_HariTerakhirAnanta/cincin_monumen.gd" id="cincin"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_daun.png" id="daun"]
+[ext_resource type="Script" path="res://Umum/Tujuan/tujuan_hud.gd" id="hud"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png" id="kusen"]
+[ext_resource type="PackedScene" path="res://Umum/Nara/nara.tscn" id="nara"]
+[ext_resource type="Script" path="res://Umum/Dialog/objek_interaktif.gd" id="objek"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_peringatan.png" id="panel"]
+[ext_resource type="PackedScene" path="res://Scene/pause.tscn" id="pause"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Balairung/Gambar/pilar.png" id="pilar"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/pipa_besar.png" id="pipa"]
+[ext_resource type="PackedScene" path="res://Scene/player.tscn" id="player"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="promptE"]
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/adegan5_menara.gd" id="skrip"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Backgrounds/bg_1_skyline.png" id="skyline"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/sulur_gantung.png" id="sulur"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_mati.png" id="term"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Tilesets/terrain_city.png" id="terrain"]
+[ext_resource type="TileSet" path="res://Bab3_KotaAnanta/CityRuins/city_ruins_tileset.tres" id="tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectTerm"]
+size = Vector2(60, 90)
+
+[sub_resource type="RectangleShape2D" id="RectKond"]
+size = Vector2(16, 40)
+
+[sub_resource type="RectangleShape2D" id="RectPlat"]
+size = Vector2(48, 8)
+
+[sub_resource type="RectangleShape2D" id="RectL2"]
+size = Vector2(200, 60)
+
+[sub_resource type="RectangleShape2D" id="RectPintu"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="RectKeluar"]
+size = Vector2(24, 80)
+
+[node name="MenaraDistribusi" type="Node2D" unique_id=1536337170]
+script = ExtResource("skrip")
+scene_berikut = "res://Bab3_KotaAnanta/Adegan6_7_PusatArsip/pusat_arsip.tscn"
+metadata/catatan = "Bab 3 Adegan 5 - lihat SPEK_ADEGAN5.md. Tile diisi alat_bantu/buat_menara_tile.gd"
+
+[node name="Latar" type="ColorRect" parent="." unique_id=233656556]
+z_index = -10
+offset_right = 1024.0
+offset_bottom = 704.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.08, 1)
+
+[node name="Dinding" type="TileMapLayer" parent="." unique_id=1971468097]
+z_index = -6
+tile_map_data = PackedByteArray("AAABAAIAAQABAAkAAAABAAMAAQABAAkAAAABAAQAAQABAAkAAAABAAUAAQABAAkAAAABAAYAAQABAAkAAAABAAcAAQABAAkAAAABAAgAAQABAAkAAAABAAkAAQABAAkAAAABAAoAAQABAAkAAAABAAsAAQABAAkAAAABAAwAAQABAAkAAAABAA0AAQABAAkAAAABAA4AAQABAAkAAAABAA8AAQABAAkAAAABABAAAQABAAkAAAABABEAAQABAAkAAAABABIAAQABAAkAAAABABMAAQABAAkAAAACAAIAAQABAAkAAAACAAMAAQABAAkAAAACAAQAAQABAAkAAAACAAUAAQABAAkAAAACAAYAAQABAAkAAAACAAcAAQABAAkAAAACAAgAAQABAAkAAAACAAkAAQABAAkAAAACAAoAAQABAAkAAAACAAsAAQABAAkAAAACAAwAAQABAAkAAAACAA0AAQABAAkAAAACAA4AAQABAAkAAAACAA8AAQABAAkAAAACABAAAQABAAkAAAACABEAAQABAAkAAAACABIAAQABAAkAAAACABMAAQABAAkAAAADAAIAAQABAAkAAAADAAMAAQABAAkAAAADAAQAAQABAAkAAAADAAUAAQABAAkAAAADAAYAAQABAAkAAAADAAcAAQABAAkAAAADAAgAAQABAAkAAAADAAkAAQABAAkAAAADAAoAAQABAAkAAAADAAsAAQABAAkAAAADAAwAAQABAAkAAAADAA0AAQABAAkAAAADAA4AAQABAAkAAAADAA8AAQABAAkAAAADABAAAQABAAkAAAADABEAAQABAAkAAAADABIAAQABAAkAAAADABMAAQABAAkAAAAEAAIAAQABAAkAAAAEAAMAAQABAAkAAAAEAAQAAQABAAkAAAAEAAUAAQABAAkAAAAEAAYAAQABAAkAAAAEAAcAAQABAAkAAAAEAAgAAQABAAkAAAAEAAkAAQABAAkAAAAEAAoAAQABAAkAAAAEAAsAAQABAAkAAAAEAAwAAQABAAkAAAAEAA0AAQABAAkAAAAEAA4AAQABAAkAAAAEAA8AAQABAAkAAAAEABAAAQABAAkAAAAEABEAAQABAAkAAAAEABIAAQABAAkAAAAEABMAAQABAAkAAAAFAAIAAQABAAkAAAAFAAMAAQABAAkAAAAFAAQAAQABAAkAAAAFAAUAAQABAAkAAAAFAAYAAQABAAkAAAAFAAcAAQABAAkAAAAFAAgAAQABAAkAAAAFAAkAAQABAAkAAAAFAAoAAQABAAkAAAAFAAsAAQABAAkAAAAFAAwAAQABAAkAAAAFAA0AAQABAAkAAAAFAA4AAQABAAkAAAAFAA8AAQABAAkAAAAFABAAAQABAAkAAAAFABEAAQABAAkAAAAFABIAAQABAAkAAAAFABMAAQABAAkAAAAGAAIAAQABAAkAAAAGAAMAAQABAAkAAAAGAAQAAQABAAkAAAAGAAUAAQABAAkAAAAGAAYAAQABAAkAAAAGAAcAAQABAAkAAAAGAAgAAQABAAkAAAAGAAkAAQABAAkAAAAGAAoAAQABAAkAAAAGAAsAAQABAAkAAAAGAAwAAQABAAkAAAAGAA0AAQABAAkAAAAGAA4AAQABAAkAAAAGAA8AAQABAAkAAAAGABAAAQABAAkAAAAGABEAAQABAAkAAAAGABIAAQABAAkAAAAGABMAAQABAAkAAAAHAAIAAQABAAkAAAAHAAMAAQABAAkAAAAHAAQAAQABAAkAAAAHAAUAAQABAAkAAAAHAAYAAQABAAkAAAAHAAcAAQABAAkAAAAHAAgAAQABAAkAAAAHAAkAAQABAAkAAAAHAAoAAQABAAkAAAAHAAsAAQABAAkAAAAHAAwAAQABAAkAAAAHAA0AAQABAAkAAAAHAA4AAQABAAkAAAAHAA8AAQABAAkAAAAHABAAAQABAAkAAAAHABEAAQABAAkAAAAHABIAAQABAAkAAAAHABMAAQABAAkAAAAIAAIAAQABAAkAAAAIAAMAAQABAAkAAAAIAAQAAQABAAkAAAAIAAUAAQABAAkAAAAIAAYAAQABAAkAAAAIAAcAAQABAAkAAAAIAAgAAQABAAkAAAAIAAkAAQABAAkAAAAIAAoAAQABAAkAAAAIAAsAAQABAAkAAAAIAAwAAQABAAkAAAAIAA0AAQABAAkAAAAIAA4AAQABAAkAAAAIAA8AAQABAAkAAAAIABAAAQABAAkAAAAIABEAAQABAAkAAAAIABIAAQABAAkAAAAIABMAAQABAAkAAAAJAAIAAQABAAkAAAAJAAMAAQABAAkAAAAJAAQAAQABAAkAAAAJAAUAAQABAAkAAAAJAAYAAQABAAkAAAAJAAcAAQABAAkAAAAJAAgAAQABAAkAAAAJAAkAAQABAAkAAAAJAAoAAQABAAkAAAAJAAsAAQABAAkAAAAJAAwAAQABAAkAAAAJAA0AAQABAAkAAAAJAA4AAQABAAkAAAAJAA8AAQABAAkAAAAJABAAAQABAAkAAAAJABEAAQABAAkAAAAJABIAAQABAAkAAAAJABMAAQABAAkAAAAKAAIAAQABAAkAAAAKAAMAAQABAAkAAAAKAAQAAQABAAkAAAAKAAUAAQABAAkAAAAKAAYAAQABAAkAAAAKAAcAAQABAAkAAAAKAAgAAQABAAkAAAAKAAkAAQABAAkAAAAKAAoAAQABAAkAAAAKAAsAAQABAAkAAAAKAAwAAQABAAkAAAAKAA0AAQABAAkAAAAKAA4AAQABAAkAAAAKAA8AAQABAAkAAAAKABAAAQABAAkAAAAKABEAAQABAAkAAAAKABIAAQABAAkAAAAKABMAAQABAAkAAAALAAIAAQABAAkAAAALAAMAAQABAAkAAAALAAQAAQABAAkAAAALAAUAAQABAAkAAAALAAYAAQABAAkAAAALAAcAAQABAAkAAAALAAgAAQABAAkAAAALAAkAAQABAAkAAAALAAoAAQABAAkAAAALAAsAAQABAAkAAAALAAwAAQABAAkAAAALAA0AAQABAAkAAAALAA4AAQABAAkAAAALAA8AAQABAAkAAAALABAAAQABAAkAAAALABEAAQABAAkAAAALABIAAQABAAkAAAALABMAAQABAAkAAAAMAAIAAQABAAkAAAAMAAMAAQABAAkAAAAMAAQAAQABAAkAAAAMAAUAAQABAAkAAAAMAAYAAQABAAkAAAAMAAcAAQABAAkAAAAMAAgAAQABAAkAAAAMAAkAAQABAAkAAAAMAAoAAQABAAkAAAAMAAsAAQABAAkAAAAMAAwAAQABAAkAAAAMAA0AAQABAAkAAAAMAA4AAQABAAkAAAAMAA8AAQABAAkAAAAMABAAAQABAAkAAAAMABEAAQABAAkAAAAMABIAAQABAAkAAAAMABMAAQABAAkAAAANAAIAAQABAAkAAAANAAMAAQABAAkAAAANAAQAAQABAAkAAAANAAUAAQABAAkAAAANAAYAAQABAAkAAAANAAcAAQABAAkAAAANAAgAAQABAAkAAAANAAkAAQABAAkAAAANAAoAAQABAAkAAAANAAsAAQABAAkAAAANAAwAAQABAAkAAAANAA0AAQABAAkAAAANAA4AAQABAAkAAAANAA8AAQABAAkAAAANABAAAQABAAkAAAANABEAAQABAAkAAAANABIAAQABAAkAAAANABMAAQABAAkAAAAOAAIAAQABAAkAAAAOAAMAAQABAAkAAAAOAAQAAQABAAkAAAAOAAUAAQABAAkAAAAOAAYAAQABAAkAAAAOAAcAAQABAAkAAAAOAAgAAQABAAkAAAAOAAkAAQABAAkAAAAOAAoAAQABAAkAAAAOAAsAAQABAAkAAAAOAAwAAQABAAkAAAAOAA0AAQABAAkAAAAOAA4AAQABAAkAAAAOAA8AAQABAAkAAAAOABAAAQABAAkAAAAOABEAAQABAAkAAAAOABIAAQABAAkAAAAOABMAAQABAAkAAAAPAAIAAQABAAkAAAAPAAMAAQABAAkAAAAPAAQAAQABAAkAAAAPAAUAAQABAAkAAAAPAAYAAQABAAkAAAAPAAcAAQABAAkAAAAPAAgAAQABAAkAAAAPAAkAAQABAAkAAAAPAAoAAQABAAkAAAAPAAsAAQABAAkAAAAPAAwAAQABAAkAAAAPAA0AAQABAAkAAAAPAA4AAQABAAkAAAAPAA8AAQABAAkAAAAPABAAAQABAAkAAAAPABEAAQABAAkAAAAPABIAAQABAAkAAAAPABMAAQABAAkAAAAQAAIAAQABAAkAAAAQAAMAAQABAAkAAAAQAAQAAQABAAkAAAAQAAUAAQABAAkAAAAQAAYAAQABAAkAAAAQAAcAAQABAAkAAAAQAAgAAQABAAkAAAAQAAkAAQABAAkAAAAQAAoAAQABAAkAAAAQAAsAAQABAAkAAAAQAAwAAQABAAkAAAAQAA0AAQABAAkAAAAQAA4AAQABAAkAAAAQAA8AAQABAAkAAAAQABAAAQABAAkAAAAQABEAAQABAAkAAAAQABIAAQABAAkAAAAQABMAAQABAAkAAAARAAIAAQABAAkAAAARAAMAAQABAAkAAAARAAQAAQABAAkAAAARAAUAAQABAAkAAAARAAYAAQABAAkAAAARAAcAAQABAAkAAAARAAgAAQABAAkAAAARAAkAAQABAAkAAAARAAoAAQABAAkAAAARAAsAAQABAAkAAAARAAwAAQABAAkAAAARAA0AAQABAAkAAAARAA4AAQABAAkAAAARAA8AAQABAAkAAAARABAAAQABAAkAAAARABEAAQABAAkAAAARABIAAQABAAkAAAARABMAAQABAAkAAAASAAIAAQABAAkAAAASAAMAAQABAAkAAAASAAQAAQABAAkAAAASAAUAAQABAAkAAAASAAYAAQABAAkAAAASAAcAAQABAAkAAAASAAgAAQABAAkAAAASAAkAAQABAAkAAAASAAoAAQABAAkAAAASAAsAAQABAAkAAAASAAwAAQABAAkAAAASAA0AAQABAAkAAAASAA4AAQABAAkAAAASAA8AAQABAAkAAAASABAAAQABAAkAAAASABEAAQABAAkAAAASABIAAQABAAkAAAASABMAAQABAAkAAAATAAIAAQABAAkAAAATAAMAAQABAAkAAAATAAQAAQABAAkAAAATAAUAAQABAAkAAAATAAYAAQABAAkAAAATAAcAAQABAAkAAAATAAgAAQABAAkAAAATAAkAAQABAAkAAAATAAoAAQABAAkAAAATAAsAAQABAAkAAAATAAwAAQABAAkAAAATAA0AAQABAAkAAAATAA4AAQABAAkAAAATAA8AAQABAAkAAAATABAAAQABAAkAAAATABEAAQABAAkAAAATABIAAQABAAkAAAATABMAAQABAAkAAAAUAAIAAQABAAkAAAAUAAMAAQABAAkAAAAUAAQAAQABAAkAAAAUAAUAAQABAAkAAAAUAAYAAQABAAkAAAAUAAcAAQABAAkAAAAUAAgAAQABAAkAAAAUAAkAAQABAAkAAAAUAAoAAQABAAkAAAAUAAsAAQABAAkAAAAUAAwAAQABAAkAAAAUAA0AAQABAAkAAAAUAA4AAQABAAkAAAAUAA8AAQABAAkAAAAUABAAAQABAAkAAAAUABEAAQABAAkAAAAUABIAAQABAAkAAAAUABMAAQABAAkAAAAVAAIAAQABAAkAAAAVAAMAAQABAAkAAAAVAAQAAQABAAkAAAAVAAUAAQABAAkAAAAVAAYAAQABAAkAAAAVAAcAAQABAAkAAAAVAAgAAQABAAkAAAAVAAkAAQABAAkAAAAVAAoAAQABAAkAAAAVAAsAAQABAAkAAAAVAAwAAQABAAkAAAAVAA0AAQABAAkAAAAVAA4AAQABAAkAAAAVAA8AAQABAAkAAAAVABAAAQABAAkAAAAVABEAAQABAAkAAAAVABIAAQABAAkAAAAVABMAAQABAAkAAAAWAAIAAQABAAkAAAAWAAMAAQABAAkAAAAWAAQAAQABAAkAAAAWAAUAAQABAAkAAAAWAAYAAQABAAkAAAAWAAcAAQABAAkAAAAWAAgAAQABAAkAAAAWAAkAAQABAAkAAAAWAAoAAQABAAkAAAAWAAsAAQABAAkAAAAWAAwAAQABAAkAAAAWAA0AAQABAAkAAAAWAA4AAQABAAkAAAAWAA8AAQABAAkAAAAWABAAAQABAAkAAAAWABEAAQABAAkAAAAWABIAAQABAAkAAAAWABMAAQABAAkAAAAXAAIAAQABAAkAAAAXAAMAAQABAAkAAAAXAAQAAQABAAkAAAAXAAUAAQABAAkAAAAXAAYAAQABAAkAAAAXAAcAAQABAAkAAAAXAAgAAQABAAkAAAAXAAkAAQABAAkAAAAXAAoAAQABAAkAAAAXAAsAAQABAAkAAAAXAAwAAQABAAkAAAAXAA0AAQABAAkAAAAXAA4AAQABAAkAAAAXAA8AAQABAAkAAAAXABAAAQABAAkAAAAXABEAAQABAAkAAAAXABIAAQABAAkAAAAXABMAAQABAAkAAAAYAAIAAQABAAkAAAAYAAMAAQABAAkAAAAYAAQAAQABAAkAAAAYAAUAAQABAAkAAAAYAAYAAQABAAkAAAAYAAcAAQABAAkAAAAYAAgAAQABAAkAAAAYAAkAAQABAAkAAAAYAAoAAQABAAkAAAAYAAsAAQABAAkAAAAYAAwAAQABAAkAAAAYAA0AAQABAAkAAAAYAA4AAQABAAkAAAAYAA8AAQABAAkAAAAYABAAAQABAAkAAAAYABEAAQABAAkAAAAYABIAAQABAAkAAAAYABMAAQABAAkAAAAZAAIAAQABAAkAAAAZAAMAAQABAAkAAAAZAAQAAQABAAkAAAAZAAUAAQABAAkAAAAZAAYAAQABAAkAAAAZAAcAAQABAAkAAAAZAAgAAQABAAkAAAAZAAkAAQABAAkAAAAZAAoAAQABAAkAAAAZAAsAAQABAAkAAAAZAAwAAQABAAkAAAAZAA0AAQABAAkAAAAZAA4AAQABAAkAAAAZAA8AAQABAAkAAAAZABAAAQABAAkAAAAZABEAAQABAAkAAAAZABIAAQABAAkAAAAZABMAAQABAAkAAAAaAAIAAQABAAkAAAAaAAMAAQABAAkAAAAaAAQAAQABAAkAAAAaAAUAAQABAAkAAAAaAAYAAQABAAkAAAAaAAcAAQABAAkAAAAaAAgAAQABAAkAAAAaAAkAAQABAAkAAAAaAAoAAQABAAkAAAAaAAsAAQABAAkAAAAaAAwAAQABAAkAAAAaAA0AAQABAAkAAAAaAA4AAQABAAkAAAAaAA8AAQABAAkAAAAaABAAAQABAAkAAAAaABEAAQABAAkAAAAaABIAAQABAAkAAAAaABMAAQABAAkAAAAbAAIAAQABAAkAAAAbAAMAAQABAAkAAAAbAAQAAQABAAkAAAAbAAUAAQABAAkAAAAbAAYAAQABAAkAAAAbAAcAAQABAAkAAAAbAAgAAQABAAkAAAAbAAkAAQABAAkAAAAbAAoAAQABAAkAAAAbAAsAAQABAAkAAAAbAAwAAQABAAkAAAAbAA0AAQABAAkAAAAbAA4AAQABAAkAAAAbAA8AAQABAAkAAAAbABAAAQABAAkAAAAbABEAAQABAAkAAAAbABIAAQABAAkAAAAbABMAAQABAAkAAAAcAAIAAQABAAkAAAAcAAMAAQABAAkAAAAcAAQAAQABAAkAAAAcAAUAAQABAAkAAAAcAAYAAQABAAkAAAAcAAcAAQABAAkAAAAcAAgAAQABAAkAAAAcAAkAAQABAAkAAAAcAAoAAQABAAkAAAAcAAsAAQABAAkAAAAcAAwAAQABAAkAAAAcAA0AAQABAAkAAAAcAA4AAQABAAkAAAAcAA8AAQABAAkAAAAcABAAAQABAAkAAAAcABEAAQABAAkAAAAcABIAAQABAAkAAAAcABMAAQABAAkAAAAdAAIAAQABAAkAAAAdAAMAAQABAAkAAAAdAAQAAQABAAkAAAAdAAUAAQABAAkAAAAdAAYAAQABAAkAAAAdAAcAAQABAAkAAAAdAAgAAQABAAkAAAAdAAkAAQABAAkAAAAdAAoAAQABAAkAAAAdAAsAAQABAAkAAAAdAAwAAQABAAkAAAAdAA0AAQABAAkAAAAdAA4AAQABAAkAAAAdAA8AAQABAAkAAAAdABAAAQABAAkAAAAdABEAAQABAAkAAAAdABIAAQABAAkAAAAdABMAAQABAAkAAAAeAAIAAQABAAkAAAAeAAMAAQABAAkAAAAeAAQAAQABAAkAAAAeAAUAAQABAAkAAAAeAAYAAQABAAkAAAAeAAcAAQABAAkAAAAeAAgAAQABAAkAAAAeAAkAAQABAAkAAAAeAAoAAQABAAkAAAAeAAsAAQABAAkAAAAeAAwAAQABAAkAAAAeAA0AAQABAAkAAAAeAA4AAQABAAkAAAAeAA8AAQABAAkAAAAeABAAAQABAAkAAAAeABEAAQABAAkAAAAeABIAAQABAAkAAAAeABMAAQABAAkAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Lantai" type="TileMapLayer" parent="." unique_id=256698876]
+tile_map_data = PackedByteArray("AAAAAAAAAAABABkAAAAAAAEAAAABABoAAAAAABQAAAABABgAAAAAABUAAAABABkAAAABAAAAAAABABkAAAABAAEAAAABABoAAAABABQAAAABABgAAAABABUAAAABABkAAAACAAAAAAABABkAAAACAAEAAAABABoAAAACABQAAAABABgAAAACABUAAAABABkAAAADAAAAAAABABkAAAADAAEAAAABABoAAAADABQAAAABABgAAAADABUAAAABABkAAAAEAAAAAAABABkAAAAEAAEAAAABABoAAAAEABQAAAABABgAAAAEABUAAAABABkAAAAFAAAAAAABABkAAAAFAAEAAAABABoAAAAFABQAAAABABgAAAAFABUAAAABABkAAAAGAAAAAAABABkAAAAGAAEAAAABABoAAAAGABQAAAABABgAAAAGABUAAAABABkAAAAHAAAAAAABABkAAAAHAAEAAAABABoAAAAHABQAAAABABgAAAAHABUAAAABABkAAAAIAAAAAAABABkAAAAIAAEAAAABABoAAAAIABQAAAABABgAAAAIABUAAAABABkAAAAJAAAAAAABABkAAAAJAAEAAAABABoAAAAJABQAAAABABgAAAAJABUAAAABABkAAAAKAAAAAAABABkAAAAKAAEAAAABABoAAAAKABQAAAABABgAAAAKABUAAAABABkAAAALAAAAAAABABkAAAALAAEAAAABABoAAAALABQAAAABABgAAAALABUAAAABABkAAAAMAAAAAAABABkAAAAMAAEAAAABABoAAAAMABQAAAABABgAAAAMABUAAAABABkAAAANAAAAAAABABkAAAANAAEAAAABABoAAAANABQAAAABABgAAAANABUAAAABABkAAAAOAAAAAAABABkAAAAOAAEAAAABABoAAAAOABQAAAABABgAAAAOABUAAAABABkAAAAPAAAAAAABABkAAAAPAAEAAAABABoAAAAPABQAAAABABgAAAAPABUAAAABABkAAAAQAAAAAAABABkAAAAQAAEAAAABABoAAAAQABQAAAABABgAAAAQABUAAAABABkAAAARAAAAAAABABkAAAARAAEAAAABABoAAAARABQAAAABABgAAAARABUAAAABABkAAAASAAAAAAABABkAAAASAAEAAAABABoAAAASABQAAAABABgAAAASABUAAAABABkAAAATAAAAAAABABkAAAATAAEAAAABABoAAAATABQAAAABABgAAAATABUAAAABABkAAAAUAAAAAAABABkAAAAUAAEAAAABABoAAAAUABQAAAABABgAAAAUABUAAAABABkAAAAVAAAAAAABABkAAAAVAAEAAAABABoAAAAVABQAAAABABgAAAAVABUAAAABABkAAAAWAAAAAAABABkAAAAWAAEAAAABABoAAAAWABQAAAABABgAAAAWABUAAAABABkAAAAXAAAAAAABABkAAAAXAAEAAAABABoAAAAXABQAAAABABgAAAAXABUAAAABABkAAAAYAAAAAAABABkAAAAYAAEAAAABABoAAAAYABQAAAABABgAAAAYABUAAAABABkAAAAZAAAAAAABABkAAAAZAAEAAAABABoAAAAZABQAAAABABgAAAAZABUAAAABABkAAAAaAAAAAAABABkAAAAaAAEAAAABABoAAAAaABQAAAABABgAAAAaABUAAAABABkAAAAbAAAAAAABABkAAAAbAAEAAAABABoAAAAbABQAAAABABgAAAAbABUAAAABABkAAAAcAAAAAAABABkAAAAcAAEAAAABABoAAAAcABQAAAABABgAAAAcABUAAAABABkAAAAdAAAAAAABABkAAAAdAAEAAAABABoAAAAdABQAAAABABgAAAAdABUAAAABABkAAAAeAAAAAAABABkAAAAeAAEAAAABABoAAAAeABQAAAABABgAAAAeABUAAAABABkAAAAfAAAAAAABABkAAAAfAAEAAAABABoAAAAfABQAAAABABgAAAAfABUAAAABABkAAAAAAAIAAAABABkAAAAfAAIAAAABABkAAAAAAAMAAAABABkAAAAfAAMAAAABABkAAAAAAAQAAAABABkAAAAfAAQAAAABABkAAAAAAAUAAAABABkAAAAfAAUAAAABABkAAAAAAAYAAAABABkAAAAfAAYAAAABABkAAAAAAAcAAAABABkAAAAfAAcAAAABABkAAAAAAAgAAAABABkAAAAfAAgAAAABABkAAAAAAAkAAAABABkAAAAfAAkAAAABABkAAAAAAAoAAAABABkAAAAfAAoAAAABABkAAAAAAAsAAAABABkAAAAfAAsAAAABABkAAAAAAAwAAAABABkAAAAfAAwAAAABABkAAAAAAA0AAAABABkAAAAfAA0AAAABABkAAAAAAA4AAAABABkAAAAfAA4AAAABABkAAAAAAA8AAAABABkAAAAfAA8AAAABABkAAAAAABAAAAABABkAAAAfABAAAAABABkAAAAAABEAAAABABkAAAAfABEAAAABABkAAAAAABIAAAABABkAAAAfABIAAAABABkAAAAAABMAAAABABkAAAAfABMAAAABABkAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Pijakan" type="TileMapLayer" parent="." unique_id=957985690]
+tile_map_data = PackedByteArray("AAACAA4AAAALABgAAAADAA4AAAAMABgAAAAEAA4AAAAMABgAAAAFAA4AAAAMABgAAAAGAA4AAAAMABgAAAAHAA4AAAAMABgAAAAIAA4AAAAMABgAAAAJAA4AAAAMABgAAAAKAA4AAAAMABgAAAALAA4AAAAMABgAAAAMAA4AAAANABgAAAAUAA4AAAALABgAAAAVAA4AAAAMABgAAAAWAA4AAAAMABgAAAAXAA4AAAAMABgAAAAYAA4AAAAMABgAAAAZAA4AAAAMABgAAAAaAA4AAAAMABgAAAAbAA4AAAAMABgAAAAcAA4AAAAMABgAAAAdAA4AAAANABgAAAAZABEAAAALABgAAAAaABEAAAAMABgAAAAbABEAAAANABgAAAANAAkAAAALABgAAAAOAAkAAAAMABgAAAAPAAkAAAAMABgAAAAQAAkAAAAMABgAAAARAAkAAAAMABgAAAASAAkAAAANABgAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Jendela" type="Node2D" parent="." unique_id=1380558187]
+z_index = -5
+
+[node name="Langit" type="ColorRect" parent="Jendela" unique_id=1973622266]
+offset_left = 680.0
+offset_top = 96.0
+offset_right = 960.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="Kota" type="Sprite2D" parent="Jendela" unique_id=1948706438]
+modulate = Color(0.55, 0.6, 0.7, 1)
+position = Vector2(680, 96)
+texture = ExtResource("skyline")
+centered = false
+region_enabled = true
+region_rect = Rect2(420, 150, 280, 144)
+
+[node name="MenaraJauh" type="Sprite2D" parent="Jendela" unique_id=1315382105]
+modulate = Color(0.25, 0.3, 0.35, 1)
+position = Vector2(760, 240)
+scale = Vector2(0.8, 0.95)
+texture = ExtResource("pilar")
+offset = Vector2(0, -64)
+
+[node name="CahayaJauh" type="PointLight2D" parent="Jendela" unique_id=336331394]
+position = Vector2(760, 170)
+color = Color(0.45, 0.95, 1, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 1.5
+
+[node name="Celah" type="ColorRect" parent="Jendela" unique_id=276946958]
+offset_left = 870.0
+offset_top = 184.0
+offset_right = 920.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.45, 1)
+
+[node name="PintuKiri" type="ColorRect" parent="Jendela" unique_id=2002412398]
+offset_left = 870.0
+offset_top = 184.0
+offset_right = 895.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.14, 0.15, 0.19, 1)
+
+[node name="PintuKanan" type="ColorRect" parent="Jendela" unique_id=307394600]
+offset_left = 895.0
+offset_top = 184.0
+offset_right = 920.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.12, 0.13, 0.17, 1)
+
+[node name="Bingkai" type="Line2D" parent="Jendela" unique_id=629497071]
+points = PackedVector2Array(680, 96, 960, 96, 960, 240, 680, 240, 680, 96)
+width = 6.0
+default_color = Color(0.3, 0.34, 0.4, 1)
+
+[node name="Sekat" type="Line2D" parent="Jendela" unique_id=158267497]
+points = PackedVector2Array(820, 96, 820, 240)
+width = 4.0
+default_color = Color(0.3, 0.34, 0.4, 1)
+
+[node name="Inti" type="Node2D" parent="." unique_id=546494205]
+z_index = -4
+position = Vector2(512, 0)
+metadata/catatan = "Pusat menara: batang = pipa CC0 diperbesar; cincin digambar script (cincin_monumen.gd)"
+
+[node name="Batang" type="Sprite2D" parent="Inti" unique_id=1445595616]
+modulate = Color(0.45, 0.6, 0.62, 1)
+position = Vector2(0, 640)
+scale = Vector2(2, 2.5)
+texture = ExtResource("pipa")
+offset = Vector2(0, -96)
+
+[node name="Cincin1" type="Node2D" parent="Inti" unique_id=1394775280]
+position = Vector2(0, 200)
+script = ExtResource("cincin")
+jari = Vector2(64, 9)
+
+[node name="Cincin2" type="Node2D" parent="Inti" unique_id=715461698]
+position = Vector2(0, 320)
+script = ExtResource("cincin")
+jari = Vector2(64, 9)
+
+[node name="Cincin3" type="Node2D" parent="Inti" unique_id=1163922080]
+position = Vector2(0, 430)
+script = ExtResource("cincin")
+jari = Vector2(64, 9)
+
+[node name="Cincin4" type="Node2D" parent="Inti" unique_id=1624835981]
+position = Vector2(0, 560)
+script = ExtResource("cincin")
+jari = Vector2(64, 9)
+
+[node name="Cahaya" type="PointLight2D" parent="Inti" unique_id=293582492]
+position = Vector2(0, 400)
+color = Color(0.45, 0.9, 1, 1)
+energy = 0.15
+texture = ExtResource("cahaya")
+texture_scale = 3.0
+
+[node name="Kabel" type="Node2D" parent="." unique_id=115320116]
+z_index = -3
+metadata/catatan = "Kabel besar menggantung seperti akar logam (sulur/akar CC0 di-tint logam)"
+
+[node name="Kabel1" type="Sprite2D" parent="Kabel" unique_id=1298130047]
+modulate = Color(0.28, 0.32, 0.36, 1)
+position = Vector2(150, 64)
+scale = Vector2(2, 2)
+texture = ExtResource("sulur")
+offset = Vector2(0, 33)
+
+[node name="Kabel2" type="Sprite2D" parent="Kabel" unique_id=1780285605]
+modulate = Color(0.28, 0.32, 0.36, 1)
+position = Vector2(300, 64)
+texture = ExtResource("akar")
+offset = Vector2(0, 38)
+
+[node name="Kabel3" type="Sprite2D" parent="Kabel" unique_id=642343775]
+modulate = Color(0.28, 0.32, 0.36, 1)
+position = Vector2(390, 64)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("sulur")
+offset = Vector2(0, 33)
+
+[node name="Kabel4" type="Sprite2D" parent="Kabel" unique_id=744894244]
+modulate = Color(0.28, 0.32, 0.36, 1)
+position = Vector2(640, 64)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("sulur")
+offset = Vector2(0, 33)
+
+[node name="Kabel5" type="Sprite2D" parent="Kabel" unique_id=843026147]
+modulate = Color(0.28, 0.32, 0.36, 1)
+position = Vector2(460, 64)
+texture = ExtResource("akar")
+offset = Vector2(0, 38)
+
+[node name="Kabel6" type="Sprite2D" parent="Kabel" unique_id=1495235763]
+modulate = Color(0.28, 0.32, 0.36, 1)
+position = Vector2(980, 64)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("sulur")
+offset = Vector2(0, 33)
+
+[node name="Jalur" type="Node2D" parent="." unique_id=777588803]
+z_index = -2
+
+[node name="Utama" type="Line2D" parent="Jalur" unique_id=464354887]
+points = PackedVector2Array(230, 604, 705, 604)
+width = 2.0
+default_color = Color(0.54, 0.42, 0.2, 0.5)
+
+[node name="Kiri" type="Line2D" parent="Jalur" unique_id=1112510548]
+points = PackedVector2Array(705, 604, 470, 604, 470, 560)
+width = 2.0
+default_color = Color(0.54, 0.42, 0.2, 0.5)
+
+[node name="Kanan" type="Line2D" parent="Jalur" unique_id=746013743]
+points = PackedVector2Array(705, 604, 978, 604, 978, 424, 680, 424)
+width = 2.0
+default_color = Color(0.54, 0.42, 0.2, 0.5)
+
+[node name="Pusat" type="Line2D" parent="Jalur" unique_id=1862728945]
+points = PackedVector2Array(680, 424, 600, 424, 600, 252, 512, 252)
+width = 2.0
+default_color = Color(0.54, 0.42, 0.2, 0.5)
+
+[node name="Simpul1" type="Node2D" parent="." unique_id=1464883967]
+position = Vector2(230, 640)
+script = ExtResource("objek")
+titik_nara = Vector2(-10, -100)
+petunjuk = Array[String](["Simpul ini menerima Resonansimu. Tekan E untuk mengatur alirannya."])
+
+[node name="Layar" type="Sprite2D" parent="Simpul1" unique_id=382543529]
+z_index = -2
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("term")
+
+[node name="Area" type="Area2D" parent="Simpul1" unique_id=1366196819]
+position = Vector2(0, -45)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpul1/Area" unique_id=1758596726]
+shape = SubResource("RectTerm")
+
+[node name="Prompt" type="Sprite2D" parent="Simpul1" unique_id=860572396]
+z_index = 20
+position = Vector2(0, -94)
+texture = ExtResource("promptE")
+
+[node name="Indikator" type="Node2D" parent="Simpul1" unique_id=25450823]
+z_index = 5
+position = Vector2(-17, -62)
+metadata/catatan = "Indikator aliran 5 ruas (ColorRect, digambar script)"
+
+[node name="Ruas1" type="ColorRect" parent="Simpul1/Indikator" unique_id=1385440315]
+offset_right = 5.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.3, 1)
+
+[node name="Ruas2" type="ColorRect" parent="Simpul1/Indikator" unique_id=1385252177]
+offset_left = 7.0
+offset_right = 12.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.3, 1)
+
+[node name="Ruas3" type="ColorRect" parent="Simpul1/Indikator" unique_id=1274316287]
+offset_left = 14.0
+offset_right = 19.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.3, 1)
+
+[node name="Ruas4" type="ColorRect" parent="Simpul1/Indikator" unique_id=1722370336]
+offset_left = 21.0
+offset_right = 26.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.3, 1)
+
+[node name="Ruas5" type="ColorRect" parent="Simpul1/Indikator" unique_id=1441659743]
+offset_left = 28.0
+offset_right = 33.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.3, 1)
+
+[node name="Percabangan" type="Node2D" parent="." unique_id=337854365]
+position = Vector2(705, 640)
+script = ExtResource("objek")
+titik_nara = Vector2(-10, -100)
+petunjuk = Array[String](["Percabangan ini menentukan arah energi. Tekan E untuk mengarahkannya ke kanan."])
+
+[node name="Layar" type="Sprite2D" parent="Percabangan" unique_id=923130513]
+z_index = -2
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("panel")
+
+[node name="Area" type="Area2D" parent="Percabangan" unique_id=764848069]
+position = Vector2(0, -45)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Percabangan/Area" unique_id=424384491]
+shape = SubResource("RectTerm")
+
+[node name="Prompt" type="Sprite2D" parent="Percabangan" unique_id=104056392]
+z_index = 20
+position = Vector2(0, -94)
+texture = ExtResource("promptE")
+
+[node name="Tuas" type="Node2D" parent="Percabangan" unique_id=1711229903]
+z_index = -1
+position = Vector2(0, -46)
+rotation = -0.6
+
+[node name="Batang" type="Line2D" parent="Percabangan/Tuas" unique_id=687388341]
+points = PackedVector2Array(0, 0, 0, -16)
+width = 3.0
+default_color = Color(0.75, 0.75, 0.8, 1)
+
+[node name="Simpul2" type="Node2D" parent="." unique_id=490915257]
+position = Vector2(680, 448)
+script = ExtResource("objek")
+titik_nara = Vector2(-10, -100)
+petunjuk = Array[String](["Simpul kedua. Tekan E."])
+
+[node name="Layar" type="Sprite2D" parent="Simpul2" unique_id=735874382]
+z_index = -2
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("term")
+
+[node name="Area" type="Area2D" parent="Simpul2" unique_id=428388903]
+position = Vector2(0, -45)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpul2/Area" unique_id=353769865]
+shape = SubResource("RectTerm")
+
+[node name="Prompt" type="Sprite2D" parent="Simpul2" unique_id=2047711138]
+z_index = 20
+position = Vector2(0, -94)
+texture = ExtResource("promptE")
+
+[node name="PanelTerakhir" type="Node2D" parent="." unique_id=1737050261]
+position = Vector2(512, 288)
+script = ExtResource("objek")
+titik_nara = Vector2(-10, -100)
+petunjuk = Array[String](["Panel terakhir. Tekan E."])
+metadata/kepala = Vector2(0, -60)
+metadata/warna = Color(1, 0.85, 0.45, 1)
+metadata/gaya = "mengambang"
+
+[node name="Layar" type="Sprite2D" parent="PanelTerakhir" unique_id=300624106]
+z_index = -2
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("term")
+
+[node name="Area" type="Area2D" parent="PanelTerakhir" unique_id=1965524375]
+position = Vector2(0, -45)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="PanelTerakhir/Area" unique_id=1239354024]
+shape = SubResource("RectTerm")
+
+[node name="Prompt" type="Sprite2D" parent="PanelTerakhir" unique_id=662464859]
+z_index = 20
+position = Vector2(0, -94)
+texture = ExtResource("promptE")
+
+[node name="Konduktor1" type="Node2D" parent="." unique_id=61258621]
+position = Vector2(770, 448)
+metadata/catatan = "Konduktor: saat berkedip merah, jangan disentuh (Aksa tersengat, kembali ke pijakan)"
+
+[node name="Gambar" type="Sprite2D" parent="Konduktor1" unique_id=834913869]
+modulate = Color(0.55, 0.6, 0.65, 1)
+z_index = -1
+scale = Vector2(0.5, 0.22)
+texture = ExtResource("pipa")
+offset = Vector2(0, -96)
+
+[node name="Cahaya" type="PointLight2D" parent="Konduktor1" unique_id=904442124]
+position = Vector2(0, -22)
+color = Color(1, 0.25, 0.2, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 0.8
+
+[node name="Area" type="Area2D" parent="Konduktor1" unique_id=2135714417]
+position = Vector2(0, -20)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Konduktor1/Area" unique_id=70704753]
+shape = SubResource("RectKond")
+
+[node name="Konduktor2" type="Node2D" parent="." unique_id=1759712601]
+position = Vector2(850, 448)
+metadata/catatan = "Konduktor: saat berkedip merah, jangan disentuh (Aksa tersengat, kembali ke pijakan)"
+
+[node name="Gambar" type="Sprite2D" parent="Konduktor2" unique_id=1479567122]
+modulate = Color(0.55, 0.6, 0.65, 1)
+z_index = -1
+scale = Vector2(0.5, 0.22)
+texture = ExtResource("pipa")
+offset = Vector2(0, -96)
+
+[node name="Cahaya" type="PointLight2D" parent="Konduktor2" unique_id=147698271]
+position = Vector2(0, -22)
+color = Color(1, 0.25, 0.2, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 0.8
+
+[node name="Area" type="Area2D" parent="Konduktor2" unique_id=1925488020]
+position = Vector2(0, -20)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Konduktor2/Area" unique_id=1554030575]
+shape = SubResource("RectKond")
+
+[node name="PlatformGerak" type="AnimatableBody2D" parent="." unique_id=664009416]
+position = Vector2(616, 448)
+metadata/catatan = "Platform bergerak L1 <-> L2 setelah Simpul 2 aktif"
+
+[node name="Bentuk" type="CollisionShape2D" parent="PlatformGerak" unique_id=26096569]
+position = Vector2(0, 4)
+shape = SubResource("RectPlat")
+one_way_collision = true
+
+[node name="Gambar" type="Sprite2D" parent="PlatformGerak" unique_id=1345096821]
+scale = Vector2(1.5, 1)
+texture = ExtResource("terrain")
+offset = Vector2(0, 8)
+region_enabled = true
+region_rect = Rect2(384, 768, 32, 16)
+
+[node name="PemicuL2" type="Area2D" parent="." unique_id=385731034]
+position = Vector2(512, 262)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="PemicuL2" unique_id=2145864020]
+shape = SubResource("RectL2")
+
+[node name="PintuMasuk" type="Sprite2D" parent="." unique_id=495105415]
+z_index = -2
+position = Vector2(72, 592)
+texture = ExtResource("kusen")
+
+[node name="PintuKeluar" type="Node2D" parent="." unique_id=1319435938]
+position = Vector2(946, 640)
+
+[node name="Kusen" type="Sprite2D" parent="PintuKeluar" unique_id=704921028]
+z_index = -2
+position = Vector2(0, -48)
+texture = ExtResource("kusen")
+
+[node name="Daun" type="Sprite2D" parent="PintuKeluar" unique_id=2110198397]
+z_index = -1
+position = Vector2(0, -33)
+texture = ExtResource("daun")
+
+[node name="Penghalang" type="StaticBody2D" parent="PintuKeluar" unique_id=2028317825]
+
+[node name="Bentuk" type="CollisionShape2D" parent="PintuKeluar/Penghalang" unique_id=1539016285]
+position = Vector2(-8, -48)
+shape = SubResource("RectPintu")
+
+[node name="Area" type="Area2D" parent="PintuKeluar" unique_id=458384364]
+position = Vector2(4, -40)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="PintuKeluar/Area" unique_id=982977470]
+shape = SubResource("RectKeluar")
+
+[node name="Alya" type="CharacterBody2D" parent="." unique_id=1911655857 instance=ExtResource("alya")]
+z_index = 2
+position = Vector2(70, 590)
+collision_layer = 0
+script = ExtResource("18_rivhy")
+
+[node name="Nara" type="Node2D" parent="." unique_id=610439364 instance=ExtResource("nara")]
+z_index = -1
+z_as_relative = false
+position = Vector2(120, 430)
+script = ExtResource("20_jvke2")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=880822169 instance=ExtResource("player")]
+texture_filter = 1
+position = Vector2(116, 498)
+scale = Vector2(0.6, 0.6)
+script = ExtResource("22_vibiq")
+
+[node name="TujuanHUD" type="CanvasLayer" parent="." unique_id=173942678]
+script = ExtResource("hud")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1622065586 instance=ExtResource("pause")]
+process_mode = 3
+script = ExtResource("25_2bgwv")

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://alya-right.png" id="1_t"]
+[ext_resource type="Script" path="res://Umum/Alya/alya_pendamping.gd" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="Alya_0"]
+atlas = ExtResource("1_t")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_1"]
+atlas = ExtResource("1_t")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_2"]
+atlas = ExtResource("1_t")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_3"]
+atlas = ExtResource("1_t")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_4"]
+atlas = ExtResource("1_t")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_5"]
+atlas = ExtResource("1_t")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_6"]
+atlas = ExtResource("1_t")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_7"]
+atlas = ExtResource("1_t")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_8"]
+atlas = ExtResource("1_t")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_9"]
+atlas = ExtResource("1_t")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Alya_10"]
+atlas = ExtResource("1_t")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="FramesAlya"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Alya_0")}, {"duration": 1.0, "texture": SubResource("Alya_1")}, {"duration": 1.0, "texture": SubResource("Alya_2")}, {"duration": 1.0, "texture": SubResource("Alya_3")}, {"duration": 1.0, "texture": SubResource("Alya_4")}, {"duration": 1.0, "texture": SubResource("Alya_5")}, {"duration": 1.0, "texture": SubResource("Alya_6")}, {"duration": 1.0, "texture": SubResource("Alya_7")}, {"duration": 1.0, "texture": SubResource("Alya_8")}, {"duration": 1.0, "texture": SubResource("Alya_9")}, {"duration": 1.0, "texture": SubResource("Alya_10")}],
+"loop": true,
+"name": &"jalan",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="KapsulAlya"]
+radius = 9.0
+height = 50.0
+
+[node name="Alya" type="CharacterBody2D"]
+script = ExtResource("2_t")
+collision_layer = 0
+collision_mask = 1
+z_index = 2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.15, 1.15)
+sprite_frames = SubResource("FramesAlya")
+animation = &"jalan"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2.6)
+shape = SubResource("KapsulAlya")

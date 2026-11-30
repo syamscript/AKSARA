@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Umum/Dialog/pemicu_komentar.gd" id="1_t"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(64, 128)
+
+[node name="PemicuKomentar" type="Node2D"]
+script = ExtResource("1_t")
+
+[node name="AreaPemicu" type="Area2D" parent="."]
+position = Vector2(0, -64)
+collision_layer = 0
+collision_mask = 1
+metadata/catatan = "pemain masuk -> baris komentar diucapkan sekali"
+
+[node name="Bentuk" type="CollisionShape2D" parent="AreaPemicu"]
+shape = SubResource("Rect_1")
