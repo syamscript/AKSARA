@@ -25,3 +25,17 @@ Dibuat dengan bantuan AI (Claude). Ringkasan 13 catatan main-uji dan perbaikanny
 
 ## Aset gambar baru
 Hanya `Umum/Arsip/Gambar/fragmen.png` (Hexagonal Gemstones, binarystep, CC0). Lainnya memakai aset CC0 yang sudah ada di proyek. Bentuk sederhana yang digambar script: kerucut pandang mutan, bukaan gelap pintu, panel peta arsip.
+
+# Revisi UX tahap 2 (main-uji kedua)
+
+| # | Catatan main-uji | Perbaikan | File |
+|---|---|---|---|
+| 1 | Alya tidak kelihatan dan Nara kadang tertutup objek | Alya (z 21) dan Nara (z 22) kini digambar di atas semua dekor, termasuk lapisan latar depan (z 20). Override z lama di instance Menara & Pusat Arsip dihapus | `Umum/Alya/alya_pendamping.tscn`, `Umum/Nara/nara.tscn`, `menara_distribusi.tscn`, `pusat_arsip.tscn` |
+| 2 | Saat Aksa bolak-balik, Alya melompat ke belakang Aksa | Penyebab: Alya bertabrakan dengan badan Aksa lalu menganggapnya dinding. Sekarang Alya tidak bertabrakan dengan Aksa, dan selama Aksa masih dalam 95 px ia tetap di sisinya sendiri (tidak berpindah sisi) | `Umum/Alya/alya_pendamping.gd` |
+| 3 | Bagian turunan & pipa raksasa di Adegan 4 aneh, minta skema baru | Skema A: kanal dua tingkat. Titian atas + lantai bawah, lampu sorot + kotak sekring, reruntuhan yang memaksa turun, peti untuk bersembunyi, tangga girder untuk naik, titik simpan per bagian. Panel alarm tetap jadi penutup | `Scene/city_ruins_level.tscn` (ubin kolom 266–297), `adegan4_kanal.gd/.tscn`, `SPEK_ADEGAN4.md` |
+| 4 | Saat pusat arsip diaktifkan kurang menarik, cari aset lain | Pemandangan jendela Adegan 5 dibuat ulang: kota tiga lapis (City Scrollable Background, Quantiset, CC0), menara kristal bersinar, lampu kota menyala bergelombang, gerbang Pusat Arsip (Tech Base Modules) terbuka dengan cahaya emas | `menara_distribusi.tscn`, `adegan5_menara.gd`, `Adegan5.../Gambar/kota_*.png` |
+| 5 | Saat misi di atas dan Alya di bawah, kamera sebaiknya diperbesar | Kamera rombongan: kalau Alya terpisah lantai/jauh, kamera Aksa menjauh (zoom out sampai 0,6× zoom asli) dan bergeser ke tengah keduanya, lalu kembali normal saat mereka berdekatan. Tidak aktif saat sinematik | `Umum/Alya/alya_pendamping.gd` |
+
+Teks baru BUKAN dari naskah (tahap 2): kalimat Nara tentang titian/lampu/peti, petunjuk kotak sekring, tujuan "Turun dan periksa terminal evakuasi" (lihat `SPEK_ADEGAN4.md`).
+
+Aset gambar baru (tahap 2): `Adegan5_SimpulYangTerputus/Gambar/kota_jauh.png`, `kota_tengah.png`, `kota_dekat.png` (Quantiset, CC0, dipotong & diperkecil script). Lainnya memakai aset CC0 yang sudah ada di proyek.

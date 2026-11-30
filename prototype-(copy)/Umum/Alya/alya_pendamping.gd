@@ -1,6 +1,10 @@
 # Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # ALYA sebagai pendamping: mengikuti Aksa (berjalan, melompat naik, turun dari tepian), bisa berkomentar lewat gelembung.
 # Sprite memakai alya-right.png buatan tim (arah kiri = flip).
+# Alya tidak bertabrakan dengan Aksa. Ia tetap di sisi tempatnya berdiri selama Aksa masih dekat (zona tenang),
+# jadi saat Aksa bolak-balik, Alya tidak melompati Aksa.
+# KAMERA ROMBONGAN: kalau Alya terpisah lantai/jauh dari Aksa, kamera Aksa sedikit menjauh (zoom out) dan bergeser
+# ke tengah keduanya supaya Alya tetap terlihat. Kembali normal saat mereka berdekatan.
 # SLOT TIM: kalau SpriteFrames Alya punya animasi "lompat", animasi itu dipakai saat di udara.
 #           Selama belum ada, dipakai frame jalan pertama yang ditahan.
 extends CharacterBody2D
@@ -13,6 +17,9 @@ const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
 @export var lompatan := -560.0           # sama kuat dengan lompatan Aksa
 @export var jarak_teleport := 420.0      # tertinggal sejauh ini -> menyusul (memudar lalu muncul)
 @export var batas_tersangkut := 1.4      # detik tidak bisa mendekat -> menyusul
+@export var zona_tenang := 95.0          # selama Aksa sedekat ini, Alya tidak berpindah sisi
+@export var kamera_rombongan := true
+@export var zoom_terjauh := 0.6         # batas zoom out (relatif terhadap zoom asli kamera Aksa)
 
 var _pemain: CharacterBody2D
 var _arah_pemain := 1.0
@@ -21,6 +28,8 @@ var _lompat_ke := 0                       # jumlah lompatan sejak menyentuh tana
 var _tersangkut := 0.0
 var _jeda_susul := 0.0
 var _jarak_sebelum := 0.0
+var _zoom_dasar := Vector2.ZERO
+var _kamera: Camera2D
 var gravitasi: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -40,12 +49,18 @@ func _physics_process(delta: float) -> void:
 		_pemain = scene.find_child("Player", true, false) if scene else null
 		if _pemain == null:
 			return
+		add_collision_exception_with(_pemain)
 		_susul()
 	_jeda_susul = maxf(_jeda_susul - delta, 0.0)
 	if absf(_pemain.velocity.x) > 5.0:
 		_arah_pemain = signf(_pemain.velocity.x)
 	var kaki := _kaki_pemain()
-	var target_x := kaki.x - jarak_ikut * _arah_pemain
+	# tetap di sisi Alya sendiri; hanya menyusul kalau Aksa sudah menjauh dari zona tenang
+	var dx := global_position.x - kaki.x
+	var sisi := signf(dx) if absf(dx) > 2.0 else -_arah_pemain
+	var target_x := global_position.x
+	if absf(dx) > zona_tenang or absf(dx) < 20.0:
+		target_x = kaki.x + sisi * jarak_ikut
 	var selisih := target_x - global_position.x
 	var beda_tinggi := global_position.y - kaki.y      # > 0 : Aksa lebih tinggi
 	var jarak := global_position.distance_to(kaki)
@@ -91,6 +106,32 @@ func _physics_process(delta: float) -> void:
 		_susul()
 		return
 	_animasi()
+	_atur_kamera(delta, jarak)
+
+## Kamera rombongan: zoom out + geser ke tengah saat Alya terpisah, kembali normal saat dekat.
+func _atur_kamera(delta: float, jarak: float) -> void:
+	if not kamera_rombongan:
+		return
+	if _kamera == null or not is_instance_valid(_kamera):
+		_kamera = _pemain.get_node_or_null("Camera2D") as Camera2D
+		if _kamera == null:
+			return
+		_zoom_dasar = _kamera.zoom
+	if not _kamera.is_current():
+		return          # sinematik memakai kamera lain
+	var faktor := 1.0
+	var geser := Vector2.ZERO
+	if jarak < jarak_teleport and modulate.a > 0.9:
+		var layar := get_viewport_rect().size / _zoom_dasar     # luas dunia yang terlihat pada zoom asli
+		var beda := (global_position - _pemain.global_position).abs()
+		var perlu := Vector2(beda.x + 200.0, beda.y + 150.0)
+		faktor = clampf(minf(layar.x / perlu.x, layar.y / perlu.y), zoom_terjauh, 1.0)
+		if faktor < 0.999:
+			var k := clampf((1.0 - faktor) / 0.08, 0.0, 1.0)
+			geser = (global_position - _pemain.global_position) * 0.5 * k
+	var t := clampf(delta * 2.2, 0.0, 1.0)
+	_kamera.zoom = _kamera.zoom.lerp(_zoom_dasar * faktor, t)
+	_kamera.offset = _kamera.offset.lerp(geser, t)
 
 func _animasi() -> void:
 	if not is_on_floor():

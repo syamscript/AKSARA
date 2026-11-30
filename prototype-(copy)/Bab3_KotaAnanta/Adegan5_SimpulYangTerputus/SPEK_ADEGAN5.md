@@ -30,7 +30,7 @@ Isi scene: Player, Alya, Nara, TujuanHUD, dan menu jeda (`pause.tscn`), sama sep
    - Simbol emas di lengan Aksa menyala lebih terang: cahaya emas di tangan dan gelang berkilat.
    - Menara bergetar, lalu seluruh jalur energi menyala.
    - SISTEM KOTA: "Sinkronisasi diterima. Akses pusat... dipulihkan."
-7. **Jendela:** kamera ke jendela. Menara lain di kejauhan menyala, dan pintu besar di ujung kota terbuka perlahan. Lalu NARA / AKSA / NARA / ALYA, persis naskah.
+7. **Jendela:** kamera ke jendela (pemandangan kota tiga lapis). Menara kristal di kejauhan menyala dengan sinar ke langit, lampu-lampu jendela kota menyala bergelombang dari menara, lalu gerbang Pusat Arsip di ujung kota terbuka perlahan (daun naik, cahaya emas, sinar). Lalu NARA / AKSA / NARA / ALYA, persis naskah.
 8. **Penutup:** pintu keluar terbuka (daun naik ke dalam kusen, di belakangnya bukaan gelap; pintu masuk tampil tertutup). Tujuan: **Masuki Pusat Arsip Kota Ananta**.
 
 ## Bukan dari naskah, mohon direvisi penulis
@@ -45,7 +45,8 @@ Tidak ada gambar baru. Semua memakai aset yang sudah ada di proyek.
 | Bagian | Aset | Pembuat | Lisensi | Sumber |
 |---|---|---|---|---|
 | dinding, lantai, pijakan, platform bergerak | `CityRuins/city_ruins_tileset.tres` (lihat `CityRuins/CREDITS_ASET.md`) | – | CC0 | – |
-| kota di jendela | `CityRuins/Backgrounds/bg_1_skyline.png` (lihat CREDITS_ASET) | – | CC0 | – |
+| kota di jendela (3 lapis: `Gambar/kota_jauh.png`, `kota_tengah.png`, `kota_dekat.png`) | City Scrollable Background Pixel Art | Quantiset | CC0 | https://opengameart.org/content/city-scrollable-background-pixel-art |
+| gerbang Pusat Arsip di kejauhan | `GedungHunian/pintu_kusen_mati.png`, `pintu_daun.png` (Tech Base Modules), skala 0,38 | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
 | menara jauh | `Bab2_RimbaNiskala/Balairung/Gambar/pilar.png` (Stone Platformer Tileset) | ArlanTR | CC0 | https://opengameart.org/content/stone-platformer-tileset |
 | batang inti, konduktor | `Adegan4.../Gambar/pipa_besar.png` (MegaBot Areas Pack 1) | ansimuz | CC0 | https://opengameart.org/content/megabot-areas-pack-1 |
 | kabel menggantung | `GedungHunian/sulur_gantung.png`, `akar_plafon.png` (Nature Props, di-tint logam) | Reactorcore | CC0 | https://opengameart.org/content/nature-props-surface-forest |
@@ -55,7 +56,9 @@ Tidak ada gambar baru. Semua memakai aset yang sudah ada di proyek.
 - cincin pusat menara (`cincin_monumen.gd` dari Adegan 3)
 - jalur energi dan tuas (Line2D)
 - indikator aliran (ColorRect)
-- jendela: langit, bingkai, sekat, dan pintu besar kota yang membuka (ColorRect + Line2D)
+- jendela: langit, bintang, bingkai, 2 tiang tipis, 70 lampu jendela kota (kotak 2×2 px), celah cahaya emas gerbang (ColorRect + Line2D)
+- sinar menara dan sinar gerbang (GradientTexture2D bawaan Godot, `Umum/Cahaya/cahaya_radial.tres`)
+- Pengolahan lapisan kota oleh script: dipotong 1400×520 px dari gambar asli lalu diperkecil 4× (nearest), tanpa mengubah piksel. Warna diatur lewat modulate. Posisi lampu kota dipilih script hanya di titik yang ada bangunannya.
 - kilat sengatan (ColorRect)
 
 ### Tile oleh script (dibuat dengan bantuan AI)

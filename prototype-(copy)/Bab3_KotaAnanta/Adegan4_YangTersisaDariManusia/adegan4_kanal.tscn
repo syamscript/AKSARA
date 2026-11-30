@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/adegan4_kanal.gd" id="skrip"]
 [ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/mutan_kota.gd" id="mutan"]
 [ext_resource type="Script" path="res://Umum/Dialog/objek_interaktif.gd" id="objek"]
-[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/pipa_besar.png" id="pipa"]
-[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/pipa_datar.png" id="pipah"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/lencana.png" id="lencana"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/pintu_kendaraan.png" id="pintu"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/kendaraan_hover.png" id="kendaraan"]
@@ -21,6 +19,8 @@
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_daun.png" id="daun"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_peringatan.png" id="panel"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/lampu_dinding.png" id="lampu"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/lampu_plafon_nyala.png" id="lampu_nyala"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Props/props_urban.png" id="props"]
 
 [sub_resource type="RectangleShape2D" id="RectPemicu"]
 size = Vector2(40, 220)
@@ -40,9 +40,12 @@ size = Vector2(36, 90)
 [sub_resource type="RectangleShape2D" id="RectPintu"]
 size = Vector2(40, 90)
 
+[sub_resource type="RectangleShape2D" id="RectSakelar"]
+size = Vector2(36, 90)
+
 [node name="Adegan4YangTersisaDariManusia" type="Node2D"]
 script = ExtResource("skrip")
-metadata/catatan = "Bab 3 Adegan 4 - lihat SPEK_ADEGAN4.md"
+metadata/catatan = "Bab 3 Adegan 4 - lihat SPEK_ADEGAN4.md (kanal dua tingkat + lampu sorot)"
 
 [node name="PemicuAwal" type="Area2D" parent="."]
 position = Vector2(8420, 960)
@@ -53,7 +56,7 @@ collision_mask = 1
 shape = SubResource("RectPemicu")
 
 [node name="PemicuAman" type="Area2D" parent="."]
-position = Vector2(9372, 1260)
+position = Vector2(9435, 1006)
 collision_layer = 0
 collision_mask = 1
 
@@ -65,48 +68,29 @@ z_index = -2
 metadata/catatan = "Bekas tanda evakuasi (naskah: tulisan evakuasi)."
 
 [node name="Tulisan1" type="Sprite2D" parent="Tulisan"]
-position = Vector2(8560, 1060)
+position = Vector2(8600, 1178)
 rotation = 0.0
 scale = Vector2(0.6, 0.6)
 modulate = Color(0.85, 0.55, 0.4, 0.55)
 texture = ExtResource("evak")
 
 [node name="Tulisan2" type="Sprite2D" parent="Tulisan"]
-position = Vector2(8760, 1124)
+position = Vector2(8930, 1188)
 rotation = 0.06
 scale = Vector2(0.6, 0.6)
 modulate = Color(0.85, 0.55, 0.4, 0.55)
 texture = ExtResource("evak")
 
 [node name="Tulisan3" type="Sprite2D" parent="Tulisan"]
-position = Vector2(8950, 1188)
+position = Vector2(9270, 1182)
 rotation = -0.05
 scale = Vector2(0.6, 0.6)
 modulate = Color(0.85, 0.55, 0.4, 0.55)
 texture = ExtResource("evak")
 
-[node name="PipaDinding" type="Node2D" parent="."]
-z_index = -3
-
-[node name="Pipa1" type="Sprite2D" parent="PipaDinding"]
-texture_repeat = 2
-position = Vector2(9312, 1232)
-modulate = Color(0.22, 0.25, 0.28, 1)
-texture = ExtResource("pipah")
-region_enabled = true
-region_rect = Rect2(0, 0, 448, 28)
-
-[node name="Pipa2" type="Sprite2D" parent="PipaDinding"]
-texture_repeat = 2
-position = Vector2(8800, 1000)
-modulate = Color(0.22, 0.25, 0.28, 1)
-texture = ExtResource("pipah")
-region_enabled = true
-region_rect = Rect2(0, 0, 560, 28)
-
 [node name="Kendaraan" type="Node2D" parent="."]
 z_index = -3
-position = Vector2(9170, 1312)
+position = Vector2(8985, 1248)
 
 [node name="Badan" type="Sprite2D" parent="Kendaraan"]
 modulate = Color(0.38, 0.42, 0.46, 1)
@@ -122,102 +106,296 @@ centered = false
 offset = Vector2(0, -11)
 
 [node name="Persembunyian" type="Node2D" parent="."]
-metadata/catatan = "Pipa besar = tempat bersembunyi. Area anak = zona tersembunyi."
+metadata/catatan = "Peti besar = tempat bersembunyi di lantai bawah. Area anak = zona tersembunyi."
 
-[node name="Pipa1" type="Node2D" parent="Persembunyian"]
-position = Vector2(8925, 1248)
+[node name="Peti1" type="Node2D" parent="Persembunyian"]
+position = Vector2(8815, 1248)
 
-[node name="Gambar" type="Sprite2D" parent="Persembunyian/Pipa1"]
+[node name="Gambar" type="Sprite2D" parent="Persembunyian/Peti1"]
 z_index = 3
-texture = ExtResource("pipa")
-offset = Vector2(0, -96)
+modulate = Color(0.62, 0.66, 0.7, 1)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(96, 304, 80, 80)
+offset = Vector2(0, -40)
 
-[node name="Area" type="Area2D" parent="Persembunyian/Pipa1"]
+[node name="Area" type="Area2D" parent="Persembunyian/Peti1"]
 position = Vector2(0, -30)
 collision_layer = 0
 collision_mask = 1
 
-[node name="Bentuk" type="CollisionShape2D" parent="Persembunyian/Pipa1/Area"]
+[node name="Bentuk" type="CollisionShape2D" parent="Persembunyian/Peti1/Area"]
 shape = SubResource("RectSembunyi")
 
-[node name="Pipa2" type="Node2D" parent="Persembunyian"]
-position = Vector2(9105, 1312)
+[node name="Peti2" type="Node2D" parent="Persembunyian"]
+position = Vector2(9165, 1248)
 
-[node name="Gambar" type="Sprite2D" parent="Persembunyian/Pipa2"]
+[node name="Gambar" type="Sprite2D" parent="Persembunyian/Peti2"]
 z_index = 3
-texture = ExtResource("pipa")
-offset = Vector2(0, -96)
+modulate = Color(0.62, 0.66, 0.7, 1)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(96, 304, 80, 80)
+offset = Vector2(0, -40)
 
-[node name="Area" type="Area2D" parent="Persembunyian/Pipa2"]
+[node name="Area" type="Area2D" parent="Persembunyian/Peti2"]
 position = Vector2(0, -30)
 collision_layer = 0
 collision_mask = 1
 
-[node name="Bentuk" type="CollisionShape2D" parent="Persembunyian/Pipa2/Area"]
+[node name="Bentuk" type="CollisionShape2D" parent="Persembunyian/Peti2/Area"]
 shape = SubResource("RectSembunyi")
 
-[node name="Pipa3" type="Node2D" parent="Persembunyian"]
-position = Vector2(9230, 1312)
+[node name="Puing" type="Node2D" parent="."]
+z_index = -1
 
-[node name="Gambar" type="Sprite2D" parent="Persembunyian/Pipa3"]
-z_index = 3
-texture = ExtResource("pipa")
-offset = Vector2(0, -96)
+[node name="Puing1" type="Sprite2D" parent="Puing"]
+position = Vector2(8650, 1236)
+modulate = Color(0.5, 0.52, 0.55, 1)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(329, 487, 46, 25)
 
-[node name="Area" type="Area2D" parent="Persembunyian/Pipa3"]
-position = Vector2(0, -30)
+[node name="Puing2" type="Sprite2D" parent="Puing"]
+position = Vector2(9100, 1236)
+modulate = Color(0.5, 0.52, 0.55, 1)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(329, 487, 46, 25)
+
+[node name="Puing3" type="Sprite2D" parent="Puing"]
+position = Vector2(9300, 1236)
+modulate = Color(0.5, 0.52, 0.55, 1)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(329, 487, 46, 25)
+
+[node name="LampuSorot" type="Node2D" parent="."]
+metadata/catatan = "Lampu sorot plafon (lampu plafon Reactorcore CC0). Aksa di bagian titian yang terang = terlihat mutan di bawah. Kerucut = Polygon2D digambar script."
+
+[node name="Lampu1" type="Node2D" parent="LampuSorot"]
+position = Vector2(8680, 776)
+metadata/zona_kiri = 8600.0
+metadata/zona_kanan = 8767.0
+
+[node name="Kerucut" type="Polygon2D" parent="LampuSorot/Lampu1"]
+z_index = -1
+color = Color(1, 0.92, 0.6, 1)
+polygon = PackedVector2Array(-8, 10, 8, 10, 87, 280, -80, 280)
+vertex_colors = PackedColorArray(1, 0.92, 0.6, 0.32, 1, 0.92, 0.6, 0.32, 1, 0.92, 0.6, 0.1, 1, 0.92, 0.6, 0.1)
+
+[node name="Sorot" type="ColorRect" parent="LampuSorot/Lampu1"]
+z_index = -1
+offset_left = -80.0
+offset_top = 276.0
+offset_right = 87.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.6, 0.35)
+
+[node name="Gambar" type="Sprite2D" parent="LampuSorot/Lampu1"]
+texture = ExtResource("lampu_nyala")
+
+[node name="Cahaya" type="PointLight2D" parent="LampuSorot/Lampu1"]
+position = Vector2(0, 120)
+color = Color(1, 0.9, 0.6, 1)
+energy = 0.9
+texture = ExtResource("cahaya")
+texture_scale = 1.6
+
+[node name="Lampu2" type="Node2D" parent="LampuSorot"]
+position = Vector2(9040, 776)
+metadata/zona_kiri = 8970.0
+metadata/zona_kanan = 9119.0
+
+[node name="Kerucut" type="Polygon2D" parent="LampuSorot/Lampu2"]
+z_index = -1
+color = Color(1, 0.92, 0.6, 1)
+polygon = PackedVector2Array(-8, 10, 8, 10, 79, 280, -70, 280)
+vertex_colors = PackedColorArray(1, 0.92, 0.6, 0.32, 1, 0.92, 0.6, 0.32, 1, 0.92, 0.6, 0.1, 1, 0.92, 0.6, 0.1)
+
+[node name="Sorot" type="ColorRect" parent="LampuSorot/Lampu2"]
+z_index = -1
+offset_left = -70.0
+offset_top = 276.0
+offset_right = 79.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.6, 0.35)
+
+[node name="Gambar" type="Sprite2D" parent="LampuSorot/Lampu2"]
+texture = ExtResource("lampu_nyala")
+
+[node name="Cahaya" type="PointLight2D" parent="LampuSorot/Lampu2"]
+position = Vector2(0, 120)
+color = Color(1, 0.9, 0.6, 1)
+energy = 0.9
+texture = ExtResource("cahaya")
+texture_scale = 1.6
+
+[node name="Lampu3" type="Node2D" parent="LampuSorot"]
+position = Vector2(9370, 776)
+metadata/zona_kiri = 9320.0
+metadata/zona_kanan = 9420.0
+
+[node name="Kerucut" type="Polygon2D" parent="LampuSorot/Lampu3"]
+z_index = -1
+color = Color(1, 0.92, 0.6, 1)
+polygon = PackedVector2Array(-8, 10, 8, 10, 50, 280, -50, 280)
+vertex_colors = PackedColorArray(1, 0.92, 0.6, 0.32, 1, 0.92, 0.6, 0.32, 1, 0.92, 0.6, 0.1, 1, 0.92, 0.6, 0.1)
+
+[node name="Sorot" type="ColorRect" parent="LampuSorot/Lampu3"]
+z_index = -1
+offset_left = -50.0
+offset_top = 276.0
+offset_right = 50.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(1, 0.92, 0.6, 0.35)
+
+[node name="Gambar" type="Sprite2D" parent="LampuSorot/Lampu3"]
+texture = ExtResource("lampu_nyala")
+
+[node name="Cahaya" type="PointLight2D" parent="LampuSorot/Lampu3"]
+position = Vector2(0, 120)
+color = Color(1, 0.9, 0.6, 1)
+energy = 0.9
+texture = ExtResource("cahaya")
+texture_scale = 1.6
+
+[node name="Sakelar" type="Node2D" parent="."]
+metadata/catatan = "Kotak sekring (Rough Industrial Combat Props, Reactorcore CC0). E = lampu sorot pasangannya padam beberapa detik. BUKAN dari naskah."
+
+[node name="Sakelar1" type="Node2D" parent="Sakelar"]
+position = Vector2(8545, 1056)
+script = ExtResource("objek")
+aktif = false
+sekali = false
+titik_nara = Vector2(-10, -110)
+petunjuk = Array[String](["Lampu sorot itu membuatmu terlihat dari bawah. Matikan dulu lewat kotak sekring ini. Tekan E."])
+
+[node name="Gambar" type="Sprite2D" parent="Sakelar/Sakelar1"]
+z_index = -2
+position = Vector2(0, -46)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(10, 456, 51, 26)
+
+[node name="Area" type="Area2D" parent="Sakelar/Sakelar1"]
+position = Vector2(0, -45)
 collision_layer = 0
 collision_mask = 1
 
-[node name="Bentuk" type="CollisionShape2D" parent="Persembunyian/Pipa3/Area"]
-shape = SubResource("RectSembunyi")
+[node name="Bentuk" type="CollisionShape2D" parent="Sakelar/Sakelar1/Area"]
+shape = SubResource("RectSakelar")
+
+[node name="Prompt" type="Sprite2D" parent="Sakelar/Sakelar1"]
+z_index = 20
+position = Vector2(0, -84)
+texture = ExtResource("promptE")
+
+[node name="Sakelar2" type="Node2D" parent="Sakelar"]
+position = Vector2(8945, 1056)
+script = ExtResource("objek")
+aktif = false
+sekali = false
+titik_nara = Vector2(-10, -110)
+petunjuk = Array[String](["Lampu sorot itu membuatmu terlihat dari bawah. Matikan dulu lewat kotak sekring ini. Tekan E."])
+
+[node name="Gambar" type="Sprite2D" parent="Sakelar/Sakelar2"]
+z_index = -2
+position = Vector2(0, -46)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(10, 456, 51, 26)
+
+[node name="Area" type="Area2D" parent="Sakelar/Sakelar2"]
+position = Vector2(0, -45)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Sakelar/Sakelar2/Area"]
+shape = SubResource("RectSakelar")
+
+[node name="Prompt" type="Sprite2D" parent="Sakelar/Sakelar2"]
+z_index = 20
+position = Vector2(0, -84)
+texture = ExtResource("promptE")
+
+[node name="Sakelar3" type="Node2D" parent="Sakelar"]
+position = Vector2(9300, 1056)
+script = ExtResource("objek")
+aktif = false
+sekali = false
+titik_nara = Vector2(-10, -110)
+petunjuk = Array[String](["Lampu sorot itu membuatmu terlihat dari bawah. Matikan dulu lewat kotak sekring ini. Tekan E."])
+
+[node name="Gambar" type="Sprite2D" parent="Sakelar/Sakelar3"]
+z_index = -2
+position = Vector2(0, -46)
+texture = ExtResource("props")
+region_enabled = true
+region_rect = Rect2(10, 456, 51, 26)
+
+[node name="Area" type="Area2D" parent="Sakelar/Sakelar3"]
+position = Vector2(0, -45)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Sakelar/Sakelar3/Area"]
+shape = SubResource("RectSakelar")
+
+[node name="Prompt" type="Sprite2D" parent="Sakelar/Sakelar3"]
+z_index = 20
+position = Vector2(0, -84)
+texture = ExtResource("promptE")
 
 [node name="Mutan1" type="Node2D" parent="."]
 z_index = 1
-position = Vector2(9000, 1248)
+position = Vector2(8680, 1248)
 script = ExtResource("mutan")
 varian = 0
-x_kiri = 8965.0
-x_kanan = 9070.0
+x_kiri = 8590.0
+x_kanan = 8770.0
 arah = 1.0
 jarak_lihat = 100.0
 metadata/catatan = "Mutan Kota 1 (pelat logam). Gambar sementara = siluet; sprite tim -> frames_tim"
 
 [node name="Mutan2" type="Node2D" parent="."]
 z_index = 1
-position = Vector2(9170, 1312)
+position = Vector2(9020, 1248)
 script = ExtResource("mutan")
 varian = 1
-x_kiri = 9135.0
-x_kanan = 9200.0
+x_kiri = 8960.0
+x_kanan = 9090.0
 arah = 1.0
 jarak_lihat = 100.0
 metadata/catatan = "Mutan Kota 2 (kabel di punggung). Gambar sementara = siluet; sprite tim -> frames_tim"
 
 [node name="Mutan3" type="Node2D" parent="."]
 z_index = 1
-position = Vector2(9280, 1312)
+position = Vector2(9390, 1248)
 script = ExtResource("mutan")
 varian = 2
-x_kiri = 9262.0
-x_kanan = 9300.0
+x_kiri = 9350.0
+x_kanan = 9420.0
 arah = -1.0
-jarak_lihat = 70.0
+jarak_lihat = 60.0
 metadata/catatan = "Mutan Kota 3 (bungkuk). Gambar sementara = siluet; sprite tim -> frames_tim"
 
 [node name="Air" type="Node2D" parent="."]
 z_index = 3
 
 [node name="Genangan" type="ColorRect" parent="Air"]
-offset_left = 9088.0
-offset_top = 1298.0
+offset_left = 8512.0
+offset_top = 1242.0
 offset_right = 9536.0
-offset_bottom = 1316.0
+offset_bottom = 1258.0
 mouse_filter = 2
-color = Color(0.03, 0.09, 0.11, 0.82)
+color = Color(0.03, 0.09, 0.11, 0.7)
 
 [node name="Kilau" type="Line2D" parent="Air"]
-points = PackedVector2Array(9100, 1299, 9106, 1299, 9112, 1299, 9118, 1299, 9124, 1299, 9130, 1299, 9136, 1299, 9142, 1299, 9148, 1299, 9154, 1299, 9160, 1299, 9166, 1299, 9172, 1299, 9178, 1299, 9184, 1299, 9190, 1299, 9196, 1299, 9202, 1299, 9208, 1299, 9214, 1299, 9220, 1299, 9226, 1299, 9232, 1299, 9238, 1299, 9244, 1299, 9250, 1299, 9256, 1299, 9262, 1299, 9268, 1299, 9274, 1299, 9280, 1299, 9286, 1299, 9292, 1299, 9298, 1299, 9304, 1299, 9310, 1299, 9316, 1299, 9322, 1299, 9328, 1299, 9334, 1299, 9340, 1299, 9346, 1299, 9352, 1299, 9358, 1299, 9364, 1299, 9370, 1299, 9376, 1299, 9382, 1299, 9388, 1299, 9394, 1299, 9400, 1299, 9406, 1299, 9412, 1299, 9418, 1299, 9424, 1299, 9430, 1299, 9436, 1299, 9442, 1299, 9448, 1299, 9454, 1299, 9460, 1299, 9466, 1299, 9472, 1299, 9478, 1299, 9484, 1299, 9490, 1299, 9496, 1299, 9502, 1299, 9508, 1299, 9514, 1299, 9520, 1299, 9526, 1299)
+points = PackedVector2Array(8520, 1243, 8526, 1243, 8532, 1243, 8538, 1243, 8544, 1243, 8550, 1243, 8556, 1243, 8562, 1243, 8568, 1243, 8574, 1243, 8580, 1243, 8586, 1243, 8592, 1243, 8598, 1243, 8604, 1243, 8610, 1243, 8616, 1243, 8622, 1243, 8628, 1243, 8634, 1243, 8640, 1243, 8646, 1243, 8652, 1243, 8658, 1243, 8664, 1243, 8670, 1243, 8676, 1243, 8682, 1243, 8688, 1243, 8694, 1243, 8700, 1243, 8706, 1243, 8712, 1243, 8718, 1243, 8724, 1243, 8730, 1243, 8736, 1243, 8742, 1243, 8748, 1243, 8754, 1243, 8760, 1243, 8766, 1243, 8772, 1243, 8778, 1243, 8784, 1243, 8790, 1243, 8796, 1243, 8802, 1243, 8808, 1243, 8814, 1243, 8820, 1243, 8826, 1243, 8832, 1243, 8838, 1243, 8844, 1243, 8850, 1243, 8856, 1243, 8862, 1243, 8868, 1243, 8874, 1243, 8880, 1243, 8886, 1243, 8892, 1243, 8898, 1243, 8904, 1243, 8910, 1243, 8916, 1243, 8922, 1243, 8928, 1243, 8934, 1243, 8940, 1243, 8946, 1243, 8952, 1243, 8958, 1243, 8964, 1243, 8970, 1243, 8976, 1243, 8982, 1243, 8988, 1243, 8994, 1243, 9000, 1243, 9006, 1243, 9012, 1243, 9018, 1243, 9024, 1243, 9030, 1243, 9036, 1243, 9042, 1243, 9048, 1243, 9054, 1243, 9060, 1243, 9066, 1243, 9072, 1243, 9078, 1243, 9084, 1243, 9090, 1243, 9096, 1243, 9102, 1243, 9108, 1243, 9114, 1243, 9120, 1243, 9126, 1243, 9132, 1243, 9138, 1243, 9144, 1243, 9150, 1243, 9156, 1243, 9162, 1243, 9168, 1243, 9174, 1243, 9180, 1243, 9186, 1243, 9192, 1243, 9198, 1243, 9204, 1243, 9210, 1243, 9216, 1243, 9222, 1243, 9228, 1243, 9234, 1243, 9240, 1243, 9246, 1243, 9252, 1243, 9258, 1243, 9264, 1243, 9270, 1243, 9276, 1243, 9282, 1243, 9288, 1243, 9294, 1243, 9300, 1243, 9306, 1243, 9312, 1243, 9318, 1243, 9324, 1243, 9330, 1243, 9336, 1243, 9342, 1243, 9348, 1243, 9354, 1243, 9360, 1243, 9366, 1243, 9372, 1243, 9378, 1243, 9384, 1243, 9390, 1243, 9396, 1243, 9402, 1243, 9408, 1243, 9414, 1243, 9420, 1243, 9426, 1243, 9432, 1243, 9438, 1243, 9444, 1243, 9450, 1243, 9456, 1243, 9462, 1243, 9468, 1243, 9474, 1243, 9480, 1243, 9486, 1243, 9492, 1243, 9498, 1243, 9504, 1243, 9510, 1243, 9516, 1243, 9522, 1243, 9528, 1243)
 width = 1.0
 default_color = Color(0.5, 0.9, 0.95, 0.3)
 
@@ -225,21 +403,21 @@ default_color = Color(0.5, 0.9, 0.95, 0.3)
 z_index = 4
 
 [node name="Kabut1" type="Sprite2D" parent="Kabut"]
-position = Vector2(9000, 1290)
+position = Vector2(8700, 1234)
 scale = Vector2(1.5, 0.3)
 modulate = Color(0.55, 0.62, 0.7, 0.06)
 texture = ExtResource("cahaya")
 metadata/alpha = 0.06
 
 [node name="Kabut2" type="Sprite2D" parent="Kabut"]
-position = Vector2(9180, 1300)
+position = Vector2(9050, 1234)
 scale = Vector2(2.0, 0.3)
 modulate = Color(0.55, 0.62, 0.7, 0.06)
 texture = ExtResource("cahaya")
 metadata/alpha = 0.06
 
 [node name="Kabut3" type="Sprite2D" parent="Kabut"]
-position = Vector2(9330, 1300)
+position = Vector2(9380, 1234)
 scale = Vector2(1.5, 0.3)
 modulate = Color(0.55, 0.62, 0.7, 0.06)
 texture = ExtResource("cahaya")
@@ -247,7 +425,7 @@ metadata/alpha = 0.06
 
 [node name="SisaPerangkat" type="Node2D" parent="."]
 z_index = -2
-position = Vector2(9400, 1312)
+position = Vector2(9330, 1248)
 
 [node name="Perangkat" type="Sprite2D" parent="SisaPerangkat"]
 position = Vector2(6, -16)
@@ -268,7 +446,7 @@ texture = ExtResource("cahaya")
 texture_scale = 0.5
 
 [node name="Terminal" type="Node2D" parent="."]
-position = Vector2(9424, 1312)
+position = Vector2(9395, 1248)
 script = ExtResource("objek")
 titik_nara = Vector2(-20, -110)
 petunjuk = Array[String](["Terminal di sisi kanal itu masih menyimpan catatan. Tekan E."])
@@ -321,7 +499,7 @@ metadata/warna = Color(0.5, 0.95, 0.9, 1)
 metadata/gaya = "mengambang"
 
 [node name="PanelAlarm" type="Node2D" parent="."]
-position = Vector2(9384, 1312)
+position = Vector2(9455, 1056)
 script = ExtResource("objek")
 aktif = false
 titik_nara = Vector2(-10, -110)
@@ -355,7 +533,7 @@ position = Vector2(0, -92)
 texture = ExtResource("promptE")
 
 [node name="Sirene" type="Node2D" parent="."]
-position = Vector2(8990, 1150)
+position = Vector2(8560, 1158)
 metadata/catatan = "Sirene kanal (lampu dinding Reactorcore CC0, di-tint merah)."
 
 [node name="Gambar" type="Sprite2D" parent="Sirene"]
@@ -370,7 +548,7 @@ texture = ExtResource("cahaya")
 texture_scale = 3.0
 
 [node name="PintuMenara" type="Node2D" parent="."]
-position = Vector2(9490, 1312)
+position = Vector2(9488, 1248)
 script = ExtResource("objek")
 aktif = false
 titik_nara = Vector2(-10, -110)
@@ -413,7 +591,7 @@ texture = ExtResource("promptE")
 
 [node name="PetaHolo" type="Node2D" parent="."]
 z_index = 5
-position = Vector2(9320, 1150)
+position = Vector2(9345, 1115)
 metadata/catatan = "Peta holografis jalur ke pusat distribusi energi. Latar/jalur/titik digambar script."
 
 [node name="Latar" type="ColorRect" parent="PetaHolo"]

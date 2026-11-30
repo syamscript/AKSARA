@@ -43,6 +43,25 @@ Temuan baru selama audit:
 | 10 | Tanda arah tertutup ubin dinding gedung (z −4) | z 0 + material unshaded |
 | 11 | `percakapan.gd`: tipe `kunci` tidak bisa disimpulkan (parse error) | diberi tipe `bool` |
 
+## Audit ulang setelah revisi UX tahap 2
+| Pemeriksaan | Hasil |
+|---|---|
+| `audit_path.py` | ✅ 62 file, 0 masalah |
+| `audit_muat.gd` | ✅ 60 file, 0 gagal |
+| `uji_transisi.gd` | ✅ Adegan 4 → Menara → Pusat Arsip |
+| Adegan 4 kanal dua tingkat: lampu menyala = ketahuan; sekring memadamkan; sembunyi di peti; naik tangga girder (lompat ganda); lompat menyeberangi celah gagal (reruntuhan); titik simpan maju; panel alarm → lencana → terminal → peta → pintu | ✅ |
+| Adegan 5 penuh sampai pintu keluar (jendela kota baru) | ✅ |
+| Alya saat Aksa bolak-balik 6× | ✅ 0 lompatan, tidak berpindah sisi |
+| Kamera rombongan (Aksa di lantai atas, Alya 290 px di bawah) | ✅ keduanya terlihat |
+
+Temuan baru selama audit tahap 2:
+| # | Temuan | Perbaikan |
+|---|---|---|
+| 12 | Alya bertabrakan dengan badan Aksa → dianggap dinding → melompat | `add_collision_exception_with(Aksa)` |
+| 13 | Instance Alya/Nara di Menara & Pusat Arsip menyimpan z lama (2 / −1) sehingga perubahan z di scene asli tidak berlaku | override z dihapus |
+| 14 | Bingkai relief 5–6 dan 2 lampu dinding berada di posisi lantai lama Adegan 4 | dipindah ke dinding lantai bawah kanal |
+| 15 | Menyimpan level lewat `PackedScene.pack` menghapus uid dan mem-"bake" properti instance | hanya baris `tile_map_data` yang diganti di file asli |
+
 ## Catatan (bukan bug, perlu diketahui tim)
 - **Jangan jalankan** `CityRuins/Tools/build_city_ruins.gd`. Alat lama ini masih menulis ke `CityRuins/Scenes/city_ruins_level.tscn`, bukan ke `Scene/city_ruins_level.tscn`, dan bisa membuat level ganda.
 - **Pesan error "Controller" (`coin_ui.gd`)** hanya muncul saat uji otomatis (`godot -s`). Autoload `Controller` ada di `project.godot`, jadi game biasa tidak terpengaruh.

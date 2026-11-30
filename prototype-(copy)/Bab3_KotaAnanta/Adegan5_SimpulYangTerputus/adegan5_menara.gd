@@ -17,6 +17,7 @@ extends Node2D
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
+const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
 const TEX_TERMINAL_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/terminal_aktif.png")
 const TEX_KUSEN_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_aktif.png")
 const NADA := [
@@ -56,8 +57,8 @@ const BUNYI_PINTU := preload("res://SFX/Environment/blast_door.wav")
 @onready var cahaya_inti: PointLight2D = $Inti/Cahaya
 @onready var menara_jauh: Sprite2D = $Jendela/MenaraJauh
 @onready var cahaya_jauh: PointLight2D = $Jendela/CahayaJauh
-@onready var pintu_kiri: ColorRect = $Jendela/PintuKiri
-@onready var pintu_kanan: ColorRect = $Jendela/PintuKanan
+@onready var gerbang_arsip: Node2D = $Jendela/GerbangArsip
+@onready var lampu_kota: Node2D = $Jendela/LampuKota
 @onready var pintu_keluar: Node2D = $PintuKeluar
 
 var _aliran := 5
@@ -308,14 +309,19 @@ func _pakai_panel() -> void:
 			hud.sembunyikan(true)
 		_buat_kamera()
 		await _gerak_kamera(Vector2(820, 168), 1.7, 1.6)
+	# menara lain menyala (pilar kristal + sinar), lalu lampu kota menyala bergelombang dari menara
 	create_tween().tween_property(menara_jauh, "modulate", Color(0.7, 1.4, 1.5), 0.8)
 	create_tween().tween_property(cahaya_jauh, "energy", 1.2, 0.8)
-	await _tunggu(1.0)
-	var lebar := pintu_kiri.size.x
-	var tw := create_tween().set_parallel()
-	tw.tween_property(pintu_kiri, "position:x", pintu_kiri.position.x - lebar + 3.0, 3.0).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(pintu_kanan, "position:x", pintu_kanan.position.x + lebar - 3.0, 3.0).set_trans(Tween.TRANS_SINE)
-	await tw.finished
+	create_tween().tween_property($Jendela/SinarMenara, "modulate:a", 0.45, 1.0)
+	var x_menara := menara_jauh.position.x
+	for l in lampu_kota.get_children():
+		var jarak_l: float = absf((l as ColorRect).position.x - x_menara)
+		create_tween().tween_property(l, "color:a", randf_range(0.6, 1.0), 0.25).set_delay(0.4 + jarak_l * 0.008)
+	await _tunggu(1.6)
+	# pintu besar (gerbang Pusat Arsip) di ujung kota terbuka perlahan
+	create_tween().tween_property(gerbang_arsip.get_node("Cahaya"), "energy", 1.3, 1.5)
+	create_tween().tween_property(gerbang_arsip.get_node("Sinar"), "modulate:a", 0.5, 2.5).set_delay(0.8)
+	await PintuGeser.buka(gerbang_arsip.get_node("Daun"), 3.0).finished
 	await _tunggu(0.6)
 	if putar_sinematik:
 		var kam_p := _pemain.get_node("Camera2D") as Camera2D
@@ -342,7 +348,7 @@ func _buka_pintu_keluar() -> void:
 	var daun := pintu_keluar.get_node("Daun") as Sprite2D
 	_suara.stream = BUNYI_PINTU
 	_suara.play()
-	preload("res://Umum/Pintu/pintu_geser.gd").buka(daun, 1.2)
+	PintuGeser.buka(daun, 1.2)
 	(pintu_keluar.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 
 func _keluar(b: Node) -> void:

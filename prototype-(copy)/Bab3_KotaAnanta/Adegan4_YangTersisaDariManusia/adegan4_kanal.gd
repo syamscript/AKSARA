@@ -1,9 +1,13 @@
 # Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 4: YANG TERSISA DARI MANUSIA  (Kanal & Distrik Industri, x 8320 - 9536)
 # Naskah: storyline Bab 3 Adegan 4. PERUBAHAN: proyek tanpa pertarungan (revisi dosen), jadi
-# "Pertarungan dimulai / setelah musuh dikalahkan" diganti bagian MENYELINAP:
-#   - 3 Mutan Kota berpatroli di kabut. Aksa bersembunyi di balik pipa besar dan lewat / melompati saat mereka membelakangi.
-#   - Terlihat = layar memudar, kembali ke titik awal ruangan.
+# "Pertarungan dimulai / setelah musuh dikalahkan" diganti bagian MENYELINAP di KANAL DUA TINGKAT:
+#   - Titian atas (y 1056) dan lantai bawah tepi kanal (y 1248). 3 Mutan Kota berpatroli di lantai bawah.
+#   - Lampu sorot di plafon menerangi sebagian titian. Aksa di bagian yang terang = terlihat mutan di bawah.
+#     Kotak sekring (E) memadamkan lampu pasangannya beberapa detik (berkedip sebelum menyala lagi).
+#   - Titian terputus oleh reruntuhan: Aksa harus turun ke lantai bawah, bersembunyi di balik peti saat mutan
+#     menghadap ke arahnya, lalu naik lagi lewat tangga girder.
+#   - Terlihat = layar memudar, kembali ke titik simpan terakhir (awal tiap bagian titian).
 #   - Sampai di sisi kanal (kanan, zona aman di luar jangkauan pandang) -> Nara menyarankan panel alarm (BUKAN dari naskah).
 #     Panel alarm (E) membunyikan sirene di sisi kiri: para mutan terpancing ke arah suara lalu menghilang ke kabut
 #     dan air gelap (pengganti "setelah musuh dikalahkan").
@@ -30,13 +34,18 @@ const BUNYI_AMBIL := preload("res://SFX/Interaction/archive_pickup.wav")
 const BUNYI_DENGUNG := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 const BUNYI_PINTU_BLAST := preload("res://SFX/Environment/blast_door.wav")
 const BUNYI_ALARM := preload("res://SFX/UI/error_01.wav")
+const BUNYI_SAKELAR := preload("res://SFX/Interaction/terminal_beep_01.wav")
 const TEX_KUSEN_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_aktif.png")
 
 @export var tujuan_sebelum := "Capai Distrik Industri dan cari jalur menuju Menara Distribusi"
 @export var tujuan_menyelinap := "Lewati para mutan tanpa terlihat"        # BUKAN dari naskah (pengganti pertarungan)
 @export var tujuan_akhir := "Buka akses Menara Distribusi"
 @export var tujuan_alarm := "Nyalakan panel alarm kanal untuk memancing mereka menjauh"   # BUKAN dari naskah
-@export var titik_ulang := Vector2(8760, 1184)     # kaki Aksa saat terlihat mutan (awal ruangan, lantai F2)
+@export var titik_ulang := Vector2(8545, 1056)     # kaki Aksa saat terlihat mutan (titik simpan; maju per bagian titian)
+@export var titik_simpan: Array[Vector2] = [Vector2(8890, 1056), Vector2(9245, 1056)]   # puncak tangga girder titian 2 & 3
+@export var lama_padam := 5.0                      # detik lampu sorot padam setelah sekring ditekan
+@export var jarak_sorot := 300.0                   # mutan sejauh ini (horizontal) melihat Aksa di bagian titian yang terang
+@export var tujuan_terminal := "Turun dan periksa terminal evakuasi"   # BUKAN dari naskah
 @export var putar_sinematik := true
 @export_file("*.tscn") var scene_menara := "res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/menara_distribusi.tscn"
 
@@ -52,6 +61,8 @@ const TEX_KUSEN_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/pintu_kusen
 @onready var air_kilau: Line2D = $Air/Kilau
 @onready var panel_alarm = $PanelAlarm
 @onready var sirene: Node2D = $Sirene
+@onready var lampu_sorot: Array = $LampuSorot.get_children()
+@onready var sakelar: Array = $Sakelar.get_children()
 
 var _tahap := 0     # 0 awal, 1 menyelinap, 2 sedang diulang, 3 lolos (panel alarm), 6 alarm/lencana, 4 terminal, 5 selesai
 var _alarm_ditawarkan := false
@@ -64,6 +75,8 @@ var _kamera: Camera2D
 var _sin
 var _t := 0.0
 var _pernah_ketahuan := false
+var _padam: Array[float] = []        # sisa detik padam per lampu sorot (0 = menyala)
+var _ketahuan_sorot := false
 
 func _ready() -> void:
 	_suara = AudioStreamPlayer.new()
@@ -84,6 +97,11 @@ func _ready() -> void:
 	terminal.dipakai.connect(_putar_terminal)
 	panel_alarm.atur_aktif(false)
 	panel_alarm.dipakai.connect(_bunyikan_alarm)
+	for i in sakelar.size():
+		sakelar[i].atur_aktif(false)
+		sakelar[i].dipakai.connect(_padamkan.bind(i))
+	for l in lampu_sorot:
+		_padam.append(0.0)
 	$PintuMenara.dipakai.connect(_masuk_menara)
 	$PemicuAwal.body_entered.connect(_masuk)
 	$PemicuAman.body_entered.connect(_sampai_aman)
@@ -105,12 +123,59 @@ func _process(delta: float) -> void:
 	# kilau di permukaan air
 	air_kilau.position.x = fposmod(_t * 18.0, 64.0) - 32.0
 	air_kilau.default_color.a = 0.25 + 0.15 * sin(_t * 2.0)
+	_perbarui_lampu(delta)
 	if (_tahap == 1 or _tahap == 3) and _pemain:
 		var kaki := _kaki()
+		# titik simpan maju saat Aksa sampai di awal titian berikutnya
+		for t in titik_simpan:
+			if t.x > titik_ulang.x and kaki.x >= t.x and absf(kaki.y - t.y) < 12.0 and _pemain.is_on_floor():
+				titik_ulang = t
 		for m in mutan:
 			if m.melihat(kaki, _sembunyi > 0):
 				_ketahuan(m)
-				break
+				return
+		var m_sorot = _terlihat_sorot(kaki)
+		if m_sorot:
+			_ketahuan(m_sorot)
+
+## Lampu sorot: hitung mundur padam, berkedip 1 detik sebelum menyala lagi.
+func _perbarui_lampu(delta: float) -> void:
+	for i in lampu_sorot.size():
+		var nyala := true
+		if _padam[i] > 0.0:
+			_padam[i] = maxf(_padam[i] - delta, 0.0)
+			nyala = _padam[i] <= 0.0 or (_padam[i] < 1.0 and fmod(_padam[i], 0.25) < 0.1)
+		_tampil_lampu(lampu_sorot[i], nyala)
+
+func _tampil_lampu(l: Node2D, nyala: bool) -> void:
+	(l.get_node("Kerucut") as CanvasItem).visible = nyala
+	(l.get_node("Sorot") as CanvasItem).visible = nyala
+	(l.get_node("Cahaya") as PointLight2D).energy = 0.9 if nyala else 0.0
+	(l.get_node("Gambar") as CanvasItem).modulate = Color.WHITE if nyala else Color(0.35, 0.35, 0.4)
+
+func _lampu_nyala(i: int) -> bool:
+	return _padam[i] <= 0.0
+
+## Aksa berdiri di bagian titian yang disorot lampu yang menyala -> mutan terdekat di bawah melihatnya.
+func _terlihat_sorot(kaki: Vector2):
+	for i in lampu_sorot.size():
+		if not _lampu_nyala(i):
+			continue
+		var l: Node2D = lampu_sorot[i]
+		var zl := float(l.get_meta("zona_kiri")); var zr := float(l.get_meta("zona_kanan"))
+		if kaki.x < zl or kaki.x > zr or absf(kaki.y - 1056.0) > 14.0:
+			continue
+		for m in mutan:
+			if m.aktif and absf(m.global_position.x - kaki.x) < jarak_sorot:
+				return m
+	return null
+
+func _padamkan(i: int) -> void:
+	if _tahap != 1 and _tahap != 3:
+		return
+	_padam[i] = lama_padam
+	_suara.stream = BUNYI_SAKELAR
+	_suara.play()
 
 func _kaki() -> Vector2:
 	var shape := _pemain.get_node_or_null("CollisionShape2D") as CollisionShape2D
@@ -135,9 +200,9 @@ func _masuk(b: Node) -> void:
 		_sin.bilah(true)
 		if hud:
 			hud.sembunyikan(true)
-		_buat_kamera(Vector2(9250, 1190), 1.15)
+		_buat_kamera(Vector2(8990, 1110), 0.85)
 		_kamera.global_position = _pemain.get_node("Camera2D").get_screen_center_position()
-		await _gerak_kamera(Vector2(9250, 1190), 1.15, 2.2)
+		await _gerak_kamera(Vector2(8990, 1110), 0.85, 2.2)
 	# [Sebuah pintu kendaraan terbuka dan beberapa sosok bergerak di dalam kabut.]
 	_suara.stream = BUNYI_PINTU
 	_suara.play()
@@ -167,11 +232,14 @@ func _masuk(b: Node) -> void:
 	for m in mutan:
 		m.atur_ulang()
 		m.aktif = true
+	for s_ in sakelar:
+		s_.atur_aktif(true)
 	_tahap = 1
 	if hud:
 		hud.atur(tujuan_menyelinap)
 	await Percakapan.putar(self, [
-		"NARA|Mereka bereaksi pada gerakan di depannya. Bersembunyilah di balik pipa, dan lewati mereka saat mereka membelakangimu.",   # BUKAN dari naskah
+		"NARA|Lewat titian atas. Lampu sorot akan memperlihatkanmu dari bawah, jadi padamkan dulu lewat kotak sekring.",   # BUKAN dari naskah
+		"NARA|Kalau titiannya runtuh, turun dan bersembunyi di balik peti. Bergeraklah saat mereka membelakangimu.",   # BUKAN dari naskah
 	])
 
 ## Mutan bergeser keluar dari kendaraan menuju titik patroli (dalam kabut)
@@ -209,6 +277,8 @@ func _ketahuan(m) -> void:
 		alya._susul()
 	for x in mutan:
 		x.atur_ulang()
+	for i in _padam.size():
+		_padam[i] = 0.0
 	_sembunyi = 0
 	await _tunggu(0.4)
 	await create_tween().tween_property(lapis.get_child(0), "color:a", 0.0, 0.5).finished
@@ -219,7 +289,7 @@ func _ketahuan(m) -> void:
 	_tahap = 1
 	if not _pernah_ketahuan:
 		_pernah_ketahuan = true
-		await Percakapan.putar(self, ["NARA|Mereka melihatmu. Tunggu di balik pipa sampai mereka berbalik."])   # BUKAN dari naskah
+		await Percakapan.putar(self, ["NARA|Mereka melihatmu. Padamkan lampunya dulu, atau tunggu di balik peti sampai mereka berbalik."])   # BUKAN dari naskah
 
 # ------------------------------------------------------------------ 3. LOLOS -> PANEL ALARM -> LENCANA PEKERJA
 func _sampai_aman(b: Node) -> void:
@@ -244,6 +314,8 @@ func _bunyikan_alarm() -> void:
 	if _tahap != 3:
 		return
 	_tahap = 6
+	for s_ in sakelar:
+		s_.atur_aktif(false)
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud:
 		hud.selesai()
@@ -257,9 +329,9 @@ func _bunyikan_alarm() -> void:
 		_sin.bilah(true)
 		if hud:
 			hud.sembunyikan(true)
-		_buat_kamera(Vector2(9150, 1200), 1.15)
+		_buat_kamera(Vector2(8960, 1130), 0.6)
 		_kamera.global_position = _pemain.get_node("Camera2D").get_screen_center_position()
-		await _gerak_kamera(Vector2(9150, 1200), 1.15, 1.2)
+		await _gerak_kamera(Vector2(8960, 1130), 0.6, 1.2)
 	# sirene berbunyi; para mutan menoleh lalu berjalan ke arah suara dan hilang di kabut / air gelap
 	var cahaya := sirene.get_node("Cahaya") as PointLight2D
 	create_tween().tween_property(sirene.get_node("Gambar"), "modulate", Color(1.6, 0.45, 0.4), 0.3)
@@ -298,10 +370,15 @@ func _bunyikan_alarm() -> void:
 	lencana.visible = true
 	await _tunggu(0.5)
 	terminal.atur_aktif(true)
+	if hud:
+		hud.atur(tujuan_terminal)
 	_tahap = 4
 
 # ------------------------------------------------------------------ 4. TERMINAL EVAKUASI
 func _putar_terminal() -> void:
+	var hud_t = get_tree().get_first_node_in_group("tujuan_hud")
+	if hud_t and hud_t.tujuan_sekarang == tujuan_terminal:
+		hud_t.selesai()
 	_suara.stream = BUNYI_TERMINAL
 	_suara.play()
 	(terminal.get_node("Layar") as Sprite2D).texture = TEX_TERMINAL_AKTIF

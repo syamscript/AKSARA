@@ -38,4 +38,4 @@ Bingkai dan slotnya sudah disiapkan di level, jadi tinggal menggambar lalu menem
 |---|---|
 | ReliefAksara_1, _2 | Gedung hunian, dinding lantai atas, di atas lubang lantai |
 | ReliefAksara_3, _4 | Gedung hunian, koridor bawah dekat terminal |
-| ReliefAksara_5, _6 | Area 5, pintu masuk bawah tanah (gerbang kota purba) |
+| ReliefAksara_5, _6 | Area 5, dinding lantai bawah kanal Adegan 4 (x 8690 dan 9095, y 1160) |

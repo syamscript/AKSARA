@@ -251,11 +251,11 @@ position = Vector2(9360, 848)
 texture = ExtResource("10_t")
 
 [node name="lampu_dinding_52" type="Sprite2D" parent="Dekorasi"]
-position = Vector2(9360, 1232)
+position = Vector2(9360, 1180)
 texture = ExtResource("10_t")
 
 [node name="lampu_dinding_53" type="Sprite2D" parent="Dekorasi"]
-position = Vector2(9200, 1232)
+position = Vector2(9200, 1180)
 texture = ExtResource("10_t")
 
 [node name="lampu_dinding_54" type="Sprite2D" parent="Dekorasi"]
@@ -279,11 +279,11 @@ position = Vector2(5744, 905)
 texture = ExtResource("2_t")
 
 [node name="bingkai_relief_59" type="Sprite2D" parent="Dekorasi"]
-position = Vector2(8784, 1020)
+position = Vector2(8690, 1160)
 texture = ExtResource("2_t")
 
 [node name="bingkai_relief_60" type="Sprite2D" parent="Dekorasi"]
-position = Vector2(8976, 1020)
+position = Vector2(9095, 1160)
 texture = ExtResource("2_t")
 
 [node name="ReliefAksara_1" type="Sprite2D" parent="."]
@@ -303,11 +303,11 @@ position = Vector2(5744, 905)
 metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
 
 [node name="ReliefAksara_5" type="Sprite2D" parent="."]
-position = Vector2(8784, 1020)
+position = Vector2(8690, 1160)
 metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
 
 [node name="ReliefAksara_6" type="Sprite2D" parent="."]
-position = Vector2(8976, 1020)
+position = Vector2(9095, 1160)
 metadata/catatan = "Isi texture dengan relief aksara buatan tim (64x64). Lihat SPEK_RELIEF.md"
 
 [node name="PintuUnit07" parent="Interaktif" instance=ExtResource("7_s")]

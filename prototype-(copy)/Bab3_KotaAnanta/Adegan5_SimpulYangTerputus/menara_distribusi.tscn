@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/Gambar/kota_jauh.png" id="4_vibiq"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/Gambar/kota_tengah.png" id="6_2bgwv"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/Gambar/kota_dekat.png" id="7_oanyg"]
 [ext_resource type="Script" path="res://Umum/Alya/alya_pendamping.gd" id="18_rivhy"]
 [ext_resource type="Script" path="res://Umum/Nara/nara.gd" id="20_jvke2"]
 [ext_resource type="Script" path="res://Script/player.gd" id="22_vibiq"]
@@ -20,11 +23,13 @@
 [ext_resource type="PackedScene" path="res://Scene/player.tscn" id="player"]
 [ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="promptE"]
 [ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/adegan5_menara.gd" id="skrip"]
-[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Backgrounds/bg_1_skyline.png" id="skyline"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/sulur_gantung.png" id="sulur"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_mati.png" id="term"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Tilesets/terrain_city.png" id="terrain"]
 [ext_resource type="TileSet" path="res://Bab3_KotaAnanta/CityRuins/city_ruins_tileset.tres" id="tiles"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vibiq"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectTerm"]
 size = Vector2(60, 90)
@@ -71,70 +76,930 @@ tile_set = ExtResource("tiles")
 
 [node name="Jendela" type="Node2D" parent="." unique_id=1380558187]
 z_index = -5
+material = SubResource("CanvasItemMaterial_vibiq")
+metadata/catatan = "Pemandangan jendela: lapisan kota (City Scrollable Background, Quantiset, CC0) + pilar kristal + gerbang arsip (Tech Base Modules, CC0). Bintang, lampu kota, sinar: BENTUK SEDERHANA digambar script."
 
-[node name="Langit" type="ColorRect" parent="Jendela" unique_id=1973622266]
+[node name="Langit" type="ColorRect" parent="Jendela" unique_id=1436305238]
+use_parent_material = true
 offset_left = 680.0
 offset_top = 96.0
 offset_right = 960.0
 offset_bottom = 240.0
 mouse_filter = 2
-color = Color(0.08, 0.1, 0.16, 1)
+color = Color(0.03, 0.045, 0.09, 1)
 
-[node name="Kota" type="Sprite2D" parent="Jendela" unique_id=1948706438]
-modulate = Color(0.55, 0.6, 0.7, 1)
-position = Vector2(680, 96)
-texture = ExtResource("skyline")
+[node name="Bintang" type="Node2D" parent="Jendela" unique_id=2114124902]
+use_parent_material = true
+
+[node name="B0" type="ColorRect" parent="Jendela/Bintang" unique_id=939456758]
+use_parent_material = true
+offset_left = 713.0
+offset_top = 116.0
+offset_right = 714.0
+offset_bottom = 117.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.5681815)
+
+[node name="B1" type="ColorRect" parent="Jendela/Bintang" unique_id=308601947]
+use_parent_material = true
+offset_left = 730.0
+offset_top = 135.0
+offset_right = 731.0
+offset_bottom = 136.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.5517584)
+
+[node name="B2" type="ColorRect" parent="Jendela/Bintang" unique_id=702567464]
+use_parent_material = true
+offset_left = 839.0
+offset_top = 106.0
+offset_right = 840.0
+offset_bottom = 107.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.5900575)
+
+[node name="B3" type="ColorRect" parent="Jendela/Bintang" unique_id=344244934]
+use_parent_material = true
+offset_left = 757.0
+offset_top = 145.0
+offset_right = 758.0
+offset_bottom = 146.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.33841115)
+
+[node name="B4" type="ColorRect" parent="Jendela/Bintang" unique_id=440037150]
+use_parent_material = true
+offset_left = 951.0
+offset_top = 121.0
+offset_right = 952.0
+offset_bottom = 122.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.4219131)
+
+[node name="B5" type="ColorRect" parent="Jendela/Bintang" unique_id=717657853]
+use_parent_material = true
+offset_left = 702.0
+offset_top = 105.0
+offset_right = 703.0
+offset_bottom = 106.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.41574827)
+
+[node name="B6" type="ColorRect" parent="Jendela/Bintang" unique_id=1499505668]
+use_parent_material = true
+offset_left = 925.0
+offset_top = 107.0
+offset_right = 926.0
+offset_bottom = 108.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.51064503)
+
+[node name="B7" type="ColorRect" parent="Jendela/Bintang" unique_id=1870485094]
+use_parent_material = true
+offset_left = 789.0
+offset_top = 118.0
+offset_right = 790.0
+offset_bottom = 119.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.62418723)
+
+[node name="B8" type="ColorRect" parent="Jendela/Bintang" unique_id=935779039]
+use_parent_material = true
+offset_left = 809.0
+offset_top = 114.0
+offset_right = 810.0
+offset_bottom = 115.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.6810483)
+
+[node name="B9" type="ColorRect" parent="Jendela/Bintang" unique_id=91049151]
+use_parent_material = true
+offset_left = 845.0
+offset_top = 103.0
+offset_right = 846.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.4940094)
+
+[node name="B10" type="ColorRect" parent="Jendela/Bintang" unique_id=962856891]
+use_parent_material = true
+offset_left = 709.0
+offset_top = 123.0
+offset_right = 710.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.422207)
+
+[node name="B11" type="ColorRect" parent="Jendela/Bintang" unique_id=1347022744]
+use_parent_material = true
+offset_left = 869.0
+offset_top = 121.0
+offset_right = 870.0
+offset_bottom = 122.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.3959868)
+
+[node name="B12" type="ColorRect" parent="Jendela/Bintang" unique_id=2119823682]
+use_parent_material = true
+offset_left = 720.0
+offset_top = 119.0
+offset_right = 721.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.6155299)
+
+[node name="B13" type="ColorRect" parent="Jendela/Bintang" unique_id=215225807]
+use_parent_material = true
+offset_left = 900.0
+offset_top = 132.0
+offset_right = 901.0
+offset_bottom = 133.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.52690744)
+
+[node name="B14" type="ColorRect" parent="Jendela/Bintang" unique_id=554848211]
+use_parent_material = true
+offset_left = 789.0
+offset_top = 140.0
+offset_right = 790.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.29590216)
+
+[node name="B15" type="ColorRect" parent="Jendela/Bintang" unique_id=702526339]
+use_parent_material = true
+offset_left = 847.0
+offset_top = 125.0
+offset_right = 848.0
+offset_bottom = 126.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.5148988)
+
+[node name="B16" type="ColorRect" parent="Jendela/Bintang" unique_id=808656406]
+use_parent_material = true
+offset_left = 686.0
+offset_top = 101.0
+offset_right = 687.0
+offset_bottom = 102.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.25718787)
+
+[node name="B17" type="ColorRect" parent="Jendela/Bintang" unique_id=1110611873]
+use_parent_material = true
+offset_left = 823.0
+offset_top = 150.0
+offset_right = 824.0
+offset_bottom = 151.0
+mouse_filter = 2
+color = Color(0.8, 0.9, 1, 0.40612674)
+
+[node name="Cakrawala" type="Sprite2D" parent="Jendela" unique_id=26559466]
+modulate = Color(0.3, 0.45, 0.8, 0.35)
+use_parent_material = true
+position = Vector2(820, 232)
+scale = Vector2(5.5, 1)
+texture = ExtResource("cahaya")
+
+[node name="KotaJauh" type="Sprite2D" parent="Jendela" unique_id=112757023]
+modulate = Color(0.22, 0.3, 0.47, 1)
+use_parent_material = true
+position = Vector2(680, 112)
+texture = ExtResource("4_vibiq")
 centered = false
 region_enabled = true
-region_rect = Rect2(420, 150, 280, 144)
+region_rect = Rect2(20, 0, 280, 128)
 
-[node name="MenaraJauh" type="Sprite2D" parent="Jendela" unique_id=1315382105]
-modulate = Color(0.25, 0.3, 0.35, 1)
-position = Vector2(760, 240)
-scale = Vector2(0.8, 0.95)
+[node name="SinarMenara" type="Sprite2D" parent="Jendela" unique_id=286096924]
+modulate = Color(0.5, 1, 1, 0)
+use_parent_material = true
+position = Vector2(730, 140)
+scale = Vector2(0.35, 3.2)
+texture = ExtResource("cahaya")
+
+[node name="MenaraJauh" type="Sprite2D" parent="Jendela" unique_id=33774948]
+modulate = Color(0.16, 0.2, 0.26, 1)
+use_parent_material = true
+position = Vector2(730, 214)
+scale = Vector2(0.42, 0.5)
 texture = ExtResource("pilar")
 offset = Vector2(0, -64)
 
-[node name="CahayaJauh" type="PointLight2D" parent="Jendela" unique_id=336331394]
-position = Vector2(760, 170)
+[node name="CahayaJauh" type="PointLight2D" parent="Jendela" unique_id=1410671867]
+use_parent_material = true
+position = Vector2(730, 160)
 color = Color(0.45, 0.95, 1, 1)
 energy = 0.0
 texture = ExtResource("cahaya")
-texture_scale = 1.5
+texture_scale = 1.2
 
-[node name="Celah" type="ColorRect" parent="Jendela" unique_id=276946958]
-offset_left = 870.0
-offset_top = 184.0
-offset_right = 920.0
-offset_bottom = 240.0
+[node name="KotaTengah" type="Sprite2D" parent="Jendela" unique_id=397557287]
+modulate = Color(0.13, 0.18, 0.29, 1)
+use_parent_material = true
+position = Vector2(680, 134)
+texture = ExtResource("6_2bgwv")
+centered = false
+region_enabled = true
+region_rect = Rect2(40, 0, 280, 106)
+
+[node name="KotaDekat" type="Sprite2D" parent="Jendela" unique_id=1339066824]
+modulate = Color(0.06, 0.08, 0.13, 1)
+use_parent_material = true
+position = Vector2(680, 160)
+texture = ExtResource("7_oanyg")
+centered = false
+region_enabled = true
+region_rect = Rect2(10, 0, 280, 80)
+
+[node name="LampuKota" type="Node2D" parent="Jendela" unique_id=1838303316]
+use_parent_material = true
+
+[node name="L0" type="ColorRect" parent="Jendela/LampuKota" unique_id=785332427]
+use_parent_material = true
+offset_left = 843.0
+offset_top = 200.0
+offset_right = 845.0
+offset_bottom = 202.0
 mouse_filter = 2
-color = Color(1, 0.82, 0.45, 1)
+color = Color(1, 0.82, 0.5, 0)
 
-[node name="PintuKiri" type="ColorRect" parent="Jendela" unique_id=2002412398]
-offset_left = 870.0
-offset_top = 184.0
+[node name="L1" type="ColorRect" parent="Jendela/LampuKota" unique_id=51117360]
+use_parent_material = true
+offset_left = 788.0
+offset_top = 203.0
+offset_right = 790.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L2" type="ColorRect" parent="Jendela/LampuKota" unique_id=2051153706]
+use_parent_material = true
+offset_left = 819.0
+offset_top = 203.0
+offset_right = 821.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L3" type="ColorRect" parent="Jendela/LampuKota" unique_id=1516228977]
+use_parent_material = true
+offset_left = 876.0
+offset_top = 200.0
+offset_right = 878.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L4" type="ColorRect" parent="Jendela/LampuKota" unique_id=1536034736]
+use_parent_material = true
+offset_left = 858.0
+offset_top = 194.0
+offset_right = 860.0
+offset_bottom = 196.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L5" type="ColorRect" parent="Jendela/LampuKota" unique_id=2138689705]
+use_parent_material = true
+offset_left = 916.0
+offset_top = 202.0
+offset_right = 918.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L6" type="ColorRect" parent="Jendela/LampuKota" unique_id=2068678189]
+use_parent_material = true
+offset_left = 880.0
+offset_top = 197.0
+offset_right = 882.0
+offset_bottom = 199.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L7" type="ColorRect" parent="Jendela/LampuKota" unique_id=1517390663]
+use_parent_material = true
+offset_left = 701.0
+offset_top = 199.0
+offset_right = 703.0
+offset_bottom = 201.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L8" type="ColorRect" parent="Jendela/LampuKota" unique_id=1623171582]
+use_parent_material = true
+offset_left = 878.0
+offset_top = 185.0
+offset_right = 880.0
+offset_bottom = 187.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L9" type="ColorRect" parent="Jendela/LampuKota" unique_id=824382277]
+use_parent_material = true
+offset_left = 855.0
+offset_top = 204.0
+offset_right = 857.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L10" type="ColorRect" parent="Jendela/LampuKota" unique_id=801869127]
+use_parent_material = true
+offset_left = 789.0
+offset_top = 205.0
+offset_right = 791.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L11" type="ColorRect" parent="Jendela/LampuKota" unique_id=1833033165]
+use_parent_material = true
+offset_left = 822.0
+offset_top = 205.0
+offset_right = 824.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L12" type="ColorRect" parent="Jendela/LampuKota" unique_id=667766648]
+use_parent_material = true
+offset_left = 687.0
+offset_top = 202.0
+offset_right = 689.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L13" type="ColorRect" parent="Jendela/LampuKota" unique_id=1355022441]
+use_parent_material = true
+offset_left = 949.0
+offset_top = 203.0
+offset_right = 951.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L14" type="ColorRect" parent="Jendela/LampuKota" unique_id=1663445405]
+use_parent_material = true
+offset_left = 839.0
+offset_top = 205.0
+offset_right = 841.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L15" type="ColorRect" parent="Jendela/LampuKota" unique_id=1496371559]
+use_parent_material = true
+offset_left = 875.0
+offset_top = 202.0
+offset_right = 877.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L16" type="ColorRect" parent="Jendela/LampuKota" unique_id=1980792889]
+use_parent_material = true
+offset_left = 876.0
+offset_top = 202.0
+offset_right = 878.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L17" type="ColorRect" parent="Jendela/LampuKota" unique_id=609358707]
+use_parent_material = true
+offset_left = 863.0
+offset_top = 197.0
+offset_right = 865.0
+offset_bottom = 199.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L18" type="ColorRect" parent="Jendela/LampuKota" unique_id=1295404682]
+use_parent_material = true
+offset_left = 936.0
+offset_top = 205.0
+offset_right = 938.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L19" type="ColorRect" parent="Jendela/LampuKota" unique_id=150560834]
+use_parent_material = true
+offset_left = 684.0
+offset_top = 197.0
+offset_right = 686.0
+offset_bottom = 199.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L20" type="ColorRect" parent="Jendela/LampuKota" unique_id=1161602516]
+use_parent_material = true
+offset_left = 859.0
+offset_top = 205.0
+offset_right = 861.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L21" type="ColorRect" parent="Jendela/LampuKota" unique_id=186420807]
+use_parent_material = true
+offset_left = 687.0
+offset_top = 202.0
+offset_right = 689.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L22" type="ColorRect" parent="Jendela/LampuKota" unique_id=791135628]
+use_parent_material = true
+offset_left = 685.0
+offset_top = 199.0
+offset_right = 687.0
+offset_bottom = 201.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L23" type="ColorRect" parent="Jendela/LampuKota" unique_id=322227672]
+use_parent_material = true
+offset_left = 863.0
+offset_top = 183.0
+offset_right = 865.0
+offset_bottom = 185.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L24" type="ColorRect" parent="Jendela/LampuKota" unique_id=378355059]
+use_parent_material = true
+offset_left = 691.0
+offset_top = 196.0
+offset_right = 693.0
+offset_bottom = 198.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L25" type="ColorRect" parent="Jendela/LampuKota" unique_id=2055557726]
+use_parent_material = true
+offset_left = 783.0
+offset_top = 204.0
+offset_right = 785.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L26" type="ColorRect" parent="Jendela/LampuKota" unique_id=1148115828]
+use_parent_material = true
+offset_left = 864.0
+offset_top = 181.0
+offset_right = 866.0
+offset_bottom = 183.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L27" type="ColorRect" parent="Jendela/LampuKota" unique_id=903162916]
+use_parent_material = true
+offset_left = 696.0
+offset_top = 202.0
+offset_right = 698.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L28" type="ColorRect" parent="Jendela/LampuKota" unique_id=221155175]
+use_parent_material = true
+offset_left = 862.0
+offset_top = 196.0
+offset_right = 864.0
+offset_bottom = 198.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L29" type="ColorRect" parent="Jendela/LampuKota" unique_id=518433040]
+use_parent_material = true
+offset_left = 857.0
+offset_top = 191.0
+offset_right = 859.0
+offset_bottom = 193.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L30" type="ColorRect" parent="Jendela/LampuKota" unique_id=1181271612]
+use_parent_material = true
+offset_left = 893.0
+offset_top = 203.0
 offset_right = 895.0
-offset_bottom = 240.0
+offset_bottom = 205.0
 mouse_filter = 2
-color = Color(0.14, 0.15, 0.19, 1)
+color = Color(1, 0.82, 0.5, 0)
 
-[node name="PintuKanan" type="ColorRect" parent="Jendela" unique_id=307394600]
-offset_left = 895.0
-offset_top = 184.0
-offset_right = 920.0
-offset_bottom = 240.0
+[node name="L31" type="ColorRect" parent="Jendela/LampuKota" unique_id=1148373393]
+use_parent_material = true
+offset_left = 754.0
+offset_top = 204.0
+offset_right = 756.0
+offset_bottom = 206.0
 mouse_filter = 2
-color = Color(0.12, 0.13, 0.17, 1)
+color = Color(1, 0.82, 0.5, 0)
 
-[node name="Bingkai" type="Line2D" parent="Jendela" unique_id=629497071]
+[node name="L32" type="ColorRect" parent="Jendela/LampuKota" unique_id=464002308]
+use_parent_material = true
+offset_left = 689.0
+offset_top = 197.0
+offset_right = 691.0
+offset_bottom = 199.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L33" type="ColorRect" parent="Jendela/LampuKota" unique_id=1099327102]
+use_parent_material = true
+offset_left = 844.0
+offset_top = 200.0
+offset_right = 846.0
+offset_bottom = 202.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L34" type="ColorRect" parent="Jendela/LampuKota" unique_id=2124633702]
+use_parent_material = true
+offset_left = 752.0
+offset_top = 203.0
+offset_right = 754.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L35" type="ColorRect" parent="Jendela/LampuKota" unique_id=322779236]
+use_parent_material = true
+offset_left = 953.0
+offset_top = 202.0
+offset_right = 955.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L36" type="ColorRect" parent="Jendela/LampuKota" unique_id=1888470104]
+use_parent_material = true
+offset_left = 893.0
+offset_top = 204.0
+offset_right = 895.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L37" type="ColorRect" parent="Jendela/LampuKota" unique_id=2046070167]
+use_parent_material = true
+offset_left = 913.0
+offset_top = 201.0
+offset_right = 915.0
+offset_bottom = 203.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L38" type="ColorRect" parent="Jendela/LampuKota" unique_id=18640427]
+use_parent_material = true
+offset_left = 738.0
+offset_top = 204.0
+offset_right = 740.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L39" type="ColorRect" parent="Jendela/LampuKota" unique_id=598328035]
+use_parent_material = true
+offset_left = 845.0
+offset_top = 205.0
+offset_right = 847.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L40" type="ColorRect" parent="Jendela/LampuKota" unique_id=700483218]
+use_parent_material = true
+offset_left = 739.0
+offset_top = 204.0
+offset_right = 741.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L41" type="ColorRect" parent="Jendela/LampuKota" unique_id=1768310454]
+use_parent_material = true
+offset_left = 722.0
+offset_top = 229.0
+offset_right = 724.0
+offset_bottom = 231.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L42" type="ColorRect" parent="Jendela/LampuKota" unique_id=1635650848]
+use_parent_material = true
+offset_left = 721.0
+offset_top = 205.0
+offset_right = 723.0
+offset_bottom = 207.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L43" type="ColorRect" parent="Jendela/LampuKota" unique_id=1100226709]
+use_parent_material = true
+offset_left = 703.0
+offset_top = 222.0
+offset_right = 705.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L44" type="ColorRect" parent="Jendela/LampuKota" unique_id=1152353210]
+use_parent_material = true
+offset_left = 722.0
+offset_top = 220.0
+offset_right = 724.0
+offset_bottom = 222.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L45" type="ColorRect" parent="Jendela/LampuKota" unique_id=1450437667]
+use_parent_material = true
+offset_left = 955.0
+offset_top = 211.0
+offset_right = 957.0
+offset_bottom = 213.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L46" type="ColorRect" parent="Jendela/LampuKota" unique_id=882637150]
+use_parent_material = true
+offset_left = 826.0
+offset_top = 230.0
+offset_right = 828.0
+offset_bottom = 232.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L47" type="ColorRect" parent="Jendela/LampuKota" unique_id=538817414]
+use_parent_material = true
+offset_left = 725.0
+offset_top = 225.0
+offset_right = 727.0
+offset_bottom = 227.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L48" type="ColorRect" parent="Jendela/LampuKota" unique_id=2050259376]
+use_parent_material = true
+offset_left = 699.0
+offset_top = 234.0
+offset_right = 701.0
+offset_bottom = 236.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L49" type="ColorRect" parent="Jendela/LampuKota" unique_id=486893781]
+use_parent_material = true
+offset_left = 704.0
+offset_top = 235.0
+offset_right = 706.0
+offset_bottom = 237.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L50" type="ColorRect" parent="Jendela/LampuKota" unique_id=1415361300]
+use_parent_material = true
+offset_left = 869.0
+offset_top = 230.0
+offset_right = 871.0
+offset_bottom = 232.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L51" type="ColorRect" parent="Jendela/LampuKota" unique_id=1790217679]
+use_parent_material = true
+offset_left = 789.0
+offset_top = 237.0
+offset_right = 791.0
+offset_bottom = 239.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L52" type="ColorRect" parent="Jendela/LampuKota" unique_id=734319095]
+use_parent_material = true
+offset_left = 804.0
+offset_top = 231.0
+offset_right = 806.0
+offset_bottom = 233.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L53" type="ColorRect" parent="Jendela/LampuKota" unique_id=509994994]
+use_parent_material = true
+offset_left = 823.0
+offset_top = 237.0
+offset_right = 825.0
+offset_bottom = 239.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L54" type="ColorRect" parent="Jendela/LampuKota" unique_id=2024106320]
+use_parent_material = true
+offset_left = 738.0
+offset_top = 188.0
+offset_right = 740.0
+offset_bottom = 190.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L55" type="ColorRect" parent="Jendela/LampuKota" unique_id=1464199678]
+use_parent_material = true
+offset_left = 737.0
+offset_top = 233.0
+offset_right = 739.0
+offset_bottom = 235.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L56" type="ColorRect" parent="Jendela/LampuKota" unique_id=422661223]
+use_parent_material = true
+offset_left = 728.0
+offset_top = 204.0
+offset_right = 730.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L57" type="ColorRect" parent="Jendela/LampuKota" unique_id=886307318]
+use_parent_material = true
+offset_left = 954.0
+offset_top = 202.0
+offset_right = 956.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L58" type="ColorRect" parent="Jendela/LampuKota" unique_id=1059812048]
+use_parent_material = true
+offset_left = 869.0
+offset_top = 232.0
+offset_right = 871.0
+offset_bottom = 234.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L59" type="ColorRect" parent="Jendela/LampuKota" unique_id=2080801381]
+use_parent_material = true
+offset_left = 866.0
+offset_top = 225.0
+offset_right = 868.0
+offset_bottom = 227.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L60" type="ColorRect" parent="Jendela/LampuKota" unique_id=750245042]
+use_parent_material = true
+offset_left = 805.0
+offset_top = 222.0
+offset_right = 807.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L61" type="ColorRect" parent="Jendela/LampuKota" unique_id=1731672587]
+use_parent_material = true
+offset_left = 956.0
+offset_top = 201.0
+offset_right = 958.0
+offset_bottom = 203.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L62" type="ColorRect" parent="Jendela/LampuKota" unique_id=618403182]
+use_parent_material = true
+offset_left = 719.0
+offset_top = 227.0
+offset_right = 721.0
+offset_bottom = 229.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L63" type="ColorRect" parent="Jendela/LampuKota" unique_id=244940828]
+use_parent_material = true
+offset_left = 880.0
+offset_top = 233.0
+offset_right = 882.0
+offset_bottom = 235.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L64" type="ColorRect" parent="Jendela/LampuKota" unique_id=411373447]
+use_parent_material = true
+offset_left = 707.0
+offset_top = 224.0
+offset_right = 709.0
+offset_bottom = 226.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L65" type="ColorRect" parent="Jendela/LampuKota" unique_id=1402681892]
+use_parent_material = true
+offset_left = 740.0
+offset_top = 209.0
+offset_right = 742.0
+offset_bottom = 211.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L66" type="ColorRect" parent="Jendela/LampuKota" unique_id=1247816432]
+use_parent_material = true
+offset_left = 953.0
+offset_top = 228.0
+offset_right = 955.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L67" type="ColorRect" parent="Jendela/LampuKota" unique_id=131864923]
+use_parent_material = true
+offset_left = 799.0
+offset_top = 225.0
+offset_right = 801.0
+offset_bottom = 227.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L68" type="ColorRect" parent="Jendela/LampuKota" unique_id=834435340]
+use_parent_material = true
+offset_left = 694.0
+offset_top = 228.0
+offset_right = 696.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="L69" type="ColorRect" parent="Jendela/LampuKota" unique_id=979168345]
+use_parent_material = true
+offset_left = 873.0
+offset_top = 227.0
+offset_right = 875.0
+offset_bottom = 229.0
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 0)
+
+[node name="GerbangArsip" type="Node2D" parent="Jendela" unique_id=2058772978]
+use_parent_material = true
+position = Vector2(906, 238)
+scale = Vector2(0.38, 0.38)
+
+[node name="Sinar" type="Sprite2D" parent="Jendela/GerbangArsip" unique_id=1770525454]
+modulate = Color(1, 0.8, 0.4, 0)
+use_parent_material = true
+position = Vector2(0, -150)
+scale = Vector2(0.8, 6)
+texture = ExtResource("cahaya")
+
+[node name="Celah" type="ColorRect" parent="Jendela/GerbangArsip" unique_id=158176329]
+use_parent_material = true
+offset_left = -24.0
+offset_top = -72.0
+offset_right = 24.0
+mouse_filter = 2
+color = Color(1, 0.8, 0.5, 0.85)
+
+[node name="Daun" type="Sprite2D" parent="Jendela/GerbangArsip" unique_id=1444995985]
+modulate = Color(0.45, 0.5, 0.58, 1)
+use_parent_material = true
+position = Vector2(0, -33)
+texture = ExtResource("daun")
+
+[node name="Kusen" type="Sprite2D" parent="Jendela/GerbangArsip" unique_id=522432299]
+modulate = Color(0.5, 0.55, 0.62, 1)
+use_parent_material = true
+position = Vector2(0, -48)
+texture = ExtResource("kusen")
+
+[node name="Cahaya" type="PointLight2D" parent="Jendela/GerbangArsip" unique_id=1471865901]
+use_parent_material = true
+position = Vector2(0, -40)
+color = Color(1, 0.8, 0.45, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 1.6
+
+[node name="Bingkai" type="Line2D" parent="Jendela" unique_id=1659748057]
+use_parent_material = true
 points = PackedVector2Array(680, 96, 960, 96, 960, 240, 680, 240, 680, 96)
 width = 6.0
 default_color = Color(0.3, 0.34, 0.4, 1)
 
-[node name="Sekat" type="Line2D" parent="Jendela" unique_id=158267497]
-points = PackedVector2Array(820, 96, 820, 240)
-width = 4.0
-default_color = Color(0.3, 0.34, 0.4, 1)
+[node name="Tiang1" type="Line2D" parent="Jendela" unique_id=135649396]
+use_parent_material = true
+points = PackedVector2Array(773.3333, 96, 773.3333, 240)
+width = 2.0
+default_color = Color(0.3, 0.34, 0.4, 0.85)
+
+[node name="Tiang2" type="Line2D" parent="Jendela" unique_id=801600736]
+use_parent_material = true
+points = PackedVector2Array(866.6667, 96, 866.6667, 240)
+width = 2.0
+default_color = Color(0.3, 0.34, 0.4, 0.85)
 
 [node name="Inti" type="Node2D" parent="." unique_id=546494205]
 z_index = -4
@@ -518,14 +1383,11 @@ collision_layer = 0
 shape = SubResource("RectKeluar")
 
 [node name="Alya" type="CharacterBody2D" parent="." unique_id=1911655857 instance=ExtResource("alya")]
-z_index = 2
 position = Vector2(70, 590)
 collision_layer = 0
 script = ExtResource("18_rivhy")
 
 [node name="Nara" type="Node2D" parent="." unique_id=610439364 instance=ExtResource("nara")]
-z_index = -1
-z_as_relative = false
 position = Vector2(120, 430)
 script = ExtResource("20_jvke2")
 
