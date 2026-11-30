@@ -2,6 +2,8 @@
 # Mutan Kota untuk bagian MENYELINAP Adegan 4 (proyek tanpa pertarungan, revisi dosen).
 # Mutan berpatroli bolak-balik di satu lantai, berhenti di ujung lalu berbalik.
 # Mutan hanya "melihat" ke arah hadapnya (jarak_lihat). Aksa yang bersembunyi di balik pipa tidak terlihat.
+# Jangkauan pandang ditampilkan sebagai kerucut merah tipis (BENTUK SEDERHANA digambar script) agar mudah dibaca pemain.
+# pancing(x): mutan berjalan ke arah suara (sirene) lalu menghilang ke kabut.
 # Gambar sementara: siluet dari "The Guard" (knekko, CC0). Sprite Mutan Kota dari tim tinggal mengganti
 # FRAME_JALAN / FRAME_DIAM (atau isi properti `frames_tim`).
 extends Node2D
@@ -35,6 +37,8 @@ var sprite: AnimatedSprite2D
 var _pelat: Sprite2D
 var _kabel: Array[Line2D] = []
 var _mata: PointLight2D
+var _kerucut: Polygon2D
+var _dipancing := false
 
 func _ready() -> void:
 	add_to_group("musuh")
@@ -68,6 +72,12 @@ func _ready() -> void:
 	_mata.energy = 0.7
 	_mata.position = Vector2(4, -45)
 	add_child(_mata)
+	_kerucut = Polygon2D.new()
+	_kerucut.polygon = PackedVector2Array([Vector2(6, -44), Vector2(jarak_lihat, -58), Vector2(jarak_lihat, 0), Vector2(6, 0)])
+	_kerucut.vertex_colors = PackedColorArray([Color(1, 0.3, 0.2, 0.22), Color(1, 0.3, 0.2, 0.0), Color(1, 0.3, 0.2, 0.0), Color(1, 0.3, 0.2, 0.22)])
+	_kerucut.z_index = -1
+	_kerucut.visible = false
+	add_child(_kerucut)
 	_hadap()
 
 func _buat_frames() -> SpriteFrames:
@@ -91,21 +101,26 @@ func _hadap() -> void:
 	if _pelat:
 		_pelat.position.x = 2.0 * arah
 	_mata.position.x = 4.0 * arah
+	if _kerucut:
+		_kerucut.scale.x = arah
 
 func _process(delta: float) -> void:
 	_t += delta
 	_gerak_kabel()
+	_kerucut.visible = aktif and not _dipancing
 	if not aktif:
 		return
 	if _jeda > 0.0:
 		_jeda -= delta
 		sprite.play("diam")
 		_mata.energy = 0.35 + 0.35 * absf(sin(_t * 6.0))     # tanda akan berbalik
+		_kerucut.modulate.a = 0.5 + 0.5 * absf(sin(_t * 6.0))
 		if _jeda <= 0.0:
 			arah = -arah
 			_hadap()
 		return
 	_mata.energy = 0.7
+	_kerucut.modulate.a = 1.0
 	sprite.play("jalan")
 	position.x += arah * kecepatan * delta
 	if (arah > 0.0 and position.x >= x_kanan) or (arah < 0.0 and position.x <= x_kiri):
@@ -143,3 +158,26 @@ func _gerak_kabel() -> void:
 			p.y -= sin(t * PI) * (10.0 + i * 3.0)
 			p.x += sin(_t * 3.0 + i + t * 4.0) * 2.0 * t
 			l.add_point(p)
+
+## Terpancing suara sirene: menoleh, berjalan ke arah x_suara, lalu menghilang ke kabut. Mengembalikan tween.
+func pancing(x_suara: float, jeda := 0.0) -> Tween:
+	_dipancing = true
+	aktif = false
+	remove_from_group("musuh")
+	var tw := create_tween()
+	tw.tween_interval(jeda)
+	tw.tween_callback(func() -> void:
+		arah = -1.0 if x_suara < position.x else 1.0
+		_hadap()
+		_mata.energy = 1.6
+		sprite.play("diam"))
+	tw.tween_interval(0.5)
+	tw.tween_callback(func() -> void: sprite.play("jalan"))
+	var jarak := minf(absf(x_suara - position.x), 160.0)
+	tw.tween_property(self, "position:x", position.x + arah_ke(x_suara) * jarak, jarak / (kecepatan * 2.0))
+	tw.parallel().tween_property(self, "modulate:a", 0.0, jarak / (kecepatan * 2.0)).set_delay(0.4)
+	tw.tween_callback(func() -> void: visible = false)
+	return tw
+
+func arah_ke(x: float) -> float:
+	return -1.0 if x < position.x else 1.0

@@ -80,6 +80,8 @@ func _ready() -> void:
 	add_child(_amb)
 	_amb.play()
 	peta.visible = false
+	for n in ["BilahLabel", "Label"]:
+		(peta.get_node(n) as CanvasItem).modulate.a = 0.0
 	gelap.color.a = 0.0
 	lingkaran.atur_aktif(false)
 	lingkaran.dipakai.connect(_sentuh_lingkaran)
@@ -243,10 +245,19 @@ func _identifikasi() -> void:
 	_suara.stream = GLITCH[0]
 	_suara.play()
 	await create_tween().tween_property(peta, "modulate:a", 1.0, 0.6).finished
-	var kunci := peta.get_node("Sektor") as CanvasItem
+	# sektor terkunci berkedip, gembok hilang, lalu label sektor tampil
+	var kunci := peta.get_node("Sektor") as ColorRect
+	var tepi_sektor := peta.get_node("TepiSektor") as Line2D
+	var emas := Color(1.0, 0.85, 0.45)
 	for k in 4:
-		kunci.modulate = Color(1.0, 0.85, 0.45) if k % 2 == 0 else Color(0.5, 0.9, 1.0)
+		tepi_sektor.default_color = emas if k % 2 == 0 else Color(0.5, 1.0, 1.0, 0.9)
 		await _tunggu(0.18)
+	tepi_sektor.default_color = emas
+	create_tween().tween_property(kunci, "color", Color(emas.r, emas.g, emas.b, 0.3), 0.4)
+	create_tween().tween_property(peta.get_node("Gembok"), "modulate:a", 0.0, 0.4)
+	for n in ["BilahLabel", "Label"]:
+		create_tween().tween_property(peta.get_node(n), "modulate:a", 1.0, 0.5)
+	await _tunggu(0.5)
 	await Percakapan.putar(self, ["SISTEM KOTA|Akses lanjutan tersedia. Peringatan: pembukaan arsip akan mengaktifkan pemeriksaan pertahanan."], sistem)
 	await Percakapan.putar(self, [
 		"AKSA|Kita sudah sejauh ini. Aku tidak akan berhenti sekarang.",
@@ -255,7 +266,7 @@ func _identifikasi() -> void:
 	_kunci_pemain(false)
 	_suara.stream = BUNYI_PINTU
 	_suara.play()
-	create_tween().tween_property(lift_daun, "position:y", lift_daun.position.y - 70.0, 1.2).set_trans(Tween.TRANS_SINE)
+	preload("res://Umum/Pintu/pintu_geser.gd").buka(lift_daun, 1.2)
 	lift.atur_aktif(true)
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud:
@@ -369,8 +380,9 @@ func _masuk_lift() -> void:
 	create_tween().tween_property(pintu_lift_a, "size:y", 2.0, 0.6)
 	await _tunggu(0.4)
 	if aksa:
-		aksa.play("run")
-	await create_tween().tween_property(_pemain, "global_position:x", _pemain.global_position.x + 300.0, 2.2).finished
+		aksa.play("walk_R")
+	# 120 px/detik = kecepatan jalan Aksa (langkah tidak terseret)
+	await create_tween().tween_property(_pemain, "global_position:x", _pemain.global_position.x + 300.0, 2.5).finished
 	if aksa:
 		aksa.play("idle")
 	# Alya menyusul sendiri (alya_pendamping mengikuti Aksa)

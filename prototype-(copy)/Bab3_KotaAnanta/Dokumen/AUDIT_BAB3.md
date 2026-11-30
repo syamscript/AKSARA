@@ -5,8 +5,8 @@ Dibuat dengan bantuan AI (Claude). Peta keseluruhan ada di `PETA_BAB3.png`, fold
 ## Yang diperiksa
 | Pemeriksaan | Cara | Hasil |
 |---|---|---|
-| Path `res://` di semua `.gd`, `.tscn`, `.tres` Bab 3 + Umum | `alat_bantu/audit_path.py` | ✅ 0 hilang. Cincin aksara Nara memang opsional, karena slot tim |
-| Semua scene & script bisa dimuat dan di-instansiasi | `alat_bantu/audit_muat.gd` | ✅ 54 file, 0 gagal |
+| Path `res://` di semua `.gd`, `.tscn`, `.tres` Bab 3 + Umum | `alat_bantu/audit_path.py` | ✅ 62 file, 0 hilang. Cincin aksara Nara memang opsional, karena slot tim |
+| Semua scene & script bisa dimuat dan di-instansiasi | `alat_bantu/audit_muat.gd` | ✅ 60 file, 0 gagal (setelah revisi UX) |
 | Header "Dibuat dengan bantuan AI" di setiap script | `audit_path.py` | ✅ (sebelumnya 7 script lama di `CityRuins/` belum punya header, sekarang sudah) |
 | Pindah scene Adegan 4 → Menara → Pusat Arsip | `alat_bantu/uji_transisi.gd` | ✅ berpindah, tujuan HUD tersambung, Player ada |
 | Rantai tujuan HUD antar adegan | baca script | ✅ sambung (lihat peta) |
@@ -24,10 +24,29 @@ Dibuat dengan bantuan AI (Claude). Peta keseluruhan ada di `PETA_BAB3.png`, fold
 | 6 | `CityRuins/Tools/test_route_bot.gd` memuat path lama `CityRuins/Scenes/city_ruins_level.tscn` | Diganti ke `res://Scene/city_ruins_level.tscn` |
 | 7 | 7 script lama `CityRuins/` tanpa tanda bantuan AI | Diberi header "script lama, silakan direvisi/diganti tim" |
 
+## Audit ulang setelah revisi UX (lihat `REVISI_UX_BAB3.md`)
+| Pemeriksaan | Hasil |
+|---|---|
+| `audit_path.py` | ✅ 62 file, 0 masalah |
+| `audit_muat.gd` | ✅ 60 file, 0 gagal |
+| `uji_transisi.gd` | ✅ Adegan 4 → Menara → Pusat Arsip |
+| Adegan 4 penuh (menyelinap → zona aman → panel alarm → lencana → terminal → peta → pintu) | ✅ render sebelum/tengah/sesudah dilihat utuh |
+| Adegan 6+7 penuh sampai "BAB 3 SELESAI" | ✅ |
+| Pintu keluar Menara, lift Pusat Arsip | ✅ bukaan gelap, daun tidak keluar bingkai |
+| Alya menyusul di 5 ruang (lorong, ruang kotak, tangga, atap, teras) | ✅ jarak ±117 px dari Aksa |
+
+Temuan baru selama audit:
+| # | Temuan | Perbaikan |
+|---|---|---|
+| 8 | Kabut Adegan 4 terlalu tebal: script menimpa alpha kabut menjadi 0,5–1,0 | alpha dasar disimpan di metadata, script mengalikan (±0,06) |
+| 9 | Panel peta Pusat Arsip terlalu ke kanan, terpotong layar | dipindah ke (588, 232), skala 0,9 |
+| 10 | Tanda arah tertutup ubin dinding gedung (z −4) | z 0 + material unshaded |
+| 11 | `percakapan.gd`: tipe `kunci` tidak bisa disimpulkan (parse error) | diberi tipe `bool` |
+
 ## Catatan (bukan bug, perlu diketahui tim)
 - **Jangan jalankan** `CityRuins/Tools/build_city_ruins.gd`. Alat lama ini masih menulis ke `CityRuins/Scenes/city_ruins_level.tscn`, bukan ke `Scene/city_ruins_level.tscn`, dan bisa membuat level ganda.
 - **Pesan error "Controller" (`coin_ui.gd`)** hanya muncul saat uji otomatis (`godot -s`). Autoload `Controller` ada di `project.godot`, jadi game biasa tidak terpengaruh.
-- **Area kosong di kota:** x 6100–6990 (antara gedung hunian dan alun-alun) dan x 7940–8320 (antara alun-alun dan kanal). Ini jalan transit tanpa isi cerita.
+- **Area kosong di kota:** x 6100–6990 (antara gedung hunian dan alun-alun) dan x 7940–8320 (antara alun-alun dan kanal). Ini jalan transit tanpa isi cerita. Ruang kosong lain (lorong awal, ruang kotak, tangga gedung, teras) sekarang berisi fragmen arsip.
 - **Uji otomatis per adegan** memakai teleport dan memanggil fungsi langsung. Belum ada uji yang dimainkan manual dari awal sampai akhir. Tim sebaiknya memainkan Bab 3 penuh sekali.
 
 ## ATURAN TETAP supaya tidak terulang

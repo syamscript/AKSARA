@@ -85,6 +85,15 @@ func _ready() -> void:
 	for i in 3:
 		terminal[i].atur_aktif(false)
 		terminal[i].dipakai.connect(_aktifkan.bind(i))
+		# suar: cahaya kecil di atas tiap terminal supaya ketiga simpul terlihat dari jauh
+		var suar := PointLight2D.new()
+		suar.name = "Suar"
+		suar.texture = preload("res://Umum/Cahaya/cahaya_radial.tres")
+		suar.texture_scale = 1.2
+		suar.color = Color(0.45, 0.95, 1.0)
+		suar.energy = 0.0
+		suar.position = Vector2(0, -40)
+		terminal[i].add_child(suar)
 	proyeksi.visible = false
 	refleksi.visible = false
 	tulisan.visible = false
@@ -124,10 +133,11 @@ func _buat_jalur() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	# jalur yang belum aktif berdenyut pelan setelah Nara menjelaskan
+	# jalur & suar yang belum aktif berdenyut pelan setelah Nara menjelaskan
 	for i in 3:
 		if _tahap >= 1 and not cincin.simpul_aktif[i]:
 			_jalur[i].default_color.a = 0.45 + 0.25 * absf(sin(_t * 2.0 + i))
+			(terminal[i].get_node("Suar") as PointLight2D).energy = 0.4 + 0.4 * absf(sin(_t * 2.0 + i))
 	# proyeksi
 	if _mode_proyeksi == 1:
 		for j in menara.size():
@@ -181,6 +191,9 @@ func _aktifkan(i: int) -> void:
 	tw.tween_property(layar, "modulate", Color.WHITE, 0.6)
 	# jalur lantai menyala dari terminal menuju kristal
 	cincin.simpul_aktif[i] = true
+	var suar := terminal[i].get_node("Suar") as PointLight2D
+	suar.color = Color(1.0, 0.85, 0.45)
+	suar.energy = 0.5
 	var l := _jalur[i]
 	l.default_color = Color(1.0, 0.85, 0.45, 1.0)
 	l.width = 3.0

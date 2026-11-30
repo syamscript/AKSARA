@@ -339,10 +339,10 @@ func _pakai_panel() -> void:
 
 func _buka_pintu_keluar() -> void:
 	(pintu_keluar.get_node("Kusen") as Sprite2D).texture = TEX_KUSEN_AKTIF
-	var daun := pintu_keluar.get_node("Daun") as Node2D
+	var daun := pintu_keluar.get_node("Daun") as Sprite2D
 	_suara.stream = BUNYI_PINTU
 	_suara.play()
-	create_tween().tween_property(daun, "position:y", daun.position.y - 80.0, 1.2).set_trans(Tween.TRANS_SINE)
+	preload("res://Umum/Pintu/pintu_geser.gd").buka(daun, 1.2)
 	(pintu_keluar.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 
 func _keluar(b: Node) -> void:

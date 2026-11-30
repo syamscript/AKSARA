@@ -275,8 +275,10 @@ func _jalankan() -> void:
 func _jalan_keluar() -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	aksa.play("walk_R")
+	# kecepatan = kecepatan jalan Aksa (120 px/detik) supaya langkah kaki tidak terlihat terseret
+	var lama := maxf(absf(150.0 - _pemain.global_position.x) / 120.0, 0.3)
 	var tw := create_tween()
-	tw.tween_property(_pemain, "global_position:x", 150.0, 3.6)
+	tw.tween_property(_pemain, "global_position:x", 150.0, lama)
 	_pemain.velocity = Vector2(60, 0)             # supaya Alya & Nara tahu arah hadap
 	await tw.finished
 	_pemain.velocity = Vector2.ZERO

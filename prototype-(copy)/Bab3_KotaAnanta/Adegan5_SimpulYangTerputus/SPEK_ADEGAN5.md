@@ -3,7 +3,7 @@
 Naskah: storyline Bab 3, Adegan 5. Jenisnya gameplay, berupa puzzle Resonansi dan kerja sama dengan Alya.
 
 **Scene terpisah:** `menara_distribusi.tscn`, ukuran 1024 × 704 px, memakai tileset City Ruins.
-- Masuk: tekan E di **pintu blast ujung Adegan 4** (`Adegan4.../PintuMenara`, x 9420). Pintu aktif setelah peta holografis muncul, lalu scene berganti ke menara.
+- Masuk: tekan E di **pintu blast ujung Adegan 4** (`Adegan4.../PintuMenara`, x 9490). Pintu aktif setelah peta holografis muncul, lalu scene berganti ke menara.
 - Keluar: pintu keluar di kanan bawah membawa ke `Adegan6_7_PusatArsip/pusat_arsip.tscn` lewat properti `scene_berikut`.
 
 Isi scene: Player, Alya, Nara, TujuanHUD, dan menu jeda (`pause.tscn`), sama seperti scene Balairung di Bab 2.
@@ -31,7 +31,7 @@ Isi scene: Player, Alya, Nara, TujuanHUD, dan menu jeda (`pause.tscn`), sama sep
    - Menara bergetar, lalu seluruh jalur energi menyala.
    - SISTEM KOTA: "Sinkronisasi diterima. Akses pusat... dipulihkan."
 7. **Jendela:** kamera ke jendela. Menara lain di kejauhan menyala, dan pintu besar di ujung kota terbuka perlahan. Lalu NARA / AKSA / NARA / ALYA, persis naskah.
-8. **Penutup:** pintu keluar terbuka. Tujuan: **Masuki Pusat Arsip Kota Ananta**.
+8. **Penutup:** pintu keluar terbuka (daun naik ke dalam kusen, di belakangnya bukaan gelap; pintu masuk tampil tertutup). Tujuan: **Masuki Pusat Arsip Kota Ananta**.
 
 ## Bukan dari naskah, mohon direvisi penulis
 - Mekanik indikator aliran 5 ruas (target 3 ruas) dan tuas percabangan. Naskah hanya menyebut *memindahkan aliran Resonansi* dan *jalur kanan*.

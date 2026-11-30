@@ -31,7 +31,7 @@ Isi scene:
    - Dialog AKSA / ALYA / AKSA / NARA / AKSA / NARA.
    - Nara mendekati pilar dan menyala sesaat, seperti mengenali tempat itu, lalu menunduk dan meredupkan pita aksara.
    - ALYA / NARA.
-   - Peta **"ARSIP IDENTITAS — PROTOKOL AWAL"** muncul dan sektornya berkedip.
+   - Panel peta arsip muncul di atas terminal: kisi, ruang-ruang, posisi Aksa (titik merah), dan sektor terkunci bergembok. Sektor berkedip emas, gembok hilang, lalu label **"ARSIP IDENTITAS — PROTOKOL AWAL"** tampil di bilah bawah.
    - Peringatan SISTEM KOTA, lalu AKSA / NARA.
    - Lift terbuka. Tujuan: "Masuki lift arsip".
 
@@ -59,6 +59,7 @@ Isi scene:
 - Cara Nara "mengenali tempat": karena Nara berupa bola tanpa wajah, ditampilkan dengan mendekat ke pilar lalu menyala sesaat.
 - Musik penutup memakai lagu yang sudah ada (`bab4_ruang_arsip.ogg`). Belum ada melodi "senandung" khusus.
 - Layar terang dari hitam saat masuk scene.
+- Judul panel peta "PETA ARSIP TERDALAM" (naskah hanya menyebut *peta arsip terdalam*).
 - Setelah "BAB 3 SELESAI", layar berhenti di situ. Lanjut ke Bab 4 atau menu = TODO tim.
 
 ## Tugas tim (slot gambar)
@@ -81,7 +82,8 @@ Tidak ada gambar baru. Semua memakai aset yang sudah ada di proyek.
 - garis kubah, gelap sesaat, dan kotak pilihan (Panel/Label bawaan Godot)
 - pita garis emas (`pita_aksara.gd`)
 - lingkaran tangan dan simbol (`cincin_monumen.gd`)
-- peta arsip (ColorRect, Line2D, Label)
+- peta arsip: panel, kisi, bilah judul, ruang, gembok, label (ColorRect, Line2D, Label)
+- bukaan gelap di balik pintu masuk dan lift (ColorRect); daun lift naik ke dalam kusen (`Umum/Pintu/pintu_geser.gd`)
 - garis retak relief (Line2D)
 - dinding lift, garis cahaya, pintu lift, dinding dan lantai lorong putih (ColorRect)
 - tulisan "BAB 3 SELESAI" (Label)

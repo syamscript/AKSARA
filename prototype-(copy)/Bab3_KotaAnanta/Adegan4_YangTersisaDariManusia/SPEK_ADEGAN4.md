@@ -11,10 +11,11 @@ Bagian naskah yang diganti:
 
 Gantinya adalah bagian **menyelinap**:
 - 3 Mutan Kota berpatroli di kabut. Setiap mutan berhenti di ujung patrolinya. Matanya berkedip sebagai tanda, lalu ia berbalik.
-- Mutan hanya melihat ke arah hadapnya (±100 px, di lantai yang sama). Aksa juga ketahuan kalau bersentuhan dengan mutan.
+- Mutan hanya melihat ke arah hadapnya (±100 px; mutan 3 ±70 px; di lantai yang sama). Jangkauan pandang terlihat sebagai **kerucut merah tipis** di depan mutan (berkedip saat mutan akan berbalik). Aksa juga ketahuan kalau bersentuhan dengan mutan.
 - Aksa tidak terlihat kalau berdiri di balik **pipa besar** (3 tempat). Aksa juga bisa **melompati** mutan saat mutan membelakanginya.
 - Kalau terlihat: layar berkedip merah lalu hitam, Aksa kembali ke awal ruangan (lantai F2, x 8760), dan mutan kembali ke posisi awal.
-- Kalau sampai di sisi kanal (x 9455): para mutan menyingkir ke kabut dan air gelap. Bagian ini menggantikan *"setelah musuh dikalahkan"*.
+- Kalau sampai di **zona aman** sisi kanal (x 9372, di luar jangkauan pandang): Nara menyarankan **panel alarm kanal**. Tujuan: "Nyalakan panel alarm kanal untuk memancing mereka menjauh".
+- Panel alarm (**E**, x 9384): sirene di dinding kiri (x 8990) berbunyi dan berkedip merah. Kamera memperlihatkan para mutan menoleh, berjalan ke arah suara, lalu hilang ke kabut dan air gelap. Bagian ini menggantikan *"setelah musuh dikalahkan"* (dulu mutan langsung hilang sendiri; sekarang pemain yang memancingnya).
 
 Dialog AKSA dan NARA saat mutan muncul tetap **persis naskah**, termasuk kalimat *"Jangan menganggap pola serangan mereka sama."*
 
@@ -22,12 +23,13 @@ Dialog AKSA dan NARA saat mutan muncul tetap **persis naskah**, termasuk kalimat
 | Posisi | Objek | Pemicu | Isi |
 |---|---|---|---|
 | x 8420 (F0) | PemicuAwal | Aksa lewat | tujuan Adegan 3 selesai. Kamera turun ke aula, pintu kendaraan terbuka, sosok bergerak di kabut. ALYA / NARA. Mutan muncul jelas (pelat logam, kabel di punggung). AKSA / NARA |
-| F2–F4 | Mutan1 (pelat, F3 x 8965–9070), Mutan2 (kabel, F4 x 9150–9275), Mutan3 (bungkuk, F4 x 9350–9425) | otomatis | menyelinap. Tujuan sementara: "Lewati para mutan tanpa terlihat" |
-| x 8925 (F3), 9110, 9312 (F4) | Pipa besar | berdiri di baliknya | tempat bersembunyi |
-| x 9455 | PemicuAman | Aksa sampai | mutan menyingkir. Alya menemukan lencana pekerja di dekat sisa perangkat: ALYA / AKSA / NARA / ALYA. Lencana diletakkan kembali |
-| x 9514 | Terminal evakuasi | **E** | ECHO PETUGAS / ECHO WARGA / ECHO PETUGAS, rekaman terputus. Lalu ALYA / AKSA / ALYA / AKSA / NARA / ALYA / NARA / AKSA |
-| – | – | otomatis | dengung berat (kamera bergetar), peta holografis jalur ke pusat distribusi energi. Tujuan: **Buka akses Menara Distribusi** |
-| x 9420 | PintuMenara (pintu blast) | **E**, aktif setelah peta | layar memudar, pindah ke scene `Adegan5_SimpulYangTerputus/menara_distribusi.tscn` |
+| F2–F4 | Mutan1 (pelat, F3 x 8965–9070), Mutan2 (kabel, F4 x 9135–9200), Mutan3 (bungkuk, F4 x 9262–9300) | otomatis | menyelinap. Tujuan sementara: "Lewati para mutan tanpa terlihat" |
+| x 8925 (F3), 9105, 9230 (F4) | Pipa besar | berdiri di baliknya | tempat bersembunyi |
+| x 9372 | PemicuAman (zona aman) | Aksa sampai | NARA menyarankan panel alarm. Tujuan: "Nyalakan panel alarm kanal untuk memancing mereka menjauh" |
+| x 9384 | PanelAlarm | **E** | sirene (x 8990) berbunyi, mutan terpancing lalu hilang di kabut. Lalu Alya menemukan lencana pekerja di dekat sisa perangkat (x 9400): ALYA / AKSA / NARA / ALYA. Lencana diletakkan kembali |
+| x 9424 | Terminal evakuasi | **E** | ECHO PETUGAS / ECHO WARGA / ECHO PETUGAS, rekaman terputus. Lalu ALYA / AKSA / ALYA / AKSA / NARA / ALYA / NARA / AKSA |
+| – | – | otomatis | dengung berat (kamera bergetar), peta holografis (x 9320) jalur ke pusat distribusi energi. Tujuan: **Buka akses Menara Distribusi** |
+| x 9490 | PintuMenara (pintu blast) | **E**, aktif setelah peta | kusen menyala hijau saat aktif. Saat **E**: daun pintu naik ke dalam kusen (di belakangnya bukaan gelap), layar memudar, pindah ke scene `Adegan5_SimpulYangTerputus/menara_distribusi.tscn` |
 
 ## Bukan dari naskah, mohon direvisi penulis
 - Seluruh bagian menyelinap (pengganti pertarungan).
@@ -37,12 +39,14 @@ Dialog AKSA dan NARA saat mutan muncul tetap **persis naskah**, termasuk kalimat
   - "Mereka melihatmu. Tunggu di balik pipa sampai mereka berbalik." (hanya muncul saat pertama kali ketahuan)
 - Petunjuk Nara di terminal: "Terminal di sisi kanal itu masih menyimpan catatan. Tekan E."
 - Petunjuk Nara di pintu menara: "Pintu ini mengarah ke Menara Distribusi. Tekan E."
-- Isi tulisan evakuasi di dinding: "EVAKUASI >>", "JALUR PUSAT DITUTUP", "KE TEMPAT PERLINDUNGAN >>". Naskah hanya menyebut *bekas tulisan evakuasi*.
-- Para mutan menyingkir ke kabut (pengganti *setelah musuh dikalahkan*).
+- Para mutan terpancing sirene lalu menghilang ke kabut (pengganti *setelah musuh dikalahkan*).
+- Panel alarm kanal + sirene, tujuan "Nyalakan panel alarm kanal untuk memancing mereka menjauh", dan kalimat Nara: "Mereka masih menjaga jalur ini. Panel alarm kanal di dekatmu masih berfungsi. Bunyikan, dan suaranya akan menarik mereka menjauh."
+- Petunjuk Nara di panel: "Panel alarm itu masih menyala. Tekan E untuk memancing mereka menjauh."
+- Bekas tulisan evakuasi kini berupa 3 panel tanda evakuasi yang diredupkan (tanpa teks; dulu Label berisi teks karangan).
 
 ## Catatan level
 - Level berakhir di x 9536. `ChapterEnd` (x ≈ 9376) hanya mencetak "chapter finished" dan tidak berpindah scene, jadi aman.
-- Adegan 5 (Menara Distribusi) dibuat sebagai **scene terpisah**. Masuknya lewat PintuMenara (x 9420).
+- Adegan 5 (Menara Distribusi) dibuat sebagai **scene terpisah**. Masuknya lewat PintuMenara (x 9490).
 
 ## Tugas tim (slot gambar)
 | Yang diganti | Caranya |
@@ -58,7 +62,8 @@ Dialog AKSA dan NARA saat mutan muncul tetap **persis naskah**, termasuk kalimat
 | lencana | potongan `GedungHunian/panel_peringatan.png` (Tech Base Modules) | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
 | kendaraan + pintu_kendaraan | `Adegan2/Gambar/kendaraan_hover.png` (Warped Vehicles) | ansimuz | bebas dipakai | https://opengameart.org/content/warped-vehicles |
 | sisa perangkat | `GedungHunian/server.png` (Indoor Office Appliances) | semtex99 | CC0 | https://opengameart.org/content/indoor-office-appliances |
-| terminal, tanda evakuasi | `GedungHunian/terminal_*.png`, `panel_evakuasi_kanan.png` (Tech Base Modules) | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
+| terminal, tanda evakuasi, panel alarm, kusen & daun pintu blast | `GedungHunian/terminal_*.png`, `panel_evakuasi_kanan.png`, `panel_peringatan.png`, `pintu_kusen_*.png`, `pintu_daun.png` (Tech Base Modules) | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
+| sirene | `GedungHunian/lampu_dinding.png` (Lamps, Lights n Torches), di-tint merah | Reactorcore | CC0 | https://opengameart.org/content/lamps-lights-n-torches |
 | hologram petugas & warga | `GedungHunian/echo_2.png`, `echo_4.png` (Warped City 2) | ansimuz | CC0 | https://opengameart.org/content/warped-city-2 |
 | ikon menara di peta | `Bab2_RimbaNiskala/Balairung/Gambar/pilar.png` (Stone Platformer Tileset) | ArlanTR | CC0 | https://opengameart.org/content/stone-platformer-tileset |
 
@@ -73,7 +78,8 @@ Script yang dipakai: `alat_bantu/gen_adegan4.py`.
 - kabel di punggung mutan 2 (Line2D)
 - air menggenang dan kilaunya (ColorRect + Line2D)
 - peta holografis: latar, tepi, jalur, dan titik
-- tulisan evakuasi (Label, font bawaan Godot)
+- kerucut jangkauan pandang mutan (Polygon2D merah transparan)
+- bukaan gelap di balik pintu blast (ColorRect)
 - kedipan merah/hitam saat ketahuan (ColorRect)
 - kabut (GradientTexture2D bawaan Godot, `Umum/Cahaya/cahaya_radial.tres`)
 
@@ -83,6 +89,7 @@ Tidak ada gambar baru yang digambar dari nol.
 | Suara | Dipakai untuk |
 |---|---|
 | `metal_clang_01` | pintu kendaraan |
+| `error_01` | sirene alarm kanal |
 | `metal_debris_01` | mutan muncul |
 | `error_02` | ketahuan |
 | `archive_pickup` | lencana |
@@ -94,5 +101,6 @@ Tidak ada gambar baru yang digambar dari nol.
 | File | Keterangan |
 |---|---|
 | `adegan4_kanal.gd/.tscn` | alur adegan + menyelinap (AI) |
-| `mutan_kota.gd` | patroli, pandangan, varian pelat/kabel/bungkuk (AI) |
+| `mutan_kota.gd` | patroli, pandangan + kerucut pandang, terpancing sirene, varian pelat/kabel/bungkuk (AI) |
+| `res://Umum/Pintu/pintu_geser.gd` | daun pintu naik ke dalam kusen (dipakai juga di Menara & Pusat Arsip) (AI) |
 | `Gambar/` | hasil olahan gambar CC0 |

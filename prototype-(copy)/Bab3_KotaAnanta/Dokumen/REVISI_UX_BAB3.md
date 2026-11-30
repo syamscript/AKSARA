@@ -1,0 +1,27 @@
+# Revisi UX Bab 3 (dari hasil main-uji)
+
+Dibuat dengan bantuan AI (Claude). Ringkasan 13 catatan main-uji dan perbaikannya. Script yang diubah/ditambah tetap bertanda "Dibuat dengan bantuan AI" (atau "ditambah dengan bantuan AI" di file tim).
+
+| # | Catatan main-uji | Perbaikan | File |
+|---|---|---|---|
+| 1 | Aksa seperti terseret/terdorong saat berjalan | Kecepatan animasi lari diselaraskan (speed_scale 1.6). Di sinematik, jalan otomatis memakai animasi `walk_R` dan durasinya dihitung dari jarak, bukan waktu tetap | `Script/player.gd`, `adegan1_gerbang.gd`, `adegan6_7_pusat_arsip.gd` |
+| 2 | Lorong bawah tanah di awal tidak ada fungsinya, latar tembus saat bergerak | Lapisan latar depan (ForegroundParallax) memudar saat Aksa di dalam ruangan. Lorong diberi fragmen arsip | `CityRuins/Scripts/latar_depan_interior.gd`, `FragmenArsip/` |
+| 3 | Alya tidak ikut ke lorong, tidak ikut turun, tidak bisa melompat | Alya bisa melompat dan lompat ganda (saat Aksa lebih tinggi atau terhalang dinding), ikut turun, dan kalau tersangkut lebih dari 1,4 detik atau tertinggal lebih dari 420 px ia menyusul (memudar lalu muncul di belakang Aksa). Slot animasi `lompat` untuk sprite tim | `Umum/Alya/alya_pendamping.gd` |
+| 4 | Ruang kotak di bawah jalan tidak ada fungsi | Diberi fragmen arsip "GAMBAR ANAK-ANAK" | `FragmenArsip/fragmen_kota.tscn` |
+| 5 | Tangga di gedung untuk apa, Alya berputar-putar | Tangga = jalur ke atap (fragmen "PENGUMUMAN DISTRIK HUNIAN"). Ada tanda arah naik (panel evakuasi menyala). Alya tidak lagi bolak-balik (zona diam 14 px + menyusul saat tersangkut) | `Scene/city_ruins_level.tscn` (PenandaJalur), `alya_pendamping.gd` |
+| 6 | Ruang di atas (aktifkan 3 monumen) itu apa | Tiap terminal Adegan 3 diberi suar cahaya cyan yang berdenyut setelah Nara menjelaskan, lalu menjadi emas saat aktif, supaya jelas ada 3 simpul yang harus dinyalakan. Teras tertinggi diberi fragmen | `adegan3_alun_alun.gd` |
+| 7 | Area bawah tanah dengan 3 penjaga terasa aneh | Kabut dikurangi (dulu terlalu tebal karena alpha tertimpa script). Pipa dinding diredupkan. Tulisan Label diganti panel tanda evakuasi. Jangkauan pandang mutan terlihat sebagai kerucut merah tipis. Tata letak lantai bawah dirapikan | `adegan4_kanal.tscn` (generator), `mutan_kota.gd` |
+| 8 | Setelah melewati 3 penjaga mereka tiba-tiba hilang; ingin variasi tantangan | **Pancing dengan Resonansi:** setelah zona aman, Nara menyarankan panel alarm kanal. **E** di panel = sirene di sisi kiri berbunyi; kamera memperlihatkan mutan menoleh, berjalan ke arah suara, lalu hilang di kabut. Mutan masih bisa melihat Aksa sampai alarm dibunyikan | `adegan4_kanal.gd`, `mutan_kota.gd` |
+| 9 | Ujung Adegan 4: ada prompt E tapi tidak ada pintu | Pintu blast terlihat jelas (kusen + daun + bukaan gelap), kusen menyala hijau saat aktif, daun naik saat masuk | `adegan4_kanal.tscn`, `Umum/Pintu/pintu_geser.gd` |
+| 10 | Tidak ada animasi lompat dari diam dan lompat ganda | Di udara dipakai pose langkah yang ditahan (naik/turun), lompat ganda diberi efek memipih. Catatan: animasi `jump` di `player.tscn` berisi karakter template (bukan Aksa), jadi tidak dipakai. Kalau tim menambah `jump_R`/`jump_L` untuk Aksa, otomatis dipakai | `Script/player.gd` |
+| 11 | Saat pintu terbuka (pusat arsip dll.) terlihat dinding di belakangnya | Semua pintu diberi bukaan gelap. Daun pintu naik **ke dalam** kusen (dipotong), tidak lagi keluar dari bingkai. Pintu masuk menara & pusat arsip tampil tertutup | `menara_distribusi.tscn`, `pusat_arsip.tscn`, `pintu_geser.gd` |
+| 12 | Aksa bisa bergerak saat percakapan | Percakapan 2 baris atau lebih mengunci gerak Aksa sampai selesai. Komentar 1 baris tidak mengunci | `Umum/Dialog/percakapan.gd`, `Script/player.gd` (`terkunci`) |
+| 13 | Kotak "ARSIP IDENTITAS — PROTOKOL AWAL" aneh | Penyebab: panel terlalu ke kanan sehingga terpotong layar. Dirancang ulang jadi panel holografis rapi (bilah judul, kisi, ruang, posisi Aksa, sektor bergembok). Label muncul setelah gembok terbuka | `pusat_arsip.tscn`, `adegan6_7_pusat_arsip.gd` |
+
+## Teks baru yang BUKAN dari naskah
+- Adegan 4: tujuan dan kalimat Nara tentang panel alarm, petunjuk panel (lihat `SPEK_ADEGAN4.md`).
+- Fragmen arsip: semua judul dan isi (lihat `FragmenArsip/SPEK_FRAGMEN.md`).
+- Pusat Arsip: judul panel "PETA ARSIP TERDALAM".
+
+## Aset gambar baru
+Hanya `Umum/Arsip/Gambar/fragmen.png` (Hexagonal Gemstones, binarystep, CC0). Lainnya memakai aset CC0 yang sudah ada di proyek. Bentuk sederhana yang digambar script: kerucut pandang mutan, bukaan gelap pintu, panel peta arsip.

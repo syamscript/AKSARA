@@ -1,5 +1,6 @@
 # Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
-# Memutar percakapan saat gameplay (pemain tetap bisa bergerak).
+# Memutar percakapan saat gameplay.
+# Percakapan 2 baris atau lebih MENGUNCI gerak Aksa (Player.terkunci) sampai selesai; komentar 1 baris tidak mengunci.
 #   await Percakapan.putar(self, ["SISTEM KOTA|Selamat datang...", "ALYA|...", "AKSA|...", "NARA|..."], {"SISTEM KOTA": $PengerasSuara})
 # Pembicara: AKSA (kepala pemain), ALYA (grup "alya"), NARA (grup "nara"), atau nama lain yang ada di `sumber`
 # (Node2D; meta "kepala" = offset gelembung, meta "warna" = warna nama, meta "gaya" = "bubble"/"mengambang").
@@ -16,6 +17,9 @@ static func putar(induk: Node, baris: Array, sumber := {}) -> void:
 	# tunggu percakapan lain selesai agar gelembung tidak bertumpuk
 	while (nara and nara.sibuk()) or (alya and alya.sedang_bicara()):
 		await tree.process_frame
+	var kunci: bool = baris.size() >= 2 and pemain != null and "terkunci" in pemain and not pemain.terkunci
+	if kunci:
+		pemain.terkunci = true
 	for item in baris:
 		var p: PackedStringArray = String(item).split("|", true, 1)
 		var nama := p[0]
@@ -41,6 +45,8 @@ static func putar(induk: Node, baris: Array, sumber := {}) -> void:
 					var titik := func() -> Vector2: return n.global_position + (n.get_meta("kepala", Vector2(0, -40)) as Vector2)
 					await _gelembung(tree, induk, titik, nama, teks, durasi, n.get_meta("warna", Color(0.45, 0.9, 0.85)), n.get_meta("gaya", "bubble"))
 		await tree.create_timer(0.15).timeout
+	if kunci and is_instance_valid(pemain):
+		pemain.terkunci = false
 
 static func _gelembung(tree: SceneTree, induk: Node, titik: Callable, nama: String, teks: String, durasi: float, warna: Color, gaya: String) -> void:
 	var g = Gelembung.tampil(induk, titik.call(), nama, teks, durasi, warna, gaya)

@@ -123,64 +123,252 @@ texture = ExtResource("promptE")
 
 [node name="PetaArsip" type="Node2D" parent="." unique_id=954695180]
 z_index = 5
-position = Vector2(665, 215)
-metadata/catatan = "Peta arsip terdalam (bentuk sederhana). Label dari naskah."
+position = Vector2(588, 232)
+scale = Vector2(0.9, 0.9)
+metadata/catatan = "Peta arsip terdalam (BENTUK SEDERHANA digambar script/scene). Label sektor dari naskah; judul panel BUKAN dari naskah."
 
-[node name="Latar" type="ColorRect" parent="PetaArsip" unique_id=484831693]
-offset_left = -100.0
-offset_top = -52.0
-offset_right = 100.0
-offset_bottom = 52.0
+[node name="Latar" type="ColorRect" parent="PetaArsip" unique_id=2110844912]
+offset_left = -104.0
+offset_top = -60.0
+offset_right = 104.0
+offset_bottom = 60.0
 mouse_filter = 2
-color = Color(0.3, 0.9, 1, 0.14)
+color = Color(0.02, 0.09, 0.11, 0.86)
 
-[node name="Tepi" type="Line2D" parent="PetaArsip" unique_id=1719895917]
-points = PackedVector2Array(-100, -52, 100, -52, 100, 52, -100, 52, -100, -52)
+[node name="Kisi" type="Node2D" parent="PetaArsip" unique_id=2111359862]
+
+[node name="V16" type="Line2D" parent="PetaArsip/Kisi" unique_id=950087505]
+points = PackedVector2Array(-88, -46, -88, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V32" type="Line2D" parent="PetaArsip/Kisi" unique_id=1933111735]
+points = PackedVector2Array(-72, -46, -72, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V48" type="Line2D" parent="PetaArsip/Kisi" unique_id=1375783952]
+points = PackedVector2Array(-56, -46, -56, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V64" type="Line2D" parent="PetaArsip/Kisi" unique_id=1216675013]
+points = PackedVector2Array(-40, -46, -40, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V80" type="Line2D" parent="PetaArsip/Kisi" unique_id=783287399]
+points = PackedVector2Array(-24, -46, -24, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V96" type="Line2D" parent="PetaArsip/Kisi" unique_id=2000022556]
+points = PackedVector2Array(-8, -46, -8, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V112" type="Line2D" parent="PetaArsip/Kisi" unique_id=1580712357]
+points = PackedVector2Array(8, -46, 8, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V128" type="Line2D" parent="PetaArsip/Kisi" unique_id=1469687834]
+points = PackedVector2Array(24, -46, 24, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V144" type="Line2D" parent="PetaArsip/Kisi" unique_id=723429725]
+points = PackedVector2Array(40, -46, 40, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V160" type="Line2D" parent="PetaArsip/Kisi" unique_id=975920899]
+points = PackedVector2Array(56, -46, 56, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V176" type="Line2D" parent="PetaArsip/Kisi" unique_id=636290031]
+points = PackedVector2Array(72, -46, 72, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="V192" type="Line2D" parent="PetaArsip/Kisi" unique_id=1771848639]
+points = PackedVector2Array(88, -46, 88, 60)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="H30" type="Line2D" parent="PetaArsip/Kisi" unique_id=2129863607]
+points = PackedVector2Array(-104, -30, 104, -30)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="H46" type="Line2D" parent="PetaArsip/Kisi" unique_id=576449304]
+points = PackedVector2Array(-104, -14, 104, -14)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="H62" type="Line2D" parent="PetaArsip/Kisi" unique_id=1178396540]
+points = PackedVector2Array(-104, 2, 104, 2)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="H78" type="Line2D" parent="PetaArsip/Kisi" unique_id=784585637]
+points = PackedVector2Array(-104, 18, 104, 18)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="H94" type="Line2D" parent="PetaArsip/Kisi" unique_id=838123356]
+points = PackedVector2Array(-104, 34, 104, 34)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="H110" type="Line2D" parent="PetaArsip/Kisi" unique_id=1442350708]
+points = PackedVector2Array(-104, 50, 104, 50)
+width = 1.0
+default_color = Color(0.4, 0.9, 1, 0.07)
+
+[node name="BilahJudul" type="ColorRect" parent="PetaArsip" unique_id=1200827184]
+offset_left = -104.0
+offset_top = -60.0
+offset_right = 104.0
+offset_bottom = -46.0
+mouse_filter = 2
+color = Color(0.3, 0.9, 1, 0.22)
+
+[node name="Judul" type="Label" parent="PetaArsip" unique_id=119764374]
+offset_left = -98.0
+offset_top = -61.0
+offset_right = 98.0
+offset_bottom = -38.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.7, 1, 1, 0.95)
+text = "PETA ARSIP TERDALAM"
+
+[node name="Tepi" type="Line2D" parent="PetaArsip" unique_id=1153078522]
+points = PackedVector2Array(-104, -60, 104, -60, 104, 60, -104, 60, -104, -60)
+width = 1.0
+default_color = Color(0.5, 1, 1, 0.8)
+
+[node name="Garis" type="Line2D" parent="PetaArsip" unique_id=1655622986]
+points = PackedVector2Array(-80, 30, -46, 30, -46, -6, -6, -6, -6, 22, 30, 22, 30, 4, 46, 4)
+width = 2.0
+default_color = Color(0.5, 1, 1, 0.55)
+
+[node name="Ruang1" type="ColorRect" parent="PetaArsip" unique_id=536238737]
+offset_left = -92.0
+offset_top = 22.0
+offset_right = -74.0
+offset_bottom = 38.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.9, 0.22)
+
+[node name="TepiRuang1" type="Line2D" parent="PetaArsip" unique_id=247669720]
+points = PackedVector2Array(-92, 22, -74, 22, -74, 38, -92, 38, -92, 22)
 width = 1.0
 default_color = Color(0.5, 1, 1, 0.6)
 
-[node name="Garis" type="Line2D" parent="PetaArsip" unique_id=409897022]
-points = PackedVector2Array(-80, 10, -40, 10, -40, -20, 10, -20, 10, 0, 40, 0)
+[node name="Ruang2" type="ColorRect" parent="PetaArsip" unique_id=672382903]
+offset_left = -56.0
+offset_top = -16.0
+offset_right = -36.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.9, 0.22)
+
+[node name="TepiRuang2" type="Line2D" parent="PetaArsip" unique_id=945409799]
+points = PackedVector2Array(-56, -16, -36, -16, -36, 2, -56, 2, -56, -16)
 width = 1.0
-default_color = Color(0.5, 1, 1, 0.7)
+default_color = Color(0.5, 1, 1, 0.6)
 
-[node name="Ruang1" type="ColorRect" parent="PetaArsip" unique_id=897582320]
+[node name="Ruang3" type="ColorRect" parent="PetaArsip" unique_id=1789410967]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 4.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.9, 0.22)
+
+[node name="TepiRuang3" type="Line2D" parent="PetaArsip" unique_id=308935649]
+points = PackedVector2Array(-16, -16, 4, -16, 4, 2, -16, 2, -16, -16)
+width = 1.0
+default_color = Color(0.5, 1, 1, 0.6)
+
+[node name="Ruang4" type="ColorRect" parent="PetaArsip" unique_id=1055524077]
+offset_left = -16.0
+offset_top = 14.0
+offset_right = 4.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.9, 0.22)
+
+[node name="TepiRuang4" type="Line2D" parent="PetaArsip" unique_id=254322531]
+points = PackedVector2Array(-16, 14, 4, 14, 4, 30, -16, 30, -16, 14)
+width = 1.0
+default_color = Color(0.5, 1, 1, 0.6)
+
+[node name="Ruang5" type="ColorRect" parent="PetaArsip" unique_id=919553817]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.9, 0.22)
+
+[node name="TepiRuang5" type="Line2D" parent="PetaArsip" unique_id=91708214]
+points = PackedVector2Array(20, 14, 40, 14, 40, 30, 20, 30, 20, 14)
+width = 1.0
+default_color = Color(0.5, 1, 1, 0.6)
+
+[node name="Posisi" type="ColorRect" parent="PetaArsip" unique_id=1772372886]
 offset_left = -86.0
-offset_top = 4.0
-offset_right = -74.0
-offset_bottom = 16.0
+offset_top = 27.0
+offset_right = -80.0
+offset_bottom = 33.0
 mouse_filter = 2
-color = Color(0.4, 0.8, 0.9, 0.6)
+color = Color(1, 0.4, 0.3, 1)
 
-[node name="Ruang2" type="ColorRect" parent="PetaArsip" unique_id=1075995889]
-offset_left = -46.0
-offset_top = -26.0
-offset_right = -34.0
-offset_bottom = -14.0
+[node name="Sektor" type="ColorRect" parent="PetaArsip" unique_id=802869326]
+offset_left = 46.0
+offset_top = -24.0
+offset_right = 94.0
+offset_bottom = 28.0
 mouse_filter = 2
-color = Color(0.4, 0.8, 0.9, 0.6)
+color = Color(0.5, 0.9, 1, 0.18)
 
-[node name="Ruang3" type="ColorRect" parent="PetaArsip" unique_id=1460922711]
-offset_left = 4.0
-offset_top = -26.0
-offset_right = 16.0
-offset_bottom = -14.0
+[node name="TepiSektor" type="Line2D" parent="PetaArsip" unique_id=1079403005]
+points = PackedVector2Array(46, -24, 94, -24, 94, 28, 46, 28, 46, -24)
+width = 1.5
+default_color = Color(0.5, 1, 1, 0.9)
+
+[node name="Gembok" type="Node2D" parent="PetaArsip" unique_id=1185022969]
+position = Vector2(70, 2)
+
+[node name="Badan" type="ColorRect" parent="PetaArsip/Gembok" unique_id=260284373]
+offset_left = -6.0
+offset_top = -2.0
+offset_right = 6.0
+offset_bottom = 8.0
 mouse_filter = 2
-color = Color(0.4, 0.8, 0.9, 0.6)
+color = Color(0.5, 1, 1, 0.9)
 
-[node name="Sektor" type="ColorRect" parent="PetaArsip" unique_id=196648985]
-offset_left = 40.0
-offset_top = -14.0
-offset_right = 84.0
-offset_bottom = 18.0
+[node name="Lengkung" type="Line2D" parent="PetaArsip/Gembok" unique_id=490512767]
+points = PackedVector2Array(-4, -2, -4, -7, -2, -9, 2, -9, 4, -7, 4, -2)
+width = 1.5
+default_color = Color(0.5, 1, 1, 0.9)
+
+[node name="BilahLabel" type="ColorRect" parent="PetaArsip" unique_id=105631402]
+offset_left = -104.0
+offset_top = 44.0
+offset_right = 104.0
+offset_bottom = 60.0
 mouse_filter = 2
-color = Color(0.5, 0.9, 1, 0.8)
+color = Color(0.05, 0.05, 0.02, 0.8)
 
-[node name="Label" type="Label" parent="PetaArsip" unique_id=405219290]
-offset_left = -96.0
-offset_top = 26.0
-offset_right = 96.0
-offset_bottom = 46.0
+[node name="Label" type="Label" parent="PetaArsip" unique_id=116490825]
+offset_left = -104.0
+offset_top = 43.0
+offset_right = 104.0
+offset_bottom = 66.0
 theme_override_font_sizes/font_size = 9
 theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
 text = "ARSIP IDENTITAS — PROTOKOL AWAL"
@@ -198,12 +386,35 @@ z_index = -2
 position = Vector2(80, 336)
 texture = ExtResource("kusen")
 
+[node name="Gelap" type="ColorRect" parent="PintuMasuk" unique_id=439268278]
+z_index = -1
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.04, 1)
+
+[node name="Daun" type="Sprite2D" parent="PintuMasuk" unique_id=1176098053]
+modulate = Color(0.8, 0.85, 0.9, 1)
+z_index = 1
+position = Vector2(0, 15)
+texture = ExtResource("daun")
+
 [node name="Lift" type="Node2D" parent="." unique_id=419979864]
 position = Vector2(920, 384)
 script = ExtResource("objek")
 titik_nara = Vector2(-30, -100)
 petunjuk = Array[String](["Lift ini mengarah ke arsip terdalam. Tekan E."])
 metadata/catatan = "Lift arsip -> Adegan 7. Petunjuk BUKAN dari naskah."
+
+[node name="Gelap" type="ColorRect" parent="Lift" unique_id=2019438910]
+z_index = -3
+offset_left = -24.0
+offset_top = -72.0
+offset_right = 24.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.04, 1)
 
 [node name="Kusen" type="Sprite2D" parent="Lift" unique_id=6317901]
 z_index = -2
