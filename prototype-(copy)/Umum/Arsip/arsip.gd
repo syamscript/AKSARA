@@ -7,6 +7,9 @@ extends RefCounted
 static var ditemukan := {}          # id -> {"judul": ..., "isi": ...}
 static var catatan := {}            # id -> {"judul": ..., "isi": ...} (non-fragmen, mis. papan arsip)
 static var total_bab3 := 8
+# ditambah dengan bantuan AI: penghitung per bab (Bab 1 punya 2 fragmen opsional; Bab 3 memakai total_bab3)
+static var total_per_bab := {"bab1": 2}
+static var bab_fragmen := {}        # id -> "bab1" / "bab3"
 
 static func catat(id: String, judul: String, isi: String) -> int:
 	if not ditemukan.has(id):
@@ -33,3 +36,18 @@ static func semua_entri() -> Array:
 static func reset() -> void:
 	ditemukan.clear()
 	catatan.clear()
+	bab_fragmen.clear()          # ditambah dengan bantuan AI
+
+# ditambah dengan bantuan AI
+static func catat_bab(id: String, bab: String) -> void:
+	bab_fragmen[id] = bab
+
+static func jumlah_bab(bab: String) -> int:
+	var n := 0
+	for id in ditemukan:
+		if bab_fragmen.get(id, "bab3") == bab:
+			n += 1
+	return n
+
+static func total_bab(bab: String) -> int:
+	return total_per_bab.get(bab, total_bab3)

@@ -31,6 +31,11 @@ var _jarak_sebelum := 0.0
 var _zoom_dasar := Vector2.ZERO
 var _kamera: Camera2D
 var titik_jaga = null
+# ditambah dengan bantuan AI: arahan adegan (mis. Bab 1 "melihat-lihat brankar kosong")
+var _macet := 0.0                         # ditambah dengan bantuan AI
+var _naik := false                        # ditambah dengan bantuan AI: Aksa di lantai lebih tinggi
+var tujuan_paksa = null                   # float x dunia; selama tidak null Alya berjalan ke sana & tidak menyusul
+var hadap_paksa := 0.0                    # -1 kiri, 1 kanan, 0 = otomatis (menghadap Aksa)
 var gravitasi: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -84,12 +89,20 @@ func _physics_process(delta: float) -> void:
 	var target_x := global_position.x
 	if absf(dx) > zona_tenang or absf(dx) < 20.0:
 		target_x = kaki.x + sisi * jarak_ikut
+	# ditambah dengan bantuan AI: Aksa di lantai yang lebih tinggi (mis. naik reruntuhan) -> zona tenang tidak berlaku
+	# (penanda _naik hanya diperbarui saat Alya menapak, supaya tidak padam di puncak lompatan)
+	if is_on_floor():
+		_naik = kaki.y < global_position.y + _tinggi_kaki() - 40.0
+	if _naik and absf(dx) < zona_tenang:
+		target_x = kaki.x + sisi * jarak_ikut
+	if tujuan_paksa != null:                  # ditambah dengan bantuan AI
+		target_x = float(tujuan_paksa)
 	var selisih := target_x - global_position.x
 	var beda_tinggi := global_position.y - kaki.y      # > 0 : Aksa lebih tinggi
 	var jarak := global_position.distance_to(kaki)
 
 	# terlalu jauh (mis. setelah sinematik/pindah ruangan) -> menyusul
-	if jarak > jarak_teleport and _jeda_susul <= 0.0:
+	if jarak > jarak_teleport and _jeda_susul <= 0.0 and tujuan_paksa == null:
 		_susul()
 		return
 
@@ -115,8 +128,24 @@ func _physics_process(delta: float) -> void:
 		elif _lompat_ke == 1 and velocity.y > -60.0 and beda_tinggi > 0.0:
 			velocity.y = lompatan * 0.9     # lompatan kedua di puncak
 			_lompat_ke = 2
+	# ditambah dengan bantuan AI: lompatan kedua juga dipakai di puncak lompatan pertama bila kaki Aksa masih
+	# lebih tinggi dari kaki Alya (sebelumnya membandingkan pusat badan Alya, jadi gagal di dinding 3 tile)
+	if not _bicara and not is_on_floor() and _lompat_ke == 1 and velocity.y > -60.0 and absf(selisih) > 14.0 \
+			and kaki.y < global_position.y + _tinggi_kaki() - 8.0:
+		velocity.y = lompatan * 0.9
+		_lompat_ke = 2
 
+	var _x_lama := global_position.x
 	move_and_slide()
+	# ditambah dengan bantuan AI: macet melompat-lompat di depan dinding (x tidak maju) -> ikut dihitung tersangkut
+	if absf(selisih) > 30.0 and absf(global_position.x - _x_lama) < 0.05 and absf(beda_tinggi) > 20.0 and _pemain.is_on_floor():
+		_macet += delta
+	else:
+		_macet = maxf(_macet - delta * 0.5, 0.0)
+	if _macet > 2.5 and _jeda_susul <= 0.0 and tujuan_paksa == null:
+		_macet = 0.0
+		_susul()
+		return
 
 	# tersangkut: jarak tidak berkurang sementara Aksa berbeda lantai -> menyusul
 	var berbeda_lantai := absf(beda_tinggi) > 40.0
@@ -125,7 +154,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_tersangkut = 0.0
 	_jarak_sebelum = jarak
-	if _tersangkut > batas_tersangkut and _jeda_susul <= 0.0:
+	if _tersangkut > batas_tersangkut and _jeda_susul <= 0.0 and tujuan_paksa == null:
 		_susul()
 		return
 	_animasi()
@@ -174,6 +203,8 @@ func _animasi() -> void:
 			sprite.play("jalan")
 	else:
 		sprite.flip_h = (_pemain.global_position.x < global_position.x) if _pemain else sprite.flip_h
+		if hadap_paksa != 0.0:                # ditambah dengan bantuan AI
+			sprite.flip_h = hadap_paksa < 0.0
 		sprite.stop()
 		sprite.frame = 0
 
@@ -209,3 +240,22 @@ func sedang_bicara() -> bool:
 ## Arahkan Alya berjaga di titik tertentu (mis. menjaga panel), null = kembali mengikuti Aksa.
 func jaga_di(titik) -> void:
 	titik_jaga = titik
+
+# ditambah dengan bantuan AI: berjalan ke titik x (arahan adegan). Bisa di-await; lepas dengan lepas_arahan().
+func pergi_ke(x: float, batas_waktu := 4.0) -> void:
+	tujuan_paksa = x
+	var t := 0.0
+	while absf(global_position.x - x) > 16.0 and t < batas_waktu:
+		await (Engine.get_main_loop() as SceneTree).physics_frame
+		t += get_physics_process_delta_time()
+
+func lepas_arahan() -> void:
+	tujuan_paksa = null
+	hadap_paksa = 0.0
+
+# ditambah dengan bantuan AI: jarak pusat badan ke kaki (dari bentuk tabrakan)
+func _tinggi_kaki() -> float:
+	var s := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if s and s.shape is CapsuleShape2D:
+		return s.position.y + (s.shape as CapsuleShape2D).height / 2.0
+	return 27.0

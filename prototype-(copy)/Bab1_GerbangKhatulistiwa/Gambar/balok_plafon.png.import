@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tthl7gyolp40"
-path="res://.godot/imported/light_cyan.png-fb87d777da3a7513074868e3a7d20110.ctex"
+uid="uid://t48natms510a"
+path="res://.godot/imported/balok_plafon.png-8543a6ff0aa9a91d0b6930c80b275b20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab3_KotaAnanta/CityRuins/Lights/light_cyan.png"
-dest_files=["res://.godot/imported/light_cyan.png-fb87d777da3a7513074868e3a7d20110.ctex"]
+source_file="res://Bab1_GerbangKhatulistiwa/Gambar/balok_plafon.png"
+dest_files=["res://.godot/imported/balok_plafon.png-8543a6ff0aa9a91d0b6930c80b275b20.ctex"]
 
 [params]
 

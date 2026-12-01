@@ -1,0 +1,92 @@
+# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
+# BAB 1: GATE OF EQUATOR - level fasilitas karantina (Adegan 1 Titik Jatuh + Adegan 2 Reruntuhan Karantina).
+# Alur adegan ada di node Adegan1 / Adegan2. Script ini hanya mengurus hal bersama:
+#   batas kamera, musik bab, dengung ruangan, dan jurang (jatuh = kembali ke tepi, tanpa HP).
+# Untuk menguji tanpa sinematik: set `putar_sinematik = false`.
+extends Node2D
+
+const LAGU := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/bab1_permukaan_karantina.ogg")
+const AMB_ANGIN := preload("res://SFX/Ambience/amb_wind_ruins_loop.wav")
+const AMB_DENGUNG := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
+
+@export var putar_sinematik := true
+@export var batas_kamera := Rect2i(0, -2600, 3520, 3304)    # kiri, atas, lebar, tinggi (bawah = 704)
+@export var awal_koridor_x := 1150.0                        # sesudah ini: angin mengecil, dengung membesar
+
+var lagu: AudioStreamPlayer
+var _angin: AudioStreamPlayer
+var _dengung: AudioStreamPlayer
+var _pemain: CharacterBody2D
+
+func _ready() -> void:
+	lagu = _putar(LAGU, -40.0)
+	_angin = _putar(AMB_ANGIN, -14.0)
+	_dengung = _putar(AMB_DENGUNG, -30.0)
+	_pemain = find_child("Player", true, false) as CharacterBody2D
+	if _pemain:
+		var cam := _pemain.get_node_or_null("Camera2D") as Camera2D
+		if cam:
+			cam.limit_left = batas_kamera.position.x
+			cam.limit_top = batas_kamera.position.y
+			cam.limit_right = batas_kamera.end.x
+			cam.limit_bottom = batas_kamera.end.y
+	$Koridor/Jurang.body_entered.connect(_jatuh)
+
+func _putar(s: AudioStream, db: float) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = s
+	p.volume_db = db
+	p.finished.connect(p.play)
+	add_child(p)
+	p.play()
+	return p
+
+func _process(_d: float) -> void:
+	if _pemain == null:
+		return
+	# di dalam koridor: angin reruntuhan mengecil, dengung fasilitas membesar
+	var dalam := clampf((_pemain.global_position.x - awal_koridor_x) / 300.0, 0.0, 1.0)
+	_angin.volume_db = lerpf(-14.0, -34.0, dalam)
+	_dengung.volume_db = lerpf(-30.0, -17.0, dalam)
+
+## Atur volume lagu bab secara halus (dipakai adegan).
+func lagu_ke(db: float, lama := 3.0) -> void:
+	create_tween().tween_property(lagu, "volume_db", db, lama)
+
+# ------------------------------------------------------------------ jurang (Adegan 2 rintangan 2)
+func _jatuh(b: Node) -> void:
+	var titik: Vector2 = $Koridor/TitikKembali.global_position
+	if b == _pemain:
+		_kembalikan_pemain(titik)
+	elif b.is_in_group("alya"):
+		b.global_position = titik + Vector2(-50, -30)
+		b.velocity = Vector2.ZERO
+
+func _kembalikan_pemain(titik: Vector2) -> void:
+	var lapis := CanvasLayer.new()
+	lapis.layer = 30
+	var r := ColorRect.new()
+	r.color = Color(0, 0, 0, 0)
+	r.size = Vector2(576, 324)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lapis.add_child(r)
+	add_child(lapis)
+	var tw := r.create_tween()
+	tw.tween_property(r, "color:a", 1.0, 0.2)
+	await tw.finished
+	if not is_instance_valid(_pemain):
+		return
+	# origin Aksa +-142 px di atas kaki
+	_pemain.global_position = titik + Vector2(-70, -142)
+	_pemain.velocity = Vector2.ZERO
+	var cam := _pemain.get_node_or_null("Camera2D") as Camera2D
+	if cam:
+		cam.reset_smoothing()
+	await (Engine.get_main_loop() as SceneTree).create_timer(0.15).timeout
+	if is_instance_valid(r):
+		var tw2 := r.create_tween()
+		tw2.tween_property(r, "color:a", 0.0, 0.35)
+		tw2.tween_callback(lapis.queue_free)
+	var nara = get_tree().get_first_node_in_group("nara")
+	if nara and not nara.sibuk():
+		nara.bicara("Lubangnya terlalu lebar. Coba lompat dua kali, Aksa.", 2.4)   # BUKAN dari naskah

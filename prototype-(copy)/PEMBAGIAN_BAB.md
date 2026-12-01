@@ -2,6 +2,9 @@
 
 | Folder | Bab | Isi |
 |---|---|---|
+| `Bab1_GerbangKhatulistiwa/` | Bab 1 - Gate of Equator | Level fasilitas karantina `bab1_fasilitas.tscn` (satu scene untuk Adegan 1-2; Adegan 3-5 menyusul). Alat ubin: `alat_bantu/buat_bab1_tile.gd`. Peta & audit di `Dokumen/` |
+| `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/` | Bab 1 (Adegan 1) | Sinematik Lift Tambat-9 turun di kaki tiang tambat, judul bab, Nara muncul dari gelang. Lihat `SPEK_ADEGAN1.md` |
+| `Bab1_GerbangKhatulistiwa/Adegan2_ReruntuhanKarantina/` | Bab 1 (Adegan 2) | Koridor karantina: neon berkedip, brankar, rintangan tanpa HP (lubang, kabel memercik), terminal Log 442 dengan aksara emas, fragmen arsip. Lihat `SPEK_ADEGAN2.md` |
 | `Bab2_RimbaNiskala/Balairung/` | Bab 2 - Noetic Jungle (akhir bab) | Prototipe puzzle Balairung Lima Nadi (THE LAST CONSENSUS): 5 hologram, gerbang, lorong ke Kota Ananta. Scene: `balairung_lima_nadi.tscn` |
 | `Bab3_KotaAnanta/CityRuins/` | Bab 3 - Jakarta City | Level City Ruins: tileset, props, background Kota Ananta, data level. Scene level tetap di `Scene/city_ruins_level.tscn` |
 | `Bab3_KotaAnanta/GedungHunian/` | Bab 3 - Jakarta City | Dekorasi gedung hunian, terminal Resonansi, pintu Unit 07, kapsul, lampu, papan arsip, titik rekaman Echo, slot relief aksara |
@@ -17,6 +20,8 @@
 | `Umum/Alya/` | semua bab | Alya pendamping (memakai `alya-right.png` milik tim) |
 | `Umum/Dialog/` | semua bab | Percakapan saat gameplay (`percakapan.gd`), objek interaktif E/Q (`objek_interaktif.gd`), lapisan sinematik (bilah hitam, kartu judul, lewati), gelembung teks, aksi input E/R/Q, prompt tombol, pemicu komentar |
 | `Umum/Cahaya/` | semua bab | `cahaya_radial.tres` (GradientTexture2D bawaan Godot) |
+
+Kredit pusat semua aset: `CREDITS.md` (akar proyek).
 
 Catatan: Nara dan Alya saat ini masih dipasang di level Bab 3 (`GedungHunian/dekor_ananta.tscn`) dan di Balairung.
 Saat scene Prolog/Bab 1 dibuat, cukup instance `Umum/Nara/nara.tscn` dan `Umum/Alya/alya_pendamping.tscn` di sana

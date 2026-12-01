@@ -1,0 +1,76 @@
+# CREDITS — AKSARA (Chill Chamber Studio)
+
+Kredit pusat semua aset di proyek. Rincian per bagian tetap ada di file sumber (ditautkan di bawah).
+Disusun dengan bantuan AI (Claude) dari file kredit yang sudah ada; silakan direvisi tim.
+
+**Prinsip proyek:** tidak ada gambar buatan AI. Gambar memakai aset tim atau aset gratis buatan manusia
+(sebagian besar CC0 dari OpenGameArt, diambil lewat mirror GitHub `zuujis-cc0/opengameart-2d-art-*`).
+Pengolahan oleh script (memotong, membalik, memperbesar, memberi warna, menyusun) disebut di SPEK tiap adegan.
+Bentuk sederhana yang digambar script didaftar di bagian 5.
+
+Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tidak wajib, tetap dicantumkan).
+
+## 1. Aset milik tim
+| Aset | Dipakai di |
+|---|---|
+| Sprite Aksa (`Desain 1 Aksa*.png`, `left.png`, `right.png`) | `Scene/player.tscn` |
+| Sprite Alya (`alya-right.png`, `alya-left.png`) | `Umum/Alya/` |
+| Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
+| Font `Digital Glitch Demo.ttf`, `OriginTech personal use.ttf` | menu & UI (cek lisensi font demo/personal use sebelum rilis) |
+| Legacy-Fantasy High Forest 2.0 (Anokolisa, itch.io) — folder `Tileset/` | terowongan akar & kanal Bab 3 Adegan 1 |
+| CraftPix Clouds (CraftPix.net, CraftPix Free License — `CraftPix/License.txt`) | menu, kabut Bab 3, awan debu Bab 1 |
+
+## 2. Gambar CC0 (OpenGameArt)
+| Aset | Pembuat | Sumber | Dipakai di |
+|---|---|---|---|
+| Stone Platformer Tileset | ArlanTR | https://opengameart.org/content/stone-platformer-tileset | ubin City Ruins (semua bab), pilar |
+| Dark Ground, Ground, Wall, Buildings | Kutejnikov | https://opengameart.org/content/dark-ground , /ground-4 , /wall-3 , /buildings-4 | ubin & latar City Ruins, siluet kota Bab 1 |
+| Underground sidescroller background | Emcee Flesher | https://opengameart.org/content/underground-sidescroller-background | latar gua Bab 3 |
+| Skyline Background | FabinhoSC | https://opengameart.org/content/skyline-background | latar kota jauh Bab 3 |
+| City Scrollable Background Pixel Art | Quantiset | https://opengameart.org/content/city-scrollable-background-pixel-art | jendela Menara Distribusi |
+| Tech Base Modules | Reactorcore | https://opengameart.org/content/tech-base-modules | terminal, pintu, panel (Bab 2, 3); kabin lift, poros & kisi tiang tambat, panel dinding & balok koridor (Bab 1); emblem NARA |
+| Smooth Physics Obstacle Props, Rough Industrial Combat Props | Reactorcore | https://opengameart.org/content/smooth-physics-obstacle-props , /rough-industrial-combat-props | peti, tong, batu, lengan robot (Bab 1, 3) |
+| Lamps, Lights n Torches | Reactorcore | https://opengameart.org/content/lamps-lights-n-torches | lampu dinding/plafon Bab 3 |
+| Nature Props Surface Forest | Reactorcore | https://opengameart.org/content/nature-props-surface-forest | tanaman, sulur, akar plafon (Bab 3); tekstur kulit akar raksasa (Bab 1) |
+| Plasma Electric Effect Animations ("Loop Electrical Charging") | Reactorcore | https://opengameart.org/content/plasma-electric-effect-animations | percikan kabel memercik (Bab 1 Adegan 2) |
+| Warped City 2 | ansimuz | https://opengameart.org/content/warped-city-2 | papan holo, Echo warga, hologram Balairung |
+| Warped Sci-Fi Lab | ansimuz | https://opengameart.org/content/warped-sci-fi-lab | kapsul energi |
+| Warped Vehicles | ansimuz (bebas dipakai & diubah) | https://opengameart.org/content/warped-vehicles | kendaraan hover |
+| MegaBot Areas Pack 1 | ansimuz | https://opengameart.org/content/megabot-areas-pack-1 | pipa besar, pelat logam |
+| Dancing Girl Sprites | ansimuz | https://opengameart.org/content/dancing-girl-sprites | Echo Ibu |
+| Indoor Office Appliances | semtex99 | https://opengameart.org/content/indoor-office-appliances | meja, monitor, server, lampu neon plafon (Bab 1, 3) |
+| Lamp Post | matepore | https://opengameart.org/content/lamp-post | tiang lampu bengkok |
+| Boy Npc | Blind Harpy Gamedev | https://opengameart.org/content/boy-npc | Echo Anak |
+| Framed Artwork | GotMop | https://opengameart.org/content/framed-artwork | bingkai foto |
+| Oldschool FPS decoration sprites | knekko | https://opengameart.org/content/oldschool-fps-decoration-sprites | isi jendela dapur/makan |
+| The Guard | knekko | https://opengameart.org/content/the-guard | siluet Mutan Kota (sementara) |
+| Hexagonal Gemstones | binarystep | https://opengameart.org/content/hexagonal-gemstones | kristal monumen, fragmen arsip |
+| Shrine or Gravestone | simranzenov | https://opengameart.org/content/shrine-or-gravestone | alas monumen, patung sementara |
+| Blue Ball | Pixel Archer | https://opengameart.org/content/blue-ball | badan NARA |
+| Simple Keyboard Input Prompts | Pixel 3D X | https://opengameart.org/content/simple-keyboard-input-prompts | ikon tombol E/R/Q |
+
+## 3. Musik
+Semua CC0 1.0 dari OpenGameArt — daftar lengkap: `AKSARA_Musik/AKSARA_Musik/CREDITS.md`.
+Bab 1 memakai `BGM/bab1_permukaan_karantina.ogg` = "Lone Scavenger" oleh vitalezzz (https://opengameart.org/content/lone-scavenger).
+
+## 4. Efek suara
+Daftar lengkap: `SFX/CREDITS.md` — rekaman gamelan CDM (Artistic License 2.0, `SFX/LISENSI/`), rekaman lapangan
+OpenGameArt (CC0), dan paket Kenney (CC0).
+
+## 5. Bentuk sederhana yang digambar script (bukan gambar, bukan AI) — slot tim
+| Bentuk | File | Keterangan |
+|---|---|---|
+| Brankar medis | `Bab1_.../Adegan2_ReruntuhanKarantina/Gambar/brankar*.png` | digambar `alat_bantu/buat_gambar_bab1.py` (persegi/garis/lingkaran) karena tidak ada aset CC0 brankar. **Slot tim.** |
+| Akar raksasa | `bab1_fasilitas.tscn` node `Akar/*` | Line2D melengkung dengan tekstur kulit dari Nature Props (Reactorcore) |
+| Aksara emas menjalar | `Bab1_.../Adegan2_ReruntuhanKarantina/aksara_emas.gd` | garis patah & titik emas, **bukan huruf aksara**. Slot tim `tekstur_tim`. |
+| Langit debu | `bab1_fasilitas.tscn` node `Latar/Langit` | GradientTexture2D bawaan Godot |
+| Cahaya | `Umum/Cahaya/cahaya_radial.tres` | GradientTexture2D bawaan Godot |
+| Lainnya (Bab 3) | lihat SPEK tiap adegan | kerucut pandang mutan, bukaan pintu, panel peta arsip, pita aksara pilar |
+
+## 6. Perlu dikonfirmasi tim
+- `Bab2_RimbaNiskala/Balairung/Gambar/lorong_ananta.png` (96×144): tampak disusun dari ubin batu City Ruins yang di-tint biru (bagian 2: Stone Platformer / Kutejnikov), tetapi asal pastinya tidak tercatat di SPEK. Mohon konfirmasi.
+- Font demo / personal use (bagian 1) perlu dicek lisensinya bila game dirilis.
+- `Bab3_KotaAnanta/CityRuins/Lights/light_cyan.png` (diduga buatan AI) **sudah dihapus** (1 Des 2026); alat lama `build_city_ruins.gd` kini memakai `cahaya_radial.tres`.
+
+Rincian per bagian: `Bab3_KotaAnanta/CityRuins/CREDITS_ASET.md`, `Bab3_KotaAnanta/GedungHunian/CREDITS_DEKOR.md`,
+SPEK tiap adegan Bab 3, `Bab2_RimbaNiskala/Balairung/SPEK_BALAIRUNG.md`, `Bab1_GerbangKhatulistiwa/Adegan*/SPEK_*.md`.
