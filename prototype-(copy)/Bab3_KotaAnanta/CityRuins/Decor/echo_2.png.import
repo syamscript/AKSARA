@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgt4usa4mv8sg"
-path="res://.godot/imported/echo_2.png-b9a8400115ac101e1a9e2873c34f720d.ctex"
+path="res://.godot/imported/echo_2.png-75056003c2ea6db807ace51b5e8ee4a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/echo_2.png"
-dest_files=["res://.godot/imported/echo_2.png-b9a8400115ac101e1a9e2873c34f720d.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/echo_2.png"
+dest_files=["res://.godot/imported/echo_2.png-75056003c2ea6db807ace51b5e8ee4a1.ctex"]
 
 [params]
 

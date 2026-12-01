@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8tn5hpasn27q"
-path="res://.godot/imported/lampu_plafon_nyala.png-3712cf4d5b1ef44e4773e196b5d9ba9c.ctex"
+path="res://.godot/imported/lampu_plafon_nyala.png-ac4c27102683cd3b2f2fc4a357b80db9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/lampu_plafon_nyala.png"
-dest_files=["res://.godot/imported/lampu_plafon_nyala.png-3712cf4d5b1ef44e4773e196b5d9ba9c.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/lampu_plafon_nyala.png"
+dest_files=["res://.godot/imported/lampu_plafon_nyala.png-ac4c27102683cd3b2f2fc4a357b80db9.ctex"]
 
 [params]
 

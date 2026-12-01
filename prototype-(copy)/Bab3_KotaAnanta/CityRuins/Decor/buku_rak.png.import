@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv8pxy3eej5gc"
-path="res://.godot/imported/buku_rak.png-e5f684bd4df9ba06e6f407b4262a1a6a.ctex"
+path="res://.godot/imported/buku_rak.png-64ad8e29fd172823ec6b271e0d7520dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/buku_rak.png"
-dest_files=["res://.godot/imported/buku_rak.png-e5f684bd4df9ba06e6f407b4262a1a6a.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/buku_rak.png"
+dest_files=["res://.godot/imported/buku_rak.png-64ad8e29fd172823ec6b271e0d7520dd.ctex"]
 
 [params]
 

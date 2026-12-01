@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://y2676gnjh6fv"
-path="res://.godot/imported/tempat_sampah.png-346ea8187c675114ad5e4bdd2b098de9.ctex"
+path="res://.godot/imported/tempat_sampah.png-58d9562352d718b077ef37a4dbb5e17d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/tempat_sampah.png"
-dest_files=["res://.godot/imported/tempat_sampah.png-346ea8187c675114ad5e4bdd2b098de9.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/tempat_sampah.png"
+dest_files=["res://.godot/imported/tempat_sampah.png-58d9562352d718b077ef37a4dbb5e17d.ctex"]
 
 [params]
 

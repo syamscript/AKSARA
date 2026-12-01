@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca4n5l5wbkq1p"
-path="res://.godot/imported/bingkai_relief.png-1b625b30f6792d549fbe993b46afe682.ctex"
+path="res://.godot/imported/bingkai_relief.png-699f8ddc60d2c5581330c5943e58107a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/bingkai_relief.png"
-dest_files=["res://.godot/imported/bingkai_relief.png-1b625b30f6792d549fbe993b46afe682.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/bingkai_relief.png"
+dest_files=["res://.godot/imported/bingkai_relief.png-699f8ddc60d2c5581330c5943e58107a.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de1ky0r8s8kyj"
-path="res://.godot/imported/lemari_kaca.png-923356be69e30edee8f4c1f07cebae03.ctex"
+path="res://.godot/imported/lemari_kaca.png-56664e23dc000371d9a4b7d1dfd050a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/lemari_kaca.png"
-dest_files=["res://.godot/imported/lemari_kaca.png-923356be69e30edee8f4c1f07cebae03.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/lemari_kaca.png"
+dest_files=["res://.godot/imported/lemari_kaca.png-56664e23dc000371d9a4b7d1dfd050a6.ctex"]
 
 [params]
 

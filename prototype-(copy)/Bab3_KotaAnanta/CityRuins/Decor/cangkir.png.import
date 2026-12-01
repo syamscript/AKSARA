@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://p6byoeit8kko"
-path="res://.godot/imported/cangkir.png-e0b15455b1b16fc5696f174893775549.ctex"
+path="res://.godot/imported/cangkir.png-e647bdb4aed50bf25f86a0068968a9d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/cangkir.png"
-dest_files=["res://.godot/imported/cangkir.png-e0b15455b1b16fc5696f174893775549.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/cangkir.png"
+dest_files=["res://.godot/imported/cangkir.png-e647bdb4aed50bf25f86a0068968a9d1.ctex"]
 
 [params]
 

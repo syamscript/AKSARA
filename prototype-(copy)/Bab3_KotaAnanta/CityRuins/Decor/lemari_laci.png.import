@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://15rdvdhasksw"
-path="res://.godot/imported/lemari_laci.png-dbb2ab9c7e49322fc0a1b3ef2d66569c.ctex"
+path="res://.godot/imported/lemari_laci.png-80ad38c573048889be2313cbe7466529.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/lemari_laci.png"
-dest_files=["res://.godot/imported/lemari_laci.png-dbb2ab9c7e49322fc0a1b3ef2d66569c.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/lemari_laci.png"
+dest_files=["res://.godot/imported/lemari_laci.png-80ad38c573048889be2313cbe7466529.ctex"]
 
 [params]
 

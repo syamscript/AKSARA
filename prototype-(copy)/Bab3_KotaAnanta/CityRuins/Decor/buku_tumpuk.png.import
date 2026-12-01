@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c81nys0rf3su"
-path="res://.godot/imported/buku_tumpuk.png-409dd1281aacf154d4655bb96904e5ee.ctex"
+path="res://.godot/imported/buku_tumpuk.png-394a0fcacf0755309c81d69a336303ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/buku_tumpuk.png"
-dest_files=["res://.godot/imported/buku_tumpuk.png-409dd1281aacf154d4655bb96904e5ee.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/buku_tumpuk.png"
+dest_files=["res://.godot/imported/buku_tumpuk.png-394a0fcacf0755309c81d69a336303ca.ctex"]
 
 [params]
 

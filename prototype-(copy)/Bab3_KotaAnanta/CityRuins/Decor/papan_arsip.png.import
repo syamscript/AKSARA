@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpe7a8duowuqh"
-path="res://.godot/imported/papan_arsip.png-493881692a49aaa93f1cdfe538c37924.ctex"
+path="res://.godot/imported/papan_arsip.png-dcf8ca77e59bfff96fc5459bf2235dd6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/papan_arsip.png"
-dest_files=["res://.godot/imported/papan_arsip.png-493881692a49aaa93f1cdfe538c37924.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/papan_arsip.png"
+dest_files=["res://.godot/imported/papan_arsip.png-dcf8ca77e59bfff96fc5459bf2235dd6.ctex"]
 
 [params]
 

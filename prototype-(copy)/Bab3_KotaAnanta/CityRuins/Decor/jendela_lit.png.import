@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0h2lkdp5yjm8"
-path="res://.godot/imported/jendela_lit.png-663aeefccfc700222d7f2584488d3549.ctex"
+path="res://.godot/imported/jendela_lit.png-e9e58be4404929fd19e2c24eda292181.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/jendela_lit.png"
-dest_files=["res://.godot/imported/jendela_lit.png-663aeefccfc700222d7f2584488d3549.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/jendela_lit.png"
+dest_files=["res://.godot/imported/jendela_lit.png-e9e58be4404929fd19e2c24eda292181.ctex"]
 
 [params]
 

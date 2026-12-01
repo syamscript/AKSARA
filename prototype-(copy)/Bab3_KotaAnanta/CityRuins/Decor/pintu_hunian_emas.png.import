@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbg3n3dpcie8o"
-path="res://.godot/imported/pintu_hunian_emas.png-a3caeb66ff1cb68dad4dd81fa07f0b50.ctex"
+path="res://.godot/imported/pintu_hunian_emas.png-19260ba2bb84b31848272072a3bb8d00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/pintu_hunian_emas.png"
-dest_files=["res://.godot/imported/pintu_hunian_emas.png-a3caeb66ff1cb68dad4dd81fa07f0b50.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/pintu_hunian_emas.png"
+dest_files=["res://.godot/imported/pintu_hunian_emas.png-19260ba2bb84b31848272072a3bb8d00.ctex"]
 
 [params]
 

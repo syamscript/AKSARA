@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://l0kam376k1yg"
-path="res://.godot/imported/pintu_daun.png-991a09abba662cddb7f3461ec841ff8e.ctex"
+path="res://.godot/imported/pintu_daun.png-f0240a992d4b10a2f3d98e85cb935ba6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Environment/CityRuins/Decor/pintu_daun.png"
-dest_files=["res://.godot/imported/pintu_daun.png-991a09abba662cddb7f3461ec841ff8e.ctex"]
+source_file="res://Bab3_KotaAnanta/CityRuins/Decor/pintu_daun.png"
+dest_files=["res://.godot/imported/pintu_daun.png-f0240a992d4b10a2f3d98e85cb935ba6.ctex"]
 
 [params]
 
