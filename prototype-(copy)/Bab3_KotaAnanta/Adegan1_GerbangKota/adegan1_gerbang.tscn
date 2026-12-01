@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan1_GerbangKota/adegan1_gerbang.gd" id="1_a"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan1_GerbangKota/Gambar/terowongan_akar.png" id="2_a"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan1_GerbangKota/Gambar/kanal_dinding.png" id="3_a"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan1_GerbangKota/Gambar/jembatan_bertingkat.png" id="4_a"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan1_GerbangKota/Gambar/papan_holo_3.png" id="5_a"]
+[ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="6_a"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="Shape_distrik"]
+size = Vector2(64, 480)
+
+[node name="Adegan1GerbangKota" type="Node2D"]
+script = ExtResource("1_a")
+metadata/catatan = "Bab 3 Adegan 1 - lihat SPEK_ADEGAN1.md"
+
+[node name="LapisanJauh" type="Parallax2D" parent="."]
+z_index = -98
+scroll_scale = Vector2(0.25, 0)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Jembatan" type="Sprite2D" parent="LapisanJauh"]
+texture = ExtResource("4_a")
+centered = false
+
+[node name="Lampu" type="Node2D" parent="LapisanJauh"]
+
+[node name="LapisanHolo" type="Parallax2D" parent="."]
+z_index = -96
+scroll_scale = Vector2(0.25, 0)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="CahayaHolo" type="Sprite2D" parent="LapisanHolo"]
+modulate = Color(0.4, 0.95, 0.9, 0)
+material = SubResource("Mat_add")
+position = Vector2(606, 166)
+scale = Vector2(0.9, 0.65)
+texture = ExtResource("6_a")
+
+[node name="PapanHolo" type="Sprite2D" parent="LapisanHolo"]
+position = Vector2(606, 166)
+texture = ExtResource("5_a")
+
+[node name="KanalDinding" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+position = Vector2(64, 960)
+scale = Vector2(2, 2)
+texture = ExtResource("3_a")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 832, 128)
+metadata/catatan = "Kanal kering di bawah jalan layang (x 64-1728). Terlihat utuh di celah jalan (kolom 40-46)."
+
+[node name="Terowongan" type="Sprite2D" parent="."]
+position = Vector2(-32, 736)
+scale = Vector2(2, 2)
+texture = ExtResource("2_a")
+centered = false
+
+[node name="PemicuDistrik" type="Area2D" parent="."]
+position = Vector2(1990, 860)
+
+[node name="Shape" type="CollisionShape2D" parent="PemicuDistrik"]
+shape = SubResource("Shape_distrik")

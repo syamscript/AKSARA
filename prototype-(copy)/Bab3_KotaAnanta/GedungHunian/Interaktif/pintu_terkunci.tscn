@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/GedungHunian/Script/pintu_terkunci.gd" id="1_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png" id="2_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_aktif.png" id="3_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_daun.png" id="4_t"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="5_t"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(80, 64)
+
+[node name="PintuTerkunci" type="Node2D"]
+script = ExtResource("1_t")
+metadata/fungsi = "Terkunci sampai terminal aktif. Saat terbuka: KusenAktif tampil, DaunPintu naik/hilang, E = masuk ruangan"
+
+[node name="KusenMati" type="Sprite2D" parent="."]
+position = Vector2(0.0, -48.0)
+texture = ExtResource("2_t")
+
+[node name="KusenAktif" type="Sprite2D" parent="."]
+position = Vector2(0.0, -48.0)
+texture = ExtResource("3_t")
+visible = false
+
+[node name="DaunPintu" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0.0, -33.0)
+texture = ExtResource("4_t")
+
+[node name="Gelap" type="ColorRect" parent="."]
+z_index = -2
+offset_left = -24.0
+offset_top = -72.0
+offset_right = 24.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.04, 1)
+
+[node name="AreaInteraksi" type="Area2D" parent="."]
+position = Vector2(0, -32)
+collision_layer = 0
+collision_mask = 1
+metadata/catatan = "pemain masuk -> PromptE (hanya jika terbuka)"
+
+[node name="Bentuk" type="CollisionShape2D" parent="AreaInteraksi"]
+shape = SubResource("Rect_1")
+
+[node name="PromptE" type="Sprite2D" parent="."]
+position = Vector2(0.0, -112.0)
+texture = ExtResource("5_t")
+visible = false

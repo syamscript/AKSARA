@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/GedungHunian/Script/terminal_resonansi.gd" id="1_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_mati.png" id="2_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_aktif.png" id="3_t"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="4_t"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(96, 64)
+
+[node name="TerminalResonansi" type="Node2D"]
+script = ExtResource("1_t")
+metadata/fungsi = "Tekan E + Resonansi: Mati -> Aktif, lalu kirim sinyal ke target (pintu/kapsul/lampu)"
+
+[node name="Mati" type="Sprite2D" parent="."]
+position = Vector2(0.0, -47.5)
+texture = ExtResource("2_t")
+
+[node name="Aktif" type="Sprite2D" parent="."]
+position = Vector2(0.0, -47.5)
+texture = ExtResource("3_t")
+visible = false
+
+[node name="AreaInteraksi" type="Area2D" parent="."]
+position = Vector2(0, -32)
+collision_layer = 0
+collision_mask = 1
+metadata/catatan = "pemain masuk -> tampilkan PromptE"
+
+[node name="Bentuk" type="CollisionShape2D" parent="AreaInteraksi"]
+shape = SubResource("Rect_1")
+
+[node name="PromptE" type="Sprite2D" parent="."]
+position = Vector2(0.0, -108.0)
+texture = ExtResource("4_t")
+visible = false
