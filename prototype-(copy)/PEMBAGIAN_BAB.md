@@ -2,11 +2,12 @@
 
 | Folder | Bab | Isi |
 |---|---|---|
-| `Bab1_GerbangKhatulistiwa/` | Bab 1 - Gate of Equator | Level fasilitas karantina `bab1_fasilitas.tscn` (satu scene untuk Adegan 1-4; Adegan 5 menyusul). Alat ubin: `alat_bantu/buat_bab1_tile.gd`. Peta & audit di `Dokumen/` |
+| `Bab1_GerbangKhatulistiwa/` | Bab 1 - Gate of Equator | Level fasilitas karantina `bab1_fasilitas.tscn` (satu scene untuk Adegan 1-5). Alat ubin: `alat_bantu/buat_bab1_tile.gd`. Peta & audit di `Dokumen/` |
 | `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/` | Bab 1 (Adegan 1) | Sinematik Lift Tambat-9 turun di kaki tiang tambat, judul bab, Nara muncul dari gelang. Lihat `SPEK_ADEGAN1.md` |
 | `Bab1_GerbangKhatulistiwa/Adegan2_ReruntuhanKarantina/` | Bab 1 (Adegan 2) | Koridor karantina: neon berkedip, brankar, rintangan tanpa HP (lubang, kabel memercik), terminal Log 442 dengan aksara emas, fragmen arsip. Lihat `SPEK_ADEGAN2.md` |
 | `Bab1_GerbangKhatulistiwa/Adegan3_RuangDekontaminasi/` | Bab 1 (Adegan 3) | Ruang bundar: mutan jatuh dari ventilasi, QTE menghindar, Sword Saber dari mayat penjaga, tutorial memancing mutan ke bilik & menebas 3 kabel (pengganti pertarungan). Lihat `SPEK_ADEGAN3.md` |
 | `Bab1_GerbangKhatulistiwa/Adegan4_UjianPertama/` | Bab 1 (Adegan 4) | Aula merah: 3 mutan, Perfect Dodge, mengurung mutan di 3 sel lubang lantai (pengganti pertarungan). Lihat `SPEK_ADEGAN4.md` |
+| `Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/` | Bab 1 (Adegan 5) | Gerbang berlumut & panel 4 simpul: puzzle Resonansi Jalur Akar (lompat ganda, batas waktu), akar mundur, hutan biru-hijau, adegan emosional Alya, penutup bab. Lihat `SPEK_ADEGAN5.md` |
 | `Bab1_GerbangKhatulistiwa/Umum_Bab1/` | Bab 1 | Sistem bersama Adegan 3–5: Sword Saber (alat potong, klik kiri/K), mutan kristal, zona kurung (bilik/lubang), kabel penahan, petunjuk layar |
 | `Bab2_RimbaNiskala/Balairung/` | Bab 2 - Noetic Jungle (akhir bab) | Prototipe puzzle Balairung Lima Nadi (THE LAST CONSENSUS): 5 hologram, gerbang, lorong ke Kota Ananta. Scene: `balairung_lima_nadi.tscn` |
 | `Bab3_KotaAnanta/CityRuins/` | Bab 3 - Jakarta City | Level City Ruins: tileset, props, background Kota Ananta, data level. Scene level tetap di `Scene/city_ruins_level.tscn` |

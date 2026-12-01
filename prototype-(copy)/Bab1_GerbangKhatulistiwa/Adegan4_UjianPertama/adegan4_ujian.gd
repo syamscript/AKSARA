@@ -14,13 +14,14 @@ extends Node2D
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
+const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
 const BUNYI_ALARM := preload("res://SFX/UI/error_02.wav")
 
 @export var tujuan_lewati := "Hindari terjangan mutan"                     # BUKAN dari naskah (teks HUD)
 @export var tujuan_sel := "Pancing mutan ke sel lantai (%d/3)"            # BUKAN dari naskah (teks HUD)
 @export var tujuan_akhir := "Cari akses lift menuju Rimba Niskala"        # BUKAN dari naskah (teks HUD)
-## Adegan 5 (Pintu Rimba) belum dibuat: selama false, pintu di ujung aula tetap terkunci.
-@export var adegan5_siap := false
+## Adegan 5 (Pintu Rimba): true = pintu di ujung aula terbuka setelah ujian selesai (false = tetap terkunci).
+@export var adegan5_siap := true
 
 @onready var mutan := [get_node("../Aula/Mutan1"), get_node("../Aula/Mutan2"), get_node("../Aula/Mutan3")]
 @onready var sel := [get_node("../Aula/Sel1"), get_node("../Aula/Sel2"), get_node("../Aula/Sel3")]
@@ -159,6 +160,10 @@ func _satu_terkurung(_m) -> void:
 	_pemain.terkunci = false
 	await _tunggu(0.8)
 	_atur_tujuan(tujuan_akhir)
+	if adegan5_siap:
+		var pintu := get_node("../Aula/PintuRimba")
+		PintuGeser.buka(pintu.get_node("Daun"), 1.0)
+		(pintu.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 
 # ------------------------------------------------------------------ pembantu
 ## Petunjuk layar: yang baru menutup yang lama. lama > 0 = tutup otomatis.

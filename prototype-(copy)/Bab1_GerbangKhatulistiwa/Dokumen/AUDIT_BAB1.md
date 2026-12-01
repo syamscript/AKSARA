@@ -42,6 +42,17 @@ Sebelum/tengah/sesudah: lift turun (4,2 / 5,6 / 7,5 / 10,5 dt), judul bab, kamer
 
 Ditemukan & diperbaiki selama audit Adegan 3–4: mutan siluet tak terlihat di ruang gelap (dicerahkan + kristal merah muda); pemicu masuk terlalu sempit; `pivot_offset` pada AnimatedSprite2D menghentikan alur; klik kiri terlewat (`is_action_just_pressed` → tunggu dilepas lalu ditekan); petunjuk layar bertumpuk (satu petunjuk aktif); Alya ikut masuk bilik (kini berjaga di dekat pintu selama tutorial); sel di lantai menutup jalan → diganti sel lubang.
 
+## Adegan 5 (tambahan 1 Des 2026, malam)
+| Uji | Alat | Hasil |
+|---|---|---|
+| Alur Adegan 5 dengan input simulasi | `uji_bab1_a5.gd` | pemicu → dialog awal, Alya berjalan ke panel & jongkok; E di panel → puzzle aktif, simpul 1 siap; energi habis → gagal 1, simpul padam, panel bisa dipakai lagi; simpul 1 (lantai) ✓; lompat ganda lantai → pijakan A (kaki y 556) ✓; A → B (y 470) ✓; B → C (y 384) ✓; 4/4 simpul, sisa energi ±30 dt; akar mundur, gerbang terbuka (penghalang mati); adegan hutan: Alya bergetar, terduduk, Aksa berlutut, Nara meredup & berbisik; musik Rimba Niskala diputar; kartu "BAB 1 SELESAI" |
+| Lewati adegan emosional (tahan E) | `uji_bab1_a5.gd -- lewati` | langsung ke layar hitam + kartu penutup |
+| Dialog vs naskah | skrip cocok-teks | 19/19 baris Adegan 5 = teks naskah persis (kalimat Alya dipecah di titik arahan) |
+| Regresi | `uji_bab1_a34.gd`, `uji_bab1_gerak.gd`, `audit_path.py`, `audit_muat.gd` | lolos; Adegan 4 kini membuka pintu ke Adegan 5; 82 file 0 masalah; 79 file dimuat 0 gagal |
+
+Ditemukan & diperbaiki selama audit Adegan 5: `Arsip` belum di-preload (parse error); coroutine `gerbang.buka()` disimpan ke variabel (diganti sinyal `terbuka`);
+kamera di atas pijakan C tidak memperlihatkan gerbang saat terbuka (rombongan dipindah ke depan gerbang dengan layar hitam sebentar);
+lubang gerbang tampak hitam (lapisan hutan diperpanjang ke kiri); hutan terlalu terang (warna diturunkan); lumut bawah menutupi Aksa (dihapus, lumut diperkecil).
+
 ## Belum / untuk adegan berikutnya
-- Adegan 5 (Pintu Rimba) belum dibuat. Pintu di ujung aula terkunci (`Adegan4.adegan5_siap = false`).
 - Bab 1 **belum disambungkan** ke alur menu (Menu → Opening → Bab 3 tetap). Untuk mencoba: buka `bab1_fasilitas.tscn` lalu F6. Sambungan Prolog/menu → Bab 1 menunggu keputusan tim.

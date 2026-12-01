@@ -16,7 +16,7 @@ Jeruji lubang yang tertutup menjadi lantai yang bisa dilewati. Mekaniknya tetap:
 4. Mutan 1 mengejar. HUD "Hindari terjangan mutan". Setelah satu terjangan dihindari (atau Aksa melewati mutan), HUD "Pancing mutan ke sel lantai (0/3)".
 5. Pola tiap sel: lompati lubang sel (lompat ganda), berdiri di seberang dekat kotak kabel. Mutan berhenti di tepi lubang → kristal menyala → menerjang ke arah Aksa → **terperosok** ke lubang, pusing → tebas 3 kabel → jeruji menutup lubang → terkurung. Pusing habis: mutan memanjat keluar di sisi yang jauh dari Aksa.
 6. Setelah sel pertama, mutan 2 & 3 ikut mengejar bersamaan. Kena terjangan = terdorong mundur, **tanpa HP**.
-7. Sel ke-3 menutup → **energi pedang mereda perlahan** (bilah meredup), lampu merah padam. AKSA (mengatur napas) / ALYA / AKSA / NARA (tersenyum bangga: Nara menyala penuh) / AKSA / NARA. HUD "Cari akses lift menuju Rimba Niskala". Pintu ke Adegan 5 masih terkunci (`adegan5_siap = false`).
+7. Sel ke-3 menutup → **energi pedang mereda perlahan** (bilah meredup), lampu merah padam. AKSA (mengatur napas) / ALYA / AKSA / NARA (tersenyum bangga: Nara menyala penuh) / AKSA / NARA. HUD "Cari akses lift menuju Rimba Niskala". Pintu di ujung aula terbuka ke Adegan 5 (`adegan5_siap = true`; false = tetap terkunci).
 
 ## Checklist naskah
 | | Arahan / dialog | Implementasi |
