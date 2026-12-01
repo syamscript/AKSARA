@@ -371,9 +371,8 @@ texture_filter = 1
 position = Vector2(116.666664, 160)
 scale = Vector2(2.7083328, 2.4501493)
 sprite_frames = SubResource("SpriteFrames_6sywf")
-animation = &"idle"
+animation = &"walk_R"
 autoplay = "idle"
-frame_progress = 0.66935056
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=729332674]
 visible = false
