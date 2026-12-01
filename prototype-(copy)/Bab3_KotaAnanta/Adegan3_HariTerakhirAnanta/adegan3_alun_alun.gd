@@ -14,7 +14,9 @@ extends Node2D
 
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
+const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
 const TEX_TERMINAL_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/terminal_aktif.png")
+const TEX_TERMINAL_MATI := preload("res://Bab3_KotaAnanta/GedungHunian/terminal_mati.png")
 const TEX_KRISTAL := preload("res://Bab3_KotaAnanta/Adegan3_HariTerakhirAnanta/Gambar/kristal.png")
 const NADA := [
 	preload("res://SFX/Resonansi/resonance_note_1.wav"),
@@ -38,9 +40,10 @@ const FRAME_ANAK := [
 	preload("res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_7.png"),
 ]
 
-@export var tujuan_sebelum := "Temukan Arsip Distrik"
-@export var tujuan_puzzle := "Aktifkan tiga simpul di Alun-alun Arsip"     # BUKAN dari naskah (penghubung)
+@export var tujuan_sebelum := "Lanjutkan ke Alun-alun Arsip"
+@export var tujuan_puzzle := "Pindai (Q) simpul, lalu aktifkan sesuai urutan I–III"     # BUKAN dari naskah (penghubung)
 @export var tujuan_akhir := "Capai Distrik Industri dan cari jalur menuju Menara Distribusi"
+@export var urutan_simpul: Array[int] = [2, 0, 1]     # Kanan (I) -> Kiri (II) -> Atas (III)
 @export var putar_sinematik := true
 
 @onready var terminal := [$Terminal1, $Terminal2, $Terminal3]
@@ -72,6 +75,10 @@ var _nara
 var _pemain: CharacterBody2D
 var _kamera: Camera2D
 var _sin
+var _dilewati := false
+var _label_urutan: Array[Label] = []
+var _terpindai: Array[bool] = [false, false, false]
+var _pernah_salah := false
 
 func _ready() -> void:
 	_suara = AudioStreamPlayer.new()
@@ -85,6 +92,22 @@ func _ready() -> void:
 	for i in 3:
 		terminal[i].atur_aktif(false)
 		terminal[i].dipakai.connect(_aktifkan.bind(i))
+		terminal[i].terpindai.connect(_pindai_simpul.bind(i))
+		var urutan_idx: int = urutan_simpul.find(i)
+		var angka: String = ["I", "II", "III"][urutan_idx] if urutan_idx >= 0 else "?"
+		var lb := Label.new()
+		lb.text = angka
+		lb.position = Vector2(-12, -88)
+		lb.custom_minimum_size = Vector2(24, 16)
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb.z_index = 15
+		lb.visible = false
+		lb.add_theme_font_size_override("font_size", 10)
+		lb.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+		lb.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.06, 0.95))
+		lb.add_theme_constant_override("outline_size", 3)
+		terminal[i].add_child(lb)
+		_label_urutan.append(lb)
 		# suar: cahaya kecil di atas tiap terminal supaya ketiga simpul terlihat dari jauh
 		var suar := PointLight2D.new()
 		suar.name = "Suar"
@@ -170,7 +193,7 @@ func _dekat_monumen(b: Node) -> void:
 	_nara = get_tree().get_first_node_in_group("nara")
 	await Percakapan.putar(self, [
 		"ALYA|Ini bukan monumen biasa. Lihat pola di lantainya. Tiga jalur mengarah ke kristal pusat.",
-		"NARA|Kemungkinan besar terminal ini menyimpan rekaman sejarah kota. Aktifkan ketiga simpul agar proyeksi dapat dipulihkan.",
+		"NARA|Ketiga simpul ini harus diaktifkan berurutan. Gunakan pemindai Q di dekat simpul untuk melihat urutannya, lalu aktifkan dari I sampai III.",
 	])
 	for t in terminal:
 		t.atur_aktif(true)
@@ -178,11 +201,28 @@ func _dekat_monumen(b: Node) -> void:
 	if hud:
 		hud.atur(tujuan_puzzle)
 
+func _pindai_simpul(i: int) -> void:
+	if _tahap != 1:
+		return
+	var lb: Label = _label_urutan[i]
+	lb.visible = true
+	lb.modulate.a = 0.0
+	create_tween().tween_property(lb, "modulate:a", 1.0, 0.35)
+	if not _terpindai[i]:
+		_terpindai[i] = true
+		if _terpindai[0] and _terpindai[1] and _terpindai[2]:
+			Percakapan.putar(self, ["NARA|Ketiga tanda urutan sudah terlihat: I, II, lalu III."])
+
 # ------------------------------------------------------------------ 2. TIGA TERMINAL (RESONANSI)
 func _aktifkan(i: int) -> void:
+	if _tahap != 1:
+		return
+	if i != urutan_simpul[_jumlah_aktif]:
+		_salah_urutan(i)
+		return
 	if _nara:
 		_nara.kilat_gelang(2.0)
-	_suara.stream = NADA[i]
+	_suara.stream = NADA[_jumlah_aktif]
 	_suara.play()
 	var layar := terminal[i].get_node("Layar") as Sprite2D
 	layar.texture = TEX_TERMINAL_AKTIF
@@ -205,6 +245,27 @@ func _aktifkan(i: int) -> void:
 		await (Engine.get_main_loop() as SceneTree).create_timer(0.8).timeout
 		_proyeksi()
 
+func _salah_urutan(i: int) -> void:
+	_alarm.play()
+	var layar_salah := terminal[i].get_node("Layar") as Sprite2D
+	var tw := create_tween()
+	tw.tween_property(layar_salah, "modulate", Color(1.8, 0.35, 0.3), 0.12)
+	tw.tween_property(layar_salah, "modulate", Color.WHITE, 0.25)
+	for j in 3:
+		terminal[j].reset()
+		(terminal[j].get_node("Layar") as Sprite2D).texture = TEX_TERMINAL_MATI
+		cincin.simpul_aktif[j] = false
+		_jalur[j].default_color = Color(0.54, 0.42, 0.2, 0.55)
+		var suar := terminal[j].get_node("Suar") as PointLight2D
+		suar.color = Color(0.45, 0.95, 1.0)
+		suar.energy = 0.0
+	_jumlah_aktif = 0
+	create_tween().tween_property(cincin, "nyala", 0.0, 0.3)
+	create_tween().tween_property(cahaya_kristal, "energy", 0.15, 0.3)
+	if not _pernah_salah:
+		_pernah_salah = true
+		await Percakapan.putar(self, ["NARA|Urutannya tidak cocok—alirannya terputus. Pindai (Q) di dekat tiap simpul untuk melihat urutan I, II, dan III."])
+
 # ------------------------------------------------------------------ 3-6. PROYEKSI SEJARAH (SINEMATIK)
 func _proyeksi() -> void:
 	_tahap = 2
@@ -225,9 +286,11 @@ func _proyeksi() -> void:
 		_akhir_tanpa_sinematik()
 		return
 	_kunci_pemain(true)
+	_dilewati = false
 	_sin = Sinematik.new()
 	add_child(_sin)
 	_sin.bilah(true)
+	_sin.minta_lewati.connect(_lewati)
 	if hud:
 		hud.sembunyikan(true)
 	# potong singkat: Aksa & Alya berdiri di depan monumen
@@ -238,6 +301,8 @@ func _proyeksi() -> void:
 		alya._susul()
 	_buat_kamera(Vector2(monumen.global_position.x - 20, 918), 1.15)
 	await _sin.pudar(true, 0.5)
+	_sin.boleh_lewati = true
+	var batal := func() -> bool: return _dilewati
 	# Nara memindai kristal
 	if _nara:
 		_nara.pindah_ke(monumen.global_position + Vector2(-70, -150))
@@ -245,6 +310,9 @@ func _proyeksi() -> void:
 	_suara.play()
 	create_tween().tween_property(_sorot, "default_color:a", 0.35, 0.6)
 	await _tunggu(0.8)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 
 	# --- proyeksi hangat
 	_mode_proyeksi = 1
@@ -263,15 +331,24 @@ func _proyeksi() -> void:
 	_suara.play()
 	_anak_bermain()
 	await _tunggu(1.2)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	var sumber := {"ECHO PETUGAS": warga[0], "ECHO ILMUWAN": warga[1], "ECHO LAIN": warga[2]}
 	await Percakapan.putar(self, [
 		"ECHO PETUGAS|Tahun ke-842 kalender Ananta. Jaringan pengatur kehidupan berhasil diperluas ke seluruh distrik. Distribusi energi, pengelolaan air, dan pemulihan ekosistem berjalan stabil.",
 		"ECHO ILMUWAN|Integrasi jaringan telah meningkatkan kemampuan kota untuk memulihkan kerusakan biologis. Kita tidak lagi sekadar membangun lingkungan. Kita sedang membangun hubungan antara kehidupan dan sistem.",
-	], sumber)
+	], sumber, batal)
 	_suara.volume_db = -6.0
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 
 	# --- proyeksi berganti: Peleburan
 	await _glitch(4)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	_mode_proyeksi = 2
 	for a in anak:
 		a.visible = false
@@ -292,10 +369,16 @@ func _proyeksi() -> void:
 		"ECHO PETUGAS|Peringatan. Terjadi ketidaksesuaian pada simpul pusat. Seluruh unit diminta menghentikan sinkronisasi.",
 		"ECHO ILMUWAN|Hentikan aliran utama! Jaringan mulai menggabungkan pola biologis dan mekanis di luar batas kendali!",
 		"ECHO LAIN|Kita tidak bisa memutusnya sekarang. Seluruh sistem kehidupan kota sudah terhubung!",
-	], sumber)
+	], sumber, batal)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 
 	# [Rekaman pecah menjadi kilatan putih. "PELEBURAN" berulang. Lalu seluruh hologram padam.]
 	await _kilat_putih()
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	_mode_proyeksi = 0
 	for w in warga:
 		w.visible = false
@@ -308,6 +391,9 @@ func _proyeksi() -> void:
 	tulisan.visible = true
 	latar.color = Color(0.9, 0.95, 1.0, 0.12)
 	for k in 6:
+		if _dilewati:
+			await _selesai_sinematik()
+			return
 		for lb in tulisan.get_children():
 			(lb as CanvasItem).visible = randf() < 0.75 or k == 5
 		_suara.stream = GLITCH[k % 2]
@@ -315,6 +401,9 @@ func _proyeksi() -> void:
 		await _tunggu(0.35)
 	_alarm_mati()
 	await _glitch(3)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	var tw_c := create_tween().set_parallel()
 	tw_c.tween_property(proyeksi, "modulate:a", 0.0, 0.25)
 	tw_c.tween_property(cahaya_proyeksi, "energy", 0.0, 0.25)
@@ -322,6 +411,9 @@ func _proyeksi() -> void:
 	await tw_c.finished
 	proyeksi.visible = false
 	await _tunggu(0.6)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 
 	# --- percakapan setelah proyeksi
 	await Percakapan.putar(self, [
@@ -332,14 +424,23 @@ func _proyeksi() -> void:
 		"NARA|Sebagian besar kemungkinan merupakan akibat dari ketidakstabilan tersebut. Namun, aku belum memiliki data yang cukup untuk menjelaskan seluruh prosesnya.",
 		"AKSA|Mereka mencoba menyatukan semuanya demi membuat kehidupan lebih baik, lalu kehilangan kendali.",
 		"ALYA|Atau mereka terlalu yakin bahwa semuanya bisa dikendalikan.",
-	])
+	], {}, batal)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 
 	# [Aksa menatap proyeksi yang padam. Di permukaan kristal, sesaat muncul pantulan seorang anak kecil...]
 	await _gerak_kamera(kristal.global_position + Vector2(-40, 10), 1.9, 1.6)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	refleksi.modulate = Color(0.92, 0.96, 1.0, 0.0)
 	refleksi.visible = true
 	await create_tween().tween_property(refleksi, "modulate:a", 0.6, 0.7).finished
 	await _tunggu(1.1)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	# [Saat Aksa menoleh, tidak ada siapa pun.]
 	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D
 	if aksa:
@@ -348,13 +449,19 @@ func _proyeksi() -> void:
 	await _tunggu(0.7)
 	if aksa:
 		aksa.flip_h = false
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	await _tunggu(0.4)
 	await _gerak_kamera(Vector2(monumen.global_position.x - 40, 930), 1.3, 0.9)
+	if _dilewati:
+		await _selesai_sinematik()
+		return
 	await Percakapan.putar(self, [
 		"AKSA|Apa tadi kau melihat seseorang?",
 		"ALYA|Tidak. Kenapa?",
 		"NARA|Gangguan visual dari proyeksi yang rusak. Jangan terlalu lama berada di dekat kristal.",
-	])
+	], {}, batal)
 	# [Nara mematikan pemindaian sebelum Aksa sempat bertanya lebih jauh.]
 	_sorot.default_color.a = 0.0
 	_sorot.clear_points()
@@ -365,6 +472,28 @@ func _proyeksi() -> void:
 	await _tunggu(0.6)
 	await _selesai_sinematik()
 
+func _lewati() -> void:
+	_dilewati = true
+	Gelembung.tutup_semua()
+	if _nara:
+		_nara.hentikan_bicara()
+
+func _pulihkan_setelah_lewati() -> void:
+	_alarm_mati()
+	_mode_proyeksi = 0
+	proyeksi.visible = false
+	refleksi.visible = false
+	tulisan.visible = false
+	cahaya_proyeksi.energy = 0.0
+	cahaya_kristal.energy = 0.45
+	_sorot.default_color.a = 0.0
+	_sorot.clear_points()
+	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D
+	if aksa:
+		aksa.flip_h = false
+	if _nara:
+		_nara.pindah_ke(null)
+
 func _akhir_tanpa_sinematik() -> void:
 	_tahap = 3
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
@@ -372,24 +501,36 @@ func _akhir_tanpa_sinematik() -> void:
 		hud.atur(tujuan_akhir)
 
 func _selesai_sinematik() -> void:
+	if is_instance_valid(_sin):
+		_sin.boleh_lewati = false
 	var kam_p := _pemain.get_node("Camera2D") as Camera2D
-	var tw := create_tween().set_parallel()
-	tw.tween_property(_kamera, "global_position", kam_p.get_screen_center_position(), 1.0).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_kamera, "zoom", kam_p.zoom, 1.0).set_trans(Tween.TRANS_SINE)
-	await tw.finished
-	kam_p.make_current()
-	kam_p.reset_smoothing()
-	_kamera.queue_free()
-	_sin.bilah(false)
+	if _dilewati:
+		await _sin.pudar(false, 0.2)
+		_pulihkan_setelah_lewati()
+		kam_p.make_current()
+		kam_p.reset_smoothing()
+		_kamera.queue_free()
+		_sin.bilah(false)
+		_sin.pudar(true, 0.5)
+	else:
+		var tw := create_tween().set_parallel()
+		tw.tween_property(_kamera, "global_position", kam_p.get_screen_center_position(), 1.0).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(_kamera, "zoom", kam_p.zoom, 1.0).set_trans(Tween.TRANS_SINE)
+		await tw.finished
+		kam_p.make_current()
+		kam_p.reset_smoothing()
+		_kamera.queue_free()
+		_sin.bilah(false)
 	_kunci_pemain(false)
 	_tahap = 3
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud:
 		hud.sembunyikan(false)
-		await _tunggu(0.6)
+		await _tunggu_nyata(0.6)
 		hud.atur(tujuan_akhir)
-	await _tunggu(1.0)
-	_sin.queue_free()
+	await _tunggu_nyata(1.0)
+	if is_instance_valid(_sin):
+		_sin.queue_free()
 
 # ------------------------------------------------------------------ pembantu
 func _siapkan_anak() -> void:
@@ -415,6 +556,8 @@ func _anak_bermain() -> void:
 
 func _glitch(n: int) -> void:
 	for k in n:
+		if _dilewati:
+			return
 		_suara.stream = GLITCH[k % 2]
 		_suara.play()
 		proyeksi.visible = k % 2 == 1
@@ -424,7 +567,7 @@ func _glitch(n: int) -> void:
 
 func _alarm_nyala() -> void:
 	_alarm.set_meta("aktif", true)
-	while _alarm.get_meta("aktif", false):
+	while _alarm.get_meta("aktif", false) and not _dilewati:
 		_alarm.play()
 		await _tunggu(0.9)
 
@@ -432,6 +575,8 @@ func _alarm_mati() -> void:
 	_alarm.set_meta("aktif", false)
 
 func _kilat_putih() -> void:
+	if _dilewati:
+		return
 	var lapis := CanvasLayer.new()
 	lapis.layer = 50
 	var r := ColorRect.new()
@@ -480,10 +625,20 @@ func _buat_kamera(pusat: Vector2, zoom: float) -> void:
 	_kamera.make_current()
 
 func _gerak_kamera(ke: Vector2, zoom: float, lama: float) -> void:
+	if _dilewati:
+		return
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_kamera, "global_position", ke, lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kamera, "zoom", Vector2(zoom, zoom), lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tw.finished
+	await _tunggu(lama)
+	if _dilewati and tw.is_valid():
+		tw.kill()
 
 func _tunggu(detik: float) -> void:
+	var t := 0.0
+	while t < detik and not _dilewati:
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		t += get_process_delta_time()
+
+func _tunggu_nyata(detik: float) -> void:
 	await (Engine.get_main_loop() as SceneTree).create_timer(detik).timeout

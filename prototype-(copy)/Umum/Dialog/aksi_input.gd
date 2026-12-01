@@ -7,6 +7,7 @@ static func pastikan() -> void:
 	_tambah("interaksi", KEY_E)
 	_tambah("baca", KEY_R)
 	_tambah("pindai", KEY_Q)
+	_tambah("jurnal", KEY_J)
 
 static func _tambah(nama: String, tombol: Key) -> void:
 	if InputMap.has_action(nama):
@@ -18,3 +19,12 @@ static func _tambah(nama: String, tombol: Key) -> void:
 
 static func pemain(body: Node) -> bool:
 	return body is CharacterBody2D and body.name == "Player"
+
+static func terkunci(_node: Node = null) -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null or tree.current_scene == null:
+		return false
+	var p := tree.current_scene.find_child("Player", true, false) as Node
+	if p == null:
+		return false
+	return (not p.is_physics_processing()) or bool(p.get("terkunci"))

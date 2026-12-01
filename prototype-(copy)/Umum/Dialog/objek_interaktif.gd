@@ -7,10 +7,11 @@
 extends Node2D
 
 signal dipakai
+signal terpindai
 
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 
-@export_enum("interaksi", "pindai") var tombol := "interaksi"
+@export_enum("interaksi", "pindai", "baca") var tombol := "interaksi"
 @export var aktif := true                 # objek bisa dimatikan sampai adegan siap
 @export var sekali := true
 @export var titik_nara := Vector2(0, -80)
@@ -46,13 +47,20 @@ func atur_aktif(ya: bool) -> void:
 	_perbarui_prompt()
 
 func _unhandled_input(e: InputEvent) -> void:
-	if tombol == "interaksi" and _dekat and e.is_action_pressed("interaksi"):
+	if Aksi.terkunci(self):
+		return
+	if (tombol == "interaksi" or tombol == "baca") and _dekat and e.is_action_pressed(tombol):
 		_pakai()
 
 ## Dipanggil Nara saat gelombang pindai mengenai objek ini.
 func dipindai() -> void:
+	terpindai.emit()
 	if tombol == "pindai":
 		_pakai()
+
+func reset() -> void:
+	selesai = false
+	_perbarui_prompt()
 
 func _pakai() -> void:
 	if not aktif or (sekali and selesai):

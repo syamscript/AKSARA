@@ -6,15 +6,25 @@
 # Bila pembicara di luar layar, gelembung ditahan di tepi layar agar tetap terbaca.
 extends Node2D
 
+const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 const LEBAR_TEKS := 130.0
 const KECEPATAN_KETIK := 38.0          # huruf per detik
 const BLIP := [preload("res://SFX/UI/dialog_blip_01.wav"), preload("res://SFX/UI/dialog_blip_02.wav")]
 const TEX_BUBBLE := preload("res://bubblechat.png")
 const TEX_EKOR := preload("res://yayaya.png")
 
+static var aktif: Array = []
+
 var panel: PanelContainer
 var ekor: Sprite2D
 var titik := Vector2.ZERO               # titik yang ditunjuk (kepala pembicara), diperbarui oleh pemanggil
+var _umur := 0.0
+var _mengetik := true
+var _selesai_tutup := false
+var _label_teks: Label
+var _tw: Tween
+var _jumlah := 0
+var _durasi := 3.0
 
 static func tampil(induk: Node, posisi: Vector2, nama: String, teks: String, durasi := 3.0,
 		warna_nama := Color(0.95, 0.78, 0.42), gaya := "mengambang", ikon: Texture2D = null) -> Node2D:
@@ -26,6 +36,14 @@ static func tampil(induk: Node, posisi: Vector2, nama: String, teks: String, dur
 	g.global_position = posisi
 	g._bangun(nama, teks, durasi, warna_nama, gaya, ikon)
 	return g
+
+static func tutup_semua() -> void:
+	for g in aktif.duplicate():
+		if is_instance_valid(g):
+			g.tutup_cepat()
+
+func _exit_tree() -> void:
+	aktif.erase(self)
 
 func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya: String, ikon: Texture2D) -> void:
 	panel = PanelContainer.new()
@@ -85,28 +103,81 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 	add_child(suara)
 
 	# efek ketik + blip (bunyi tiap 2 huruf, nada sedikit acak; Nara lebih tinggi dan "digital")
+	aktif.append(self)
+	_label_teks = label_teks
+	_durasi = durasi
 	var nada := 1.35 if gaya == "mengambang" else 1.0
-	var jumlah := teks.length()
+	_jumlah = teks.length()
 	var terakhir := [0]
 	modulate.a = 0.0
-	var tw := create_tween()
-	tw.tween_property(self, "modulate:a", 1.0, 0.12)
+	_tw = create_tween()
+	_tw.tween_property(self, "modulate:a", 1.0, 0.12)
 	var ketik := func(v: float) -> void:
 		var n := int(v)
 		if n == terakhir[0]:
 			return
 		terakhir[0] = n
 		label_teks.visible_characters = n
-		if n % 2 == 0 and n < jumlah and teks[n - 1] != " ":
+		if n % 2 == 0 and n < _jumlah and teks[n - 1] != " ":
 			suara.stream = BLIP[randi() % 2]
 			suara.pitch_scale = nada * randf_range(0.92, 1.08)
 			suara.play()
-	tw.tween_method(ketik, 0.0, float(jumlah), jumlah / KECEPATAN_KETIK)
-	tw.tween_interval(durasi)
-	tw.tween_property(self, "modulate:a", 0.0, 0.3)
-	tw.tween_callback(queue_free)
+	_tw.tween_method(ketik, 0.0, float(_jumlah), maxf(_jumlah / KECEPATAN_KETIK, 0.01))
+	_tw.tween_callback(_selesai_ketik)
 
-func _process(_d: float) -> void:
+func _selesai_ketik() -> void:
+	_mengetik = false
+	_mulai_tunggu()
+
+func _mulai_tunggu() -> void:
+	if _tw and _tw.is_valid():
+		_tw.kill()
+	_tw = create_tween()
+	_tw.tween_interval(_durasi)
+	_tw.tween_property(self, "modulate:a", 0.0, 0.25)
+	_tw.tween_callback(queue_free)
+
+func percepat() -> void:
+	if _selesai_tutup:
+		return
+	if _mengetik:
+		if _tw and _tw.is_valid():
+			_tw.kill()
+		modulate.a = 1.0
+		if is_instance_valid(_label_teks):
+			_label_teks.visible_characters = _jumlah
+		_mengetik = false
+		_mulai_tunggu()
+	else:
+		_selesai_tutup = true
+		if _tw and _tw.is_valid():
+			_tw.kill()
+		_tw = create_tween()
+		_tw.tween_property(self, "modulate:a", 0.0, 0.1)
+		_tw.tween_callback(queue_free)
+
+func tutup_cepat() -> void:
+	_selesai_tutup = true
+	if _tw and _tw.is_valid():
+		_tw.kill()
+	queue_free()
+
+func _unhandled_input(e: InputEvent) -> void:
+	if _umur < 0.22 or _selesai_tutup:
+		return
+	var klik: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
+	var tombol_lanjut := false
+	if Aksi.terkunci(self):
+		if e.is_action_pressed("interaksi") and not e.is_echo():
+			tombol_lanjut = true
+		elif e is InputEventKey and e.pressed and not e.echo and (e.physical_keycode == KEY_ENTER or e.physical_keycode == KEY_KP_ENTER):
+			tombol_lanjut = true
+	if klik or tombol_lanjut:
+		percepat()
+		get_viewport().set_input_as_handled()
+
+func _process(d: float) -> void:
+	_umur += d
 	if panel == null:
 		return
 	var sz := panel.get_combined_minimum_size()

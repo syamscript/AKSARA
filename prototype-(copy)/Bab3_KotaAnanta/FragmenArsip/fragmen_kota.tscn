@@ -1,6 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Umum/Arsip/fragmen_arsip.tscn" id="1_fa"]
+[ext_resource type="Script" path="res://Umum/Dialog/objek_inspeksi.gd" id="2_ins"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="3_pe"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_Q.png" id="4_pq"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_peringatan.png" id="5_warn"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_evakuasi_kanan.png" id="6_evak"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/sulur_gantung.png" id="7_sulur"]
+
+[sub_resource type="RectangleShape2D" id="RectInspeksi"]
+size = Vector2(96, 100)
 
 [node name="FragmenArsipKota" type="Node2D"]
 metadata/catatan = "5 fragmen arsip opsional Bab 3 (lorong kanal, ruang gerbang, ruang bawah jalan, atap gedung hunian, teras alun-alun). Teks BUKAN dari naskah."
@@ -34,3 +43,97 @@ position = Vector2(8160, 576)
 id = "bab3_teras_alun"
 judul = "CATATAN PENGAMAT ALUN-ALUN"
 isi = "Dari atas sini, ketiga jalur lantai terlihat seperti tangan yang menggenggam kristal. Kata petugas arsip, bentuk itu bukan kebetulan."
+
+[node name="InspeksiKanal" type="Node2D" parent="."]
+position = Vector2(800, 960)
+script = ExtResource("2_ins")
+tombol = "pindai"
+titik_nara = Vector2(0, -90)
+baris = Array[String](["NARA|Struktur jalan layang ini menutup saluran kanal kuno di bawahnya. Pemindai mendeteksi sisa data di lorong bawah.", "ALYA|Berarti masih ada yang tersembunyi di bawah jalan ini. Kalau sempat, layak kita cek."])
+
+[node name="Gambar" type="Sprite2D" parent="InspeksiKanal"]
+z_index = -2
+position = Vector2(0, -32)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("5_warn")
+
+[node name="Area" type="Area2D" parent="InspeksiKanal"]
+position = Vector2(0, -45)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="InspeksiKanal/Area"]
+shape = SubResource("RectInspeksi")
+
+[node name="Prompt" type="Sprite2D" parent="InspeksiKanal"]
+z_index = 20
+position = Vector2(0, -80)
+texture = ExtResource("4_pq")
+
+[node name="InspeksiRuteDistrik" type="Node2D" parent="."]
+position = Vector2(2240, 1088)
+script = ExtResource("2_ins")
+titik_nara = Vector2(0, -90)
+baris = Array[String](["ALYA|Peta jalur rel bawah tanah... dulu seluruh distrik terhubung ke pusat kota dalam hitungan menit.", "AKSA|Sekarang semuanya sunyi.", "NARA|Sistem transportasi berhenti serentak pada tanggal yang sama dengan terhentinya catatan evakuasi."])
+
+[node name="Gambar" type="Sprite2D" parent="InspeksiRuteDistrik"]
+z_index = -2
+position = Vector2(0, -36)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("6_evak")
+
+[node name="Area" type="Area2D" parent="InspeksiRuteDistrik"]
+position = Vector2(0, -45)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="InspeksiRuteDistrik/Area"]
+shape = SubResource("RectInspeksi")
+
+[node name="Prompt" type="Sprite2D" parent="InspeksiRuteDistrik"]
+z_index = 20
+position = Vector2(0, -80)
+texture = ExtResource("3_pe")
+
+[node name="InspeksiKendaraan" type="Node2D" parent="."]
+position = Vector2(2900, 1056)
+script = ExtResource("2_ins")
+titik_nara = Vector2(0, -90)
+baris = Array[String](["AKSA|Kendaraan ini masih terparkir rapi. Tidak ada tanda tabrakan atau kepanikan.", "ALYA|Seperti seseorang mematikannya, keluar, dan berniat kembali lima menit lagi."])
+
+[node name="Area" type="Area2D" parent="InspeksiKendaraan"]
+position = Vector2(0, -45)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="InspeksiKendaraan/Area"]
+shape = SubResource("RectInspeksi")
+
+[node name="Prompt" type="Sprite2D" parent="InspeksiKendaraan"]
+z_index = 20
+position = Vector2(0, -80)
+texture = ExtResource("3_pe")
+
+[node name="InspeksiAkarAlun" type="Node2D" parent="."]
+position = Vector2(6560, 1056)
+script = ExtResource("2_ins")
+titik_nara = Vector2(0, -90)
+baris = Array[String](["ALYA|Akar-akar dari Rimba sudah menjalar sampai sejauh ini.", "NARA|Pertumbuhannya mengarah lurus ke alun-alun di depan. Konsentrasi energi di sana jauh lebih tinggi.", "AKSA|Kita semakin dekat dengan pusat kota."])
+
+[node name="Gambar" type="Sprite2D" parent="InspeksiAkarAlun"]
+z_index = -2
+position = Vector2(0, -32)
+texture = ExtResource("7_sulur")
+
+[node name="Area" type="Area2D" parent="InspeksiAkarAlun"]
+position = Vector2(0, -45)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="InspeksiAkarAlun/Area"]
+shape = SubResource("RectInspeksi")
+
+[node name="Prompt" type="Sprite2D" parent="InspeksiAkarAlun"]
+z_index = 20
+position = Vector2(0, -80)
+texture = ExtResource("3_pe")

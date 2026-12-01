@@ -23,6 +23,9 @@ extends Node2D
 
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
+const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
+const Pilihan = preload("res://Umum/Dialog/pilihan.gd")
+const Relasi = preload("res://Umum/Relasi/relasi.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
 const TEX_TERMINAL_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/terminal_aktif.png")
 const GLITCH := [preload("res://SFX/UI/glitch_01.wav"), preload("res://SFX/UI/glitch_02.wav")]
@@ -45,13 +48,15 @@ const TEX_KUSEN_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/pintu_kusen
 @export var titik_simpan: Array[Vector2] = [Vector2(8890, 1056), Vector2(9245, 1056)]   # puncak tangga girder titian 2 & 3
 @export var lama_padam := 5.0                      # detik lampu sorot padam setelah sekring ditekan
 @export var jarak_sorot := 300.0                   # mutan sejauh ini (horizontal) melihat Aksa di bagian titian yang terang
-@export var tujuan_terminal := "Turun dan periksa terminal evakuasi"   # BUKAN dari naskah
+@export var tujuan_lencana := "Turun ke tepi kanal dan periksa sisa perangkat"   # BUKAN dari naskah
+@export var tujuan_terminal := "Periksa terminal evakuasi"   # BUKAN dari naskah
 @export var putar_sinematik := true
 @export_file("*.tscn") var scene_menara := "res://Bab3_KotaAnanta/Adegan5_SimpulYangTerputus/menara_distribusi.tscn"
 
 @onready var mutan := [$Mutan1, $Mutan2, $Mutan3]
 @onready var pintu_kendaraan: Sprite2D = $Kendaraan/Pintu
 @onready var kabut: Node2D = $Kabut
+@onready var sisa_perangkat = $SisaPerangkat
 @onready var lencana: Sprite2D = $SisaPerangkat/Lencana
 @onready var kilau: PointLight2D = $SisaPerangkat/Kilau
 @onready var terminal = $Terminal
@@ -64,7 +69,7 @@ const TEX_KUSEN_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/pintu_kusen
 @onready var lampu_sorot: Array = $LampuSorot.get_children()
 @onready var sakelar: Array = $Sakelar.get_children()
 
-var _tahap := 0     # 0 awal, 1 menyelinap, 2 sedang diulang, 3 lolos (panel alarm), 6 alarm/lencana, 4 terminal, 5 selesai
+var _tahap := 0     # 0 awal, 1 menyelinap, 2 sedang diulang, 3 lolos (panel alarm), 6 alarm, 7 lencana, 4 terminal, 5 selesai
 var _alarm_ditawarkan := false
 var _sembunyi := 0
 var _suara: AudioStreamPlayer
@@ -76,7 +81,7 @@ var _sin
 var _t := 0.0
 var _pernah_ketahuan := false
 var _padam: Array[float] = []        # sisa detik padam per lampu sorot (0 = menyala)
-var _ketahuan_sorot := false
+var _dilewati := false
 
 func _ready() -> void:
 	_suara = AudioStreamPlayer.new()
@@ -93,6 +98,8 @@ func _ready() -> void:
 	peta.visible = false
 	lencana.visible = true
 	kilau.energy = 0.0
+	sisa_perangkat.atur_aktif(false)
+	sisa_perangkat.dipakai.connect(_periksa_lencana)
 	terminal.atur_aktif(false)
 	terminal.dipakai.connect(_putar_terminal)
 	panel_alarm.atur_aktif(false)
@@ -190,42 +197,55 @@ func _masuk(b: Node) -> void:
 	_tahap = -1   # pengenalan; deteksi baru aktif setelah dialog
 	_pemain = b as CharacterBody2D
 	_nara = get_tree().get_first_node_in_group("nara")
+	_atur_bgm(-26.0, 2.0)
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud and hud.tujuan_sekarang == tujuan_sebelum:
 		hud.selesai()
+	var batal := func() -> bool: return _dilewati
 	if putar_sinematik:
+		_dilewati = false
 		_kunci_pemain(true)
 		_sin = Sinematik.new()
 		add_child(_sin)
 		_sin.bilah(true)
+		_sin.minta_lewati.connect(_lewati)
 		if hud:
 			hud.sembunyikan(true)
 		_buat_kamera(Vector2(8990, 1110), 0.85)
 		_kamera.global_position = _pemain.get_node("Camera2D").get_screen_center_position()
+		_sin.boleh_lewati = true
 		await _gerak_kamera(Vector2(8990, 1110), 0.85, 2.2)
-	# [Sebuah pintu kendaraan terbuka dan beberapa sosok bergerak di dalam kabut.]
-	_suara.stream = BUNYI_PINTU
-	_suara.play()
-	create_tween().tween_property(pintu_kendaraan, "rotation", -0.6, 0.5).set_trans(Tween.TRANS_BACK)
-	for m in mutan:
-		m.modulate = Color(0.5, 0.55, 0.6, 0.0)
-		create_tween().tween_property(m, "modulate:a", 0.45, 1.4)
-	_sosok_bergerak()
-	await _tunggu(1.0)
-	await Percakapan.putar(self, [
-		"ALYA|Ada gerakan di depan.",
-		"NARA|Tiga entitas biologis terdeteksi. Struktur tubuh mereka mengandung fragmen perangkat kota.",
-	])
-	# [Mutan Kota muncul. Pelat logam seperti pelindung pekerja; kabel menjulur dari punggung.]
-	_suara.stream = BUNYI_GESEK
-	_suara.play()
-	for m in mutan:
-		create_tween().tween_property(m, "modulate", Color.WHITE, 0.8)
-	await _tunggu(0.9)
-	await Percakapan.putar(self, [
-		"AKSA|Mereka berbeda dari mutan di hutan.",
-		"NARA|Lingkungan dan paparan energi memengaruhi bentuk mutasi. Jangan menganggap pola serangan mereka sama.",
-	])
+	if not _dilewati:
+		# [Sebuah pintu kendaraan terbuka dan beberapa sosok bergerak di dalam kabut.]
+		_suara.stream = BUNYI_PINTU
+		_suara.play()
+		create_tween().tween_property(pintu_kendaraan, "rotation", -0.6, 0.5).set_trans(Tween.TRANS_BACK)
+		for m in mutan:
+			m.modulate = Color(0.5, 0.55, 0.6, 0.0)
+			create_tween().tween_property(m, "modulate:a", 0.45, 1.4)
+		_sosok_bergerak()
+		await _tunggu(1.0)
+	if not _dilewati:
+		await Percakapan.putar(self, [
+			"ALYA|Ada gerakan di depan.",
+			"NARA|Tiga entitas biologis terdeteksi. Struktur tubuh mereka mengandung fragmen perangkat kota.",
+		], {}, batal)
+	if not _dilewati:
+		# [Mutan Kota muncul. Pelat logam seperti pelindung pekerja; kabel menjulur dari punggung.]
+		_suara.stream = BUNYI_GESEK
+		_suara.play()
+		for m in mutan:
+			create_tween().tween_property(m, "modulate", Color.WHITE, 0.8)
+		await _tunggu(0.9)
+	if not _dilewati:
+		await Percakapan.putar(self, [
+			"AKSA|Mereka berbeda dari mutan di hutan.",
+			"NARA|Lingkungan dan paparan energi memengaruhi bentuk mutasi. Jangan menganggap pola serangan mereka sama.",
+		], {}, batal)
+	if _dilewati:
+		pintu_kendaraan.rotation = -0.6
+		for m in mutan:
+			create_tween().tween_property(m, "modulate", Color.WHITE, 0.05)
 	# [Pertarungan dimulai.] -> DIGANTI menyelinap (revisi dosen: tanpa pertarungan)
 	if putar_sinematik:
 		await _kembali_kamera()
@@ -258,6 +278,10 @@ func _sosok_bergerak() -> void:
 		tw.tween_interval(0.5 * i)
 		tw.tween_property(m, "position", tujuan, 2.4)
 		tw.tween_callback(func() -> void: m.sprite.play("diam"))
+		while tw.is_running() and not _dilewati:
+			await (Engine.get_main_loop() as SceneTree).process_frame
+		if _dilewati and tw.is_valid():
+			tw.kill()
 
 # ------------------------------------------------------------------ 2. MENYELINAP
 func _ketahuan(m) -> void:
@@ -286,7 +310,7 @@ func _ketahuan(m) -> void:
 	_kunci_pemain(false)
 	for x in mutan:
 		x.aktif = true
-	_tahap = 1
+	_tahap = 3 if _alarm_ditawarkan else 1
 	if not _pernah_ketahuan:
 		_pernah_ketahuan = true
 		await Percakapan.putar(self, ["NARA|Mereka melihatmu. Padamkan lampunya dulu, atau tunggu di balik peti sampai mereka berbalik."])   # BUKAN dari naskah
@@ -311,7 +335,7 @@ func _sampai_aman(b: Node) -> void:
 		hud.atur(tujuan_alarm)
 
 func _bunyikan_alarm() -> void:
-	if _tahap != 3:
+	if _tahap != 3 and not (_alarm_ditawarkan and _tahap == 1):
 		return
 	_tahap = 6
 	for s_ in sakelar:
@@ -324,37 +348,65 @@ func _bunyikan_alarm() -> void:
 	_suara.stream = BUNYI_TERMINAL
 	_suara.play()
 	if putar_sinematik:
+		_dilewati = false
 		_sin = Sinematik.new()
 		add_child(_sin)
 		_sin.bilah(true)
+		_sin.minta_lewati.connect(_lewati)
 		if hud:
 			hud.sembunyikan(true)
 		_buat_kamera(Vector2(8960, 1130), 0.6)
 		_kamera.global_position = _pemain.get_node("Camera2D").get_screen_center_position()
+		_sin.boleh_lewati = true
 		await _gerak_kamera(Vector2(8960, 1130), 0.6, 1.2)
 	# sirene berbunyi; para mutan menoleh lalu berjalan ke arah suara dan hilang di kabut / air gelap
 	var cahaya := sirene.get_node("Cahaya") as PointLight2D
-	create_tween().tween_property(sirene.get_node("Gambar"), "modulate", Color(1.6, 0.45, 0.4), 0.3)
-	var tw_sirene := create_tween().set_loops(6)
-	tw_sirene.tween_callback(func() -> void:
-		_suara.stream = BUNYI_ALARM
-		_suara.play())
-	tw_sirene.tween_property(cahaya, "energy", 2.0, 0.25)
-	tw_sirene.tween_property(cahaya, "energy", 0.15, 0.35)
+	var tw_sirene: Tween
+	if not _dilewati:
+		create_tween().tween_property(sirene.get_node("Gambar"), "modulate", Color(1.6, 0.45, 0.4), 0.3)
+		tw_sirene = create_tween().set_loops(6)
+		tw_sirene.tween_callback(func() -> void:
+			_suara.stream = BUNYI_ALARM
+			_suara.play())
+		tw_sirene.tween_property(cahaya, "energy", 2.0, 0.25)
+		tw_sirene.tween_property(cahaya, "energy", 0.15, 0.35)
 	var akhir: Tween
 	for i in mutan.size():
 		akhir = mutan[i].pancing(sirene.global_position.x, 0.3 + 0.25 * i)
-	await akhir.finished
-	await _tunggu(0.4)
-	create_tween().tween_property(cahaya, "energy", 0.0, 0.6)
-	create_tween().tween_property(sirene.get_node("Gambar"), "modulate", Color(0.55, 0.35, 0.35), 0.6)
+	while akhir and akhir.is_running() and not _dilewati:
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	if _dilewati:
+		if tw_sirene and tw_sirene.is_valid():
+			tw_sirene.kill()
+		for m in mutan:
+			m.aktif = false
+			m.visible = false
+			m.modulate.a = 0.0
+			m.remove_from_group("musuh")
+		cahaya.energy = 0.0
+		sirene.get_node("Gambar").modulate = Color(0.55, 0.35, 0.35)
+	else:
+		await _tunggu(0.4)
+		create_tween().tween_property(cahaya, "energy", 0.0, 0.6)
+		create_tween().tween_property(sirene.get_node("Gambar"), "modulate", Color(0.55, 0.35, 0.35), 0.6)
 	if putar_sinematik:
 		await _kembali_kamera()
 	else:
 		_kunci_pemain(false)
+	_atur_bgm(-18.0, 2.0)
 	kilau.energy = 0.0
-	create_tween().tween_property(kilau, "energy", 0.8, 0.4)
-	await _tunggu(0.6)
+	create_tween().tween_property(kilau, "energy", 0.85, 0.4)
+	sisa_perangkat.atur_aktif(true)
+	if hud:
+		hud.atur(tujuan_lencana)
+	_tahap = 7
+
+func _periksa_lencana() -> void:
+	if _tahap != 7:
+		return
+	var hud = get_tree().get_first_node_in_group("tujuan_hud")
+	if hud and hud.tujuan_sekarang == tujuan_lencana:
+		hud.selesai()
 	# [Alya menemukan lencana pekerja di dekat sisa perangkat.]
 	_suara.stream = BUNYI_AMBIL
 	_suara.play()
@@ -368,7 +420,32 @@ func _bunyikan_alarm() -> void:
 	])
 	# [Alya meletakkan lencana itu kembali.]
 	lencana.visible = true
-	await _tunggu(0.5)
+	await _tunggu_nyata(0.4)
+	_kunci_pemain(true)
+	var idx: int = await Pilihan.tampil(self, [
+		"Minta Nara fokus mencari jalur aman",
+		"Desak Nara jelaskan soal mutasi",
+		"Dukung tekad Alya",
+	])
+	_kunci_pemain(false)
+	var kode: String = ["A", "B", "C"][idx]
+	Relasi.catat_pilihan("bab3_lencana_pekerja", kode)
+	match kode:
+		"A":
+			await Percakapan.putar(self, [
+				"AKSA|Kita tidak bisa menolong mereka sekarang. Nara, fokus ke jalur menuju menara.",
+				"NARA|Baik. Aku memprioritaskan rute aman menuju terminal berikutnya.",
+			])
+		"B":
+			await Percakapan.putar(self, [
+				"AKSA|Kalau kau tahu energi bisa mengubah manusia seperti itu, kenapa baru bilang sekarang?",
+				"NARA|Karena aku belum memiliki bukti seberapa jauh mutasi itu memengaruhi ingatan mereka.",
+			])
+		"C":
+			await Percakapan.putar(self, [
+				"AKSA|Kau benar, Alya. Jangan sampai pengorbanan mereka terulang lagi.",
+				"ALYA|Terima kasih, Aksa. Ayo kita periksa terminal evakuasinya.",
+			])
 	terminal.atur_aktif(true)
 	if hud:
 		hud.atur(tujuan_terminal)
@@ -451,6 +528,7 @@ func _dengung_menara() -> void:
 func _masuk_menara() -> void:
 	_suara.stream = BUNYI_PINTU_BLAST
 	_suara.play()
+	_atur_bgm(-40.0, 0.9)
 	if _pemain:
 		_kunci_pemain(true)
 	await PintuGeser.buka($PintuMenara/Daun, 0.7).finished
@@ -460,6 +538,16 @@ func _masuk_menara() -> void:
 	get_tree().change_scene_to_file(scene_menara)
 
 # ------------------------------------------------------------------ pembantu
+func _atur_bgm(db: float, lama := 1.8) -> void:
+	var m = get_tree().get_first_node_in_group("musik_bab3")
+	if m and m.has_method("atur_volume_musik"):
+		m.atur_volume_musik(db, lama)
+
+func _lewati() -> void:
+	_dilewati = true
+	Gelembung.tutup_semua()
+	if _nara:
+		_nara.hentikan_bicara()
 func _kunci_pemain(kunci: bool) -> void:
 	_pemain.set_physics_process(not kunci)
 	_pemain.velocity = Vector2.ZERO
@@ -500,18 +588,33 @@ func _buat_kamera(pusat: Vector2, zoom: float) -> void:
 	_kamera.make_current()
 
 func _gerak_kamera(ke: Vector2, zoom: float, lama: float) -> void:
+	if is_instance_valid(_sin) and _dilewati:
+		return
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_kamera, "global_position", ke, lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kamera, "zoom", Vector2(zoom, zoom), lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tw.finished
+	await _tunggu(lama)
+	if is_instance_valid(_sin) and _dilewati and tw.is_valid():
+		tw.kill()
 
 func _kembali_kamera() -> void:
+	if is_instance_valid(_sin):
+		_sin.boleh_lewati = false
 	var kam_p := _pemain.get_node("Camera2D") as Camera2D
-	await _gerak_kamera(kam_p.get_screen_center_position(), kam_p.zoom.x, 1.4)
-	kam_p.make_current()
-	kam_p.reset_smoothing()
-	_kamera.queue_free()
-	_sin.bilah(false)
+	if _dilewati:
+		await _sin.pudar(false, 0.2)
+		kam_p.make_current()
+		kam_p.reset_smoothing()
+		_kamera.queue_free()
+		_sin.bilah(false)
+		_sin.pudar(true, 0.4)
+	else:
+		await _gerak_kamera(kam_p.get_screen_center_position(), kam_p.zoom.x, 1.4)
+		kam_p.make_current()
+		kam_p.reset_smoothing()
+		_kamera.queue_free()
+		_sin.bilah(false)
+	_dilewati = false
 	_kunci_pemain(false)
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud:
@@ -520,4 +623,10 @@ func _kembali_kamera() -> void:
 	(Engine.get_main_loop() as SceneTree).create_timer(1.0).timeout.connect(func() -> void: if is_instance_valid(s): s.queue_free())
 
 func _tunggu(detik: float) -> void:
+	var t := 0.0
+	while t < detik and not (is_instance_valid(_sin) and _dilewati):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		t += get_process_delta_time()
+
+func _tunggu_nyata(detik: float) -> void:
 	await (Engine.get_main_loop() as SceneTree).create_timer(detik).timeout

@@ -3,6 +3,8 @@
 extends Node2D
 
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
+const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
+const BUNYI_AKTIF := preload("res://SFX/Resonansi/resonance_activate.wav")
 
 @export var awalan_lampu := "Lampu"          # node saudara yang namanya diawali ini = lampu target
 @export var awalan_kapsul := "Kapsul"
@@ -12,12 +14,16 @@ const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 var aktif := false
 var _dekat := false
 var _sudah_disapa := false
+var _suara: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("interaktif")
 	set_meta("titik_nara", Vector2(0, -112))   # titik tempat Nara melayang saat "menemukan" objek ini
 	set_meta("petunjuk", ["Terminal itu masih terkunci. Dekati dan gunakan Resonansimu, tombol E.", "Lambang merah berarti belum ada energi. Resonansimu bisa menyalakannya."])
 	Aksi.pastikan()
+	_suara = AudioStreamPlayer.new()
+	_suara.volume_db = -6.0
+	add_child(_suara)
 	$AreaInteraksi.body_entered.connect(_masuk)
 	$AreaInteraksi.body_exited.connect(_keluar)
 
@@ -33,9 +39,11 @@ func _masuk(b: Node) -> void:
 	$PromptE.visible = not aktif
 	if not aktif and not _sudah_disapa:
 		_sudah_disapa = true
-		_nara("Terminal ini terkunci. Coba gunakan Resonansimu, Aksa.  [E]", 2.8)
+		_nara("Terminal ini terkunci. Coba gunakan Resonansimu, Aksa.  [E]")
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Aksi.terkunci(self):
+		return
 	if _dekat and not aktif and event.is_action_pressed("interaksi"):
 		aktifkan()
 
@@ -44,6 +52,11 @@ func aktifkan() -> void:
 	$PromptE.visible = false
 	$Mati.visible = false
 	$Aktif.visible = true
+	_suara.stream = BUNYI_AKTIF
+	_suara.play()
+	var nara = get_tree().get_first_node_in_group("nara")
+	if nara:
+		nara.kilat_gelang(2.2)
 	var kilat := create_tween()
 	modulate = Color(1.8, 1.8, 1.8)
 	kilat.tween_property(self, "modulate", Color.WHITE, 0.4)
@@ -66,12 +79,16 @@ func aktifkan() -> void:
 	var pintu := get_node_or_null(pintu_target)
 	if pintu and pintu.has_method("buka"):
 		pintu.buka()
-	_nara("Jaringan distrik merespons Resonansimu. Sesuatu terbuka di lantai atas.", 3.0)
+	await _nara("Jaringan distrik merespons Resonansimu. Sesuatu terbuka di lantai atas.")
+	var hud = get_tree().get_first_node_in_group("tujuan_hud")
+	if hud and hud.tujuan_sekarang == "Temukan Arsip Distrik":
+		hud.selesai()
+		await (Engine.get_main_loop() as SceneTree).create_timer(2.6).timeout
+		if is_instance_valid(hud) and hud.tujuan_sekarang == "":
+			hud.atur("Lanjutkan ke Alun-alun Arsip")
 
-func _nara(teks: String, durasi: float) -> void:
-	var nara = get_tree().get_first_node_in_group("nara")
-	if nara:
-		nara.bicara(teks, durasi)
+func _nara(teks: String) -> void:
+	await Percakapan.putar(self, ["NARA|" + teks])
 
 ## Dipakai Nara untuk petunjuk bertahap: objek yang sudah selesai tidak diberi petunjuk lagi.
 func sudah_selesai() -> bool:

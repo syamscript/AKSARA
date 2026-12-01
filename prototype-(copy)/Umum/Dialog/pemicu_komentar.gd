@@ -3,6 +3,9 @@
 # Format tiap baris: "ALYA|teks" atau "NARA|teks"
 extends Node2D
 
+const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
+const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
+
 @export var baris: Array[String] = []
 @export var syarat: NodePath            # opsional: node dengan properti `aktif` yang harus true (mis. terminal)
 var _sudah := false
@@ -11,22 +14,11 @@ func _ready() -> void:
 	$AreaPemicu.body_entered.connect(_masuk)
 
 func _masuk(b: Node) -> void:
-	if _sudah or not (b is CharacterBody2D and b.name == "Player"):
+	if _sudah or not Aksi.pemain(b):
 		return
 	if not syarat.is_empty():
 		var n := get_node_or_null(syarat)
 		if n and not n.get("aktif"):
 			return
 	_sudah = true
-	for item in baris:
-		var p := item.split("|")
-		if p[0] == "ALYA":
-			var alya = get_tree().get_first_node_in_group("alya")
-			if alya:
-				await alya.bicara(p[1])
-		else:
-			var nara = get_tree().get_first_node_in_group("nara")
-			if nara:
-				nara.bicara(p[1], 2.8)
-				while nara.sibuk():
-					await (Engine.get_main_loop() as SceneTree).process_frame
+	await Percakapan.putar(self, baris)

@@ -4,6 +4,8 @@ extends Node2D
 
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
+const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
+const Arsip = preload("res://Umum/Arsip/arsip.gd")
 
 @export var judul := "CATATAN EVAKUASI"
 @export_multiline var isi := "Hari terakhir. Listrik Distrik Hunian dialihkan ke pusat kota. Terminal di ujung koridor dikunci. Seluruh warga menuju jalur bawah... jangan kembali."
@@ -30,16 +32,27 @@ func _keluar(b: Node) -> void:
 		$PromptR.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Aksi.terkunci(self):
+		return
 	if _dekat and event.is_action_pressed("baca"):
 		if is_instance_valid(_gelembung):
 			return
-		_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -70), judul, isi, 4.5)
+		_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -70), judul, isi, Percakapan.hitung_durasi(isi))
 		if not _terbaca:
 			_terbaca = true
 			_simpan_ke_jurnal()
+			_selesai_tujuan_arsip()
+
+func _selesai_tujuan_arsip() -> void:
+	var hud = get_tree().get_first_node_in_group("tujuan_hud")
+	if hud and hud.tujuan_sekarang == "Temukan Arsip Distrik":
+		hud.selesai()
+		await (Engine.get_main_loop() as SceneTree).create_timer(2.6).timeout
+		if is_instance_valid(hud) and hud.tujuan_sekarang == "":
+			hud.atur("Lanjutkan ke Alun-alun Arsip")
 
 func _simpan_ke_jurnal() -> void:
-	pass  # TODO tim: tambahkan ke menu jurnal (GDD bagian 9a)
+	Arsip.catat_catatan("bab3_papan_evakuasi", judul, isi)
 
 ## Dipakai Nara untuk petunjuk bertahap: objek yang sudah selesai tidak diberi petunjuk lagi.
 func sudah_selesai() -> bool:

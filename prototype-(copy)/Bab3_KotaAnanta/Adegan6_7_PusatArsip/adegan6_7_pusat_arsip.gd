@@ -18,8 +18,10 @@ extends Node2D
 
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
+const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
 const Pilihan = preload("res://Umum/Dialog/pilihan.gd")
 const Relasi = preload("res://Umum/Relasi/relasi.gd")
+const Arsip = preload("res://Umum/Arsip/arsip.gd")
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 const MUSIK_RUANG := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/bab3_kota_ananta_kuil.ogg")
 const MUSIK_PENUTUP := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/bab4_ruang_arsip.ogg")
@@ -35,6 +37,8 @@ const BUNYI_MEKANIS := preload("res://SFX/Environment/metal_debris_02.wav")
 @export var tujuan_awal := "Masuki Pusat Arsip Kota Ananta"
 @export var tujuan_lift := "Masuki lift arsip"            # BUKAN dari naskah (penghubung ke Adegan 7)
 @export var putar_sinematik := true
+@export_file("*.tscn") var scene_awal_bab3 := "res://Scene/city_ruins_level.tscn"
+@export_file("*.tscn") var scene_menu := "res://Scene/menu.tscn"
 
 @onready var pita = $Pilar/Pita
 @onready var lingkaran = $Pilar/Lingkaran
@@ -61,6 +65,8 @@ var _kamera: Camera2D
 var _sin
 var _lift_jalan := false
 var pilihan_kode := ""
+var _dilewati := false
+var _tw_musik: Tween
 
 func _ready() -> void:
 	Aksi.pastikan()
@@ -283,8 +289,10 @@ func _masuk_lift() -> void:
 		hud.selesai()
 		hud.sembunyikan(true)
 	_kunci_pemain(true)
+	_dilewati = false
 	_sin = Sinematik.new()
 	add_child(_sin)
+	_sin.minta_lewati.connect(_lewati)
 	await _sin.pudar(false, 0.6)
 	_sin.bilah(true)
 	# pindah ke ruang lift (set terpisah di scene)
@@ -301,17 +309,25 @@ func _masuk_lift() -> void:
 	_kamera.limit_left = 1190
 	_kamera.limit_right = 1530
 	await _sin.pudar(true, 0.8)
+	_sin.boleh_lewati = true
+	var batal := func() -> bool: return _dilewati
 	# [Kamera berhenti pada simbol kapsul terakhir, tetapi belum memperlihatkan nomor kapsul.]
 	await _gerak_kamera($RuangLift/Relief/Kapsul7.global_position + Vector2(0, 6), 2.4, 2.2)
 	await _tunggu(0.8)
 	await _gerak_kamera(Vector2(1440, 612), 1.5, 1.4)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	await Percakapan.putar(self, [
 		"ALYA|Tujuh kapsul. Sama seperti yang kau ceritakan dari arsip sebelumnya.",
 		"AKSA|Enam kosong dan satu berisi aku.",
 		"NARA|Catatan itu belum tentu menggambarkan seluruh peristiwa.",
 		"AKSA|Kau selalu punya alasan untuk tidak menjawab.",
 		"NARA|Karena aku tidak ingin ingatan yang rusak berubah menjadi kebenaran di kepalamu.",
-	])
+	], {}, batal)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	# [Lift mulai bergerak. Suara sistem terdengar dari pengeras yang sudah lama mati.]
 	_lift_jalan = true
 	_suara.stream = BUNYI_MEKANIS
@@ -322,12 +338,22 @@ func _masuk_lift() -> void:
 		"SISTEM KOTA|Protokol Subjek Awal aktif kembali.",
 		"SISTEM KOTA|Memeriksa status simpul pertahanan...",
 		"SISTEM KOTA|Respons tidak dikenal terdeteksi di sektor terdalam.",
-	], sistem)
+	], sistem, batal)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	# [Lampu lift berubah merah. Suara mekanis sangat jauh, seperti sesuatu yang besar bergerak.]
 	create_tween().tween_property(lampu_lift, "color", Color(1.0, 0.2, 0.15), 0.4)
 	create_tween().tween_property($RuangLift/Dinding, "color", Color(0.35, 0.1, 0.1), 0.4)
-	_musik.stop()
+	if _tw_musik and _tw_musik.is_valid():
+		_tw_musik.kill()
+	_tw_musik = create_tween()
+	_tw_musik.tween_property(_musik, "volume_db", -45.0, 0.6)
+	_tw_musik.tween_callback(_musik.stop)
 	for k in 2:
+		if _dilewati:
+			await _selesai_lewati_lift()
+			return
 		_suara.stream = BUNYI_ALARM
 		_suara.volume_db = -14.0
 		_suara.play()
@@ -338,43 +364,72 @@ func _masuk_lift() -> void:
 	_suara.play()
 	await _tunggu(1.0)
 	_suara.pitch_scale = 1.0
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	await Percakapan.putar(self, [
 		"ALYA|Apa itu?",
 		"NARA|Sistem pertahanan kota mulai aktif. Kita harus mencapai arsip sebelum seluruh akses tertutup.",
 		"AKSA|Nara, apa yang sebenarnya menungguku di bawah sana?",
-	])
+	], {}, batal)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	# [Nara tidak langsung menjawab. Proyeksinya bergetar. Ekspresi hampir menyerupai kesedihan.]
 	if _nara:
 		_nara.berkedip(1.4)
 		var asal: Vector2 = _nara.global_position
 		for k in 10:
+			if _dilewati:
+				break
 			_nara.global_position = asal + Vector2(randf_range(-1.5, 1.5), randf_range(-1.0, 1.0))
 			await _tunggu(0.06)
 		_nara.global_position = asal
 	await _tunggu(0.8)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	await Percakapan.putar(self, [
 		"NARA|Seseorang yang seharusnya tidak pernah dilupakan.",
 		"AKSA|Siapa?",
-	])
+	], {}, batal)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	# [Lift berhenti. Pintu terbuka sedikit: lorong putih, kapsul penyimpanan, simbol yang sama dengan gelang Aksa.]
 	_lift_jalan = false
 	_suara.stream = BUNYI_PINTU
 	_suara.play()
 	await _tunggu(0.5)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	var tw := create_tween().set_parallel()
 	tw.tween_property(pintu_lift_a, "size:y", pintu_lift_a.size.y - 40.0, 1.4)
 	tw.tween_property(pintu_lift_b, "position:y", pintu_lift_b.position.y + 40.0, 1.4)
 	tw.tween_property(lampu_lift, "color", Color(0.9, 0.95, 1.0), 1.4)
 	tw.tween_property($RuangLift/CahayaCelah, "energy", 1.4, 1.4)   # cahaya putih dari celah pintu
 	tw.tween_property($RuangLift/DindingLuar, "modulate:a", 0.0, 1.4)  # dinding luar lift memudar, lorong terlihat
-	await tw.finished
+	while tw.is_running() and not _dilewati:
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	if _dilewati:
+		if tw.is_valid():
+			tw.kill()
+		await _selesai_lewati_lift()
+		return
 	if _nara:
 		_nara.kilat_gelang(2.0)
 	await _tunggu(0.6)
 	# pintu terbuka sedikit: kamera melihat ke balik pintu
 	_kamera.limit_right = 2240
 	await _gerak_kamera(Vector2(1620, 620), 1.5, 1.6)
-	await Percakapan.putar(self, ["SISTEM KOTA|...Subjek Awal... arsip belum selesai..."], {"SISTEM KOTA": $Lorong/Pengeras})
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
+	await Percakapan.putar(self, ["SISTEM KOTA|...Subjek Awal... arsip belum selesai..."], {"SISTEM KOTA": $Lorong/Pengeras}, batal)
+	if _dilewati:
+		await _selesai_lewati_lift()
+		return
 	# buka penuh agar bisa dilewati, lalu Aksa melangkah keluar, Alya menyusul
 	create_tween().tween_property(pintu_lift_b, "position:y", pintu_lift_b.position.y + 60.0, 0.6)
 	create_tween().tween_property(pintu_lift_a, "size:y", 2.0, 0.6)
@@ -382,7 +437,15 @@ func _masuk_lift() -> void:
 	if aksa:
 		aksa.play("walk_R")
 	# 120 px/detik = kecepatan jalan Aksa (langkah tidak terseret)
-	await create_tween().tween_property(_pemain, "global_position:x", _pemain.global_position.x + 300.0, 2.5).finished
+	var tw_jalan := create_tween()
+	tw_jalan.tween_property(_pemain, "global_position:x", _pemain.global_position.x + 300.0, 2.5)
+	while tw_jalan.is_running() and not _dilewati:
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	if _dilewati:
+		if tw_jalan.is_valid():
+			tw_jalan.kill()
+		await _selesai_lewati_lift()
+		return
 	if aksa:
 		aksa.play("idle")
 	# Alya menyusul sendiri (alya_pendamping mengikuti Aksa)
@@ -394,10 +457,31 @@ func _masuk_lift() -> void:
 	if _nara:
 		_nara.pindah_ke(null)
 	await _tunggu(0.6)
+	if is_instance_valid(_sin):
+		_sin.boleh_lewati = false
+	await _bab_selesai()
+
+func _lewati() -> void:
+	_dilewati = true
+	Gelembung.tutup_semua()
+	if _nara:
+		_nara.hentikan_bicara()
+
+func _selesai_lewati_lift() -> void:
+	_lift_jalan = false
+	if is_instance_valid(_sin):
+		_sin.boleh_lewati = false
+	if _tw_musik and _tw_musik.is_valid():
+		_tw_musik.kill()
+	_musik.stop()
+	if _nara:
+		_nara.pindah_ke(null)
 	await _bab_selesai()
 
 func _bab_selesai() -> void:
 	# [Layar memudar menjadi hitam. "BAB 3 SELESAI". Musik penutup: gema kota, nada rendah mekanis, melodi tipis.]
+	if _tw_musik and _tw_musik.is_valid():
+		_tw_musik.kill()
 	_amb.volume_db = -10.0
 	_amb.pitch_scale = 0.8
 	_musik.stream = MUSIK_PENUTUP
@@ -408,19 +492,74 @@ func _bab_selesai() -> void:
 	_sin.bilah(false)
 	var lapis := CanvasLayer.new()
 	lapis.layer = 70
-	var teks := Label.new()
-	teks.text = "BAB 3 SELESAI"
-	teks.set_anchors_preset(Control.PRESET_FULL_RECT)
-	teks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	teks.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	teks.add_theme_font_size_override("font_size", 20)
-	teks.add_theme_color_override("font_color", Color(0.95, 0.85, 0.6))
-	teks.modulate.a = 0.0
-	lapis.add_child(teks)
+	var tengah := CenterContainer.new()
+	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var wadah := VBoxContainer.new()
+	wadah.alignment = BoxContainer.ALIGNMENT_CENTER
+	wadah.add_theme_constant_override("separation", 8)
+	wadah.modulate.a = 0.0
+	var judul := Label.new()
+	judul.text = "BAB 3 SELESAI"
+	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	judul.add_theme_font_size_override("font_size", 20)
+	judul.add_theme_color_override("font_color", Color(0.95, 0.85, 0.6))
+	var sub := Label.new()
+	sub.text = "Kota Ananta"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 9)
+	sub.add_theme_color_override("font_color", Color(0.55, 0.92, 0.86))
+	var ringkasan := Label.new()
+	ringkasan.text = "Fragmen Arsip: %d / %d" % [Arsip.ditemukan.size(), Arsip.total_bab3]
+	ringkasan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ringkasan.add_theme_font_size_override("font_size", 9)
+	ringkasan.add_theme_color_override("font_color", Color(0.75, 0.95, 0.82))
+	var jeda := Control.new()
+	jeda.custom_minimum_size = Vector2(0, 6)
+	var baris_tombol := HBoxContainer.new()
+	baris_tombol.alignment = BoxContainer.ALIGNMENT_CENTER
+	baris_tombol.add_theme_constant_override("separation", 14)
+	var btn_ulangi := _buat_tombol_penutup("Ulangi Bab 3", Color(0.95, 0.85, 0.6, 0.85))
+	var btn_menu := _buat_tombol_penutup("Kembali ke Menu", Color(0.55, 0.92, 0.86, 0.85))
+	btn_ulangi.pressed.connect(func() -> void:
+		Arsip.reset()
+		Relasi.reset()
+		(Engine.get_main_loop() as SceneTree).change_scene_to_file(scene_awal_bab3))
+	btn_menu.pressed.connect(func() -> void:
+		(Engine.get_main_loop() as SceneTree).change_scene_to_file(scene_menu))
+	baris_tombol.add_child(btn_ulangi)
+	baris_tombol.add_child(btn_menu)
+	wadah.add_child(judul)
+	wadah.add_child(sub)
+	wadah.add_child(ringkasan)
+	wadah.add_child(jeda)
+	wadah.add_child(baris_tombol)
+	tengah.add_child(wadah)
+	lapis.add_child(tengah)
 	add_child(lapis)
-	await create_tween().tween_property(teks, "modulate:a", 1.0, 1.5).finished
+	await create_tween().tween_property(wadah, "modulate:a", 1.0, 1.5).finished
+	btn_ulangi.grab_focus()
 	_tahap = 5
-	# TODO tim: lanjut ke Bab 4 / kembali ke menu setelah musik penutup.
+
+func _buat_tombol_penutup(teks: String, warna_tepi: Color) -> Button:
+	var b := Button.new()
+	b.text = teks
+	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_color_override("font_color", Color(0.92, 0.95, 0.96))
+	var gaya := StyleBoxFlat.new()
+	gaya.bg_color = Color(0.04, 0.07, 0.1, 0.9)
+	gaya.border_color = warna_tepi
+	gaya.set_border_width_all(1)
+	gaya.set_corner_radius_all(3)
+	gaya.content_margin_left = 12
+	gaya.content_margin_right = 12
+	gaya.content_margin_top = 5
+	gaya.content_margin_bottom = 5
+	var sorot := gaya.duplicate() as StyleBoxFlat
+	sorot.bg_color = Color(0.09, 0.16, 0.22, 0.95)
+	b.add_theme_stylebox_override("normal", gaya)
+	b.add_theme_stylebox_override("hover", sorot)
+	b.add_theme_stylebox_override("focus", sorot)
+	return b
 
 # ------------------------------------------------------------------ pembantu
 func _getar_terus() -> void:
@@ -457,10 +596,20 @@ func _buat_kamera(pusat: Vector2, zoom: float) -> void:
 	_kamera.make_current()
 
 func _gerak_kamera(ke: Vector2, zoom: float, lama: float) -> void:
+	if is_instance_valid(_sin) and _dilewati:
+		return
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_kamera, "global_position", ke, lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kamera, "zoom", Vector2(zoom, zoom), lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tw.finished
+	await _tunggu(lama)
+	if is_instance_valid(_sin) and _dilewati and tw.is_valid():
+		tw.kill()
 
 func _tunggu(detik: float) -> void:
+	var t := 0.0
+	while t < detik and not (is_instance_valid(_sin) and _dilewati):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		t += get_process_delta_time()
+
+func _tunggu_nyata(detik: float) -> void:
 	await (Engine.get_main_loop() as SceneTree).create_timer(detik).timeout

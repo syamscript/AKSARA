@@ -12,6 +12,7 @@ extends Node2D
 
 const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
+const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const IKON_NARA := preload("res://Umum/Nara/Gambar/ikon_nara.png")
 const LAGU := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/bab3_kota_ananta.ogg")
 const AMB_RIMBA := preload("res://SFX/Ambience/amb_overgrown_loop.wav")
@@ -60,6 +61,7 @@ var _amb_rimba: AudioStreamPlayer
 var _suara: AudioStreamPlayer
 
 func _ready() -> void:
+	add_to_group("musik_bab3")
 	_buat_lampu()
 	_matikan_papan()
 	_suara = AudioStreamPlayer.new()
@@ -369,10 +371,14 @@ func _gerak_kamera(ke: Vector2, zoom: float, lama: float) -> void:
 func _kepala_pemain() -> Vector2:
 	return _pemain.get_node("Aksa").global_position + Vector2(0, -34)
 
+func atur_volume_musik(db: float, lama := 1.5) -> void:
+	if _lagu:
+		create_tween().tween_property(_lagu, "volume_db", db, lama)
+
 func _ucap(nama: String, sumber: Callable, warna: Color, gaya: String, ikon: Texture2D, teks: String) -> void:
 	if _dilewati:
 		return
-	var durasi := clampf(teks.length() / 30.0, 1.6, 3.4)
+	var durasi: float = Percakapan.hitung_durasi(teks)
 	var g = Gelembung.tampil(get_parent(), sumber.call(), nama, teks, durasi, warna, gaya, ikon)
 	while is_instance_valid(g):
 		g.titik = sumber.call()
@@ -401,6 +407,7 @@ func _ucap_nara(teks: String) -> void:
 	_nara.get_node("SuaraTutup").play()
 
 func _hapus_gelembung() -> void:
+	Gelembung.tutup_semua()
 	for n in get_parent().get_children():
 		if n.get_script() == Gelembung:
 			n.queue_free()

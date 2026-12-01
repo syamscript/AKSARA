@@ -30,6 +30,7 @@ var _jeda_susul := 0.0
 var _jarak_sebelum := 0.0
 var _zoom_dasar := Vector2.ZERO
 var _kamera: Camera2D
+var titik_jaga = null
 var gravitasi: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -55,6 +56,28 @@ func _physics_process(delta: float) -> void:
 	if absf(_pemain.velocity.x) > 5.0:
 		_arah_pemain = signf(_pemain.velocity.x)
 	var kaki := _kaki_pemain()
+	if titik_jaga != null:
+		var pos_jaga: Vector2 = titik_jaga
+		if global_position.distance_to(pos_jaga) > 320.0:
+			global_position = pos_jaga
+			velocity = Vector2.ZERO
+		if is_on_floor():
+			_lompat_ke = 0
+		else:
+			velocity.y += gravitasi * delta
+		var selisih_jaga: float = pos_jaga.x - global_position.x
+		var cepat_jaga: float = kecepatan_lari if absf(selisih_jaga) > 140.0 else kecepatan_jalan
+		if absf(selisih_jaga) > 10.0 and not _bicara:
+			velocity.x = move_toward(velocity.x, signf(selisih_jaga) * cepat_jaga, 900.0 * delta)
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+		if not _bicara and is_on_wall() and absf(selisih_jaga) > 10.0 and is_on_floor():
+			velocity.y = lompatan
+			_lompat_ke = 1
+		move_and_slide()
+		_animasi()
+		_atur_kamera(delta, global_position.distance_to(kaki))
+		return
 	# tetap di sisi Alya sendiri; hanya menyusul kalau Aksa sudah menjauh dari zona tenang
 	var dx := global_position.x - kaki.x
 	var sisi := signf(dx) if absf(dx) > 2.0 else -_arah_pemain
@@ -121,7 +144,7 @@ func _atur_kamera(delta: float, jarak: float) -> void:
 		return          # sinematik memakai kamera lain
 	var faktor := 1.0
 	var geser := Vector2.ZERO
-	if jarak < jarak_teleport and modulate.a > 0.9:
+	if titik_jaga == null and jarak < jarak_teleport and modulate.a > 0.9:
 		var layar := get_viewport_rect().size / _zoom_dasar     # luas dunia yang terlihat pada zoom asli
 		var beda := (global_position - _pemain.global_position).abs()
 		var perlu := Vector2(beda.x + 200.0, beda.y + 150.0)
@@ -182,3 +205,7 @@ func bicara(teks: String, durasi := 2.8) -> void:
 
 func sedang_bicara() -> bool:
 	return _bicara
+
+## Arahkan Alya berjaga di titik tertentu (mis. menjaga panel), null = kembali mengikuti Aksa.
+func jaga_di(titik) -> void:
+	titik_jaga = titik

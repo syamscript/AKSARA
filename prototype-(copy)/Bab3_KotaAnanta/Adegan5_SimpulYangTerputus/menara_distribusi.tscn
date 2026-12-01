@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="cahaya"]
 [ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan3_HariTerakhirAnanta/cincin_monumen.gd" id="cincin"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_daun.png" id="daun"]
+[ext_resource type="PackedScene" path="res://Umum/Arsip/fragmen_arsip.tscn" id="fragmen"]
 [ext_resource type="Script" path="res://Umum/Tujuan/tujuan_hud.gd" id="hud"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png" id="kusen"]
 [ext_resource type="PackedScene" path="res://Umum/Nara/nara.tscn" id="nara"]
@@ -27,6 +28,11 @@
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_mati.png" id="term"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Tilesets/terrain_city.png" id="terrain"]
 [ext_resource type="TileSet" path="res://Bab3_KotaAnanta/CityRuins/city_ruins_tileset.tres" id="tiles"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/bingkai_relief.png" id="bingkai"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/lampu_dinding.png" id="lampu_dinding"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/lampu_neon_plafon.png" id="lampu_neon"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/server.png" id="server"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Backgrounds/dust_particle.png" id="dust"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vibiq"]
 light_mode = 1
@@ -47,7 +53,10 @@ size = Vector2(200, 60)
 size = Vector2(32, 96)
 
 [sub_resource type="RectangleShape2D" id="RectKeluar"]
-size = Vector2(24, 80)
+size = Vector2(44, 90)
+
+[sub_resource type="RectangleShape2D" id="RectPijakanKiri"]
+size = Vector2(80, 8)
 
 [node name="MenaraDistribusi" type="Node2D" unique_id=1536337170]
 script = ExtResource("skrip")
@@ -1001,6 +1010,124 @@ points = PackedVector2Array(866.6667, 96, 866.6667, 240)
 width = 2.0
 default_color = Color(0.3, 0.34, 0.4, 0.85)
 
+[node name="DekorMenara" type="Node2D" parent="."]
+z_index = -5
+
+[node name="PilarLatar1" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(128, 352)
+scale = Vector2(0.85, 4.5)
+modulate = Color(0.32, 0.38, 0.44, 0.6)
+texture = ExtResource("pilar")
+
+[node name="PilarLatar2" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(384, 352)
+scale = Vector2(0.85, 4.5)
+modulate = Color(0.32, 0.38, 0.44, 0.6)
+texture = ExtResource("pilar")
+
+[node name="PilarLatar3" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(640, 352)
+scale = Vector2(0.85, 4.5)
+modulate = Color(0.32, 0.38, 0.44, 0.6)
+texture = ExtResource("pilar")
+
+[node name="PilarLatar4" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(896, 352)
+scale = Vector2(0.85, 4.5)
+modulate = Color(0.32, 0.38, 0.44, 0.6)
+texture = ExtResource("pilar")
+
+[node name="Relief1" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(190, 348)
+modulate = Color(0.65, 0.68, 0.72, 0.68)
+texture = ExtResource("bingkai")
+
+[node name="Relief2" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(360, 348)
+modulate = Color(0.65, 0.68, 0.72, 0.68)
+texture = ExtResource("bingkai")
+
+[node name="Server1" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(340, 622)
+modulate = Color(0.48, 0.52, 0.56, 0.85)
+texture = ExtResource("server")
+
+[node name="Server2" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(600, 622)
+modulate = Color(0.48, 0.52, 0.56, 0.85)
+texture = ExtResource("server")
+
+[node name="Server3" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(220, 430)
+modulate = Color(0.48, 0.52, 0.56, 0.85)
+texture = ExtResource("server")
+
+[node name="LampuDinding1" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(170, 560)
+modulate = Color(0.75, 0.85, 0.92, 0.85)
+texture = ExtResource("lampu_dinding")
+
+[node name="LampuDinding2" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(820, 560)
+modulate = Color(0.75, 0.85, 0.92, 0.85)
+texture = ExtResource("lampu_dinding")
+
+[node name="LampuDinding3" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(260, 370)
+modulate = Color(0.75, 0.85, 0.92, 0.85)
+texture = ExtResource("lampu_dinding")
+
+[node name="LampuDinding4" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(740, 370)
+modulate = Color(0.75, 0.85, 0.92, 0.85)
+texture = ExtResource("lampu_dinding")
+
+[node name="Neon1" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(250, 70)
+modulate = Color(0.65, 0.88, 0.95, 0.8)
+texture = ExtResource("lampu_neon")
+
+[node name="Neon2" type="Sprite2D" parent="DekorMenara"]
+position = Vector2(512, 70)
+modulate = Color(0.65, 0.88, 0.95, 0.8)
+texture = ExtResource("lampu_neon")
+
+[node name="CahayaL0Kiri" type="PointLight2D" parent="DekorMenara"]
+position = Vector2(230, 580)
+color = Color(0.45, 0.85, 0.95, 1)
+energy = 0.35
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="CahayaL1Kiri" type="PointLight2D" parent="DekorMenara"]
+position = Vector2(260, 390)
+color = Color(0.45, 0.85, 0.95, 1)
+energy = 0.35
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="CahayaL0Kanan" type="PointLight2D" parent="DekorMenara"]
+position = Vector2(820, 580)
+color = Color(0.45, 0.85, 0.95, 1)
+energy = 0.35
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="DebuMenara" type="CPUParticles2D" parent="DekorMenara"]
+z_index = 2
+position = Vector2(512, 350)
+amount = 45
+texture = ExtResource("dust")
+lifetime = 8.0
+preprocess = 4.0
+emission_shape = 3
+emission_rect_extents = Vector2(450, 260)
+direction = Vector2(0.3, -1)
+gravity = Vector2(0, -1)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color = Color(0.75, 0.9, 0.95, 0.35)
+
 [node name="Inti" type="Node2D" parent="." unique_id=546494205]
 z_index = -4
 position = Vector2(512, 0)
@@ -1093,7 +1220,7 @@ width = 2.0
 default_color = Color(0.54, 0.42, 0.2, 0.5)
 
 [node name="Kiri" type="Line2D" parent="Jalur" unique_id=1112510548]
-points = PackedVector2Array(705, 604, 470, 604, 470, 560)
+points = PackedVector2Array(705, 604, 470, 604, 470, 424, 340, 424)
 width = 2.0
 default_color = Color(0.54, 0.42, 0.2, 0.5)
 
@@ -1328,6 +1455,78 @@ collision_layer = 0
 [node name="Bentuk" type="CollisionShape2D" parent="PemicuL2" unique_id=2145864020]
 shape = SubResource("RectL2")
 
+[node name="PijakanKiri" type="StaticBody2D" parent="."]
+position = Vector2(280, 544)
+
+[node name="Bentuk" type="CollisionShape2D" parent="PijakanKiri"]
+position = Vector2(0, 4)
+shape = SubResource("RectPijakanKiri")
+one_way_collision = true
+
+[node name="Gambar" type="Sprite2D" parent="PijakanKiri"]
+scale = Vector2(2.5, 1)
+texture = ExtResource("terrain")
+offset = Vector2(0, 8)
+region_enabled = true
+region_rect = Rect2(384, 768, 32, 16)
+
+[node name="PanelSinyal" type="Node2D" parent="."]
+position = Vector2(848, 544)
+script = ExtResource("objek")
+aktif = false
+sekali = false
+titik_nara = Vector2(-10, -90)
+petunjuk = Array[String](["Beri aba-aba ke Alya dari sini (E) agar ia menahan konduktor merah di atas."])
+
+[node name="Gambar" type="Sprite2D" parent="PanelSinyal"]
+z_index = -2
+position = Vector2(0, -24)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("panel")
+
+[node name="Area" type="Area2D" parent="PanelSinyal"]
+position = Vector2(0, -40)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="PanelSinyal/Area"]
+shape = SubResource("RectTerm")
+
+[node name="Prompt" type="Sprite2D" parent="PanelSinyal"]
+z_index = 20
+position = Vector2(0, -76)
+texture = ExtResource("promptE")
+
+[node name="Penyeimbang" type="Node2D" parent="."]
+position = Vector2(340, 448)
+script = ExtResource("objek")
+aktif = false
+titik_nara = Vector2(-10, -100)
+petunjuk = Array[String](["Aktifkan penyeimbang daya di lantai atas kiri ini. Tekan E."])
+
+[node name="Layar" type="Sprite2D" parent="Penyeimbang"]
+z_index = -2
+position = Vector2(0, -24)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("term")
+
+[node name="Area" type="Area2D" parent="Penyeimbang"]
+position = Vector2(0, -45)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Penyeimbang/Area"]
+shape = SubResource("RectTerm")
+
+[node name="Prompt" type="Sprite2D" parent="Penyeimbang"]
+z_index = 20
+position = Vector2(0, -94)
+texture = ExtResource("promptE")
+
+[node name="FragmenMenara" parent="." instance=ExtResource("fragmen")]
+position = Vector2(140, 448)
+id = "bab3_menara_daya"
+judul = "LOG SHIFT MENARA DISTRIBUSI"
+isi = "Beban puncak naik tiga kali lipat tanpa permintaan dari distrik hunian. Semua aliran tersedot ke satu ruang di bawah pusat arsip. Kami diperintahkan mengunci tuas cadangan."
+
 [node name="PintuMasuk" type="Sprite2D" parent="." unique_id=495105415]
 z_index = -2
 position = Vector2(72, 592)
@@ -1350,6 +1549,10 @@ texture = ExtResource("daun")
 
 [node name="PintuKeluar" type="Node2D" parent="." unique_id=1319435938]
 position = Vector2(946, 640)
+script = ExtResource("objek")
+aktif = false
+titik_nara = Vector2(-10, -110)
+petunjuk = Array[String](["Pintu menuju Pusat Arsip sudah terbuka. Tekan E untuk masuk."])
 
 [node name="Gelap" type="ColorRect" parent="PintuKeluar" unique_id=402559921]
 z_index = -3
@@ -1381,6 +1584,11 @@ collision_layer = 0
 
 [node name="Bentuk" type="CollisionShape2D" parent="PintuKeluar/Area" unique_id=982977470]
 shape = SubResource("RectKeluar")
+
+[node name="Prompt" type="Sprite2D" parent="PintuKeluar"]
+z_index = 20
+position = Vector2(0, -104)
+texture = ExtResource("promptE")
 
 [node name="Alya" type="CharacterBody2D" parent="." unique_id=1911655857 instance=ExtResource("alya")]
 position = Vector2(70, 590)

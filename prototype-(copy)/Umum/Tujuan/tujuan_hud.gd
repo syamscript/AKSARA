@@ -7,6 +7,7 @@ extends CanvasLayer
 
 const BUNYI_BARU := preload("res://SFX/Interaction/scanner_ping.wav")
 const BUNYI_SELESAI := preload("res://SFX/Resonansi/resonance_note_5.wav")
+const JurnalHUD = preload("res://Umum/Arsip/jurnal_hud.gd")
 const WARNA_JUDUL := Color(0.55, 0.92, 0.86)
 const WARNA_TEKS := Color(0.92, 0.95, 0.96)
 const WARNA_SELESAI := Color(0.95, 0.8, 0.45)
@@ -49,6 +50,7 @@ func _ready() -> void:
 	_suara = AudioStreamPlayer.new()
 	_suara.volume_db = -10.0
 	add_child(_suara)
+	add_child(JurnalHUD.new())
 
 ## Tampilkan tujuan baru.
 func atur(teks: String) -> void:

@@ -6,6 +6,7 @@ extends Node2D
 
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
+const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Arsip = preload("res://Umum/Arsip/arsip.gd")
 const BUNYI := preload("res://SFX/Interaction/archive_pickup.wav")
 
@@ -39,18 +40,21 @@ func _process(delta: float) -> void:
 	kristal.position.y = -26.0 + sin(_t * 2.2) * 2.0
 
 func _unhandled_input(e: InputEvent) -> void:
+	if Aksi.terkunci(self):
+		return
 	if not _dekat or not e.is_action_pressed("baca") or is_instance_valid(_gelembung):
 		return
-	_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -60), judul, isi, 5.0)
+	var durasi: float = Percakapan.hitung_durasi(isi)
+	_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -60), judul, isi, durasi)
 	if not Arsip.sudah(id):
-		var n := Arsip.catat(id, judul, isi)
+		var n: int = Arsip.catat(id, judul, isi)
 		var s := AudioStreamPlayer.new()
 		s.stream = BUNYI
 		s.volume_db = -6.0
 		add_child(s)
 		s.play()
 		_redup()
-		_toast("FRAGMEN ARSIP  %d/%d" % [n, Arsip.total_bab3])
+		_toast("FRAGMEN ARSIP  %d/%d   [J] Jurnal" % [n, Arsip.total_bab3])
 
 func sudah_selesai() -> bool:
 	return Arsip.sudah(id)
@@ -68,7 +72,7 @@ func _toast(teks: String) -> void:
 	l.add_theme_color_override("font_color", Color(0.6, 1.0, 0.75))
 	l.anchor_left = 1.0
 	l.anchor_right = 1.0
-	l.offset_left = -170
+	l.offset_left = -220
 	l.offset_right = -12
 	l.offset_top = 12
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

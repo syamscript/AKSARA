@@ -20,3 +20,8 @@ static func catat_pilihan(nama: String, kode: String) -> void:
 		"C":
 			kedekatan_alya += 1
 	print("Relasi: ", nama, "=", kode, " kepercayaan_nara=", kepercayaan_nara, " kedekatan_alya=", kedekatan_alya)
+
+static func reset() -> void:
+	kepercayaan_nara = 0
+	kedekatan_alya = 0
+	pilihan.clear()

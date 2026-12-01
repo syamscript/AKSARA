@@ -3,7 +3,8 @@
 # hologram warga (Echo Kota) muncul dan berbicara, Alya menanggapi, lalu rekaman padam.
 extends Node2D
 
-const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
+const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
+const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 
 @export var baris: Array[String] = [
 	# BUKAN dari naskah (sementara). Baris pengumuman & komentar Alya sudah dipakai di Adegan 2 (pengeras suara).
@@ -18,6 +19,9 @@ var _t := 0.0
 func _ready() -> void:
 	$AreaPemicu.body_entered.connect(_masuk)
 	hologram.visible = false
+	hologram.set_meta("kepala", Vector2(0, -46))
+	hologram.set_meta("warna", Color(0.45, 0.9, 0.85))
+	hologram.set_meta("gaya", "bubble")
 
 func _process(delta: float) -> void:
 	if hologram.visible:
@@ -26,7 +30,7 @@ func _process(delta: float) -> void:
 		hologram.self_modulate.a = (0.6 + 0.25 * absf(sin(_t * 6.0))) * kedip
 
 func _masuk(b: Node) -> void:
-	if _sudah or not (b is CharacterBody2D and b.name == "Player"):
+	if _sudah or not Aksi.pemain(b):
 		return
 	_sudah = true
 	var nara = get_tree().get_first_node_in_group("nara")
@@ -41,27 +45,22 @@ func _masuk(b: Node) -> void:
 	hologram.modulate.a = 0.0
 	hologram.visible = true
 	await create_tween().tween_property(hologram, "modulate:a", 1.0, 0.5).finished
+	var daftar: Array = []
+	var sumber := {}
 	for item in baris:
 		var p := item.split("|")
-		match p[0]:
-			"ECHO":
-				var g = Gelembung.tampil(get_parent(), hologram.global_position + Vector2(0, -46), p[1], p[2], 3.6, Color(0.45, 0.9, 0.85), "bubble")
-				while is_instance_valid(g):
-					await (Engine.get_main_loop() as SceneTree).process_frame
-			"ALYA":
-				if alya:
-					await alya.bicara(p[2], 3.0)
-			"NARA":
-				if nara:
-					nara.bicara(p[2], 3.2)
-					while nara.sibuk():
-						await (Engine.get_main_loop() as SceneTree).process_frame
+		if p.size() >= 3:
+			var pembicara: String = p[1] if p[0] == "ECHO" and p[1] != "" else p[0]
+			daftar.append("%s|%s" % [pembicara, p[2]])
+			if p[0] == "ECHO":
+				sumber[pembicara] = hologram
+	await Percakapan.putar(self, daftar, sumber)
 	await create_tween().tween_property(hologram, "modulate:a", 0.0, 1.0).finished
 	hologram.visible = false
 	if nara:
-		# MISTERI (storyline Bab 3 Adegan 3): Nara menangkap sinyal lain lalu memotong kalimatnya sendiri
-		nara.bicara_terpotong("Ada sinyal lain yang tersimpan di rekaman ini... sinyal seorang anak ke", 0.85)
-		nara.bicara("Gangguan visual dari proyeksi yang rusak. Jangan terlalu lama di sini.", 2.8)
+		# Sisa data rekaman distrik (tanpa membocorkan misteri pantulan anak di Adegan 3)
+		nara.bicara_terpotong("Sisa log evakuasi terputus sebelum sampai ke arsip uta", 0.88)
+		nara.bicara("Sumber siaran ini berasal dari alun-alun di depan. Mungkin arsip lengkapnya ada di sana.", 3.2)
 		while nara.sibuk():
 			await (Engine.get_main_loop() as SceneTree).process_frame
 		nara.pindah_ke(null)

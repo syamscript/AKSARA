@@ -16,8 +16,10 @@ extends Node2D
 
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
+const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
+const MUSIK := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/bab3_kota_ananta_kuil.ogg")
 const TEX_TERMINAL_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/terminal_aktif.png")
 const TEX_KUSEN_AKTIF := preload("res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_aktif.png")
 const NADA := [
@@ -45,6 +47,8 @@ const BUNYI_PINTU := preload("res://SFX/Environment/blast_door.wav")
 @onready var simpul1 = $Simpul1
 @onready var percabangan = $Percabangan
 @onready var simpul2 = $Simpul2
+@onready var panel_sinyal = $PanelSinyal
+@onready var penyeimbang = $Penyeimbang
 @onready var panel = $PanelTerakhir
 @onready var indikator: Node2D = $Simpul1/Indikator
 @onready var jalur_utama: Line2D = $Jalur/Utama
@@ -66,12 +70,15 @@ var _tahap := 0     # 0 awal, 1 simpul1, 2 percabangan, 3 simpul2, 4 L2, 5 panel
 var _merah := false
 var _t := 0.0
 var _suara: AudioStreamPlayer
+var _musik: AudioStreamPlayer
 var _pemain: CharacterBody2D
 var _nara
 var _alya
 var _kamera: Camera2D
 var _sin
 var _tersengat := false
+var _dilewati := false
+var _tahan_konduktor := 0.0
 
 func _ready() -> void:
 	Aksi.pastikan()
@@ -84,16 +91,26 @@ func _ready() -> void:
 	amb.finished.connect(amb.play)
 	add_child(amb)
 	amb.play()
+	_musik = AudioStreamPlayer.new()
+	_musik.stream = MUSIK
+	_musik.volume_db = -35.0
+	_musik.finished.connect(_musik.play)
+	add_child(_musik)
+	_musik.play()
+	create_tween().tween_property(_musik, "volume_db", -18.0, 2.0)
 	_aliran = aliran_awal
-	for o in [percabangan, simpul2, panel]:
+	for o in [percabangan, simpul2, panel_sinyal, penyeimbang, panel]:
 		o.atur_aktif(false)
 	simpul1.sekali = false
 	simpul1.dipakai.connect(_pakai_simpul1)
 	percabangan.dipakai.connect(_pakai_percabangan)
 	simpul2.dipakai.connect(_pakai_simpul2)
+	panel_sinyal.dipakai.connect(_aba_aba_alya)
+	penyeimbang.dipakai.connect(_pakai_penyeimbang)
 	panel.dipakai.connect(_pakai_panel)
 	$PemicuL2.body_entered.connect(_tiba_l2)
-	$PintuKeluar/Area.body_entered.connect(_keluar)
+	pintu_keluar.atur_aktif(false)
+	pintu_keluar.dipakai.connect(_keluar)
 	for k in konduktor:
 		(k.get_node("Area") as Area2D).body_entered.connect(_sentuh_konduktor)
 	_gambar_indikator()
@@ -114,20 +131,28 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	# konduktor berkedip merah setelah energi diarahkan ke kanan
-	if _tahap >= 2 and percabangan.selesai and _tahap < 4:
-		var siklus := fmod(_t, 2.2)
-		_merah = siklus < 1.2
-		for k in konduktor:
-			var s := k.get_node("Gambar") as CanvasItem
-			s.modulate = Color(1.8, 0.35, 0.3) if _merah and fmod(_t, 0.2) < 0.13 else (Color(1.4, 0.5, 0.45) if _merah else Color(0.55, 0.6, 0.65))
-			(k.get_node("Cahaya") as PointLight2D).energy = 0.8 if _merah else 0.0
-		if _merah and not _tersengat:
+	_tahan_konduktor = maxf(_tahan_konduktor - delta, 0.0)
+	# konduktor berkedip merah setelah energi diarahkan ke kanan (sampai Simpul 2 selesai)
+	if _tahap == 2 and percabangan.selesai:
+		if _tahan_konduktor > 0.0:
+			_merah = false
+			var peringatan := _tahan_konduktor < 1.0 and fmod(_t, 0.2) < 0.1
 			for k in konduktor:
-				for b in (k.get_node("Area") as Area2D).get_overlapping_bodies():
-					_sentuh_konduktor(b)
+				(k.get_node("Gambar") as CanvasItem).modulate = Color(1.0, 0.85, 0.35) if peringatan else Color(0.45, 0.78, 0.85)
+				(k.get_node("Cahaya") as PointLight2D).energy = 0.25 if peringatan else 0.0
+		else:
+			var siklus := fmod(_t, 1.4)
+			_merah = siklus < 0.95
+			for k in konduktor:
+				var s := k.get_node("Gambar") as CanvasItem
+				s.modulate = Color(1.8, 0.35, 0.3) if _merah and fmod(_t, 0.2) < 0.13 else (Color(1.4, 0.5, 0.45) if _merah else Color(0.55, 0.6, 0.65))
+				(k.get_node("Cahaya") as PointLight2D).energy = 0.8 if _merah else 0.0
+			if _merah and not _tersengat:
+				for k in konduktor:
+					for b in (k.get_node("Area") as Area2D).get_overlapping_bodies():
+						_sentuh_konduktor(b)
 	# denyut cahaya di jalur yang aktif
-	for l in [jalur_utama, jalur_kanan, jalur_pusat]:
+	for l in [jalur_utama, jalur_kiri, jalur_kanan, jalur_pusat]:
 		if l.get_meta("aktif", false):
 			l.default_color.a = 0.75 + 0.25 * sin(_t * 5.0 + l.get_index())
 
@@ -167,8 +192,8 @@ func _pakai_simpul1() -> void:
 		await Percakapan.putar(self, ["ALYA|Simpul pertama terlalu penuh. Turunkan alirannya sedikit!"])
 		simpul1.remove_meta("sibuk")
 		return
-	# setiap E menurunkan aliran satu tingkat
-	_aliran = maxi(_aliran - 1, 1)
+	# setiap E menurunkan aliran satu tingkat (berputar kembali ke aliran_awal bila lewat 1)
+	_aliran = _aliran - 1 if _aliran > 1 else aliran_awal
 	_suara.stream = BUNYI_TURUN
 	_suara.play()
 	_gambar_indikator()
@@ -195,7 +220,7 @@ func _gambar_indikator() -> void:
 		var c := Color(0.3, 0.95, 0.5) if _aliran == aliran_target else (Color(1.0, 0.35, 0.3) if _aliran > aliran_target else Color(1.0, 0.8, 0.3))
 		r.color = c if nyala else Color(0.15, 0.18, 0.2, 0.8)
 
-# ------------------------------------------------------------------ 3. PERCABANGAN KE KANAN
+# ------------------------------------------------------------------ 3. PERCABANGAN KE KANAN + KERJA SAMA ALYA
 func _pakai_percabangan() -> void:
 	_suara.stream = BUNYI_SAKLAR
 	_suara.play()
@@ -203,8 +228,26 @@ func _pakai_percabangan() -> void:
 	create_tween().tween_property(tuas, "rotation", 0.6, 0.25).set_trans(Tween.TRANS_BACK)
 	jalur_kiri.default_color = Color(0.4, 0.35, 0.25, 0.35)
 	_nyalakan_jalur(jalur_kanan)
-	simpul2.atur_aktif(true)
 	_tahap = 2
+	if _alya and _alya.has_method("jaga_di"):
+		_alya.jaga_di(Vector2(705, 640))
+	await Percakapan.putar(self, [
+		"ALYA|Konduktor di atas berkedip terlalu cepat! Biar aku jaga panel bawah ini—beri aku aba-aba dari pijakan antara, nanti kutahan arusnya sebentar.",
+	])
+	panel_sinyal.atur_aktif(true)
+	simpul2.atur_aktif(true)
+
+func _aba_aba_alya() -> void:
+	if _tahap != 2 or _tahan_konduktor > 0.5:
+		return
+	_tahan_konduktor = 4.5
+	_suara.stream = BUNYI_SAKLAR
+	_suara.play()
+	var layar := percabangan.get_node("Layar") as Sprite2D
+	var tw := create_tween()
+	tw.tween_property(layar, "modulate", Color(0.6, 1.5, 1.6), 0.15)
+	tw.tween_property(layar, "modulate", Color.WHITE, 0.6)
+	Percakapan.putar(self, ["ALYA|Arus kutahan! Cepat lewat, Aksa!"])
 
 func _sentuh_konduktor(b: Node) -> void:
 	if not Aksi.pemain(b) or not _merah or _tersengat or _tahap < 2 or _tahap >= 4:
@@ -221,9 +264,17 @@ func _sentuh_konduktor(b: Node) -> void:
 	await _tunggu(0.4)
 	_tersengat = false
 
-# ------------------------------------------------------------------ 4. SIMPUL 2 + PLATFORM BERGERAK
+# ------------------------------------------------------------------ 4. SIMPUL 2 + PENYEIMBANG + PLATFORM BERGERAK
 func _pakai_simpul2() -> void:
 	_tahap = 3
+	_merah = false
+	_tahan_konduktor = 0.0
+	panel_sinyal.atur_aktif(false)
+	for k in konduktor:
+		(k.get_node("Gambar") as CanvasItem).modulate = Color(0.55, 0.6, 0.65)
+		(k.get_node("Cahaya") as PointLight2D).energy = 0.0
+	if _alya and _alya.has_method("jaga_di"):
+		_alya.jaga_di(null)
 	if _nara:
 		_nara.kilat_gelang(1.8)
 	_suara.stream = NADA[1]
@@ -232,7 +283,23 @@ func _pakai_simpul2() -> void:
 	_nyalakan_jalur(jalur_pusat)
 	for i in 2:
 		create_tween().tween_property(cincin[i], "nyala", 0.6, 0.6)
-	# [Setelah simpul kedua aktif, platform bergerak dan membuka jalur ke panel terakhir.]
+	penyeimbang.atur_aktif(true)
+	await _tunggu(0.4)
+	await Percakapan.putar(self, [
+		"NARA|Daya di sisi kiri belum seimbang. Aktifkan penyeimbang di lantai atas kiri agar platform menuju inti bisa bergerak.",
+	])
+
+func _pakai_penyeimbang() -> void:
+	if _tahap != 3:
+		return
+	if _nara:
+		_nara.kilat_gelang(1.8)
+	_suara.stream = NADA[1]
+	_suara.play()
+	(penyeimbang.get_node("Layar") as Sprite2D).texture = TEX_TERMINAL_AKTIF
+	_nyalakan_jalur(jalur_kiri)
+	create_tween().tween_property(cincin[2], "nyala", 0.65, 0.6)
+	# [Setelah simpul dan penyeimbang aktif, platform bergerak dan membuka jalur ke panel terakhir.]
 	var y_atas := 288.0
 	var y_bawah := platform.position.y
 	var tw := create_tween().set_loops()
@@ -245,7 +312,7 @@ func _pakai_simpul2() -> void:
 
 # ------------------------------------------------------------------ 5. TIBA DI L2: ARUS KEMBALI KE PUSAT
 func _tiba_l2(b: Node) -> void:
-	if not Aksi.pemain(b) or _tahap != 3:
+	if not Aksi.pemain(b) or _tahap != 3 or not penyeimbang.selesai:
 		return
 	_tahap = 4
 	for k in konduktor:
@@ -302,35 +369,67 @@ func _pakai_panel() -> void:
 	await Percakapan.putar(self, ["SISTEM KOTA|Sinkronisasi diterima. Akses pusat... dipulihkan."], {"SISTEM KOTA": panel})
 	# [Di kejauhan, sebuah menara lain menyala. Pintu besar di ujung kota terbuka perlahan.]
 	if putar_sinematik:
+		_dilewati = false
 		_sin = Sinematik.new()
 		add_child(_sin)
 		_sin.bilah(true)
+		_sin.minta_lewati.connect(_lewati)
 		if hud:
 			hud.sembunyikan(true)
 		_buat_kamera()
+		_sin.boleh_lewati = true
 		await _gerak_kamera(Vector2(820, 168), 1.7, 1.6)
-	# menara lain menyala (pilar kristal + sinar), lalu lampu kota menyala bergelombang dari menara
-	create_tween().tween_property(menara_jauh, "modulate", Color(0.7, 1.4, 1.5), 0.8)
-	create_tween().tween_property(cahaya_jauh, "energy", 1.2, 0.8)
-	create_tween().tween_property($Jendela/SinarMenara, "modulate:a", 0.45, 1.0)
-	var x_menara := menara_jauh.position.x
-	for l in lampu_kota.get_children():
-		var jarak_l: float = absf((l as ColorRect).position.x - x_menara)
-		create_tween().tween_property(l, "color:a", randf_range(0.6, 1.0), 0.25).set_delay(0.4 + jarak_l * 0.008)
-	await _tunggu(1.6)
-	# pintu besar (gerbang Pusat Arsip) di ujung kota terbuka perlahan
-	create_tween().tween_property(gerbang_arsip.get_node("Cahaya"), "energy", 1.3, 1.5)
-	create_tween().tween_property(gerbang_arsip.get_node("Sinar"), "modulate:a", 0.5, 2.5).set_delay(0.8)
-	await PintuGeser.buka(gerbang_arsip.get_node("Daun"), 3.0).finished
-	await _tunggu(0.6)
+	if not _dilewati:
+		# menara lain menyala (pilar kristal + sinar), lalu lampu kota menyala bergelombang dari menara
+		create_tween().tween_property(menara_jauh, "modulate", Color(0.7, 1.4, 1.5), 0.8)
+		create_tween().tween_property(cahaya_jauh, "energy", 1.2, 0.8)
+		create_tween().tween_property($Jendela/SinarMenara, "modulate:a", 0.45, 1.0)
+		var x_menara := menara_jauh.position.x
+		for l in lampu_kota.get_children():
+			var jarak_l: float = absf((l as ColorRect).position.x - x_menara)
+			create_tween().tween_property(l, "color:a", randf_range(0.6, 1.0), 0.25).set_delay(0.4 + jarak_l * 0.008)
+		await _tunggu(1.6)
+	if not _dilewati:
+		# pintu besar (gerbang Pusat Arsip) di ujung kota terbuka perlahan
+		create_tween().tween_property(gerbang_arsip.get_node("Cahaya"), "energy", 1.3, 1.5)
+		create_tween().tween_property(gerbang_arsip.get_node("Sinar"), "modulate:a", 0.5, 2.5).set_delay(0.8)
+		var tw_gerbang: Tween = PintuGeser.buka(gerbang_arsip.get_node("Daun"), 3.0)
+		while tw_gerbang.is_running() and not _dilewati:
+			await (Engine.get_main_loop() as SceneTree).process_frame
+		if _dilewati and tw_gerbang.is_valid():
+			tw_gerbang.kill()
+		else:
+			await _tunggu(0.6)
+	if _dilewati:
+		menara_jauh.modulate = Color(0.7, 1.4, 1.5)
+		cahaya_jauh.energy = 1.2
+		$Jendela/SinarMenara.modulate.a = 0.45
+		for l in lampu_kota.get_children():
+			(l as ColorRect).color.a = 0.8
+		gerbang_arsip.get_node("Cahaya").energy = 1.3
+		gerbang_arsip.get_node("Sinar").modulate.a = 0.5
+		gerbang_arsip.get_node("Daun").visible = false
 	if putar_sinematik:
+		_sin.boleh_lewati = false
 		var kam_p := _pemain.get_node("Camera2D") as Camera2D
-		await _gerak_kamera(kam_p.get_screen_center_position(), kam_p.zoom.x, 1.4)
-		kam_p.make_current()
-		_kamera.queue_free()
-		_sin.bilah(false)
+		if _dilewati:
+			await _sin.pudar(false, 0.2)
+			kam_p.make_current()
+			kam_p.reset_smoothing()
+			_kamera.queue_free()
+			_sin.bilah(false)
+			_sin.pudar(true, 0.4)
+		else:
+			await _gerak_kamera(kam_p.get_screen_center_position(), kam_p.zoom.x, 1.4)
+			kam_p.make_current()
+			kam_p.reset_smoothing()
+			_kamera.queue_free()
+			_sin.bilah(false)
+		_dilewati = false
 		if hud:
 			hud.sembunyikan(false)
+		var s = _sin
+		(Engine.get_main_loop() as SceneTree).create_timer(1.0).timeout.connect(func() -> void: if is_instance_valid(s): s.queue_free())
 	_kunci_pemain(false)
 	await Percakapan.putar(self, [
 		"NARA|Jalur menuju pusat arsip kini terbuka. Kita harus segera pergi.",
@@ -350,14 +449,19 @@ func _buka_pintu_keluar() -> void:
 	_suara.play()
 	PintuGeser.buka(daun, 1.2)
 	(pintu_keluar.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
+	pintu_keluar.atur_aktif(true)
 
-func _keluar(b: Node) -> void:
-	if not Aksi.pemain(b) or _tahap != 6:
+func _keluar() -> void:
+	if _tahap != 6:
 		return
 	_tahap = 7
+	if _pemain:
+		_kunci_pemain(true)
 	if scene_berikut == "":
 		print("Adegan 5: pintu keluar dilewati (Adegan 6 belum ada)")
 		return
+	if _musik:
+		create_tween().tween_property(_musik, "volume_db", -40.0, 0.8)
 	var s = Sinematik.new()
 	add_child(s)
 	await s.pudar(false, 0.8)
@@ -425,11 +529,24 @@ func _buat_kamera() -> void:
 	_kamera.zoom = kam_p.zoom
 	_kamera.make_current()
 
+func _lewati() -> void:
+	_dilewati = true
+	Gelembung.tutup_semua()
+	if _nara:
+		_nara.hentikan_bicara()
+
 func _gerak_kamera(ke: Vector2, zoom: float, lama: float) -> void:
+	if is_instance_valid(_sin) and _dilewati:
+		return
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_kamera, "global_position", ke, lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(_kamera, "zoom", Vector2(zoom, zoom), lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tw.finished
+	await _tunggu(lama)
+	if is_instance_valid(_sin) and _dilewati and tw.is_valid():
+		tw.kill()
 
 func _tunggu(detik: float) -> void:
-	await (Engine.get_main_loop() as SceneTree).create_timer(detik).timeout
+	var t := 0.0
+	while t < detik and not (is_instance_valid(_sin) and _dilewati):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		t += get_process_delta_time()

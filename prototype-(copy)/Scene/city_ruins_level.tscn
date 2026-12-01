@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://bvk4p4rmgh3wo" path="res://Bab3_KotaAnanta/CityRuins/Scripts/secret_wall_layer.gd" id="8_3yede"]
 [ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="9_e1a3c"]
 [ext_resource type="Script" uid="uid://mjg6l1q077ws" path="res://Bab3_KotaAnanta/CityRuins/Scripts/flicker_light.gd" id="10_br80v"]
-[ext_resource type="Script" uid="uid://cc17xyddrur6h" path="res://Bab3_KotaAnanta/CityRuins/Scripts/chapter_end.gd" id="11_xs0iu"]
 [ext_resource type="Texture2D" uid="uid://cxd1pn8g6v413" path="res://Bab3_KotaAnanta/CityRuins/Backgrounds/dust_particle.png" id="12_ubkqs"]
 [ext_resource type="PackedScene" uid="uid://c7yo6cwk0b13u" path="res://Scene/player.tscn" id="13_crsrg"]
 [ext_resource type="PackedScene" uid="uid://cf4siif0pust7" path="res://Scene/pause.tscn" id="14_hbk1b"]
@@ -23,9 +22,6 @@
 [ext_resource type="PackedScene" path="res://Bab3_KotaAnanta/FragmenArsip/fragmen_kota.tscn" id="26_fragmen"]
 [ext_resource type="Script" path="res://Bab3_KotaAnanta/CityRuins/Scripts/latar_depan_interior.gd" id="27_latar"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_evakuasi_kanan.png" id="28_tanda"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_17h70"]
-size = Vector2(128, 160)
 
 [sub_resource type="CanvasItemMaterial" id="BahanTandaMenyala"]
 light_mode = 1
@@ -262,13 +258,6 @@ energy = 0.55
 texture = ExtResource("9_e1a3c")
 texture_scale = 1.6
 script = ExtResource("10_br80v")
-
-[node name="ChapterEnd" type="Area2D" parent="." unique_id=572492576]
-position = Vector2(9376, 1248)
-script = ExtResource("11_xs0iu")
-
-[node name="Shape" type="CollisionShape2D" parent="ChapterEnd" unique_id=1894039347]
-shape = SubResource("RectangleShape2D_17h70")
 
 [node name="Dust" type="CPUParticles2D" parent="." unique_id=1388673052]
 z_index = 4

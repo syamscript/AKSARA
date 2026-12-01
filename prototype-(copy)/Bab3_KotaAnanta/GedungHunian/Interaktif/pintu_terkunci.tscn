@@ -23,8 +23,18 @@ texture = ExtResource("3_t")
 visible = false
 
 [node name="DaunPintu" type="Sprite2D" parent="."]
+z_index = -1
 position = Vector2(0.0, -33.0)
 texture = ExtResource("4_t")
+
+[node name="Gelap" type="ColorRect" parent="."]
+z_index = -2
+offset_left = -24.0
+offset_top = -72.0
+offset_right = 24.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.04, 1)
 
 [node name="AreaInteraksi" type="Area2D" parent="."]
 position = Vector2(0, -32)

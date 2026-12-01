@@ -9,6 +9,8 @@
 extends Node2D
 
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
+const Pilihan = preload("res://Umum/Dialog/pilihan.gd")
+const Relasi = preload("res://Umum/Relasi/relasi.gd")
 const GLITCH := [preload("res://SFX/UI/glitch_01.wav"), preload("res://SFX/UI/glitch_02.wav")]
 const BUNYI_SENTUH := preload("res://SFX/Interaction/interact_01.wav")
 const BUNYI_GAGAL := preload("res://SFX/Interaction/terminal_beep_02.wav")
@@ -138,6 +140,34 @@ func _putar_echo() -> void:
 		"ALYA|Entahlah. Setelah melihat semua mutan dan reruntuhan, aku lupa bahwa orang-orang yang tinggal di sini dulu mungkin hanya memikirkan hal sederhana. Pulang, makan malam, bertemu keluarga.",
 		"AKSA|Hal-hal yang tidak pernah tercatat dalam arsip penelitian.",
 	])
+	var pemain: Node2D = get_tree().current_scene.find_child("Player", true, false) as Node2D if get_tree().current_scene else null
+	if pemain and "terkunci" in pemain:
+		pemain.terkunci = true
+	var idx: int = await Pilihan.tampil(self, [
+		"Tanya Nara soal catatan warga",
+		"Curiga Nara tahu lebih banyak",
+		"Tenangkan Alya",
+	])
+	if pemain and "terkunci" in pemain:
+		pemain.terkunci = false
+	var kode: String = ["A", "B", "C"][idx]
+	Relasi.catat_pilihan("bab3_echo_keluarga", kode)
+	match kode:
+		"A":
+			await Percakapan.putar(self, [
+				"AKSA|Nara, apa arsip kota pernah mencatat nama-nama mereka?",
+				"NARA|Data kependudukan berada di sektor pusat. Aku akan mencarinya saat kita tiba di sana.",
+			])
+		"B":
+			await Percakapan.putar(self, [
+				"AKSA|Kau selalu menyebut semuanya sebagai 'data biologis'. Memangnya kau tidak merasa ada yang aneh?",
+				"NARA|...Aku mencatat fakta yang tersisa, Aksa. Bukan untuk menyembunyikannya darimu.",
+			])
+		"C":
+			await Percakapan.putar(self, [
+				"AKSA|Setidaknya mereka masih punya rumah yang tenang sebelum semuanya terjadi, Alya.",
+				"ALYA|Ya... semoga saja mereka sempat saling menjaga.",
+			])
 	_tahap = 2
 	bingkai.atur_aktif(true)
 	panel.atur_aktif(true)

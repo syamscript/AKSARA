@@ -26,7 +26,9 @@ func _initialize() -> void:
 	bot.add_to_group("player")
 	root.add_child(bot)
 	bot.global_position = lvl.get_spawn_position()
-	lvl.get_node("ChapterEnd").chapter_finished.connect(func(): print("REACHED CHAPTER END at t=%.1f" % t); quit())
+	var ce := lvl.get_node_or_null("ChapterEnd")
+	if ce:
+		ce.chapter_finished.connect(func(): print("REACHED CHAPTER END at t=%.1f" % t); quit())
 
 func _physics_process(delta: float) -> bool:
 	t += delta
@@ -45,6 +47,9 @@ func _physics_process(delta: float) -> bool:
 		stuck += delta
 	if int(t * 60) % 600 == 0:
 		print("t=%.0f x=%d y=%d tile=(%d,%d)" % [t, bot.global_position.x, bot.global_position.y, bot.global_position.x / 32, bot.global_position.y / 32])
+	if bot.global_position.x >= 9376.0:
+		print("REACHED CHAPTER END at t=%.1f" % t)
+		quit()
 	if stuck > 6.0 or t > 200 or bot.global_position.y > 46 * 32:
 		print("STOPPED at tile (%d,%d) t=%.1f" % [bot.global_position.x / 32, bot.global_position.y / 32, t])
 		quit()

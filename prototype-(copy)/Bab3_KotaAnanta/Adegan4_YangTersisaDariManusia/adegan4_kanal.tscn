@@ -43,6 +43,9 @@ size = Vector2(40, 90)
 [sub_resource type="RectangleShape2D" id="RectSakelar"]
 size = Vector2(36, 90)
 
+[sub_resource type="RectangleShape2D" id="RectLencana"]
+size = Vector2(64, 80)
+
 [node name="Adegan4YangTersisaDariManusia" type="Node2D"]
 script = ExtResource("skrip")
 metadata/catatan = "Bab 3 Adegan 4 - lihat SPEK_ADEGAN4.md (kanal dua tingkat + lampu sorot)"
@@ -426,6 +429,10 @@ metadata/alpha = 0.06
 [node name="SisaPerangkat" type="Node2D" parent="."]
 z_index = -2
 position = Vector2(9330, 1248)
+script = ExtResource("objek")
+aktif = false
+titik_nara = Vector2(-10, -80)
+petunjuk = Array[String](["Ada sesuatu yang berkilau di dekat sisa perangkat itu. Tekan E untuk memeriksanya."])
 
 [node name="Perangkat" type="Sprite2D" parent="SisaPerangkat"]
 position = Vector2(6, -16)
@@ -444,6 +451,19 @@ color = Color(1, 0.9, 0.6, 1)
 energy = 0.0
 texture = ExtResource("cahaya")
 texture_scale = 0.5
+
+[node name="Area" type="Area2D" parent="SisaPerangkat"]
+position = Vector2(-10, -40)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="SisaPerangkat/Area"]
+shape = SubResource("RectLencana")
+
+[node name="Prompt" type="Sprite2D" parent="SisaPerangkat"]
+z_index = 20
+position = Vector2(-16, -64)
+texture = ExtResource("promptE")
 
 [node name="Terminal" type="Node2D" parent="."]
 position = Vector2(9395, 1248)
