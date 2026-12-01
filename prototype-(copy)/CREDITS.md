@@ -28,8 +28,9 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Underground sidescroller background | Emcee Flesher | https://opengameart.org/content/underground-sidescroller-background | latar gua Bab 3 |
 | Skyline Background | FabinhoSC | https://opengameart.org/content/skyline-background | latar kota jauh Bab 3 |
 | City Scrollable Background Pixel Art | Quantiset | https://opengameart.org/content/city-scrollable-background-pixel-art | jendela Menara Distribusi |
+| Sci fi trooper | Septh | https://opengameart.org/content/sci-fi-trooper | mayat penjaga Bab 1 Adegan 3 (frame berdiri tanpa darah, diputar tergeletak) |
 | Tech Base Modules | Reactorcore | https://opengameart.org/content/tech-base-modules | terminal, pintu, panel (Bab 2, 3); kabin lift, poros & kisi tiang tambat, panel dinding & balok koridor (Bab 1); emblem NARA |
-| Smooth Physics Obstacle Props, Rough Industrial Combat Props | Reactorcore | https://opengameart.org/content/smooth-physics-obstacle-props , /rough-industrial-combat-props | peti, tong, batu, lengan robot (Bab 1, 3) |
+| Smooth Physics Obstacle Props, Rough Industrial Combat Props | Reactorcore | https://opengameart.org/content/smooth-physics-obstacle-props , /rough-industrial-combat-props | peti, tong, batu, lengan robot (Bab 1, 3); panel kaca bilik, kandang (rana/jeruji), lemari listrik (kotak kabel) Bab 1 Adegan 3–4 |
 | Lamps, Lights n Torches | Reactorcore | https://opengameart.org/content/lamps-lights-n-torches | lampu dinding/plafon Bab 3 |
 | Nature Props Surface Forest | Reactorcore | https://opengameart.org/content/nature-props-surface-forest | tanaman, sulur, akar plafon (Bab 3); tekstur kulit akar raksasa (Bab 1) |
 | Plasma Electric Effect Animations ("Loop Electrical Charging") | Reactorcore | https://opengameart.org/content/plasma-electric-effect-animations | percikan kabel memercik (Bab 1 Adegan 2) |
@@ -43,8 +44,8 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Boy Npc | Blind Harpy Gamedev | https://opengameart.org/content/boy-npc | Echo Anak |
 | Framed Artwork | GotMop | https://opengameart.org/content/framed-artwork | bingkai foto |
 | Oldschool FPS decoration sprites | knekko | https://opengameart.org/content/oldschool-fps-decoration-sprites | isi jendela dapur/makan |
-| The Guard | knekko | https://opengameart.org/content/the-guard | siluet Mutan Kota (sementara) |
-| Hexagonal Gemstones | binarystep | https://opengameart.org/content/hexagonal-gemstones | kristal monumen, fragmen arsip |
+| The Guard | knekko | https://opengameart.org/content/the-guard | siluet Mutan Kota (sementara) & badan mutan kristal Bab 1 (dicerahkan) |
+| Hexagonal Gemstones | binarystep | https://opengameart.org/content/hexagonal-gemstones | kristal monumen, fragmen arsip; kristal mutan Bab 1 (warna digeser ke merah muda) |
 | Shrine or Gravestone | simranzenov | https://opengameart.org/content/shrine-or-gravestone | alas monumen, patung sementara |
 | Blue Ball | Pixel Archer | https://opengameart.org/content/blue-ball | badan NARA |
 | Simple Keyboard Input Prompts | Pixel 3D X | https://opengameart.org/content/simple-keyboard-input-prompts | ikon tombol E/R/Q |
@@ -63,6 +64,8 @@ OpenGameArt (CC0), dan paket Kenney (CC0).
 | Brankar medis | `Bab1_.../Adegan2_ReruntuhanKarantina/Gambar/brankar*.png` | digambar `alat_bantu/buat_gambar_bab1.py` (persegi/garis/lingkaran) karena tidak ada aset CC0 brankar. **Slot tim.** |
 | Akar raksasa | `bab1_fasilitas.tscn` node `Akar/*` | Line2D melengkung dengan tekstur kulit dari Nature Props (Reactorcore) |
 | Aksara emas menjalar | `Bab1_.../Adegan2_ReruntuhanKarantina/aksara_emas.gd` | garis patah & titik emas, **bukan huruf aksara**. Slot tim `tekstur_tim`. |
+| Gagang & bilah Sword Saber | `Bab1_.../Umum_Bab1/sword_saber.gd` | garis cahaya & gagang digambar script. **Slot tim** `tekstur_gagang`. |
+| Kabel penahan, kaca bilik, rantai jeruji, dasar sel lubang | `Bab1_.../Umum_Bab1/kabel_penahan.gd`, `bab1_fasilitas.tscn` | garis / ColorRect |
 | Langit debu | `bab1_fasilitas.tscn` node `Latar/Langit` | GradientTexture2D bawaan Godot |
 | Cahaya | `Umum/Cahaya/cahaya_radial.tres` | GradientTexture2D bawaan Godot |
 | Lainnya (Bab 3) | lihat SPEK tiap adegan | kerucut pandang mutan, bukaan pintu, panel peta arsip, pita aksara pilar |

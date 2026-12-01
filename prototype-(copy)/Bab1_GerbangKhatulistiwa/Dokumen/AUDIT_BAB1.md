@@ -1,4 +1,4 @@
-# AUDIT Bab 1 (Adegan 1–2) — 1 Des 2026
+# AUDIT Bab 1 (Adegan 1–4) — 1 Des 2026
 
 Dibuat dengan bantuan AI (Claude). Mengikuti ATURAN TETAP di `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md`.
 
@@ -33,7 +33,15 @@ Sebelum/tengah/sesudah: lift turun (4,2 / 5,6 / 7,5 / 10,5 dt), judul bab, kamer
 - Alya macet melompat-lompat di depan reruntuhan 3 tile → perbaikan `alya_pendamping.gd`;
 - tween kabin tetap berjalan setelah sinematik dilewati → dihentikan di keadaan akhir.
 
+## Adegan 3–4 (tambahan 1 Des 2026, malam)
+| Uji | Alat | Hasil |
+|---|---|---|
+| Alur Adegan 3–4 dengan input simulasi | `uji_bab1_a34.gd` | pintu dekontaminasi terbuka; mutan jatuh; QTE waktu ×0,25 → ketuk Shift → normal; klik kiri menyalakan saber; tebasan dini ditolak (kabel tetap 3); mutan menerjang & pusing di bilik (x 4086); 3 tebasan → rana jatuh, terkurung; Alya berjaga di dekat pintu & di luar bilik; pintu aula terbuka setelah dialog; aula: 3 mutan bangkit; Perfect Dodge → waktu ×0,3; mutan terperosok sel 1, 2, 3 → 3/3 terkurung; tujuan akhir terpasang; jeruji sel menjadi lantai (Aksa berjalan dari x 4960 ke 5101) |
+| Dialog vs naskah | skrip cocok-teks | 17/17 gelembung Adegan 3–4 = teks naskah persis; prompt naskah "[Shift] Menghindar…Perfect Dodge" persis |
+| Regresi | alur A1–A2, gerak, lewati, transisi & Alya Bab 3 | semua lolos |
+
+Ditemukan & diperbaiki selama audit Adegan 3–4: mutan siluet tak terlihat di ruang gelap (dicerahkan + kristal merah muda); pemicu masuk terlalu sempit; `pivot_offset` pada AnimatedSprite2D menghentikan alur; klik kiri terlewat (`is_action_just_pressed` → tunggu dilepas lalu ditekan); petunjuk layar bertumpuk (satu petunjuk aktif); Alya ikut masuk bilik (kini berjaga di dekat pintu selama tutorial); sel di lantai menutup jalan → diganti sel lubang.
+
 ## Belum / untuk adegan berikutnya
-- Adegan 3–5 belum dibuat. Pintu ruang dekontaminasi terkunci (`Adegan2.adegan3_siap = false`).
+- Adegan 5 (Pintu Rimba) belum dibuat. Pintu di ujung aula terkunci (`Adegan4.adegan5_siap = false`).
 - Bab 1 **belum disambungkan** ke alur menu (Menu → Opening → Bab 3 tetap). Untuk mencoba: buka `bab1_fasilitas.tscn` lalu F6. Sambungan Prolog/menu → Bab 1 menunggu keputusan tim.
-- Fragmen arsip Bab 1 ke-2 (Adegan 4).

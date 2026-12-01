@@ -15,7 +15,7 @@ Script pendukung: `neon_kedip.gd`, `kabel_memercik.gd`, `aksara_emas.gd`. Peta: 
 | 4 | 2432, 2560 | 2 kabel memercik (menyala 1,5 dt / padam 1 dt, fase berbeda, percikan kecil 0,3 dt sebelum menyala) | lewat saat padam, atau **ketuk Shift (menghindar)** tepat saat melintas. Tersentuh = terdorong mundur + layar berkedip |
 | 5 | 2752–2912 | reruntuhan 3 tile + fragmen arsip opsional di atasnya | lompat ganda (Alya ikut naik) |
 | N | 3168 | pemicu peringatan Nara (aktif setelah terminal) | – |
-| P | 3376 | pintu ruang dekontaminasi (terkunci; `adegan3_siap = false`) | menunggu Adegan 3 |
+| P | 3376 | pintu ruang dekontaminasi | terbuka setelah peringatan Nara saat Aksa mendekat (diatur `adegan3_dekontaminasi.gd`) |
 
 ## Urutan terminal
 1. [E] → AKSA "Terminal ini masih memiliki daya." / NARA "Coba sentuh panelnya…" (gerak terkunci).

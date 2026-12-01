@@ -10,7 +10,7 @@
 #      NARA (tertawa kecil) / AKSA (heran) / NARA (terdiam sejenak).
 #   3. Pemicu dekat pintu: NARA "Ada pergerakan di ruang dekontaminasi di depan. Hati-hati, Aksa, Alya."
 #      (kalimat terakhir NARA di naskah dipindah ke pemicu ini sesuai denah yang disetujui -> SPEK 🟡)
-#   4. Tujuan: masuki ruang dekontaminasi. Pintu masih terkunci sampai Adegan 3 dibuat (`adegan3_siap`).
+#   4. Tujuan: masuki ruang dekontaminasi. Pintu dibuka oleh Adegan 3 (adegan3_dekontaminasi.gd) saat Aksa mendekat.
 extends Node2D
 
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
@@ -25,8 +25,8 @@ const LOG_442 := "CATATAN LOG 442\n\"Subjek menunjukkan reaksi agresif terhadap 
 @export var tujuan_akhir := "Menuju ruang dekontaminasi"                  # BUKAN dari naskah (teks HUD)
 @export var x_dekat_terminal := 1900.0
 @export var x_brankar_kosong := 2172.0
-## Adegan 3 (Ruang Dekontaminasi) belum dibuat: selama false, pintu tetap terkunci.
-@export var adegan3_siap := false
+## (lama) penanda Adegan 3 sudah ada; pintu kini dibuka oleh adegan3_dekontaminasi.gd.
+@export var adegan3_siap := true
 
 @onready var terminal = get_node("../Koridor/Terminal")
 @onready var layar: Sprite2D = get_node("../Koridor/Terminal/Layar")
@@ -173,8 +173,6 @@ func _pemicu_nara(b: Node) -> void:
 	if _nara:
 		_nara.berkedip(0.3)
 	await Percakapan.putar(self, ["NARA|Ada pergerakan di ruang dekontaminasi di depan. Hati-hati, Aksa, Alya."])
-	if adegan3_siap:
-		pass        # Adegan 3 menyambung dari sini (buka pintu, masuk ruang bundar)
 
 # ------------------------------------------------------------------ pembantu
 func _hadap_pemain(x: float) -> void:

@@ -10,7 +10,7 @@ const AMB_ANGIN := preload("res://SFX/Ambience/amb_wind_ruins_loop.wav")
 const AMB_DENGUNG := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 
 @export var putar_sinematik := true
-@export var batas_kamera := Rect2i(0, -2600, 3520, 3304)    # kiri, atas, lebar, tinggi (bawah = 704)
+@export var batas_kamera := Rect2i(0, -2600, 6112, 3304)    # kiri, atas, lebar, tinggi (bawah = 704)
 @export var awal_koridor_x := 1150.0                        # sesudah ini: angin mengecil, dengung membesar
 
 var lagu: AudioStreamPlayer
