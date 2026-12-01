@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/GedungHunian/Script/kapsul_energi.gd" id="1_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/kapsul_mati.png" id="2_t"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/kapsul_aktif.png" id="3_t"]
+
+[node name="KapsulEnergi" type="Node2D"]
+script = ExtResource("1_t")
+metadata/fungsi = "Simpul energi: Mati -> Aktif ketika terminal dinyalakan (feedback visual)"
+
+[node name="Mati" type="Sprite2D" parent="."]
+position = Vector2(0.0, -61.0)
+texture = ExtResource("2_t")
+
+[node name="Aktif" type="Sprite2D" parent="."]
+position = Vector2(0.0, -61.0)
+texture = ExtResource("3_t")
+visible = false

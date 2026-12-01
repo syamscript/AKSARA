@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b2udlc8jciy2t" path="res://Scene/city_ruins_level.tscn" id="1_n4arq"]
+[ext_resource type="Script" uid="uid://cd00egxa54rr7" path="res://Bab3_KotaAnanta/CityRuins/Scripts/preview_camera.gd" id="2_rviox"]
+
+[node name="CityRuinsPreview" type="Node2D" unique_id=642247550]
+
+[node name="CityRuinsLevel" parent="." unique_id=658537915 instance=ExtResource("1_n4arq")]
+
+[node name="PreviewCamera" type="Camera2D" parent="." unique_id=131105191]
+script = ExtResource("2_rviox")

@@ -1,0 +1,250 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/adegan2_distrik.gd" id="1_e"]
+[ext_resource type="Script" path="res://Umum/Dialog/objek_interaktif.gd" id="2_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/kendaraan_hover.png" id="3_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/lampu_dinding.png" id="4_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/pengeras_suara_1.png" id="5_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/jendela_isi_makan.png" id="6_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/jendela_isi_dapur.png" id="26_e"]
+[ext_resource type="PackedScene" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/papan_holo_jalan.tscn" id="27_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png" id="7_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/meja.png" id="8_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/bingkai_foto.png" id="9_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/gerbang_pintu.png" id="10_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/panel_merah.png" id="11_e"]
+[ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="12_e"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_Q.png" id="13_e"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="14_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_1.png" id="15_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_2.png" id="16_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_3.png" id="17_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_4.png" id="18_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_5.png" id="19_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_6.png" id="20_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_7.png" id="21_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_anak_8.png" id="22_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_ibu_1.png" id="23_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_ibu_2.png" id="24_e"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan2_KotaTanpaPenghuni/Gambar/echo_ibu_3.png" id="25_e"]
+
+[sub_resource type="SpriteFrames" id="FramesAnak"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("15_e")}, {"duration": 1.0, "texture": ExtResource("16_e")}, {"duration": 1.0, "texture": ExtResource("17_e")}, {"duration": 1.0, "texture": ExtResource("18_e")}, {"duration": 1.0, "texture": ExtResource("19_e")}, {"duration": 1.0, "texture": ExtResource("20_e")}, {"duration": 1.0, "texture": ExtResource("21_e")}], "loop": true, "name": &"lari", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("22_e")}], "loop": true, "name": &"diam", "speed": 1.0}]
+
+[sub_resource type="SpriteFrames" id="FramesIbu"]
+animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("23_e")}, {"duration": 1.0, "texture": ExtResource("24_e")}, {"duration": 1.0, "texture": ExtResource("25_e")}], "loop": true, "name": &"panggil", "speed": 5.0}]
+
+[sub_resource type="RectangleShape2D" id="RectPemicu"]
+size = Vector2(40, 320)
+
+[sub_resource type="RectangleShape2D" id="RectRumah"]
+size = Vector2(320, 160)
+
+[sub_resource type="RectangleShape2D" id="RectBingkai"]
+size = Vector2(110, 120)
+
+[sub_resource type="RectangleShape2D" id="RectPanel"]
+size = Vector2(90, 130)
+
+[sub_resource type="RectangleShape2D" id="RectPintu"]
+size = Vector2(64, 128)
+
+[sub_resource type="RectangleShape2D" id="RectDekat"]
+size = Vector2(40, 220)
+
+[node name="Adegan2KotaTanpaPenghuni" type="Node2D"]
+script = ExtResource("1_e")
+metadata/catatan = "Bab 3 Adegan 2 - lihat SPEK_ADEGAN2.md"
+
+[node name="Kendaraan" type="Node2D" parent="."]
+z_index = -2
+
+[node name="KendaraanHover" type="Sprite2D" parent="Kendaraan"]
+position = Vector2(2852, 998)
+texture = ExtResource("3_e")
+centered = false
+
+[node name="KendaraanHover2" type="Sprite2D" parent="Kendaraan"]
+position = Vector2(3640, 998)
+texture = ExtResource("3_e")
+centered = false
+flip_h = true
+
+[node name="PapanHolo1" parent="." instance=ExtResource("27_e")]
+position = Vector2(2440, 930)
+tunda_awal = 0.5
+
+[node name="PapanHolo2" parent="." instance=ExtResource("27_e")]
+position = Vector2(3730, 905)
+tunda_awal = 3.0
+
+[node name="PengerasSuara" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(3520, 1047)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("5_e")
+metadata/kepala = Vector2(0, -62)
+metadata/warna = Color(0.85, 0.92, 0.95, 1)
+metadata/gaya = "mengambang"
+
+[node name="PemicuPengumuman" type="Area2D" parent="."]
+position = Vector2(3470, 960)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="PemicuPengumuman"]
+shape = SubResource("RectPemicu")
+
+[node name="Rumah" type="Node2D" parent="."]
+position = Vector2(3990, 1088)
+script = ExtResource("2_e")
+tombol = "pindai"
+titik_nara = Vector2(0, -140)
+petunjuk = Array[String](["Perangkat di rumah ini masih menyimpan rekaman. Tekan Q untuk memindai."])
+metadata/catatan = "Rumah keluarga: pindai (Q) -> rekaman Echo Anak & Echo Ibu"
+
+[node name="Jendela1" type="Sprite2D" parent="Rumah"]
+z_index = -2
+position = Vector2(-94, -100)
+texture = ExtResource("6_e")
+metadata/catatan = "Isi rumah di balik jendela: meja makan + kursi (naskah Adegan 2)"
+
+[node name="Jendela2" type="Sprite2D" parent="Rumah"]
+z_index = -2
+position = Vector2(94, -100)
+texture = ExtResource("26_e")
+metadata/catatan = "Isi rumah di balik jendela: kompor, rak panci, botol (perangkat rumah tangga)"
+
+[node name="Pintu" type="Sprite2D" parent="Rumah"]
+z_index = -2
+position = Vector2(0, -48)
+texture = ExtResource("7_e")
+
+[node name="LampuPintu" type="Sprite2D" parent="Rumah"]
+z_index = -2
+position = Vector2(0, -110)
+texture = ExtResource("4_e")
+
+[node name="CahayaRumah" type="PointLight2D" parent="Rumah"]
+position = Vector2(0, -100)
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.55
+texture = ExtResource("12_e")
+texture_scale = 2.2
+
+[node name="EchoAnak" type="AnimatedSprite2D" parent="Rumah"]
+z_index = 5
+position = Vector2(-120, -32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("FramesAnak")
+animation = &"diam"
+metadata/kepala = Vector2(0, -34)
+metadata/warna = Color(0.5, 0.95, 0.9, 1)
+
+[node name="EchoIbu" type="AnimatedSprite2D" parent="Rumah"]
+z_index = 5
+position = Vector2(18, -53)
+scale = Vector2(2, 2)
+flip_h = true
+sprite_frames = SubResource("FramesIbu")
+animation = &"panggil"
+metadata/kepala = Vector2(0, -56)
+metadata/warna = Color(0.5, 0.95, 0.9, 1)
+
+[node name="Area" type="Area2D" parent="Rumah"]
+position = Vector2(0, -70)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Rumah/Area"]
+shape = SubResource("RectRumah")
+
+[node name="Prompt" type="Sprite2D" parent="Rumah"]
+z_index = 20
+position = Vector2(0, -150)
+texture = ExtResource("13_e")
+
+[node name="Bingkai" type="Node2D" parent="."]
+position = Vector2(4100, 1088)
+script = ExtResource("2_e")
+titik_nara = Vector2(0, -110)
+metadata/catatan = "Bingkai foto digital retak (E). Opsional."
+
+[node name="Meja" type="Sprite2D" parent="Bingkai"]
+z_index = -2
+position = Vector2(0, -20)
+texture = ExtResource("8_e")
+
+[node name="Foto" type="Sprite2D" parent="Bingkai"]
+z_index = -2
+position = Vector2(0, -62)
+scale = Vector2(2, 2)
+texture = ExtResource("9_e")
+
+[node name="Area" type="Area2D" parent="Bingkai"]
+position = Vector2(0, -50)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Bingkai/Area"]
+shape = SubResource("RectBingkai")
+
+[node name="Prompt" type="Sprite2D" parent="Bingkai"]
+z_index = 20
+position = Vector2(0, -102)
+texture = ExtResource("14_e")
+
+[node name="Gerbang" type="Node2D" parent="."]
+position = Vector2(4320, 1088)
+metadata/catatan = "Pintu masuk gedung hunian = gerbang distrik. Terkunci sampai panel dipakai."
+
+[node name="Pintu" type="Sprite2D" parent="Gerbang"]
+z_index = -2
+position = Vector2(0, -66)
+scale = Vector2(2, 2)
+texture = ExtResource("10_e")
+
+[node name="Badan" type="StaticBody2D" parent="Gerbang"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Gerbang/Badan"]
+position = Vector2(0, -64)
+shape = SubResource("RectPintu")
+
+[node name="Lampu" type="PointLight2D" parent="Gerbang"]
+position = Vector2(-40, -90)
+color = Color(1, 0.22, 0.18, 1)
+energy = 0.8
+texture = ExtResource("12_e")
+texture_scale = 1.6
+
+[node name="Panel" type="Node2D" parent="Gerbang"]
+position = Vector2(-135, 0)
+script = ExtResource("2_e")
+titik_nara = Vector2(0, -120)
+petunjuk = Array[String](["Panel itu meminta identifikasi warga. Dekatkan tanganmu dan tekan E."])
+
+[node name="Layar" type="Sprite2D" parent="Gerbang/Panel"]
+z_index = -2
+position = Vector2(0, -70)
+texture = ExtResource("11_e")
+
+[node name="Area" type="Area2D" parent="Gerbang/Panel"]
+position = Vector2(0, -50)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Gerbang/Panel/Area"]
+shape = SubResource("RectPanel")
+
+[node name="Prompt" type="Sprite2D" parent="Gerbang/Panel"]
+z_index = 20
+position = Vector2(0, -112)
+texture = ExtResource("14_e")
+
+[node name="PemicuDekat" type="Area2D" parent="Gerbang"]
+position = Vector2(-260, -100)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Gerbang/PemicuDekat"]
+shape = SubResource("RectDekat")
