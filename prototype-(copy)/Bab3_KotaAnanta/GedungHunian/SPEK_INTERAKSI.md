@@ -66,7 +66,7 @@ Semua scene tidak punya collision fisik (hanya `Area2D` untuk deteksi), jadi jal
 
 ### 4. `lampu_plafon.tscn` → root `LampuPlafon`
 - `Mati` / `Nyala`. Origin ada di titik gantung plafon.
-- Fungsi `nyalakan(jeda)`. Opsional: `PointLight2D` kuning lembut. Pakai tekstur light buatan tim, **jangan** `light_cyan.png` (buatan AI).
+- Fungsi `nyalakan(jeda)`. Opsional: `PointLight2D` kuning lembut. Pakai tekstur light buatan tim, **jangan** gambar buatan AI (`light_cyan.png` sudah dihapus, alat lama kini memakai `Umum/Cahaya/cahaya_radial.tres`).
 
 ### 5. `titik_rekaman.tscn` → root `TitikRekaman` (dulu `echo_hologram`: kini Nara memproyeksikan, hologram warga muncul, Alya menanggapi)
 | Node | Fungsi |

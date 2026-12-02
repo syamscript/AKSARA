@@ -26,6 +26,21 @@ var step_timer := FIRST_STEP_DELAY
 # --- ditambah dengan bantuan AI (Claude): kunci gerak saat percakapan + pose lompat ---
 var terkunci := false          # true = input gerak/lompat diabaikan (dipakai Umum/Dialog/percakapan.gd)
 var _skala_sprite := Vector2.ONE
+# --- ditambah dengan bantuan AI (Claude): Shift ketuk = menghindar, tahan = lari (naskah Bab 1: [Shift] menghindar) ---
+# Proyek TANPA pertarungan: menghindar hanya gerak cepat singkat; tidak ada HP. Rintangan memanggil dorong_mundur().
+signal menghindar_dimulai
+const BATAS_KETUK := 0.18        # Shift dilepas sebelum ini = ketukan -> menghindar
+const LAJU_HINDAR := 360.0
+const LAMA_HINDAR := 0.22
+const JEDA_HINDAR := 0.45
+var menghindar := false          # true selama gerak menghindar (dipakai rintangan/mutan untuk "lolos")
+var boleh_menghindar := true     # level bisa mematikan menghindar (mis. sinematik)
+var _shift_t := -1.0
+var _hindar_sisa := 0.0
+var _hindar_jeda := 0.0
+var _hindar_arah := 1.0
+var _dorong_sisa := 0.0
+var sfx_hindar: AudioStreamPlayer
 
 var sfx_step: AudioStreamPlayer
 var sfx_jump: AudioStreamPlayer
@@ -41,6 +56,7 @@ func _ready() -> void:
 	sfx_double_jump = _make_sfx(["double_jump"], -10.0)
 	sfx_land = _make_sfx(["land_01", "land_02", "land_03"], -8.0)
 	sfx_land_heavy = _make_sfx(["land_heavy_01", "land_heavy_02"], -6.0)
+	sfx_hindar = _make_sfx(["dash_01", "dash_02"], -9.0)     # ditambah dengan bantuan AI
 
 # Buat pemutar suara; kalau lebih dari satu file, dipilih acak tiap diputar.
 func _make_sfx(names: Array, volume_db: float) -> AudioStreamPlayer:
@@ -74,6 +90,10 @@ func _physics_process(delta: float) -> void:
 			_efek_lompat_ganda()
 		jump_count += 1
 
+	# ditambah dengan bantuan AI: menghindar / terdorong mengambil alih gerak horizontal sesaat
+	if _proses_hindar_dorong(delta):
+		return
+
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := 0.0 if terkunci else Input.get_axis("kiri", "kanan")
@@ -89,7 +109,9 @@ func _physics_process(delta: float) -> void:
 	if direction == 0:
 		is_running = false
 	
-	var shift_running := Input.is_action_pressed("lari") and direction != 0
+	# ditambah dengan bantuan AI: Shift baru dihitung "lari" setelah ditahan melewati batas ketuk,
+	# supaya ketukan singkat (menghindar) tidak sempat membuat Aksa berlari.
+	var shift_running := Input.is_action_pressed("lari") and direction != 0 and _shift_t >= BATAS_KETUK
 	
 	var current_speed := RUN_SPEED if is_running or shift_running else SPEED
 	
@@ -159,3 +181,59 @@ func _efek_lompat_ganda() -> void:
 	player_ui.scale = Vector2(_skala_sprite.x * 1.15, _skala_sprite.y * 0.85)
 	var tw := create_tween()
 	tw.tween_property(player_ui, "scale", _skala_sprite, 0.18).set_trans(Tween.TRANS_BACK)
+
+# --- ditambah dengan bantuan AI (Claude): menghindar & terdorong (tanpa HP) ---
+## Mengurus Shift (ketuk/tahan), gerak menghindar, dan dorongan rintangan.
+## Mengembalikan true bila frame ini sudah ditangani (gerak normal dilewati).
+func _proses_hindar_dorong(delta: float) -> bool:
+	_hindar_jeda = maxf(_hindar_jeda - delta, 0.0)
+	if Input.is_action_just_pressed("lari"):
+		_shift_t = 0.0
+	elif Input.is_action_pressed("lari") and _shift_t >= 0.0:
+		_shift_t += delta
+	if Input.is_action_just_released("lari"):
+		if _shift_t >= 0.0 and _shift_t < BATAS_KETUK and not terkunci:
+			mulai_menghindar()
+		_shift_t = -1.0
+	if _dorong_sisa > 0.0:
+		_dorong_sisa -= delta
+		velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+		move_and_slide()
+		return true
+	if _hindar_sisa > 0.0:
+		_hindar_sisa -= delta
+		velocity.x = _hindar_arah * LAJU_HINDAR
+		if is_on_floor():
+			velocity.y = 0.0
+		move_and_slide()
+		if _hindar_sisa <= 0.0:
+			menghindar = false
+			player_ui.modulate.a = 1.0
+		return true
+	return false
+
+## Gerak menghindar singkat ke arah hadap (atau arah tombol yang sedang ditekan).
+func mulai_menghindar() -> void:
+	if not boleh_menghindar or _hindar_jeda > 0.0 or _dorong_sisa > 0.0:
+		return
+	var arah := Input.get_axis("kiri", "kanan")
+	_hindar_arah = signf(arah) if arah != 0.0 else (-1.0 if facing == "walk_L" else 1.0)
+	_hindar_sisa = LAMA_HINDAR
+	_hindar_jeda = LAMA_HINDAR + JEDA_HINDAR
+	menghindar = true
+	sfx_hindar.play()
+	player_ui.modulate.a = 0.55
+	menghindar_dimulai.emit()
+
+## Didorong mundur oleh rintangan (kabel memercik, terjangan mutan). Tidak ada HP yang berkurang.
+func dorong_mundur(dari_x: float, kuat := 260.0) -> void:
+	var arah := signf(global_position.x - dari_x)
+	if arah == 0.0:
+		arah = -1.0
+	velocity = Vector2(arah * kuat, -220.0)
+	_dorong_sisa = 0.35
+	_hindar_sisa = 0.0
+	menghindar = false
+	player_ui.modulate = Color(1.6, 1.6, 1.8, 1.0)
+	var tw := create_tween()
+	tw.tween_property(player_ui, "modulate", Color.WHITE, 0.4)

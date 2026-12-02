@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tthl7gyolp40"
-path="res://.godot/imported/light_cyan.png-fb87d777da3a7513074868e3a7d20110.ctex"
+uid="uid://dwrg7tgt6p23w"
+path="res://.godot/imported/simpul_mati.png-82250ca63ee2519d5fe003ddc59fab75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab3_KotaAnanta/CityRuins/Lights/light_cyan.png"
-dest_files=["res://.godot/imported/light_cyan.png-fb87d777da3a7513074868e3a7d20110.ctex"]
+source_file="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/simpul_mati.png"
+dest_files=["res://.godot/imported/simpul_mati.png-82250ca63ee2519d5fe003ddc59fab75.ctex"]
 
 [params]
 

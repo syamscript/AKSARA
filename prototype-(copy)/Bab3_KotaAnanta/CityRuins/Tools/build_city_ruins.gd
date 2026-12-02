@@ -266,7 +266,8 @@ func build_level(ts: TileSet) -> Node2D:
 	var lights := Node2D.new()
 	lights.name = "Lights"
 	root.add_child(lights)
-	var ltex: Texture2D = load(ROOT + "Lights/light_cyan.png")
+	# ditambah dengan bantuan AI: light_cyan.png (diduga buatan AI) dihapus -> pakai gradien bawaan Godot
+	var ltex: Texture2D = load("res://Umum/Cahaya/cahaya_radial.tres")
 	var i := 0
 	for l in data.lights:
 		var pl := PointLight2D.new()

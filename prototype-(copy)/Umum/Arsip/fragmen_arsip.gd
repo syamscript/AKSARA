@@ -13,6 +13,7 @@ const BUNYI := preload("res://SFX/Interaction/archive_pickup.wav")
 @export var id := "fragmen"
 @export var judul := "FRAGMEN ARSIP"
 @export_multiline var isi := ""
+@export var bab := "bab3"          # ditambah dengan bantuan AI: penghitung per bab ("bab1", "bab3")
 
 var _dekat := false
 var _gelembung
@@ -47,14 +48,16 @@ func _unhandled_input(e: InputEvent) -> void:
 	var durasi: float = Percakapan.hitung_durasi(isi)
 	_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -60), judul, isi, durasi)
 	if not Arsip.sudah(id):
-		var n: int = Arsip.catat(id, judul, isi)
+		Arsip.catat_bab(id, bab)          # ditambah dengan bantuan AI
+		Arsip.catat(id, judul, isi)
+		var n: int = Arsip.jumlah_bab(bab)
 		var s := AudioStreamPlayer.new()
 		s.stream = BUNYI
 		s.volume_db = -6.0
 		add_child(s)
 		s.play()
 		_redup()
-		_toast("FRAGMEN ARSIP  %d/%d   [J] Jurnal" % [n, Arsip.total_bab3])
+		_toast("FRAGMEN ARSIP  %d/%d   [J] Jurnal" % [n, Arsip.total_bab(bab)])
 
 func sudah_selesai() -> bool:
 	return Arsip.sudah(id)
