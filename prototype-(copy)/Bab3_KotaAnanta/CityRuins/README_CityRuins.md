@@ -1,5 +1,7 @@
 # Chapter Environment — ABANDONED CITY RUINS
 
+Catatan: semua gambar di chapter ini sudah diganti dengan aset gratis buatan manusia. Daftar sumber dan lisensi ada di CREDITS_ASET.md dan ../GedungHunian/CREDITS_DEKOR.md. Bagian README di bawah yang menyebut _source/ dan Preview/ sudah tidak berlaku.
+
 Aset environment pixel art dan level untuk AKSARA (Godot 4.7, renderer GL Compatibility).
 Chapter ini cocok dipakai sebagai **Bab 3 – Jakarta City**: kota modern yang ditinggalkan
 dan perlahan diambil alih alam. Sesuai brief, aset ini tidak berisi karakter maupun musuh.

@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/akar_plafon.png.import
-uid="uid://b8jagmq10vpyc"
-path="res://.godot/imported/akar_plafon.png-21b0036f88d670de0632ff859cd114fd.ctex"
-========
 uid="uid://8ubho7a0i2a2"
 path="res://.godot/imported/jendela_broken.png-b001f26bf3c09d7444374cc0711aa890.ctex"
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab3_KotaAnanta/GedungHunian/jendela_broken.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/akar_plafon.png.import
-source_file="res://Environment/CityRuins/Decor/akar_plafon.png"
-dest_files=["res://.godot/imported/akar_plafon.png-21b0036f88d670de0632ff859cd114fd.ctex"]
-========
 source_file="res://Bab3_KotaAnanta/GedungHunian/jendela_broken.png"
 dest_files=["res://.godot/imported/jendela_broken.png-b001f26bf3c09d7444374cc0711aa890.ctex"]
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab3_KotaAnanta/GedungHunian/jendela_broken.png.import
 
 [params]
 

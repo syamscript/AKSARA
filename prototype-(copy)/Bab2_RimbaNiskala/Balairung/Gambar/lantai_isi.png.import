@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/lampu_neon_plafon.png.import
-uid="uid://bojp5g14lti0v"
-path="res://.godot/imported/lampu_neon_plafon.png-fea1cdc519f580adc81570839b0947d0.ctex"
-========
 uid="uid://2p0g7vw3c8m1"
 path="res://.godot/imported/lantai_isi.png-e4fbd92d021395e2c1d8e465fd00d4a2.ctex"
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab2_RimbaNiskala/Balairung/Gambar/lantai_isi.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/lampu_neon_plafon.png.import
-source_file="res://Environment/CityRuins/Decor/lampu_neon_plafon.png"
-dest_files=["res://.godot/imported/lampu_neon_plafon.png-fea1cdc519f580adc81570839b0947d0.ctex"]
-========
 source_file="res://Bab2_RimbaNiskala/Balairung/Gambar/lantai_isi.png"
 dest_files=["res://.godot/imported/lantai_isi.png-e4fbd92d021395e2c1d8e465fd00d4a2.ctex"]
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab2_RimbaNiskala/Balairung/Gambar/lantai_isi.png.import
 
 [params]
 
