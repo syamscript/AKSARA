@@ -17,7 +17,7 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Sprite Alya (`alya-right.png`, `alya-left.png`) | `Umum/Alya/` |
 | Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
 | Font `Digital Glitch Demo.ttf`, `OriginTech personal use.ttf` | menu & UI (cek lisensi font demo/personal use sebelum rilis) |
-| Legacy-Fantasy High Forest 2.0 (Anokolisa, itch.io) — folder `Tileset/` | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5 |
+| Legacy-Fantasy High Forest 2.0 (Anokolisa, itch.io) — folder `Tileset/` | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5; tanah berumput, jamur/lavender/koral bercahaya, batu berlumut, stalaktit, cabang akar, batang pohon Bab 2 (dipotong `alat_bantu/buat_gambar_bab2.py`) |
 | CraftPix Clouds (CraftPix.net, CraftPix Free License — `CraftPix/License.txt`) | menu, kabut Bab 3, awan debu Bab 1 |
 
 ## 2. Gambar CC0 (OpenGameArt)
@@ -29,15 +29,15 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Skyline Background | FabinhoSC | https://opengameart.org/content/skyline-background | latar kota jauh Bab 3 |
 | City Scrollable Background Pixel Art | Quantiset | https://opengameart.org/content/city-scrollable-background-pixel-art | jendela Menara Distribusi |
 | Sci fi trooper | Septh | https://opengameart.org/content/sci-fi-trooper | mayat penjaga Bab 1 Adegan 3 (frame berdiri tanpa darah, diputar tergeletak) |
-| Tech Base Modules | Reactorcore | https://opengameart.org/content/tech-base-modules | terminal, pintu, panel (Bab 2, 3); kabin lift, poros & kisi tiang tambat, panel dinding & balok koridor (Bab 1); bingkai gerbang, daun gerbang, panel & simpul Rimba (Bab 1 Adegan 5); emblem NARA |
+| Tech Base Modules | Reactorcore | https://opengameart.org/content/tech-base-modules | terminal, pintu, panel (Bab 2, 3); terminal berlumut, panel akar & simpul, gerbang Rimba (dari sisi hutan) Bab 2 Adegan 1–2; kabin lift, poros & kisi tiang tambat, panel dinding & balok koridor (Bab 1); bingkai gerbang, daun gerbang, panel & simpul Rimba (Bab 1 Adegan 5); emblem NARA |
 | Smooth Physics Obstacle Props, Rough Industrial Combat Props | Reactorcore | https://opengameart.org/content/smooth-physics-obstacle-props , /rough-industrial-combat-props | peti, tong, batu, lengan robot (Bab 1, 3); panel kaca bilik, kandang (rana/jeruji), lemari listrik (kotak kabel) Bab 1 Adegan 3–4 |
 | Lamps, Lights n Torches | Reactorcore | https://opengameart.org/content/lamps-lights-n-torches | lampu dinding/plafon Bab 3 |
-| Nature Props Surface Forest | Reactorcore | https://opengameart.org/content/nature-props-surface-forest | tanaman, sulur, akar plafon (Bab 3); tekstur kulit akar raksasa (Bab 1) |
+| Nature Props Surface Forest | Reactorcore | https://opengameart.org/content/nature-props-surface-forest | tanaman, sulur, akar plafon (Bab 3); tekstur kulit akar raksasa (Bab 1, Bab 2) |
 | Plasma Electric Effect Animations ("Loop Electrical Charging") | Reactorcore | https://opengameart.org/content/plasma-electric-effect-animations | percikan kabel memercik (Bab 1 Adegan 2) |
 | Warped City 2 | ansimuz | https://opengameart.org/content/warped-city-2 | papan holo, Echo warga, hologram Balairung |
 | Warped Sci-Fi Lab | ansimuz | https://opengameart.org/content/warped-sci-fi-lab | kapsul energi |
 | Warped Vehicles | ansimuz (bebas dipakai & diubah) | https://opengameart.org/content/warped-vehicles | kendaraan hover |
-| MegaBot Areas Pack 1 | ansimuz | https://opengameart.org/content/megabot-areas-pack-1 | pipa besar, pelat logam |
+| MegaBot Areas Pack 1 | ansimuz | https://opengameart.org/content/megabot-areas-pack-1 | pipa besar, pelat logam; pilar logam purba Bab 2 Adegan 1 |
 | Dancing Girl Sprites | ansimuz | https://opengameart.org/content/dancing-girl-sprites | Echo Ibu |
 | Indoor Office Appliances | semtex99 | https://opengameart.org/content/indoor-office-appliances | meja, monitor, server, lampu neon plafon (Bab 1, 3) |
 | Lamp Post | matepore | https://opengameart.org/content/lamp-post | tiang lampu bengkok |
@@ -68,6 +68,8 @@ OpenGameArt (CC0), dan paket Kenney (CC0).
 | Kabel penahan, kaca bilik, rantai jeruji, dasar sel lubang | `Bab1_.../Umum_Bab1/kabel_penahan.gd`, `bab1_fasilitas.tscn` | garis / ColorRect |
 | Akar gerbang bercahaya, pijakan akar, aliran energi, bar Resonansi, partikel kunang | `bab1_fasilitas.tscn` node `Rimba/*`, `Hutan/Kunang`; `Bab1_.../Adegan5_PintuRimba/adegan5_pintu_rimba.gd` | Line2D (tekstur kulit akar + lapisan pendar), ColorRect, GPUParticles2D bertekstur `cahaya_radial`. Ekspresi Alya/Aksa diganti getar & sprite dipendekkan — **slot tim** animasi |
 | Langit debu | `bab1_fasilitas.tscn` node `Latar/Langit` | GradientTexture2D bawaan Godot |
+| Akar Rimba Niskala (melilit pilar, menutup terowongan, tangga, lintasan, jembatan), aliran energi, spora & tetesan air | `Bab2_RimbaNiskala/bab2_hulu.tscn`, `Umum_Bab2/akar_tumbuh.gd` | Line2D bertekstur kulit akar + lapisan pendar; partikel bertekstur `cahaya_radial`. **Slot tim** sprite akar khusus |
+| Bunyi tetesan air | `Bab2_RimbaNiskala/Umum_Bab2/bunyi_tetesan.gd` | **bunyi** dibuat script (gelombang sinus pendek yang meluruh), bukan rekaman & bukan AI. **Slot SFX tim** |
 | Cahaya | `Umum/Cahaya/cahaya_radial.tres` | GradientTexture2D bawaan Godot |
 | Lainnya (Bab 3) | lihat SPEK tiap adegan | kerucut pandang mutan, bukaan pintu, panel peta arsip, pita aksara pilar |
 

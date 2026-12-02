@@ -1,0 +1,36 @@
+# AUDIT Bab 2 Rimba Niskala
+
+Dibuat dengan bantuan AI (Claude); silakan direvisi tim. Aturan tetap: lihat `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md` (bagian ATURAN TETAP).
+
+## Keputusan pengguna (2 Des 2026)
+| Pertanyaan | Pilihan |
+|---|---|
+| Pengganti pertarungan Mutan Adaptif (A3, A5) | **A · Silau Saber & Pola** (silau dari sisi sama 2× → sisi itu mengeras; silau punggung → pusing → jerat akar) |
+| Pengganti boss Sang Penjaga Rimba (A6) | **A · Simpul pada Jeda** (hindari serangan, nyalakan simpul arena saat jeda; Penjaga menutup simpul terakhir; simpul pusat di fase akhir) |
+| Pembagian scene | **3 scene**: `bab2_hulu` (A1–3), `bab2_kolam` (A4–5), `bab2_sanctum` (A6–7). Urutan kerja A1–2 → A3–4 → A5–7 |
+| Balairung Lima Nadi | **tetap terpisah**; titik sambung disiapkan di akhir A7 |
+| Aset | CC0 + Legacy-Fantasy (aset tim), slot tim ditandai |
+Skema & denah yang disetujui: `skema_*.png`, `denah_1_hulu.png`, `denah_2_kolam.png`, `denah_3_sanctum.png` di folder ini.
+
+## Batch 1: Adegan 1–2 (`bab2_hulu.tscn`)
+| Pemeriksaan | Hasil |
+|---|---|
+| Dialog persis naskah (`alat_bantu/cek_dialog_bab2.py`) | A1 16/16, A2 18/18 cocok; 0 baris script di luar naskah |
+| `audit_path.py` (path res:// & await aman) | 0 masalah di file baru. Temuan lama: `Balairung/balairung.gd` memakai `get_tree().create_timer` (prototipe tim, tidak diubah) |
+| `audit_muat.gd` (Bab 1, 2, 3, Umum) | 88 file, gagal 0 |
+| `uji_transisi.gd` (Bab 3 A4→5→6) | lulus |
+| `uji_transisi_bab1_bab2.gd` (tombol "Lanjut ke Bab 2") | lulus: Bab1 → `Bab2Hulu`, Adegan 1 berjalan |
+| `uji_bab2_a12.gd` alur penuh (headless + render) | 0 gagal: sinematik A1, gerbang menghalangi, celah runtuh, jatuh → titik aman, jalur atas tak terjangkau sebelum simpang, simpang (terowongan tertutup, tangga tumbuh), panel, naik 3 pijakan dengan lompatan biasa, lintasan bergerak tak bisa diseberangi (juga lompat ganda + lari), simpul 1 menghentikan lintasan, menyeberang, simpul 2 → jembatan, Alya mendekat, terminal + baris rusak, arsip bab2 1/1, tujuan Lembah Spora, batas sementara, jatuh dari jalur atas → kembali |
+| `uji_bab2_a12.gd -- lewati` (tahan E) | lulus: kontrol kembali, Aksa x 470, daun tertutup, gerbang tertutup |
+| Render sebelum/tengah/sesudah | `out/uji2/*.png` dicek: layar hitam, gerbang menutup, hutan + kubah, judul, daun, dialog, kontrol; simpang, tangga, jalur atas, lintasan, jembatan, terminal, baris rusak, turunan |
+| Kamera sinematik dibatasi ke area aktif | `limit_right = 1150` selama Adegan 1 |
+| Await memakai `(Engine.get_main_loop() as SceneTree)` | ya, di semua script Bab 2 baru |
+| Scene ditulis generator teks (bukan `PackedScene.pack`) | ya: `alat_bantu/buat_tscn_bab2_hulu.py` |
+
+Catatan uji: proyek memakai 200 tick fisika/detik; uji memakai waktu game. Di uji headless, `last_tap_time` pemain di-reset
+sebelum menekan arah agar "ketuk dua kali = lari" (diukur jam dinding) tidak terpicu karena waktu uji dipercepat.
+
+## Ukuran gerak yang dipakai (Bab 2)
+- Lompatan biasa: puncak ±66 px → pijakan bertingkat **52 px** (64 px terlalu pas, gagal saat diuji).
+- Celah 64 px: lompat sambil berlari (±96 px) atau lompat ganda; berjalan + lompat biasa (±58 px) tidak cukup.
+- Lintasan bergerak 268 px: lompat ganda + lari + hindar maksimal ±200 px → tidak bisa dilewati sebelum simpul 1.

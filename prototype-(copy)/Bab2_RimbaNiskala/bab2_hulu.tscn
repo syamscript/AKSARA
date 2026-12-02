@@ -1,0 +1,2910 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/bab2_hulu.gd" id="skrip"]
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/Adegan1_AmbangKanopi/adegan1_ambang_kanopi.gd" id="adegan1"]
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/Adegan1_AmbangKanopi/daun_bercahaya.gd" id="daun"]
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/Adegan2_JejakYangBerubah/adegan2_jejak.gd" id="adegan2"]
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/Umum_Bab2/akar_tumbuh.gd" id="tumbuh"]
+[ext_resource type="Script" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/simpul_resonansi.gd" id="simpul"]
+[ext_resource type="Script" path="res://Umum/Dialog/objek_interaktif.gd" id="objek"]
+[ext_resource type="Script" path="res://Umum/Tujuan/tujuan_hud.gd" id="hud"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_atas.png" id="t_atas"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_isi_atas.png" id="t_isi_atas"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_isi.png" id="t_isi"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_ujung_kiri.png" id="t_uki"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_ujung_kanan.png" id="t_uka"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_tepi_kiri.png" id="t_tki"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/tanah_tepi_kanan.png" id="t_tka"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/cabang_akar.png" id="cabang"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/batang_pohon.png" id="batang"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/jamur_besar.png" id="jamur_b"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/jamur_kecil.png" id="jamur_k"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/jamur_mini.png" id="jamur_m"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/lavender.png" id="lavender"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/koral.png" id="koral"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/koral_bunga.png" id="koral_b"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/daun_lebar.png" id="daun_l"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/batu_lumut_besar.png" id="batu_b"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/batu_lumut_sedang.png" id="batu_s"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/batu_lumut_pipih.png" id="batu_p"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/stalaktit_1.png" id="stal1"]
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/stalaktit_2.png" id="stal2"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/gerbang_bingkai.png" id="bingkai"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/gerbang_bingkai_nyala.png" id="bingkai_nyala"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/gerbang_daun_kiri.png" id="daun_kiri"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/gerbang_daun_kanan.png" id="daun_kanan"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/hutan_jauh.png" id="hutan_jauh"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/hutan_tengah.png" id="hutan_tengah"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/pohon_rimba.png" id="pohon"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/pohon_siluet.png" id="pohon2"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/semak.png" id="semak"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/lumut.png" id="lumut"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/panel_rimba.png" id="panel_rimba"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/simpul_mati.png" id="simpul_mati"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/simpul_nyala.png" id="simpul_nyala"]
+[ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Gambar/kulit_akar.png" id="kulit"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/pipa_besar.png" id="pipa"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_mati.png" id="term_mati"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/terminal_aktif.png" id="term_aktif"]
+[ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/sulur_gantung.png" id="sulur"]
+[ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="cahaya"]
+[ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="promptE"]
+[ext_resource type="PackedScene" path="res://Scene/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scene/pause.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://Umum/Nara/nara.tscn" id="nara"]
+[ext_resource type="PackedScene" path="res://Umum/Alya/alya_pendamping.tscn" id="alya"]
+
+[sub_resource type="CanvasItemMaterial" id="TerangSendiri"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="Tambah"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Curve" id="Runcing"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.75), -0.6, -0.6, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="GradLatar"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.015, 0.03, 0.035, 1, 0.03, 0.08, 0.085, 1, 0.02, 0.05, 0.055, 1)
+
+[sub_resource type="GradientTexture2D" id="TexLatar"]
+gradient = SubResource("GradLatar")
+width = 8
+height = 256
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="GradJurang"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.02, 0.06, 0.07, 0, 0.0, 0.01, 0.015, 1)
+
+[sub_resource type="GradientTexture2D" id="TexJurang"]
+gradient = SubResource("GradJurang")
+width = 8
+height = 64
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="GradSpora"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(0.5, 1, 0.85, 0, 0.55, 1, 0.9, 1, 0.45, 0.85, 1, 1, 0.45, 0.85, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="TexSpora"]
+gradient = SubResource("GradSpora")
+
+[sub_resource type="ParticleProcessMaterial" id="SporaMat"]
+emission_shape = 3
+emission_box_extents = Vector3(700, 260, 1)
+direction = Vector3(0.3, -1, 0)
+spread = 80.0
+initial_velocity_min = 3.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.03
+scale_max = 0.08
+color_ramp = SubResource("TexSpora")
+turbulence_enabled = true
+turbulence_noise_strength = 2.5
+
+[sub_resource type="Gradient" id="GradTetes"]
+offsets = PackedFloat32Array(0, 0.85, 1)
+colors = PackedColorArray(0.6, 0.9, 1, 0.9, 0.6, 0.9, 1, 0.8, 0.6, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="TexTetes"]
+gradient = SubResource("GradTetes")
+
+[sub_resource type="ParticleProcessMaterial" id="TetesMat"]
+emission_shape = 3
+emission_box_extents = Vector3(1900, 4, 1)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 40.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, 520, 0)
+scale_min = 0.02
+scale_max = 0.03
+color_ramp = SubResource("TexTetes")
+
+[sub_resource type="RectangleShape2D" id="Rect132x216"]
+size = Vector2(132, 216)
+
+[sub_resource type="RectangleShape2D" id="Rect32x900"]
+size = Vector2(32, 900)
+
+[sub_resource type="RectangleShape2D" id="Rect1540x320"]
+size = Vector2(1540, 320)
+
+[sub_resource type="RectangleShape2D" id="Rect446x320"]
+size = Vector2(446, 320)
+
+[sub_resource type="RectangleShape2D" id="Rect290x96"]
+size = Vector2(290, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect220x96"]
+size = Vector2(220, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect400x96"]
+size = Vector2(400, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect100x448"]
+size = Vector2(100, 448)
+
+[sub_resource type="RectangleShape2D" id="Rect100x384"]
+size = Vector2(100, 384)
+
+[sub_resource type="RectangleShape2D" id="Rect360x320"]
+size = Vector2(360, 320)
+
+[sub_resource type="RectangleShape2D" id="Rect70x412"]
+size = Vector2(70, 412)
+
+[sub_resource type="RectangleShape2D" id="Rect80x600"]
+size = Vector2(80, 600)
+
+[sub_resource type="RectangleShape2D" id="Rect2000x60"]
+size = Vector2(2000, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect120x60"]
+size = Vector2(120, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect70x70"]
+size = Vector2(70, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect80x10"]
+size = Vector2(80, 10)
+
+[sub_resource type="RectangleShape2D" id="Rect90x90"]
+size = Vector2(90, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect84x96"]
+size = Vector2(84, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect268x12"]
+size = Vector2(268, 12)
+
+[sub_resource type="RectangleShape2D" id="Rect80x90"]
+size = Vector2(80, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect40x240"]
+size = Vector2(40, 240)
+
+[node name="Bab2Hulu" type="Node2D"]
+script = ExtResource("skrip")
+metadata/catatan = "Bab 2 Rimba Niskala - Scene 1 (Adegan 1 Ambang Kanopi, Adegan 2 Jejak yang Berubah). Dibuat alat_bantu/buat_tscn_bab2_hulu.py. Lihat SPEK_ADEGAN1/2.md"
+
+[node name="Latar" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Langit" type="TextureRect" parent="Latar"]
+offset_left = -400.0
+offset_top = -500.0
+offset_right = 4200.0
+offset_bottom = 1000.0
+mouse_filter = 2
+texture = SubResource("TexLatar")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Kubah" type="Sprite2D" parent="Latar"]
+position = Vector2(-400, -500)
+scale = Vector2(3, 3)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 1533.3333333333333, 180.0)
+modulate = Color(0.2, 0.26, 0.27, 1)
+
+[node name="CahayaKubah" type="PointLight2D" parent="Latar"]
+position = Vector2(1900, 60)
+color = Color(0.3, 0.8, 0.8, 1)
+energy = 0.25
+texture = ExtResource("cahaya")
+texture_scale = 30.0
+
+[node name="Stal0" type="Sprite2D" parent="Latar"]
+position = Vector2(120, 120.0)
+texture = ExtResource("stal1")
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 55, 97)
+
+[node name="Stal1" type="Sprite2D" parent="Latar"]
+position = Vector2(430, 105.0)
+texture = ExtResource("stal2")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.2, 0.26, 0.27, 1)
+flip_h = true
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 40, 86)
+
+[node name="Stal2" type="Sprite2D" parent="Latar"]
+position = Vector2(700, 95.0)
+texture = ExtResource("stal1")
+scale = Vector2(1.1, 1.1)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 55, 97)
+
+[node name="Stal3" type="Sprite2D" parent="Latar"]
+position = Vector2(980, 125.0)
+texture = ExtResource("stal2")
+scale = Vector2(1.7, 1.7)
+modulate = Color(0.2, 0.26, 0.27, 1)
+flip_h = true
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 40, 86)
+
+[node name="Stal4" type="Sprite2D" parent="Latar"]
+position = Vector2(1330, 110.0)
+texture = ExtResource("stal1")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 55, 97)
+
+[node name="Stal5" type="Sprite2D" parent="Latar"]
+position = Vector2(1650, 100.0)
+texture = ExtResource("stal2")
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.2, 0.26, 0.27, 1)
+flip_h = true
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 40, 86)
+
+[node name="Stal6" type="Sprite2D" parent="Latar"]
+position = Vector2(1990, 120.0)
+texture = ExtResource("stal1")
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 55, 97)
+
+[node name="Stal7" type="Sprite2D" parent="Latar"]
+position = Vector2(2350, 110.0)
+texture = ExtResource("stal2")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.2, 0.26, 0.27, 1)
+flip_h = true
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 40, 86)
+
+[node name="Stal8" type="Sprite2D" parent="Latar"]
+position = Vector2(2700, 100.0)
+texture = ExtResource("stal1")
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 55, 97)
+
+[node name="Stal9" type="Sprite2D" parent="Latar"]
+position = Vector2(3050, 120.0)
+texture = ExtResource("stal2")
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.2, 0.26, 0.27, 1)
+flip_h = true
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 40, 86)
+
+[node name="Stal10" type="Sprite2D" parent="Latar"]
+position = Vector2(3400, 105.0)
+texture = ExtResource("stal1")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 55, 97)
+
+[node name="Stal11" type="Sprite2D" parent="Latar"]
+position = Vector2(3700, 95.0)
+texture = ExtResource("stal2")
+scale = Vector2(1.1, 1.1)
+modulate = Color(0.2, 0.26, 0.27, 1)
+flip_h = true
+z_index = 6
+region_enabled = true
+region_rect = Rect2(0, 8, 40, 86)
+
+[node name="KubahDepan" type="Sprite2D" parent="Latar"]
+position = Vector2(-400, -500)
+scale = Vector2(3, 3)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 1533.3333333333333, 185.33333333333334)
+modulate = Color(0.2, 0.26, 0.27, 1)
+z_index = 6
+
+[node name="HutanJauh" type="Sprite2D" parent="Latar"]
+position = Vector2(-100, 216)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("hutan_jauh")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 2733.3333333333335, 256.0)
+modulate = Color(0.12, 0.3, 0.36, 1)
+
+[node name="HutanTengah" type="Sprite2D" parent="Latar"]
+position = Vector2(-100, 297)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("hutan_tengah")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 3153.846153846154, 256.15384615384613)
+modulate = Color(0.16, 0.42, 0.44, 1)
+
+[node name="Pohon0" type="Sprite2D" parent="Latar"]
+position = Vector2(560, 309.59999999999997)
+texture = ExtResource("pohon2")
+scale = Vector2(1.85, 1.85)
+modulate = Color(0.1, 0.26, 0.3, 1)
+z_index = 3
+
+[node name="Pohon1" type="Sprite2D" parent="Latar"]
+position = Vector2(1010, 401.6)
+texture = ExtResource("pohon")
+scale = Vector2(1.35, 1.35)
+modulate = Color(0.2, 0.5, 0.5, 1)
+flip_h = true
+z_index = 4
+
+[node name="Pohon2" type="Sprite2D" parent="Latar"]
+position = Vector2(1420, 300.40000000000003)
+texture = ExtResource("pohon2")
+scale = Vector2(1.9, 1.9)
+modulate = Color(0.1, 0.26, 0.3, 1)
+z_index = 3
+
+[node name="Pohon3" type="Sprite2D" parent="Latar"]
+position = Vector2(1800, 410.79999999999995)
+texture = ExtResource("pohon")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.2, 0.5, 0.5, 1)
+flip_h = true
+z_index = 4
+
+[node name="Pohon4" type="Sprite2D" parent="Latar"]
+position = Vector2(2420, 309.59999999999997)
+texture = ExtResource("pohon2")
+scale = Vector2(1.85, 1.85)
+modulate = Color(0.1, 0.26, 0.3, 1)
+z_index = 3
+
+[node name="Pohon5" type="Sprite2D" parent="Latar"]
+position = Vector2(2880, 401.6)
+texture = ExtResource("pohon")
+scale = Vector2(1.35, 1.35)
+modulate = Color(0.2, 0.5, 0.5, 1)
+flip_h = true
+z_index = 4
+
+[node name="Pohon6" type="Sprite2D" parent="Latar"]
+position = Vector2(3300, 309.59999999999997)
+texture = ExtResource("pohon2")
+scale = Vector2(1.85, 1.85)
+modulate = Color(0.1, 0.26, 0.3, 1)
+z_index = 3
+
+[node name="Pohon7" type="Sprite2D" parent="Latar"]
+position = Vector2(3650, 410.79999999999995)
+texture = ExtResource("pohon")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.2, 0.5, 0.5, 1)
+flip_h = true
+z_index = 4
+
+[node name="AkarDinding" type="Node2D" parent="Latar"]
+z_index = 5
+
+[node name="A0" type="Line2D" parent="Latar/AkarDinding"]
+points = PackedVector2Array(300, 100, 302, 106, 305, 113, 309, 121, 313, 130, 317, 140, 322, 151, 326, 163, 330, 174, 334, 186, 337, 197, 339, 209, 340, 220, 340, 231, 338, 242, 336, 254, 332, 266, 328, 278, 324, 290, 320, 302, 317, 314, 314, 326, 311, 338, 310, 349, 310, 360, 312, 371, 315, 381, 319, 390, 323, 400, 329, 409, 334, 419, 340, 428, 346, 438, 351, 448, 355, 458, 358, 469, 360, 480, 361, 492, 360, 506, 359, 521, 358, 536, 356, 552, 353, 568, 350, 583, 348, 597, 345, 610, 343, 622, 341, 632, 340, 640)
+width = 7.700000000000001
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Latar/AkarDinding/A0"]
+points = PackedVector2Array(300, 100, 302, 106, 305, 113, 309, 121, 313, 130, 317, 140, 322, 151, 326, 163, 330, 174, 334, 186, 337, 197, 339, 209, 340, 220, 340, 231, 338, 242, 336, 254, 332, 266, 328, 278, 324, 290, 320, 302, 317, 314, 314, 326, 311, 338, 310, 349, 310, 360, 312, 371, 315, 381, 319, 390, 323, 400, 329, 409, 334, 419, 340, 428, 346, 438, 351, 448, 355, 458, 358, 469, 360, 480, 361, 492, 360, 506, 359, 521, 358, 536, 356, 552, 353, 568, 350, 583, 348, 597, 345, 610, 343, 622, 341, 632, 340, 640)
+width = 5.5440000000000005
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Latar/AkarDinding/A0"]
+points = PackedVector2Array(300, 100, 302, 106, 305, 113, 309, 121, 313, 130, 317, 140, 322, 151, 326, 163, 330, 174, 334, 186, 337, 197, 339, 209, 340, 220, 340, 231, 338, 242, 336, 254, 332, 266, 328, 278, 324, 290, 320, 302, 317, 314, 314, 326, 311, 338, 310, 349, 310, 360, 312, 371, 315, 381, 319, 390, 323, 400, 329, 409, 334, 419, 340, 428, 346, 438, 351, 448, 355, 458, 358, 469, 360, 480, 361, 492, 360, 506, 359, 521, 358, 536, 356, 552, 353, 568, 350, 583, 348, 597, 345, 610, 343, 622, 341, 632, 340, 640)
+width = 3.8500000000000005
+default_color = Color(0.3, 0.9, 0.85, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A1" type="Line2D" parent="Latar/AkarDinding"]
+points = PackedVector2Array(760, 90, 758, 95, 754, 102, 750, 109, 746, 118, 741, 127, 736, 137, 732, 147, 727, 158, 724, 169, 721, 179, 720, 190, 720, 200, 722, 210, 725, 221, 730, 231, 736, 242, 743, 253, 750, 264, 757, 275, 764, 286, 770, 297, 775, 308, 778, 319, 780, 330, 780, 341, 779, 353, 776, 366, 773, 378, 768, 391, 764, 403, 759, 415, 754, 426, 750, 437, 746, 446, 742, 454, 740, 460)
+width = 6
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Latar/AkarDinding/A1"]
+points = PackedVector2Array(760, 90, 758, 95, 754, 102, 750, 109, 746, 118, 741, 127, 736, 137, 732, 147, 727, 158, 724, 169, 721, 179, 720, 190, 720, 200, 722, 210, 725, 221, 730, 231, 736, 242, 743, 253, 750, 264, 757, 275, 764, 286, 770, 297, 775, 308, 778, 319, 780, 330, 780, 341, 779, 353, 776, 366, 773, 378, 768, 391, 764, 403, 759, 415, 754, 426, 750, 437, 746, 446, 742, 454, 740, 460)
+width = 4.32
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Latar/AkarDinding/A1"]
+points = PackedVector2Array(760, 90, 758, 95, 754, 102, 750, 109, 746, 118, 741, 127, 736, 137, 732, 147, 727, 158, 724, 169, 721, 179, 720, 190, 720, 200, 722, 210, 725, 221, 730, 231, 736, 242, 743, 253, 750, 264, 757, 275, 764, 286, 770, 297, 775, 308, 778, 319, 780, 330, 780, 341, 779, 353, 776, 366, 773, 378, 768, 391, 764, 403, 759, 415, 754, 426, 750, 437, 746, 446, 742, 454, 740, 460)
+width = 3.0
+default_color = Color(0.3, 0.9, 0.85, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A2" type="Line2D" parent="Latar/AkarDinding"]
+points = PackedVector2Array(1180, 110, 1183, 117, 1186, 127, 1191, 138, 1196, 150, 1202, 163, 1208, 178, 1213, 192, 1218, 207, 1223, 221, 1226, 235, 1229, 248, 1230, 260, 1229, 271, 1227, 282, 1224, 292, 1220, 301, 1215, 311, 1209, 321, 1204, 330, 1199, 340, 1195, 349, 1192, 359, 1190, 369, 1190, 380, 1192, 391, 1195, 402, 1200, 414, 1206, 426, 1212, 438, 1219, 450, 1226, 462, 1232, 474, 1238, 486, 1243, 498, 1247, 509, 1250, 520, 1251, 531, 1251, 543, 1250, 554, 1249, 566, 1246, 577, 1244, 589, 1241, 600, 1238, 610, 1235, 619, 1233, 627, 1231, 634, 1230, 640)
+width = 8.8
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Latar/AkarDinding/A2"]
+points = PackedVector2Array(1180, 110, 1183, 117, 1186, 127, 1191, 138, 1196, 150, 1202, 163, 1208, 178, 1213, 192, 1218, 207, 1223, 221, 1226, 235, 1229, 248, 1230, 260, 1229, 271, 1227, 282, 1224, 292, 1220, 301, 1215, 311, 1209, 321, 1204, 330, 1199, 340, 1195, 349, 1192, 359, 1190, 369, 1190, 380, 1192, 391, 1195, 402, 1200, 414, 1206, 426, 1212, 438, 1219, 450, 1226, 462, 1232, 474, 1238, 486, 1243, 498, 1247, 509, 1250, 520, 1251, 531, 1251, 543, 1250, 554, 1249, 566, 1246, 577, 1244, 589, 1241, 600, 1238, 610, 1235, 619, 1233, 627, 1231, 634, 1230, 640)
+width = 6.336
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Latar/AkarDinding/A2"]
+points = PackedVector2Array(1180, 110, 1183, 117, 1186, 127, 1191, 138, 1196, 150, 1202, 163, 1208, 178, 1213, 192, 1218, 207, 1223, 221, 1226, 235, 1229, 248, 1230, 260, 1229, 271, 1227, 282, 1224, 292, 1220, 301, 1215, 311, 1209, 321, 1204, 330, 1199, 340, 1195, 349, 1192, 359, 1190, 369, 1190, 380, 1192, 391, 1195, 402, 1200, 414, 1206, 426, 1212, 438, 1219, 450, 1226, 462, 1232, 474, 1238, 486, 1243, 498, 1247, 509, 1250, 520, 1251, 531, 1251, 543, 1250, 554, 1249, 566, 1246, 577, 1244, 589, 1241, 600, 1238, 610, 1235, 619, 1233, 627, 1231, 634, 1230, 640)
+width = 4.4
+default_color = Color(0.3, 0.9, 0.85, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A3" type="Line2D" parent="Latar/AkarDinding"]
+points = PackedVector2Array(2140, 120, 2138, 127, 2134, 136, 2130, 146, 2126, 158, 2121, 170, 2116, 184, 2112, 197, 2107, 211, 2104, 225, 2101, 237, 2100, 249, 2100, 260, 2102, 270, 2105, 280, 2109, 290, 2115, 300, 2121, 310, 2128, 319, 2134, 327, 2141, 336, 2147, 343, 2152, 350, 2157, 355, 2160, 360)
+width = 6
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Latar/AkarDinding/A3"]
+points = PackedVector2Array(2140, 120, 2138, 127, 2134, 136, 2130, 146, 2126, 158, 2121, 170, 2116, 184, 2112, 197, 2107, 211, 2104, 225, 2101, 237, 2100, 249, 2100, 260, 2102, 270, 2105, 280, 2109, 290, 2115, 300, 2121, 310, 2128, 319, 2134, 327, 2141, 336, 2147, 343, 2152, 350, 2157, 355, 2160, 360)
+width = 4.32
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Latar/AkarDinding/A3"]
+points = PackedVector2Array(2140, 120, 2138, 127, 2134, 136, 2130, 146, 2126, 158, 2121, 170, 2116, 184, 2112, 197, 2107, 211, 2104, 225, 2101, 237, 2100, 249, 2100, 260, 2102, 270, 2105, 280, 2109, 290, 2115, 300, 2121, 310, 2128, 319, 2134, 327, 2141, 336, 2147, 343, 2152, 350, 2157, 355, 2160, 360)
+width = 3.0
+default_color = Color(0.3, 0.9, 0.85, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A4" type="Line2D" parent="Latar/AkarDinding"]
+points = PackedVector2Array(2620, 100, 2623, 107, 2628, 115, 2633, 125, 2639, 136, 2646, 148, 2652, 161, 2659, 175, 2665, 188, 2671, 202, 2675, 215, 2678, 228, 2680, 240, 2680, 252, 2678, 264, 2675, 277, 2670, 290, 2665, 303, 2660, 316, 2655, 329, 2650, 341, 2645, 352, 2642, 362, 2640, 372, 2640, 380, 2642, 387, 2645, 393, 2649, 398, 2655, 402, 2661, 406, 2668, 409, 2674, 411, 2681, 413, 2687, 415, 2692, 417, 2697, 418, 2700, 420)
+width = 7.700000000000001
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Latar/AkarDinding/A4"]
+points = PackedVector2Array(2620, 100, 2623, 107, 2628, 115, 2633, 125, 2639, 136, 2646, 148, 2652, 161, 2659, 175, 2665, 188, 2671, 202, 2675, 215, 2678, 228, 2680, 240, 2680, 252, 2678, 264, 2675, 277, 2670, 290, 2665, 303, 2660, 316, 2655, 329, 2650, 341, 2645, 352, 2642, 362, 2640, 372, 2640, 380, 2642, 387, 2645, 393, 2649, 398, 2655, 402, 2661, 406, 2668, 409, 2674, 411, 2681, 413, 2687, 415, 2692, 417, 2697, 418, 2700, 420)
+width = 5.5440000000000005
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Latar/AkarDinding/A4"]
+points = PackedVector2Array(2620, 100, 2623, 107, 2628, 115, 2633, 125, 2639, 136, 2646, 148, 2652, 161, 2659, 175, 2665, 188, 2671, 202, 2675, 215, 2678, 228, 2680, 240, 2680, 252, 2678, 264, 2675, 277, 2670, 290, 2665, 303, 2660, 316, 2655, 329, 2650, 341, 2645, 352, 2642, 362, 2640, 372, 2640, 380, 2642, 387, 2645, 393, 2649, 398, 2655, 402, 2661, 406, 2668, 409, 2674, 411, 2681, 413, 2687, 415, 2692, 417, 2697, 418, 2700, 420)
+width = 3.8500000000000005
+default_color = Color(0.3, 0.9, 0.85, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A5" type="Line2D" parent="Latar/AkarDinding"]
+points = PackedVector2Array(3220, 110, 3218, 117, 3214, 126, 3210, 136, 3206, 147, 3201, 160, 3196, 173, 3192, 187, 3187, 200, 3184, 214, 3181, 227, 3180, 239, 3180, 250, 3182, 260, 3185, 270, 3190, 280, 3196, 290, 3202, 299, 3209, 309, 3216, 318, 3223, 327, 3229, 335, 3234, 344, 3238, 352, 3240, 360, 3241, 368, 3240, 376, 3238, 384, 3236, 392, 3232, 400, 3229, 407, 3225, 414, 3221, 420, 3218, 426, 3214, 432, 3212, 436, 3210, 440)
+width = 6.6000000000000005
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Latar/AkarDinding/A5"]
+points = PackedVector2Array(3220, 110, 3218, 117, 3214, 126, 3210, 136, 3206, 147, 3201, 160, 3196, 173, 3192, 187, 3187, 200, 3184, 214, 3181, 227, 3180, 239, 3180, 250, 3182, 260, 3185, 270, 3190, 280, 3196, 290, 3202, 299, 3209, 309, 3216, 318, 3223, 327, 3229, 335, 3234, 344, 3238, 352, 3240, 360, 3241, 368, 3240, 376, 3238, 384, 3236, 392, 3232, 400, 3229, 407, 3225, 414, 3221, 420, 3218, 426, 3214, 432, 3212, 436, 3210, 440)
+width = 4.752
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Latar/AkarDinding/A5"]
+points = PackedVector2Array(3220, 110, 3218, 117, 3214, 126, 3210, 136, 3206, 147, 3201, 160, 3196, 173, 3192, 187, 3187, 200, 3184, 214, 3181, 227, 3180, 239, 3180, 250, 3182, 260, 3185, 270, 3190, 280, 3196, 290, 3202, 299, 3209, 309, 3216, 318, 3223, 327, 3229, 335, 3234, 344, 3238, 352, 3240, 360, 3241, 368, 3240, 376, 3238, 384, 3236, 392, 3232, 400, 3229, 407, 3225, 414, 3221, 420, 3218, 426, 3214, 432, 3212, 436, 3210, 440)
+width = 3.3000000000000003
+default_color = Color(0.3, 0.9, 0.85, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="Gerbang" type="Node2D" parent="."]
+position = Vector2(0, 640)
+
+[node name="BatuKiri" type="Sprite2D" parent="Gerbang"]
+position = Vector2(-400, -900)
+scale = Vector2(3, 3)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 133.33333333333334, 400.0)
+modulate = Color(0.3, 0.4, 0.4, 1)
+z_index = -1
+
+[node name="BatuAtas" type="Sprite2D" parent="Gerbang"]
+position = Vector2(0, -900)
+scale = Vector2(3, 3)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 96.0, 204.0)
+modulate = Color(0.3, 0.4, 0.4, 1)
+z_index = -1
+
+[node name="Gelap" type="ColorRect" parent="Gerbang"]
+z_index = -2
+offset_left = 72.0
+offset_top = -216.0
+offset_right = 216.0
+mouse_filter = 2
+color = Color(0.01, 0.015, 0.02, 1)
+
+[node name="DaunKiri" type="Sprite2D" parent="Gerbang"]
+position = Vector2(0, -216)
+texture = ExtResource("daun_kiri")
+scale = Vector2(3.0, 3.0)
+z_index = -1
+centered = false
+
+[node name="DaunKanan" type="Sprite2D" parent="Gerbang"]
+position = Vector2(216, -216)
+texture = ExtResource("daun_kanan")
+scale = Vector2(3.0, 3.0)
+z_index = -1
+centered = false
+
+[node name="Bingkai" type="Sprite2D" parent="Gerbang"]
+position = Vector2(0, -288)
+texture = ExtResource("bingkai")
+scale = Vector2(3.0, 3.0)
+centered = false
+
+[node name="BingkaiNyala" type="Sprite2D" parent="Gerbang"]
+position = Vector2(0, -288)
+texture = ExtResource("bingkai_nyala")
+scale = Vector2(3.0, 3.0)
+centered = false
+material = SubResource("TerangSendiri")
+modulate = Color(1, 1, 1, 0.35)
+
+[node name="Lumut0" type="Sprite2D" parent="Gerbang"]
+position = Vector2(36, -282)
+texture = ExtResource("lumut")
+scale = Vector2(0.62, 0.62)
+modulate = Color(0.3, 0.55, 0.45, 1)
+z_index = 1
+
+[node name="Lumut1" type="Sprite2D" parent="Gerbang"]
+position = Vector2(110, -286)
+texture = ExtResource("lumut")
+scale = Vector2(0.55, 0.55)
+modulate = Color(0.3, 0.55, 0.45, 1)
+flip_h = true
+z_index = 1
+
+[node name="Lumut2" type="Sprite2D" parent="Gerbang"]
+position = Vector2(190, -284)
+texture = ExtResource("lumut")
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.3, 0.55, 0.45, 1)
+z_index = 1
+
+[node name="Lumut3" type="Sprite2D" parent="Gerbang"]
+position = Vector2(256, -280)
+texture = ExtResource("lumut")
+scale = Vector2(0.55, 0.55)
+modulate = Color(0.3, 0.55, 0.45, 1)
+flip_h = true
+z_index = 1
+
+[node name="Lumut4" type="Sprite2D" parent="Gerbang"]
+position = Vector2(14, -170)
+texture = ExtResource("lumut")
+scale = Vector2(0.4, 0.4)
+modulate = Color(0.3, 0.55, 0.45, 1)
+flip_h = true
+z_index = 1
+
+[node name="Lumut5" type="Sprite2D" parent="Gerbang"]
+position = Vector2(274, -120)
+texture = ExtResource("lumut")
+scale = Vector2(0.4, 0.4)
+modulate = Color(0.3, 0.55, 0.45, 1)
+z_index = 1
+
+[node name="Cahaya" type="PointLight2D" parent="Gerbang"]
+position = Vector2(144, -140)
+color = Color(0.4, 1, 0.75, 1)
+energy = 0.35
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="Penghalang" type="StaticBody2D" parent="Gerbang"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Gerbang/Penghalang"]
+position = Vector2(150, -108)
+shape = SubResource("Rect132x216")
+disabled = true
+
+[node name="BatasKiri" type="StaticBody2D" parent="."]
+position = Vector2(40, 300)
+
+[node name="Bentuk" type="CollisionShape2D" parent="BatasKiri"]
+shape = SubResource("Rect32x900")
+
+[node name="Tanah" type="Node2D" parent="."]
+
+[node name="G1" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/G1"]
+position = Vector2(-40, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 754.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/G1"]
+position = Vector2(-40, 716)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 754.0, 122.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="TepiKanan" type="Sprite2D" parent="Tanah/G1"]
+position = Vector2(1468, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tka")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 138.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKanan" type="Sprite2D" parent="Tanah/G1"]
+position = Vector2(1468, 620)
+texture = ExtResource("t_uka")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="Atas" type="Sprite2D" parent="Tanah/G1"]
+position = Vector2(-40, 620)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 754.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/G1"]
+position = Vector2(730.0, 800.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/G1/Badan"]
+shape = SubResource("Rect1540x320")
+
+[node name="G2" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1596, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 191.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1596, 716)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 191.0, 122.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="TepiKiri" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1564, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tki")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 138.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKiri" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1564, 620)
+texture = ExtResource("t_uki")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="TepiKanan" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1978, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tka")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 138.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKanan" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1978, 620)
+texture = ExtResource("t_uka")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="Atas" type="Sprite2D" parent="Tanah/G2"]
+position = Vector2(1596, 620)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 191.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/G2"]
+position = Vector2(1787.0, 800.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/G2/Badan"]
+shape = SubResource("Rect446x320")
+
+[node name="U1" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/U1"]
+position = Vector2(2010, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 129.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/U1"]
+position = Vector2(2010, 524)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 129.0, 10.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="TepiKanan" type="Sprite2D" parent="Tanah/U1"]
+position = Vector2(2268, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tka")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 26.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKanan" type="Sprite2D" parent="Tanah/U1"]
+position = Vector2(2268, 428)
+texture = ExtResource("t_uka")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="Atas" type="Sprite2D" parent="Tanah/U1"]
+position = Vector2(2010, 428)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 129.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/U1"]
+position = Vector2(2155.0, 496.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/U1/Badan"]
+shape = SubResource("Rect290x96")
+
+[node name="U2" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2592, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 78.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2592, 524)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 78.0, 10.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="TepiKiri" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2560, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tki")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 26.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKiri" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2560, 428)
+texture = ExtResource("t_uki")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="TepiKanan" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2748, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tka")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 26.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKanan" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2748, 428)
+texture = ExtResource("t_uka")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="Atas" type="Sprite2D" parent="Tanah/U2"]
+position = Vector2(2592, 428)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 78.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/U2"]
+position = Vector2(2670.0, 496.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/U2/Badan"]
+shape = SubResource("Rect220x96")
+
+[node name="U3" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/U3"]
+position = Vector2(3072, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 184.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/U3"]
+position = Vector2(3072, 524)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 184.0, 10.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="TepiKiri" type="Sprite2D" parent="Tanah/U3"]
+position = Vector2(3040, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_tki")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 16.0, 26.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="UjungKiri" type="Sprite2D" parent="Tanah/U3"]
+position = Vector2(3040, 428)
+texture = ExtResource("t_uki")
+scale = Vector2(2, 2)
+modulate = Color(0.26, 0.6, 0.6, 1)
+centered = false
+
+[node name="Atas" type="Sprite2D" parent="Tanah/U3"]
+position = Vector2(3072, 428)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 184.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/U3"]
+position = Vector2(3240.0, 496.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/U3/Badan"]
+shape = SubResource("Rect400x96")
+
+[node name="Turun1" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/Turun1"]
+position = Vector2(3440, 556)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 50.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/Turun1"]
+position = Vector2(3440, 588)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 50.0, 186.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Atas" type="Sprite2D" parent="Tanah/Turun1"]
+position = Vector2(3440, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 50.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/Turun1"]
+position = Vector2(3490.0, 736.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/Turun1/Badan"]
+shape = SubResource("Rect100x448")
+
+[node name="Turun2" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/Turun2"]
+position = Vector2(3540, 620)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 50.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/Turun2"]
+position = Vector2(3540, 652)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 50.0, 154.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Atas" type="Sprite2D" parent="Tanah/Turun2"]
+position = Vector2(3540, 556)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 50.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/Turun2"]
+position = Vector2(3590.0, 768.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/Turun2/Badan"]
+shape = SubResource("Rect100x384")
+
+[node name="G3" type="Node2D" parent="Tanah"]
+
+[node name="IsiAtas" type="Sprite2D" parent="Tanah/G3"]
+position = Vector2(3640, 684)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 180.0, 16.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Isi" type="Sprite2D" parent="Tanah/G3"]
+position = Vector2(3640, 716)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 180.0, 122.0)
+modulate = Color(0.3, 0.44, 0.44, 1)
+
+[node name="Atas" type="Sprite2D" parent="Tanah/G3"]
+position = Vector2(3640, 620)
+scale = Vector2(2, 2)
+texture = ExtResource("t_atas")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 180.0, 32.0)
+modulate = Color(0.26, 0.6, 0.6, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/G3"]
+position = Vector2(3820.0, 800.0)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/G3/Badan"]
+shape = SubResource("Rect360x320")
+
+[node name="TiangAkar" type="Node2D" parent="Tanah"]
+
+[node name="Isi" type="Sprite2D" parent="Tanah/TiangAkar"]
+position = Vector2(2010, 544)
+scale = Vector2(2, 2)
+texture = ExtResource("t_isi")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 35.0, 210.0)
+modulate = Color(0.3, 0.44, 0.42, 1)
+
+[node name="Badan" type="StaticBody2D" parent="Tanah/TiangAkar"]
+position = Vector2(2045, 750)
+
+[node name="Bentuk" type="CollisionShape2D" parent="Tanah/TiangAkar/Badan"]
+shape = SubResource("Rect70x412")
+
+[node name="Akar0" type="Line2D" parent="Tanah/TiangAkar"]
+points = PackedVector2Array(2030, 960, 2029, 950, 2029, 938, 2028, 923, 2026, 907, 2025, 889, 2024, 870, 2023, 851, 2021, 831, 2021, 812, 2020, 793, 2020, 776, 2020, 760, 2021, 745, 2022, 731, 2024, 717, 2026, 703, 2028, 690, 2030, 677, 2032, 664, 2034, 651, 2036, 638, 2038, 626, 2039, 613, 2040, 600, 2040, 587, 2040, 573, 2039, 558, 2039, 544, 2037, 529, 2036, 515, 2035, 501, 2034, 489, 2032, 477, 2031, 466, 2031, 457, 2030, 450)
+width = 46
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Tanah/TiangAkar/Akar0"]
+points = PackedVector2Array(2030, 960, 2029, 950, 2029, 938, 2028, 923, 2026, 907, 2025, 889, 2024, 870, 2023, 851, 2021, 831, 2021, 812, 2020, 793, 2020, 776, 2020, 760, 2021, 745, 2022, 731, 2024, 717, 2026, 703, 2028, 690, 2030, 677, 2032, 664, 2034, 651, 2036, 638, 2038, 626, 2039, 613, 2040, 600, 2040, 587, 2040, 573, 2039, 558, 2039, 544, 2037, 529, 2036, 515, 2035, 501, 2034, 489, 2032, 477, 2031, 466, 2031, 457, 2030, 450)
+width = 33.12
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Akar1" type="Line2D" parent="Tanah/TiangAkar"]
+points = PackedVector2Array(2070, 960, 2071, 952, 2071, 943, 2072, 931, 2074, 919, 2075, 905, 2076, 890, 2077, 875, 2079, 859, 2079, 844, 2080, 829, 2080, 814, 2080, 800, 2079, 787, 2078, 773, 2076, 760, 2074, 747, 2072, 734, 2070, 721, 2067, 707, 2065, 694, 2063, 681, 2062, 667, 2061, 654, 2060, 640, 2060, 626, 2061, 610, 2062, 594, 2063, 578, 2065, 561, 2066, 545, 2068, 529, 2070, 514, 2071, 501, 2073, 489, 2074, 478, 2075, 470)
+width = 34
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Tanah/TiangAkar/Akar1"]
+points = PackedVector2Array(2070, 960, 2071, 952, 2071, 943, 2072, 931, 2074, 919, 2075, 905, 2076, 890, 2077, 875, 2079, 859, 2079, 844, 2080, 829, 2080, 814, 2080, 800, 2079, 787, 2078, 773, 2076, 760, 2074, 747, 2072, 734, 2070, 721, 2067, 707, 2065, 694, 2063, 681, 2062, 667, 2061, 654, 2060, 640, 2060, 626, 2061, 610, 2062, 594, 2063, 578, 2065, 561, 2066, 545, 2068, 529, 2070, 514, 2071, 501, 2073, 489, 2074, 478, 2075, 470)
+width = 24.48
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="AkarJurang" type="Node2D" parent="Tanah"]
+z_index = -1
+
+[node name="A0" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(2120, 540, 2121, 545, 2123, 551, 2125, 558, 2127, 565, 2129, 574, 2132, 582, 2134, 592, 2136, 601, 2138, 611, 2139, 621, 2140, 631, 2140, 640, 2139, 649, 2137, 659, 2134, 669, 2131, 679, 2128, 689, 2124, 699, 2120, 709, 2117, 719, 2114, 730, 2112, 740, 2110, 750, 2110, 760, 2111, 770, 2113, 781, 2116, 793, 2120, 804, 2124, 816, 2128, 828, 2133, 839, 2137, 849, 2141, 858, 2145, 867, 2148, 874, 2150, 880)
+width = 22
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A0"]
+points = PackedVector2Array(2120, 540, 2121, 545, 2123, 551, 2125, 558, 2127, 565, 2129, 574, 2132, 582, 2134, 592, 2136, 601, 2138, 611, 2139, 621, 2140, 631, 2140, 640, 2139, 649, 2137, 659, 2134, 669, 2131, 679, 2128, 689, 2124, 699, 2120, 709, 2117, 719, 2114, 730, 2112, 740, 2110, 750, 2110, 760, 2111, 770, 2113, 781, 2116, 793, 2120, 804, 2124, 816, 2128, 828, 2133, 839, 2137, 849, 2141, 858, 2145, 867, 2148, 874, 2150, 880)
+width = 15.84
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A0"]
+points = PackedVector2Array(2120, 540, 2121, 545, 2123, 551, 2125, 558, 2127, 565, 2129, 574, 2132, 582, 2134, 592, 2136, 601, 2138, 611, 2139, 621, 2140, 631, 2140, 640, 2139, 649, 2137, 659, 2134, 669, 2131, 679, 2128, 689, 2124, 699, 2120, 709, 2117, 719, 2114, 730, 2112, 740, 2110, 750, 2110, 760, 2111, 770, 2113, 781, 2116, 793, 2120, 804, 2124, 816, 2128, 828, 2133, 839, 2137, 849, 2141, 858, 2145, 867, 2148, 874, 2150, 880)
+width = 11.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A1" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(2240, 540, 2239, 546, 2237, 553, 2235, 561, 2233, 570, 2230, 580, 2228, 591, 2225, 603, 2223, 614, 2221, 626, 2220, 637, 2220, 649, 2220, 660, 2221, 671, 2224, 684, 2227, 697, 2230, 710, 2234, 724, 2239, 738, 2243, 751, 2247, 763, 2251, 774, 2255, 785, 2258, 793, 2260, 800)
+width = 16
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A1"]
+points = PackedVector2Array(2240, 540, 2239, 546, 2237, 553, 2235, 561, 2233, 570, 2230, 580, 2228, 591, 2225, 603, 2223, 614, 2221, 626, 2220, 637, 2220, 649, 2220, 660, 2221, 671, 2224, 684, 2227, 697, 2230, 710, 2234, 724, 2239, 738, 2243, 751, 2247, 763, 2251, 774, 2255, 785, 2258, 793, 2260, 800)
+width = 11.52
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A1"]
+points = PackedVector2Array(2240, 540, 2239, 546, 2237, 553, 2235, 561, 2233, 570, 2230, 580, 2228, 591, 2225, 603, 2223, 614, 2221, 626, 2220, 637, 2220, 649, 2220, 660, 2221, 671, 2224, 684, 2227, 697, 2230, 710, 2234, 724, 2239, 738, 2243, 751, 2247, 763, 2251, 774, 2255, 785, 2258, 793, 2260, 800)
+width = 8.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A2" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(2600, 540, 2602, 547, 2604, 555, 2607, 565, 2610, 576, 2614, 588, 2618, 601, 2621, 615, 2624, 628, 2627, 642, 2629, 655, 2630, 668, 2630, 680, 2629, 692, 2627, 704, 2623, 715, 2619, 727, 2615, 739, 2610, 751, 2605, 763, 2601, 775, 2597, 786, 2593, 798, 2591, 809, 2590, 820, 2590, 831, 2591, 843, 2593, 854, 2596, 866, 2599, 877, 2602, 889, 2606, 900, 2610, 910, 2613, 919, 2616, 927, 2618, 934, 2620, 940)
+width = 24
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A2"]
+points = PackedVector2Array(2600, 540, 2602, 547, 2604, 555, 2607, 565, 2610, 576, 2614, 588, 2618, 601, 2621, 615, 2624, 628, 2627, 642, 2629, 655, 2630, 668, 2630, 680, 2629, 692, 2627, 704, 2623, 715, 2619, 727, 2615, 739, 2610, 751, 2605, 763, 2601, 775, 2597, 786, 2593, 798, 2591, 809, 2590, 820, 2590, 831, 2591, 843, 2593, 854, 2596, 866, 2599, 877, 2602, 889, 2606, 900, 2610, 910, 2613, 919, 2616, 927, 2618, 934, 2620, 940)
+width = 17.28
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A2"]
+points = PackedVector2Array(2600, 540, 2602, 547, 2604, 555, 2607, 565, 2610, 576, 2614, 588, 2618, 601, 2621, 615, 2624, 628, 2627, 642, 2629, 655, 2630, 668, 2630, 680, 2629, 692, 2627, 704, 2623, 715, 2619, 727, 2615, 739, 2610, 751, 2605, 763, 2601, 775, 2597, 786, 2593, 798, 2591, 809, 2590, 820, 2590, 831, 2591, 843, 2593, 854, 2596, 866, 2599, 877, 2602, 889, 2606, 900, 2610, 910, 2613, 919, 2616, 927, 2618, 934, 2620, 940)
+width = 12.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A3" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(2730, 540, 2729, 545, 2727, 552, 2725, 560, 2723, 569, 2720, 578, 2718, 588, 2715, 599, 2713, 609, 2711, 620, 2710, 630, 2710, 640, 2710, 650, 2711, 660, 2714, 670, 2717, 680, 2720, 691, 2724, 701, 2729, 712, 2733, 722, 2737, 731, 2741, 740, 2745, 748, 2748, 755, 2750, 760)
+width = 14
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A3"]
+points = PackedVector2Array(2730, 540, 2729, 545, 2727, 552, 2725, 560, 2723, 569, 2720, 578, 2718, 588, 2715, 599, 2713, 609, 2711, 620, 2710, 630, 2710, 640, 2710, 650, 2711, 660, 2714, 670, 2717, 680, 2720, 691, 2724, 701, 2729, 712, 2733, 722, 2737, 731, 2741, 740, 2745, 748, 2748, 755, 2750, 760)
+width = 10.08
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A3"]
+points = PackedVector2Array(2730, 540, 2729, 545, 2727, 552, 2725, 560, 2723, 569, 2720, 578, 2718, 588, 2715, 599, 2713, 609, 2711, 620, 2710, 630, 2710, 640, 2710, 650, 2711, 660, 2714, 670, 2717, 680, 2720, 691, 2724, 701, 2729, 712, 2733, 722, 2737, 731, 2741, 740, 2745, 748, 2748, 755, 2750, 760)
+width = 7.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A4" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(3080, 540, 3082, 547, 3084, 556, 3087, 567, 3090, 579, 3094, 592, 3098, 606, 3101, 620, 3104, 634, 3107, 649, 3109, 663, 3110, 677, 3110, 690, 3109, 703, 3107, 717, 3104, 731, 3100, 746, 3096, 760, 3092, 774, 3087, 788, 3083, 801, 3079, 813, 3075, 824, 3072, 833, 3070, 840)
+width = 20
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A4"]
+points = PackedVector2Array(3080, 540, 3082, 547, 3084, 556, 3087, 567, 3090, 579, 3094, 592, 3098, 606, 3101, 620, 3104, 634, 3107, 649, 3109, 663, 3110, 677, 3110, 690, 3109, 703, 3107, 717, 3104, 731, 3100, 746, 3096, 760, 3092, 774, 3087, 788, 3083, 801, 3079, 813, 3075, 824, 3072, 833, 3070, 840)
+width = 14.399999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A4"]
+points = PackedVector2Array(3080, 540, 3082, 547, 3084, 556, 3087, 567, 3090, 579, 3094, 592, 3098, 606, 3101, 620, 3104, 634, 3107, 649, 3109, 663, 3110, 677, 3110, 690, 3109, 703, 3107, 717, 3104, 731, 3100, 746, 3096, 760, 3092, 774, 3087, 788, 3083, 801, 3079, 813, 3075, 824, 3072, 833, 3070, 840)
+width = 10.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A5" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(3260, 540, 3259, 545, 3257, 550, 3255, 557, 3253, 564, 3250, 573, 3248, 581, 3245, 590, 3243, 600, 3241, 610, 3240, 620, 3240, 630, 3240, 640, 3241, 650, 3244, 661, 3247, 673, 3251, 684, 3256, 697, 3261, 709, 3265, 721, 3270, 733, 3274, 745, 3277, 757, 3279, 769, 3280, 780, 3280, 791, 3279, 803, 3277, 814, 3274, 826, 3271, 837, 3268, 849, 3264, 860, 3260, 870, 3257, 879, 3254, 887, 3252, 894, 3250, 900)
+width = 18
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A5"]
+points = PackedVector2Array(3260, 540, 3259, 545, 3257, 550, 3255, 557, 3253, 564, 3250, 573, 3248, 581, 3245, 590, 3243, 600, 3241, 610, 3240, 620, 3240, 630, 3240, 640, 3241, 650, 3244, 661, 3247, 673, 3251, 684, 3256, 697, 3261, 709, 3265, 721, 3270, 733, 3274, 745, 3277, 757, 3279, 769, 3280, 780, 3280, 791, 3279, 803, 3277, 814, 3274, 826, 3271, 837, 3268, 849, 3264, 860, 3260, 870, 3257, 879, 3254, 887, 3252, 894, 3250, 900)
+width = 12.959999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A5"]
+points = PackedVector2Array(3260, 540, 3259, 545, 3257, 550, 3255, 557, 3253, 564, 3250, 573, 3248, 581, 3245, 590, 3243, 600, 3241, 610, 3240, 620, 3240, 630, 3240, 640, 3241, 650, 3244, 661, 3247, 673, 3251, 684, 3256, 697, 3261, 709, 3265, 721, 3270, 733, 3274, 745, 3277, 757, 3279, 769, 3280, 780, 3280, 791, 3279, 803, 3277, 814, 3274, 826, 3271, 837, 3268, 849, 3264, 860, 3260, 870, 3257, 879, 3254, 887, 3252, 894, 3250, 900)
+width = 9.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="A6" type="Line2D" parent="Tanah/AkarJurang"]
+points = PackedVector2Array(3400, 540, 3401, 545, 3402, 552, 3404, 560, 3406, 570, 3408, 580, 3410, 590, 3412, 600, 3414, 610, 3416, 620, 3418, 628, 3419, 635, 3420, 640)
+width = 12
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Tanah/AkarJurang/A6"]
+points = PackedVector2Array(3400, 540, 3401, 545, 3402, 552, 3404, 560, 3406, 570, 3408, 580, 3410, 590, 3412, 600, 3414, 610, 3416, 620, 3418, 628, 3419, 635, 3420, 640)
+width = 8.64
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Tanah/AkarJurang/A6"]
+points = PackedVector2Array(3400, 540, 3401, 545, 3402, 552, 3404, 560, 3406, 570, 3408, 580, 3410, 590, 3412, 600, 3414, 610, 3416, 620, 3418, 628, 3419, 635, 3420, 640)
+width = 6.0
+default_color = Color(0.3, 0.95, 0.85, 0.3)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="GelapJurang" type="Sprite2D" parent="Tanah"]
+z_index = -2
+texture = SubResource("TexJurang")
+centered = false
+position = Vector2(1500, 700)
+scale = Vector2(320, 4)
+
+[node name="BatasSementara" type="Node2D" parent="."]
+position = Vector2(3880, 640)
+
+[node name="A0" type="Line2D" parent="BatasSementara"]
+points = PackedVector2Array(20, 0, 19, -6, 17, -13, 15, -21, 13, -30, 11, -40, 8, -51, 6, -63, 4, -74, 2, -86, 1, -97, -0, -109, 0, -120, 1, -131, 3, -142, 5, -153, 8, -164, 11, -176, 15, -188, 19, -199, 22, -211, 25, -223, 27, -235, 29, -248, 30, -260, 30, -273, 29, -287, 28, -302, 26, -318, 24, -333, 22, -349, 19, -364, 17, -378, 15, -391, 13, -402, 11, -412, 10, -420)
+width = 46
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 2
+
+[node name="Kulit" type="Line2D" parent="BatasSementara/A0"]
+points = PackedVector2Array(20, 0, 19, -6, 17, -13, 15, -21, 13, -30, 11, -40, 8, -51, 6, -63, 4, -74, 2, -86, 1, -97, -0, -109, 0, -120, 1, -131, 3, -142, 5, -153, 8, -164, 11, -176, 15, -188, 19, -199, 22, -211, 25, -223, 27, -235, 29, -248, 30, -260, 30, -273, 29, -287, 28, -302, 26, -318, 24, -333, 22, -349, 19, -364, 17, -378, 15, -391, 13, -402, 11, -412, 10, -420)
+width = 33.12
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="A1" type="Line2D" parent="BatasSementara"]
+points = PackedVector2Array(60, 0, 61, -8, 62, -18, 63, -29, 64, -42, 65, -56, 67, -71, 68, -87, 69, -102, 70, -118, 71, -133, 71, -147, 70, -160, 69, -172, 67, -184, 64, -196, 61, -208, 57, -220, 54, -231, 50, -243, 47, -254, 44, -265, 42, -277, 41, -288, 40, -300, 40, -312, 42, -325, 44, -338, 47, -352, 50, -365, 53, -379, 57, -392, 60, -404, 63, -415, 66, -425, 68, -433, 70, -440)
+width = 40
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 2
+
+[node name="Kulit" type="Line2D" parent="BatasSementara/A1"]
+points = PackedVector2Array(60, 0, 61, -8, 62, -18, 63, -29, 64, -42, 65, -56, 67, -71, 68, -87, 69, -102, 70, -118, 71, -133, 71, -147, 70, -160, 69, -172, 67, -184, 64, -196, 61, -208, 57, -220, 54, -231, 50, -243, 47, -254, 44, -265, 42, -277, 41, -288, 40, -300, 40, -312, 42, -325, 44, -338, 47, -352, 50, -365, 53, -379, 57, -392, 60, -404, 63, -415, 66, -425, 68, -433, 70, -440)
+width = 28.799999999999997
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="A2" type="Line2D" parent="BatasSementara"]
+points = PackedVector2Array(-30, 0, -29, -4, -27, -10, -25, -16, -23, -23, -21, -30, -18, -38, -16, -47, -14, -55, -12, -64, -11, -73, -10, -82, -10, -90, -11, -99, -12, -108, -15, -119, -17, -129, -20, -140, -24, -151, -27, -161, -30, -171, -33, -180, -36, -188, -38, -195, -40, -200)
+width = 26
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 2
+
+[node name="Kulit" type="Line2D" parent="BatasSementara/A2"]
+points = PackedVector2Array(-30, 0, -29, -4, -27, -10, -25, -16, -23, -23, -21, -30, -18, -38, -16, -47, -14, -55, -12, -64, -11, -73, -10, -82, -10, -90, -11, -99, -12, -108, -15, -119, -17, -129, -20, -140, -24, -151, -27, -161, -30, -171, -33, -180, -36, -188, -38, -195, -40, -200)
+width = 18.72
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="A3" type="Line2D" parent="BatasSementara"]
+points = PackedVector2Array(100, 0, 99, -11, 98, -25, 97, -41, 96, -59, 95, -79, 93, -100, 92, -121, 91, -143, 90, -164, 89, -184, 89, -203, 90, -220, 91, -236, 93, -252, 95, -268, 98, -284, 101, -299, 104, -314, 108, -328, 111, -341, 114, -353, 116, -363, 118, -372, 120, -380)
+width = 30
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 2
+
+[node name="Kulit" type="Line2D" parent="BatasSementara/A3"]
+points = PackedVector2Array(100, 0, 99, -11, 98, -25, 97, -41, 96, -59, 95, -79, 93, -100, 92, -121, 91, -143, 90, -164, 89, -184, 89, -203, 90, -220, 91, -236, 93, -252, 95, -268, 98, -284, 101, -299, 104, -314, 108, -328, 111, -341, 114, -353, 116, -363, 118, -372, 120, -380)
+width = 21.599999999999998
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Badan" type="StaticBody2D" parent="BatasSementara"]
+position = Vector2(30, -300)
+
+[node name="Bentuk" type="CollisionShape2D" parent="BatasSementara/Badan"]
+shape = SubResource("Rect80x600")
+
+[node name="Jurang" type="Area2D" parent="."]
+position = Vector2(2260, 860)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Jurang"]
+shape = SubResource("Rect2000x60")
+
+[node name="JurangA" type="Area2D" parent="."]
+position = Vector2(1532, 860)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="JurangA"]
+shape = SubResource("Rect120x60")
+
+[node name="TitikKembali" type="Node2D" parent="."]
+
+[node name="K0" type="Marker2D" parent="TitikKembali"]
+position = Vector2(1460, 640)
+
+[node name="K1" type="Marker2D" parent="TitikKembali"]
+position = Vector2(2080, 448)
+
+[node name="K2" type="Marker2D" parent="TitikKembali"]
+position = Vector2(2610, 448)
+
+[node name="K3" type="Marker2D" parent="TitikKembali"]
+position = Vector2(3090, 448)
+
+[node name="Pilar" type="Node2D" parent="."]
+z_index = -3
+
+[node name="P0" type="Node2D" parent="Pilar"]
+position = Vector2(430, 640)
+
+[node name="Tiang" type="Sprite2D" parent="Pilar/P0"]
+position = Vector2(0, -150)
+texture = ExtResource("pipa")
+scale = Vector2(1.4, 1.6)
+modulate = Color(0.42, 0.52, 0.56, 1)
+z_index = -1
+
+[node name="Batang" type="Sprite2D" parent="Pilar/P0"]
+position = Vector2(-6, -150)
+texture = ExtResource("batang")
+scale = Vector2(1.2, 1.9)
+modulate = Color(0.42, 0.55, 0.5, 1)
+z_index = -1
+
+[node name="Lilit" type="Line2D" parent="Pilar/P0"]
+points = PackedVector2Array(-26, 6, -23, 4, -20, 1, -16, -2, -11, -6, -6, -10, -0, -14, 5, -18, 9, -23, 14, -27, 17, -32, 19, -36, 20, -40, 19, -44, 17, -48, 14, -52, 9, -56, 4, -61, -1, -65, -6, -69, -11, -73, -15, -77, -19, -82, -21, -86, -22, -90, -21, -94, -19, -98, -15, -102, -11, -107, -5, -111, 0, -115, 5, -119, 11, -123, 15, -128, 19, -132, 21, -136, 22, -140, 21, -144, 19, -148, 16, -152, 11, -157, 7, -161, 1, -165, -4, -169, -9, -173, -13, -178, -17, -182, -19, -186, -20, -190, -19, -194, -18, -198, -15, -202, -11, -207, -6, -211, -2, -215, 3, -219, 7, -223, 11, -228, 15, -232, 17, -236, 18, -240, 18, -244, 17, -248, 15, -253, 12, -257, 9, -261, 5, -266, 2, -270, -1, -274, -5, -278, -7, -282, -9, -286, -10, -290, -10, -294, -10, -298, -9, -302, -7, -306, -6, -309, -4, -313, -2, -317, 0, -320, 2, -323, 4, -326, 5, -328, 6, -330)
+width = 18
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Pilar/P0/Lilit"]
+points = PackedVector2Array(-26, 6, -23, 4, -20, 1, -16, -2, -11, -6, -6, -10, -0, -14, 5, -18, 9, -23, 14, -27, 17, -32, 19, -36, 20, -40, 19, -44, 17, -48, 14, -52, 9, -56, 4, -61, -1, -65, -6, -69, -11, -73, -15, -77, -19, -82, -21, -86, -22, -90, -21, -94, -19, -98, -15, -102, -11, -107, -5, -111, 0, -115, 5, -119, 11, -123, 15, -128, 19, -132, 21, -136, 22, -140, 21, -144, 19, -148, 16, -152, 11, -157, 7, -161, 1, -165, -4, -169, -9, -173, -13, -178, -17, -182, -19, -186, -20, -190, -19, -194, -18, -198, -15, -202, -11, -207, -6, -211, -2, -215, 3, -219, 7, -223, 11, -228, 15, -232, 17, -236, 18, -240, 18, -244, 17, -248, 15, -253, 12, -257, 9, -261, 5, -266, 2, -270, -1, -274, -5, -278, -7, -282, -9, -286, -10, -290, -10, -294, -10, -298, -9, -302, -7, -306, -6, -309, -4, -313, -2, -317, 0, -320, 2, -323, 4, -326, 5, -328, 6, -330)
+width = 12.959999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Sulur" type="Line2D" parent="Pilar/P0"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 8
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Pilar/P0/Sulur"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 5.76
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Pilar/P0/Sulur"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 4.0
+default_color = Color(0.35, 1, 0.8, 0.45)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="Lumut" type="Sprite2D" parent="Pilar/P0"]
+position = Vector2(0, -310)
+texture = ExtResource("lumut")
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.3, 0.55, 0.45, 1)
+z_index = 2
+
+[node name="P1" type="Node2D" parent="Pilar"]
+position = Vector2(860, 640)
+
+[node name="Tiang" type="Sprite2D" parent="Pilar/P1"]
+position = Vector2(0, -150)
+texture = ExtResource("pipa")
+scale = Vector2(1.4, 1.6)
+modulate = Color(0.42, 0.52, 0.56, 1)
+z_index = -1
+
+[node name="Batang" type="Sprite2D" parent="Pilar/P1"]
+position = Vector2(-6, -150)
+texture = ExtResource("batang")
+scale = Vector2(1.2, 1.9)
+modulate = Color(0.42, 0.55, 0.5, 1)
+z_index = -1
+
+[node name="Lilit" type="Line2D" parent="Pilar/P1"]
+points = PackedVector2Array(-26, 6, -23, 4, -20, 1, -16, -2, -11, -6, -6, -10, -0, -14, 5, -18, 9, -23, 14, -27, 17, -32, 19, -36, 20, -40, 19, -44, 17, -48, 14, -52, 9, -56, 4, -61, -1, -65, -6, -69, -11, -73, -15, -77, -19, -82, -21, -86, -22, -90, -21, -94, -19, -98, -15, -102, -11, -107, -5, -111, 0, -115, 5, -119, 11, -123, 15, -128, 19, -132, 21, -136, 22, -140, 21, -144, 19, -148, 16, -152, 11, -157, 7, -161, 1, -165, -4, -169, -9, -173, -13, -178, -17, -182, -19, -186, -20, -190, -19, -194, -18, -198, -15, -202, -11, -207, -6, -211, -2, -215, 3, -219, 7, -223, 11, -228, 15, -232, 17, -236, 18, -240, 18, -244, 17, -248, 15, -253, 12, -257, 9, -261, 5, -266, 2, -270, -1, -274, -5, -278, -7, -282, -9, -286, -10, -290, -10, -294, -10, -298, -9, -302, -7, -306, -6, -309, -4, -313, -2, -317, 0, -320, 2, -323, 4, -326, 5, -328, 6, -330)
+width = 18
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Pilar/P1/Lilit"]
+points = PackedVector2Array(-26, 6, -23, 4, -20, 1, -16, -2, -11, -6, -6, -10, -0, -14, 5, -18, 9, -23, 14, -27, 17, -32, 19, -36, 20, -40, 19, -44, 17, -48, 14, -52, 9, -56, 4, -61, -1, -65, -6, -69, -11, -73, -15, -77, -19, -82, -21, -86, -22, -90, -21, -94, -19, -98, -15, -102, -11, -107, -5, -111, 0, -115, 5, -119, 11, -123, 15, -128, 19, -132, 21, -136, 22, -140, 21, -144, 19, -148, 16, -152, 11, -157, 7, -161, 1, -165, -4, -169, -9, -173, -13, -178, -17, -182, -19, -186, -20, -190, -19, -194, -18, -198, -15, -202, -11, -207, -6, -211, -2, -215, 3, -219, 7, -223, 11, -228, 15, -232, 17, -236, 18, -240, 18, -244, 17, -248, 15, -253, 12, -257, 9, -261, 5, -266, 2, -270, -1, -274, -5, -278, -7, -282, -9, -286, -10, -290, -10, -294, -10, -298, -9, -302, -7, -306, -6, -309, -4, -313, -2, -317, 0, -320, 2, -323, 4, -326, 5, -328, 6, -330)
+width = 12.959999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Sulur" type="Line2D" parent="Pilar/P1"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 8
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Pilar/P1/Sulur"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 5.76
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Pilar/P1/Sulur"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 4.0
+default_color = Color(0.35, 1, 0.8, 0.45)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="Lumut" type="Sprite2D" parent="Pilar/P1"]
+position = Vector2(0, -310)
+texture = ExtResource("lumut")
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.3, 0.55, 0.45, 1)
+z_index = 2
+
+[node name="P2" type="Node2D" parent="Pilar"]
+position = Vector2(1290, 640)
+
+[node name="Tiang" type="Sprite2D" parent="Pilar/P2"]
+position = Vector2(0, -150)
+texture = ExtResource("pipa")
+scale = Vector2(1.4, 1.6)
+modulate = Color(0.42, 0.52, 0.56, 1)
+z_index = -1
+
+[node name="Batang" type="Sprite2D" parent="Pilar/P2"]
+position = Vector2(-6, -150)
+texture = ExtResource("batang")
+scale = Vector2(1.2, 1.9)
+modulate = Color(0.42, 0.55, 0.5, 1)
+z_index = -1
+
+[node name="Lilit" type="Line2D" parent="Pilar/P2"]
+points = PackedVector2Array(-26, 6, -23, 4, -20, 1, -16, -2, -11, -6, -6, -10, -0, -14, 5, -18, 9, -23, 14, -27, 17, -32, 19, -36, 20, -40, 19, -44, 17, -48, 14, -52, 9, -56, 4, -61, -1, -65, -6, -69, -11, -73, -15, -77, -19, -82, -21, -86, -22, -90, -21, -94, -19, -98, -15, -102, -11, -107, -5, -111, 0, -115, 5, -119, 11, -123, 15, -128, 19, -132, 21, -136, 22, -140, 21, -144, 19, -148, 16, -152, 11, -157, 7, -161, 1, -165, -4, -169, -9, -173, -13, -178, -17, -182, -19, -186, -20, -190, -19, -194, -18, -198, -15, -202, -11, -207, -6, -211, -2, -215, 3, -219, 7, -223, 11, -228, 15, -232, 17, -236, 18, -240, 18, -244, 17, -248, 15, -253, 12, -257, 9, -261, 5, -266, 2, -270, -1, -274, -5, -278, -7, -282, -9, -286, -10, -290, -10, -294, -10, -298, -9, -302, -7, -306, -6, -309, -4, -313, -2, -317, 0, -320, 2, -323, 4, -326, 5, -328, 6, -330)
+width = 18
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Pilar/P2/Lilit"]
+points = PackedVector2Array(-26, 6, -23, 4, -20, 1, -16, -2, -11, -6, -6, -10, -0, -14, 5, -18, 9, -23, 14, -27, 17, -32, 19, -36, 20, -40, 19, -44, 17, -48, 14, -52, 9, -56, 4, -61, -1, -65, -6, -69, -11, -73, -15, -77, -19, -82, -21, -86, -22, -90, -21, -94, -19, -98, -15, -102, -11, -107, -5, -111, 0, -115, 5, -119, 11, -123, 15, -128, 19, -132, 21, -136, 22, -140, 21, -144, 19, -148, 16, -152, 11, -157, 7, -161, 1, -165, -4, -169, -9, -173, -13, -178, -17, -182, -19, -186, -20, -190, -19, -194, -18, -198, -15, -202, -11, -207, -6, -211, -2, -215, 3, -219, 7, -223, 11, -228, 15, -232, 17, -236, 18, -240, 18, -244, 17, -248, 15, -253, 12, -257, 9, -261, 5, -266, 2, -270, -1, -274, -5, -278, -7, -282, -9, -286, -10, -290, -10, -294, -10, -298, -9, -302, -7, -306, -6, -309, -4, -313, -2, -317, 0, -320, 2, -323, 4, -326, 5, -328, 6, -330)
+width = 12.959999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Sulur" type="Line2D" parent="Pilar/P2"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 8
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+z_index = 1
+
+[node name="Kulit" type="Line2D" parent="Pilar/P2/Sulur"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 5.76
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Pendar" type="Line2D" parent="Pilar/P2/Sulur"]
+points = PackedVector2Array(30, -300, 32, -298, 33, -295, 36, -291, 39, -288, 41, -284, 44, -279, 47, -275, 50, -270, 53, -265, 56, -260, 58, -255, 60, -250, 61, -245, 63, -239, 64, -234, 64, -228, 65, -222, 65, -216, 66, -209, 66, -203, 67, -197, 68, -191, 69, -186, 70, -180, 72, -174, 74, -169, 76, -163, 78, -157, 81, -151, 83, -146, 86, -140, 88, -135, 90, -131, 92, -126, 94, -123, 95, -120)
+width = 4.0
+default_color = Color(0.35, 1, 0.8, 0.45)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+width_curve = SubResource("Runcing")
+
+[node name="Lumut" type="Sprite2D" parent="Pilar/P2"]
+position = Vector2(0, -310)
+texture = ExtResource("lumut")
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.3, 0.55, 0.45, 1)
+z_index = 2
+
+[node name="Tanaman" type="Node2D" parent="."]
+z_index = 1
+
+[node name="T0" type="Sprite2D" parent="Tanaman"]
+position = Vector2(180, 607.6)
+texture = ExtResource("semak")
+scale = Vector2(0.8, 0.8)
+modulate = Color(0.2, 0.55, 0.5, 1)
+
+[node name="T1" type="Sprite2D" parent="Tanaman"]
+position = Vector2(330, 619.2)
+texture = ExtResource("jamur_b")
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.5, 1.2, 1.25, 1)
+flip_h = true
+material = SubResource("TerangSendiri")
+
+[node name="T2" type="Sprite2D" parent="Tanaman"]
+position = Vector2(360, 629.3)
+texture = ExtResource("jamur_k")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.45, 1.1, 1.3, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T3" type="Sprite2D" parent="Tanaman"]
+position = Vector2(620, 620.0)
+texture = ExtResource("lavender")
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.8, 0.8, 1.5, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T4" type="Sprite2D" parent="Tanaman"]
+position = Vector2(700, 614.6)
+texture = ExtResource("koral_b")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.6, 1.2, 1.3, 1)
+flip_h = true
+material = SubResource("TerangSendiri")
+
+[node name="T5" type="Sprite2D" parent="Tanaman"]
+position = Vector2(760, 633.5)
+texture = ExtResource("jamur_m")
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.6, 1.3, 1.2, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T6" type="Sprite2D" parent="Tanaman"]
+position = Vector2(980, 612.8)
+texture = ExtResource("batu_b")
+scale = Vector2(0.8, 0.8)
+modulate = Color(0.4, 0.55, 0.55, 1)
+
+[node name="T7" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1040, 623.85)
+texture = ExtResource("jamur_b")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.5, 1.2, 1.25, 1)
+flip_h = true
+material = SubResource("TerangSendiri")
+
+[node name="T8" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1110, 626.5)
+texture = ExtResource("daun_l")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.35, 0.9, 0.85, 1)
+
+[node name="T9" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1180, 623.2)
+texture = ExtResource("lavender")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.8, 0.8, 1.5, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T10" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1380, 627.2)
+texture = ExtResource("jamur_k")
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.45, 1.1, 1.3, 1)
+flip_h = true
+material = SubResource("TerangSendiri")
+
+[node name="T11" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1440, 630.0)
+texture = ExtResource("batu_p")
+modulate = Color(0.4, 0.55, 0.55, 1)
+
+[node name="T12" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1620, 634.2)
+texture = ExtResource("jamur_m")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.6, 1.3, 1.2, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T13" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1770, 619.95)
+texture = ExtResource("koral")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.5, 1.3, 1.2, 1)
+flip_h = true
+material = SubResource("TerangSendiri")
+
+[node name="T14" type="Sprite2D" parent="Tanaman"]
+position = Vector2(1960, 624.8)
+texture = ExtResource("lavender")
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.8, 0.8, 1.5, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T15" type="Sprite2D" parent="Tanaman"]
+position = Vector2(2060, 433.4)
+texture = ExtResource("jamur_b")
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.5, 1.2, 1.25, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T16" type="Sprite2D" parent="Tanaman"]
+position = Vector2(2150, 437.0)
+texture = ExtResource("daun_l")
+scale = Vector2(1.2, 1.2)
+modulate = Color(0.35, 0.9, 0.85, 1)
+flip_h = true
+
+[node name="T17" type="Sprite2D" parent="Tanaman"]
+position = Vector2(2640, 438.35)
+texture = ExtResource("jamur_k")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.45, 1.1, 1.3, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T18" type="Sprite2D" parent="Tanaman"]
+position = Vector2(2760, 428.9)
+texture = ExtResource("koral_b")
+scale = Vector2(1.1, 1.1)
+modulate = Color(0.6, 1.2, 1.3, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T19" type="Sprite2D" parent="Tanaman"]
+position = Vector2(3120, 431.3)
+texture = ExtResource("batu_s")
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.4, 0.55, 0.55, 1)
+flip_h = true
+
+[node name="T20" type="Sprite2D" parent="Tanaman"]
+position = Vector2(3300, 442.2)
+texture = ExtResource("jamur_m")
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.6, 1.3, 1.2, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T21" type="Sprite2D" parent="Tanaman"]
+position = Vector2(3380, 431.2)
+texture = ExtResource("lavender")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.8, 0.8, 1.5, 1)
+material = SubResource("TerangSendiri")
+
+[node name="T22" type="Sprite2D" parent="Tanaman"]
+position = Vector2(3700, 620.75)
+texture = ExtResource("jamur_b")
+scale = Vector2(1.5, 1.5)
+modulate = Color(0.5, 1.2, 1.25, 1)
+flip_h = true
+material = SubResource("TerangSendiri")
+
+[node name="T23" type="Sprite2D" parent="Tanaman"]
+position = Vector2(3760, 627.75)
+texture = ExtResource("daun_l")
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.35, 0.9, 0.85, 1)
+
+[node name="Cahaya" type="Node2D" parent="."]
+
+[node name="L0" type="PointLight2D" parent="Cahaya"]
+position = Vector2(340, 600)
+color = Color(0.4, 0.95, 1, 1)
+energy = 0.7
+texture = ExtResource("cahaya")
+texture_scale = 2.2
+
+[node name="L1" type="PointLight2D" parent="Cahaya"]
+position = Vector2(700, 600)
+color = Color(0.45, 1, 0.75, 1)
+energy = 0.6
+texture = ExtResource("cahaya")
+texture_scale = 2.0
+
+[node name="L2" type="PointLight2D" parent="Cahaya"]
+position = Vector2(1050, 600)
+color = Color(0.4, 0.9, 1, 1)
+energy = 0.65
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="L3" type="PointLight2D" parent="Cahaya"]
+position = Vector2(1380, 600)
+color = Color(0.45, 1, 0.8, 1)
+energy = 0.6
+texture = ExtResource("cahaya")
+texture_scale = 2.0
+
+[node name="L4" type="PointLight2D" parent="Cahaya"]
+position = Vector2(1700, 600)
+color = Color(0.4, 0.95, 1, 1)
+energy = 0.55
+texture = ExtResource("cahaya")
+texture_scale = 2.2
+
+[node name="L5" type="PointLight2D" parent="Cahaya"]
+position = Vector2(2100, 420)
+color = Color(0.45, 1, 0.8, 1)
+energy = 0.6
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="L6" type="PointLight2D" parent="Cahaya"]
+position = Vector2(2650, 420)
+color = Color(0.4, 0.95, 1, 1)
+energy = 0.6
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="L7" type="PointLight2D" parent="Cahaya"]
+position = Vector2(3150, 420)
+color = Color(0.45, 1, 0.8, 1)
+energy = 0.55
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="L8" type="PointLight2D" parent="Cahaya"]
+position = Vector2(3680, 600)
+color = Color(0.4, 0.9, 1, 1)
+energy = 0.6
+texture = ExtResource("cahaya")
+texture_scale = 2.4
+
+[node name="L9" type="PointLight2D" parent="Cahaya"]
+position = Vector2(900, 300)
+color = Color(0.3, 0.7, 0.75, 1)
+energy = 0.4
+texture = ExtResource("cahaya")
+texture_scale = 8.0
+
+[node name="L10" type="PointLight2D" parent="Cahaya"]
+position = Vector2(2400, 260)
+color = Color(0.3, 0.7, 0.75, 1)
+energy = 0.35
+texture = ExtResource("cahaya")
+texture_scale = 8.0
+
+[node name="L11" type="PointLight2D" parent="Cahaya"]
+position = Vector2(3400, 300)
+color = Color(0.3, 0.7, 0.75, 1)
+energy = 0.35
+texture = ExtResource("cahaya")
+texture_scale = 8.0
+
+[node name="Spora" type="GPUParticles2D" parent="."]
+position = Vector2(900, 420)
+z_index = 6
+amount = 90
+lifetime = 8.0
+preprocess = 8.0
+texture = ExtResource("cahaya")
+process_material = SubResource("SporaMat")
+material = SubResource("Tambah")
+
+[node name="Spora2" type="GPUParticles2D" parent="."]
+position = Vector2(2700, 380)
+z_index = 6
+amount = 90
+lifetime = 8.0
+preprocess = 8.0
+texture = ExtResource("cahaya")
+process_material = SubResource("SporaMat")
+material = SubResource("Tambah")
+
+[node name="Tetesan" type="GPUParticles2D" parent="."]
+position = Vector2(1900, 92)
+z_index = -4
+amount = 10
+lifetime = 1.4
+preprocess = 2.0
+randomness = 1.0
+texture = ExtResource("cahaya")
+process_material = SubResource("TetesMat")
+material = SubResource("Tambah")
+
+[node name="DaunBercahaya" type="Node2D" parent="."]
+position = Vector2(560, 640)
+script = ExtResource("daun")
+z_index = 2
+
+[node name="Batang" type="Sprite2D" parent="DaunBercahaya"]
+position = Vector2(0, -36)
+texture = ExtResource("koral")
+scale = Vector2(2.0, 2.0)
+modulate = Color(0.5, 1.3, 1.2, 1)
+material = SubResource("TerangSendiri")
+
+[node name="Cahaya" type="PointLight2D" parent="DaunBercahaya"]
+position = Vector2(0, -60)
+color = Color(0.4, 1, 0.85, 1)
+energy = 0.9
+texture = ExtResource("cahaya")
+texture_scale = 1.3
+
+[node name="Area" type="Area2D" parent="DaunBercahaya"]
+position = Vector2(0, -30)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="DaunBercahaya/Area"]
+shape = SubResource("Rect70x70")
+
+[node name="Simpang" type="Node2D" parent="."]
+
+[node name="Terowongan" type="Node2D" parent="Simpang"]
+position = Vector2(1710, 640)
+z_index = -5
+
+[node name="Bukit" type="Sprite2D" parent="Simpang/Terowongan"]
+position = Vector2(0, -96)
+texture = ExtResource("batu_b")
+scale = Vector2(4.6, 2.6)
+modulate = Color(0.16, 0.26, 0.27, 1)
+
+[node name="Mulut" type="ColorRect" parent="Simpang/Terowongan"]
+offset_left = -46.0
+offset_top = -118.0
+offset_right = 46.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.02, 0.05, 0.06, 1)
+
+[node name="CahayaDalam" type="PointLight2D" parent="Simpang/Terowongan"]
+position = Vector2(0, -60)
+color = Color(0.35, 1, 0.85, 1)
+energy = 0.7
+texture = ExtResource("cahaya")
+texture_scale = 1.4
+
+[node name="Lengkung0" type="Line2D" parent="Simpang/Terowongan"]
+points = PackedVector2Array(-110, 0, -109, -6, -107, -13, -105, -21, -103, -31, -101, -42, -98, -52, -95, -64, -93, -74, -90, -85, -87, -94, -83, -103, -80, -110, -77, -116, -73, -121, -69, -126, -66, -130, -62, -134, -58, -137, -53, -140, -49, -143, -44, -145, -40, -147, -35, -148, -30, -150, -25, -151, -19, -152, -13, -153, -7, -153, -1, -154, 5, -153, 11, -153, 17, -152, 23, -151, 29, -150, 35, -148, 40, -146, 45, -144, 50, -141, 55, -139, 59, -136, 64, -133, 68, -129, 72, -125, 76, -121, 80, -116, 84, -111, 87, -106, 90, -100, 93, -93, 96, -85, 98, -76, 100, -67, 102, -57, 104, -47, 106, -37, 107, -28, 109, -19, 110, -12, 111, -5, 112, 0)
+width = 30
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Terowongan/Lengkung0"]
+points = PackedVector2Array(-110, 0, -109, -6, -107, -13, -105, -21, -103, -31, -101, -42, -98, -52, -95, -64, -93, -74, -90, -85, -87, -94, -83, -103, -80, -110, -77, -116, -73, -121, -69, -126, -66, -130, -62, -134, -58, -137, -53, -140, -49, -143, -44, -145, -40, -147, -35, -148, -30, -150, -25, -151, -19, -152, -13, -153, -7, -153, -1, -154, 5, -153, 11, -153, 17, -152, 23, -151, 29, -150, 35, -148, 40, -146, 45, -144, 50, -141, 55, -139, 59, -136, 64, -133, 68, -129, 72, -125, 76, -121, 80, -116, 84, -111, 87, -106, 90, -100, 93, -93, 96, -85, 98, -76, 100, -67, 102, -57, 104, -47, 106, -37, 107, -28, 109, -19, 110, -12, 111, -5, 112, 0)
+width = 21.599999999999998
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Lengkung1" type="Line2D" parent="Simpang/Terowongan"]
+points = PackedVector2Array(-120, -60, -117, -67, -114, -76, -110, -86, -106, -98, -101, -111, -96, -124, -90, -138, -84, -151, -79, -163, -72, -174, -66, -183, -60, -190, -54, -195, -47, -199, -39, -202, -32, -204, -24, -205, -16, -206, -8, -205, -0, -205, 8, -204, 15, -203, 23, -201, 30, -200, 37, -198, 45, -196, 53, -193, 60, -189, 68, -185, 76, -181, 83, -176, 90, -172, 96, -168, 101, -165, 106, -162, 110, -160)
+width = 22
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Terowongan/Lengkung1"]
+points = PackedVector2Array(-120, -60, -117, -67, -114, -76, -110, -86, -106, -98, -101, -111, -96, -124, -90, -138, -84, -151, -79, -163, -72, -174, -66, -183, -60, -190, -54, -195, -47, -199, -39, -202, -32, -204, -24, -205, -16, -206, -8, -205, -0, -205, 8, -204, 15, -203, 23, -201, 30, -200, 37, -198, 45, -196, 53, -193, 60, -189, 68, -185, 76, -181, 83, -176, 90, -172, 96, -168, 101, -165, 106, -162, 110, -160)
+width = 15.84
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="AkarTutup" type="Node2D" parent="Simpang/Terowongan"]
+script = ExtResource("tumbuh")
+tumbuh_awal = 0.0
+z_index = 1
+
+[node name="A0" type="Line2D" parent="Simpang/Terowongan/AkarTutup"]
+points = PackedVector2Array(-60, -120, -59, -118, -57, -115, -55, -112, -53, -109, -50, -105, -48, -101, -45, -97, -42, -93, -39, -90, -36, -86, -33, -83, -30, -80, -27, -78, -24, -76, -20, -74, -17, -73, -14, -71, -10, -70, -6, -69, -3, -67, 0, -66, 4, -64, 7, -62, 10, -60, 13, -57, 16, -54, 19, -51, 21, -47, 24, -44, 27, -40, 29, -36, 32, -33, 34, -29, 36, -26, 38, -23, 40, -20, 42, -18, 43, -15, 45, -13, 46, -11, 47, -9, 48, -8, 49, -6, 50, -4, 50, -3, 51, -2, 51, -1, 52, 0)
+width = 18
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Terowongan/AkarTutup/A0"]
+points = PackedVector2Array(-60, -120, -59, -118, -57, -115, -55, -112, -53, -109, -50, -105, -48, -101, -45, -97, -42, -93, -39, -90, -36, -86, -33, -83, -30, -80, -27, -78, -24, -76, -20, -74, -17, -73, -14, -71, -10, -70, -6, -69, -3, -67, 0, -66, 4, -64, 7, -62, 10, -60, 13, -57, 16, -54, 19, -51, 21, -47, 24, -44, 27, -40, 29, -36, 32, -33, 34, -29, 36, -26, 38, -23, 40, -20, 42, -18, 43, -15, 45, -13, 46, -11, 47, -9, 48, -8, 49, -6, 50, -4, 50, -3, 51, -2, 51, -1, 52, 0)
+width = 12.959999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="A1" type="Line2D" parent="Simpang/Terowongan/AkarTutup"]
+points = PackedVector2Array(54, -126, 52, -124, 50, -122, 48, -120, 45, -117, 43, -114, 40, -110, 36, -107, 33, -104, 30, -100, 26, -97, 23, -93, 20, -90, 17, -87, 14, -84, 10, -80, 7, -77, 3, -74, -0, -71, -4, -67, -7, -64, -11, -61, -14, -57, -17, -54, -20, -50, -23, -46, -26, -42, -28, -38, -31, -33, -34, -29, -36, -24, -39, -20, -41, -16, -43, -12, -45, -9, -47, -6, -48, -4)
+width = 16
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Terowongan/AkarTutup/A1"]
+points = PackedVector2Array(54, -126, 52, -124, 50, -122, 48, -120, 45, -117, 43, -114, 40, -110, 36, -107, 33, -104, 30, -100, 26, -97, 23, -93, 20, -90, 17, -87, 14, -84, 10, -80, 7, -77, 3, -74, -0, -71, -4, -67, -7, -64, -11, -61, -14, -57, -17, -54, -20, -50, -23, -46, -26, -42, -28, -38, -31, -33, -34, -29, -36, -24, -39, -20, -41, -16, -43, -12, -45, -9, -47, -6, -48, -4)
+width = 11.52
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="A2" type="Line2D" parent="Simpang/Terowongan/AkarTutup"]
+points = PackedVector2Array(-58, -40, -56, -41, -53, -43, -49, -45, -45, -48, -41, -50, -36, -53, -32, -56, -27, -59, -23, -62, -18, -65, -14, -67, -10, -70, -6, -73, -3, -75, 1, -78, 4, -81, 8, -84, 11, -86, 15, -89, 18, -91, 21, -94, 24, -96, 27, -98, 30, -100, 33, -102, 36, -103, 38, -104, 41, -105, 44, -106, 46, -107, 49, -108, 51, -108, 53, -109, 55, -109, 57, -110, 58, -110)
+width = 14
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Terowongan/AkarTutup/A2"]
+points = PackedVector2Array(-58, -40, -56, -41, -53, -43, -49, -45, -45, -48, -41, -50, -36, -53, -32, -56, -27, -59, -23, -62, -18, -65, -14, -67, -10, -70, -6, -73, -3, -75, 1, -78, 4, -81, 8, -84, 11, -86, 15, -89, 18, -91, 21, -94, 24, -96, 27, -98, 30, -100, 33, -102, 36, -103, 38, -104, 41, -105, 44, -106, 46, -107, 49, -108, 51, -108, 53, -109, 55, -109, 57, -110, 58, -110)
+width = 10.08
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="A3" type="Line2D" parent="Simpang/Terowongan/AkarTutup"]
+points = PackedVector2Array(0, -140, 0, -138, 1, -135, 1, -131, 2, -127, 3, -123, 4, -118, 4, -113, 5, -109, 5, -104, 6, -99, 6, -94, 6, -90, 6, -86, 5, -82, 4, -77, 3, -73, 2, -69, 1, -64, -0, -60, -1, -56, -2, -52, -3, -48, -4, -44, -4, -40, -4, -36, -4, -32, -3, -28, -2, -24, -2, -21, -1, -17, 0, -13, 1, -10, 2, -7, 3, -4, 4, -2, 4, 0)
+width = 20
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Terowongan/AkarTutup/A3"]
+points = PackedVector2Array(0, -140, 0, -138, 1, -135, 1, -131, 2, -127, 3, -123, 4, -118, 4, -113, 5, -109, 5, -104, 6, -99, 6, -94, 6, -90, 6, -86, 5, -82, 4, -77, 3, -73, 2, -69, 1, -64, -0, -60, -1, -56, -2, -52, -3, -48, -4, -44, -4, -40, -4, -36, -4, -32, -3, -28, -2, -24, -2, -21, -1, -17, 0, -13, 1, -10, 2, -7, 3, -4, 4, -2, 4, 0)
+width = 14.399999999999999
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Tangga" type="Node2D" parent="Simpang"]
+
+[node name="Pijak1" type="Node2D" parent="Simpang/Tangga"]
+position = Vector2(2012, 588)
+script = ExtResource("tumbuh")
+tumbuh_awal = 0.0
+panjang = 106
+arah = -1.0
+pijakan_penuh = true
+z_index = 1
+
+[node name="Akar" type="Line2D" parent="Simpang/Tangga/Pijak1"]
+points = PackedVector2Array(0, 4, -3, 4, -6, 3, -10, 3, -14, 3, -18, 2, -23, 2, -28, 1, -33, 1, -39, 1, -44, 0, -48, 0, -53, 0, -58, 0, -62, 0, -67, 0, -73, 1, -78, 1, -83, 1, -88, 2, -92, 2, -96, 2, -100, 3, -103, 3, -106, 3)
+width = 22
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+
+[node name="Kulit" type="Line2D" parent="Simpang/Tangga/Pijak1/Akar"]
+points = PackedVector2Array(0, 4, -3, 4, -6, 3, -10, 3, -14, 3, -18, 2, -23, 2, -28, 1, -33, 1, -39, 1, -44, 0, -48, 0, -53, 0, -58, 0, -62, 0, -67, 0, -73, 1, -78, 1, -83, 1, -88, 2, -92, 2, -96, 2, -100, 3, -103, 3, -106, 3)
+width = 15.84
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+
+[node name="Pijakan" type="StaticBody2D" parent="Simpang/Tangga/Pijak1"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Tangga/Pijak1/Pijakan"]
+shape = SubResource("Rect80x10")
+one_way_collision = true
+disabled = true
+
+[node name="Pijak2" type="Node2D" parent="Simpang/Tangga"]
+position = Vector2(2012, 536)
+script = ExtResource("tumbuh")
+tumbuh_awal = 0.0
+panjang = 82
+arah = -1.0
+pijakan_penuh = true
+z_index = 1
+
+[node name="Akar" type="Line2D" parent="Simpang/Tangga/Pijak2"]
+points = PackedVector2Array(0, 4, -2, 4, -4, 3, -7, 3, -11, 3, -14, 2, -18, 2, -22, 1, -26, 1, -30, 1, -34, 0, -37, 0, -41, 0, -45, 0, -48, 0, -52, 0, -56, 1, -60, 1, -64, 1, -68, 2, -71, 2, -75, 2, -78, 3, -80, 3, -82, 3)
+width = 22
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+
+[node name="Kulit" type="Line2D" parent="Simpang/Tangga/Pijak2/Akar"]
+points = PackedVector2Array(0, 4, -2, 4, -4, 3, -7, 3, -11, 3, -14, 2, -18, 2, -22, 1, -26, 1, -30, 1, -34, 0, -37, 0, -41, 0, -45, 0, -48, 0, -52, 0, -56, 1, -60, 1, -64, 1, -68, 2, -71, 2, -75, 2, -78, 3, -80, 3, -82, 3)
+width = 15.84
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+
+[node name="Pijakan" type="StaticBody2D" parent="Simpang/Tangga/Pijak2"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Tangga/Pijak2/Pijakan"]
+shape = SubResource("Rect80x10")
+one_way_collision = true
+disabled = true
+
+[node name="Pijak3" type="Node2D" parent="Simpang/Tangga"]
+position = Vector2(2012, 484)
+script = ExtResource("tumbuh")
+tumbuh_awal = 0.0
+panjang = 56
+arah = -1.0
+pijakan_penuh = true
+z_index = 1
+
+[node name="Akar" type="Line2D" parent="Simpang/Tangga/Pijak3"]
+points = PackedVector2Array(0, 4, -1, 4, -3, 3, -5, 3, -7, 3, -10, 2, -12, 2, -15, 1, -18, 1, -20, 1, -23, 0, -26, 0, -28, 0, -30, 0, -33, 0, -36, 0, -38, 1, -41, 1, -44, 1, -46, 2, -49, 2, -51, 2, -53, 3, -55, 3, -56, 3)
+width = 22
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+
+[node name="Kulit" type="Line2D" parent="Simpang/Tangga/Pijak3/Akar"]
+points = PackedVector2Array(0, 4, -1, 4, -3, 3, -5, 3, -7, 3, -10, 2, -12, 2, -15, 1, -18, 1, -20, 1, -23, 0, -26, 0, -28, 0, -30, 0, -33, 0, -36, 0, -38, 1, -41, 1, -44, 1, -46, 2, -49, 2, -51, 2, -53, 3, -55, 3, -56, 3)
+width = 15.84
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+
+[node name="Pijakan" type="StaticBody2D" parent="Simpang/Tangga/Pijak3"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Tangga/Pijak3/Pijakan"]
+shape = SubResource("Rect80x10")
+one_way_collision = true
+disabled = true
+
+[node name="Panel" type="Node2D" parent="Simpang"]
+position = Vector2(1862, 640)
+script = ExtResource("objek")
+titik_nara = Vector2(-20, -130)
+aktif = false
+petunjuk = Array[String](["Simpul di pangkal akar itu.", "Dekati panel akar lalu tekan E."])
+
+[node name="Badan" type="Sprite2D" parent="Simpang/Panel"]
+position = Vector2(0, -40)
+texture = ExtResource("panel_rimba")
+scale = Vector2(0.62, 0.62)
+modulate = Color(0.75, 0.9, 0.85, 1)
+
+[node name="Lilit1" type="Line2D" parent="Simpang/Panel"]
+points = PackedVector2Array(-34, 0, -33, -1, -32, -3, -31, -5, -30, -8, -29, -10, -28, -13, -26, -16, -25, -19, -24, -22, -23, -25, -22, -27, -22, -30, -22, -33, -22, -35, -23, -38, -24, -41, -25, -44, -26, -47, -27, -50, -27, -53, -28, -55, -28, -58, -28, -60, -28, -62, -27, -64, -26, -66, -24, -67, -22, -69, -20, -70, -17, -71, -15, -72, -13, -73, -11, -74, -9, -75, -7, -75, -6, -76)
+width = 14
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Panel/Lilit1"]
+points = PackedVector2Array(-34, 0, -33, -1, -32, -3, -31, -5, -30, -8, -29, -10, -28, -13, -26, -16, -25, -19, -24, -22, -23, -25, -22, -27, -22, -30, -22, -33, -22, -35, -23, -38, -24, -41, -25, -44, -26, -47, -27, -50, -27, -53, -28, -55, -28, -58, -28, -60, -28, -62, -27, -64, -26, -66, -24, -67, -22, -69, -20, -70, -17, -71, -15, -72, -13, -73, -11, -74, -9, -75, -7, -75, -6, -76)
+width = 10.08
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Lilit2" type="Line2D" parent="Simpang/Panel"]
+points = PackedVector2Array(34, 0, 34, -1, 33, -3, 33, -5, 32, -7, 31, -9, 31, -11, 30, -13, 29, -16, 29, -18, 28, -21, 28, -24, 28, -26, 28, -29, 29, -31, 29, -34, 30, -37, 31, -40, 32, -43, 33, -45, 34, -48, 34, -51, 35, -54, 35, -56, 34, -58, 33, -60, 31, -62, 30, -64, 27, -65, 25, -67, 22, -68, 20, -69, 17, -70, 15, -72, 13, -72, 11, -73, 10, -74)
+width = 12
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Panel/Lilit2"]
+points = PackedVector2Array(34, 0, 34, -1, 33, -3, 33, -5, 32, -7, 31, -9, 31, -11, 30, -13, 29, -16, 29, -18, 28, -21, 28, -24, 28, -26, 28, -29, 29, -31, 29, -34, 30, -37, 31, -40, 32, -43, 33, -45, 34, -48, 34, -51, 35, -54, 35, -56, 34, -58, 33, -60, 31, -62, 30, -64, 27, -65, 25, -67, 22, -68, 20, -69, 17, -70, 15, -72, 13, -72, 11, -73, 10, -74)
+width = 8.64
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Inti" type="Sprite2D" parent="Simpang/Panel"]
+position = Vector2(0, -42)
+texture = ExtResource("simpul_mati")
+scale = Vector2(0.4, 0.4)
+material = SubResource("TerangSendiri")
+
+[node name="Cahaya" type="PointLight2D" parent="Simpang/Panel"]
+position = Vector2(0, -42)
+color = Color(0.45, 1, 0.8, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 1.4
+
+[node name="Area" type="Area2D" parent="Simpang/Panel"]
+position = Vector2(0, -40)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Panel/Area"]
+shape = SubResource("Rect90x90")
+
+[node name="Prompt" type="Sprite2D" parent="Simpang/Panel"]
+position = Vector2(0, -104)
+texture = ExtResource("promptE")
+z_index = 20
+visible = false
+
+[node name="Simpul1" type="Node2D" parent="Simpang"]
+position = Vector2(2230, 414)
+script = ExtResource("simpul")
+nomor = 1
+tekstur_mati = ExtResource("simpul_mati")
+tekstur_nyala = ExtResource("simpul_nyala")
+z_index = 2
+
+[node name="Pangkal" type="Line2D" parent="Simpang/Simpul1"]
+points = PackedVector2Array(-24, 34, -23, 33, -22, 32, -21, 31, -20, 30, -19, 29, -18, 28, -16, 26, -15, 25, -14, 24, -12, 22, -11, 21, -10, 20, -9, 19, -8, 18, -7, 17, -6, 16, -5, 15, -4, 14, -3, 13, -2, 12, -2, 12, -1, 11, -0, 10, 0, 10)
+width = 12
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Simpul1/Pangkal"]
+points = PackedVector2Array(-24, 34, -23, 33, -22, 32, -21, 31, -20, 30, -19, 29, -18, 28, -16, 26, -15, 25, -14, 24, -12, 22, -11, 21, -10, 20, -9, 19, -8, 18, -7, 17, -6, 16, -5, 15, -4, 14, -3, 13, -2, 12, -2, 12, -1, 11, -0, 10, 0, 10)
+width = 8.64
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Gambar" type="Sprite2D" parent="Simpang/Simpul1"]
+position = Vector2(0, 0)
+texture = ExtResource("simpul_mati")
+scale = Vector2(0.6, 0.6)
+material = SubResource("TerangSendiri")
+
+[node name="Cahaya" type="PointLight2D" parent="Simpang/Simpul1"]
+position = Vector2(0, 0)
+color = Color(0.45, 1, 0.8, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 1.1
+
+[node name="Area" type="Area2D" parent="Simpang/Simpul1"]
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Simpul1/Area"]
+shape = SubResource("Rect84x96")
+
+[node name="Prompt" type="Sprite2D" parent="Simpang/Simpul1"]
+position = Vector2(0, -30)
+texture = ExtResource("promptE")
+z_index = 20
+visible = false
+
+[node name="Simpul2" type="Node2D" parent="Simpang"]
+position = Vector2(2690, 414)
+script = ExtResource("simpul")
+nomor = 2
+tekstur_mati = ExtResource("simpul_mati")
+tekstur_nyala = ExtResource("simpul_nyala")
+z_index = 2
+
+[node name="Pangkal" type="Line2D" parent="Simpang/Simpul2"]
+points = PackedVector2Array(-24, 34, -23, 33, -22, 32, -21, 31, -20, 30, -19, 29, -18, 28, -16, 26, -15, 25, -14, 24, -12, 22, -11, 21, -10, 20, -9, 19, -8, 18, -7, 17, -6, 16, -5, 15, -4, 14, -3, 13, -2, 12, -2, 12, -1, 11, -0, 10, 0, 10)
+width = 12
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Kulit" type="Line2D" parent="Simpang/Simpul2/Pangkal"]
+points = PackedVector2Array(-24, 34, -23, 33, -22, 32, -21, 31, -20, 30, -19, 29, -18, 28, -16, 26, -15, 25, -14, 24, -12, 22, -11, 21, -10, 20, -9, 19, -8, 18, -7, 17, -6, 16, -5, 15, -4, 14, -3, 13, -2, 12, -2, 12, -1, 11, -0, 10, 0, 10)
+width = 8.64
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+width_curve = SubResource("Runcing")
+
+[node name="Gambar" type="Sprite2D" parent="Simpang/Simpul2"]
+position = Vector2(0, 0)
+texture = ExtResource("simpul_mati")
+scale = Vector2(0.6, 0.6)
+material = SubResource("TerangSendiri")
+
+[node name="Cahaya" type="PointLight2D" parent="Simpang/Simpul2"]
+position = Vector2(0, 0)
+color = Color(0.45, 1, 0.8, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 1.1
+
+[node name="Area" type="Area2D" parent="Simpang/Simpul2"]
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Simpul2/Area"]
+shape = SubResource("Rect84x96")
+
+[node name="Prompt" type="Sprite2D" parent="Simpang/Simpul2"]
+position = Vector2(0, -30)
+texture = ExtResource("promptE")
+z_index = 20
+visible = false
+
+[node name="Lintasan" type="Node2D" parent="Simpang"]
+position = Vector2(2296, 454)
+script = ExtResource("tumbuh")
+tumbuh_awal = 0.4
+panjang = 268
+arah = 1.0
+pijakan_penuh = false
+z_index = 1
+
+[node name="Akar" type="Line2D" parent="Simpang/Lintasan"]
+points = PackedVector2Array(0, 0, 3, 0, 6, 1, 11, 1, 15, 2, 20, 2, 26, 3, 31, 3, 37, 4, 43, 4, 49, 5, 54, 6, 60, 6, 65, 6, 71, 7, 77, 7, 83, 8, 88, 8, 94, 9, 100, 9, 106, 9, 112, 10, 118, 10, 124, 10, 130, 10, 136, 10, 142, 10, 148, 10, 153, 9, 159, 9, 165, 9, 171, 8, 177, 8, 183, 7, 188, 7, 194, 6, 200, 6, 206, 6, 212, 5, 219, 4, 225, 4, 232, 3, 238, 3, 245, 2, 250, 2, 256, 1, 261, 1, 265, 0, 268, 0)
+width = 26
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+
+[node name="Kulit" type="Line2D" parent="Simpang/Lintasan/Akar"]
+points = PackedVector2Array(0, 0, 3, 0, 6, 1, 11, 1, 15, 2, 20, 2, 26, 3, 31, 3, 37, 4, 43, 4, 49, 5, 54, 6, 60, 6, 65, 6, 71, 7, 77, 7, 83, 8, 88, 8, 94, 9, 100, 9, 106, 9, 112, 10, 118, 10, 124, 10, 130, 10, 136, 10, 142, 10, 148, 10, 153, 9, 159, 9, 165, 9, 171, 8, 177, 8, 183, 7, 188, 7, 194, 6, 200, 6, 206, 6, 212, 5, 219, 4, 225, 4, 232, 3, 238, 3, 245, 2, 250, 2, 256, 1, 261, 1, 265, 0, 268, 0)
+width = 18.72
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+
+[node name="Pendar" type="Line2D" parent="Simpang/Lintasan/Akar"]
+points = PackedVector2Array(0, 0, 3, 0, 6, 1, 11, 1, 15, 2, 20, 2, 26, 3, 31, 3, 37, 4, 43, 4, 49, 5, 54, 6, 60, 6, 65, 6, 71, 7, 77, 7, 83, 8, 88, 8, 94, 9, 100, 9, 106, 9, 112, 10, 118, 10, 124, 10, 130, 10, 136, 10, 142, 10, 148, 10, 153, 9, 159, 9, 165, 9, 171, 8, 177, 8, 183, 7, 188, 7, 194, 6, 200, 6, 206, 6, 212, 5, 219, 4, 225, 4, 232, 3, 238, 3, 245, 2, 250, 2, 256, 1, 261, 1, 265, 0, 268, 0)
+width = 13.0
+default_color = Color(0.35, 1, 0.8, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Pijakan" type="StaticBody2D" parent="Simpang/Lintasan"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Lintasan/Pijakan"]
+shape = SubResource("Rect268x12")
+one_way_collision = true
+
+[node name="Jembatan" type="Node2D" parent="Simpang"]
+position = Vector2(2776, 454)
+script = ExtResource("tumbuh")
+tumbuh_awal = 0.0
+panjang = 268
+arah = 1.0
+pijakan_penuh = true
+z_index = 1
+
+[node name="AkarA" type="Line2D" parent="Simpang/Jembatan"]
+points = PackedVector2Array(0, 0, 3, 1, 8, 1, 13, 2, 18, 3, 25, 4, 31, 5, 38, 6, 45, 7, 51, 8, 58, 9, 64, 9, 70, 10, 76, 11, 81, 11, 86, 12, 92, 12, 97, 12, 102, 13, 107, 13, 113, 13, 118, 14, 123, 14, 129, 14, 134, 14, 139, 14, 145, 14, 150, 14, 156, 13, 161, 13, 167, 13, 172, 12, 178, 12, 183, 12, 189, 11, 194, 11, 200, 10, 206, 9, 212, 9, 218, 8, 225, 7, 232, 6, 238, 5, 244, 4, 250, 3, 256, 2, 261, 1, 265, 1, 268, 0)
+width = 30
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+
+[node name="Kulit" type="Line2D" parent="Simpang/Jembatan/AkarA"]
+points = PackedVector2Array(0, 0, 3, 1, 8, 1, 13, 2, 18, 3, 25, 4, 31, 5, 38, 6, 45, 7, 51, 8, 58, 9, 64, 9, 70, 10, 76, 11, 81, 11, 86, 12, 92, 12, 97, 12, 102, 13, 107, 13, 113, 13, 118, 14, 123, 14, 129, 14, 134, 14, 139, 14, 145, 14, 150, 14, 156, 13, 161, 13, 167, 13, 172, 12, 178, 12, 183, 12, 189, 11, 194, 11, 200, 10, 206, 9, 212, 9, 218, 8, 225, 7, 232, 6, 238, 5, 244, 4, 250, 3, 256, 2, 261, 1, 265, 1, 268, 0)
+width = 21.599999999999998
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.45, 0.72, 0.62, 1)
+
+[node name="Pendar" type="Line2D" parent="Simpang/Jembatan/AkarA"]
+points = PackedVector2Array(0, 0, 3, 1, 8, 1, 13, 2, 18, 3, 25, 4, 31, 5, 38, 6, 45, 7, 51, 8, 58, 9, 64, 9, 70, 10, 76, 11, 81, 11, 86, 12, 92, 12, 97, 12, 102, 13, 107, 13, 113, 13, 118, 14, 123, 14, 129, 14, 134, 14, 139, 14, 145, 14, 150, 14, 156, 13, 161, 13, 167, 13, 172, 12, 178, 12, 183, 12, 189, 11, 194, 11, 200, 10, 206, 9, 212, 9, 218, 8, 225, 7, 232, 6, 238, 5, 244, 4, 250, 3, 256, 2, 261, 1, 265, 1, 268, 0)
+width = 15.0
+default_color = Color(0.35, 1, 0.8, 0.22)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AkarB" type="Line2D" parent="Simpang/Jembatan"]
+points = PackedVector2Array(0, 8, 4, 9, 9, 9, 15, 10, 21, 11, 28, 12, 36, 13, 43, 14, 51, 15, 59, 16, 66, 17, 73, 17, 80, 18, 86, 18, 92, 19, 97, 19, 102, 20, 107, 20, 113, 20, 118, 21, 123, 21, 129, 21, 136, 21, 143, 20, 150, 20, 159, 19, 168, 18, 179, 17, 190, 16, 202, 15, 213, 13, 225, 12, 236, 10, 246, 9, 255, 8, 262, 7, 268, 6)
+width = 16
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+default_color = Color(0.07, 0.1, 0.1, 1)
+
+[node name="Kulit" type="Line2D" parent="Simpang/Jembatan/AkarB"]
+points = PackedVector2Array(0, 8, 4, 9, 9, 9, 15, 10, 21, 11, 28, 12, 36, 13, 43, 14, 51, 15, 59, 16, 66, 17, 73, 17, 80, 18, 86, 18, 92, 19, 97, 19, 102, 20, 107, 20, 113, 20, 118, 21, 123, 21, 129, 21, 136, 21, 143, 20, 150, 20, 159, 19, 168, 18, 179, 17, 190, 16, 202, 15, 213, 13, 225, 12, 236, 10, 246, 9, 255, 8, 262, 7, 268, 6)
+width = 11.52
+texture = ExtResource("kulit")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+position = Vector2(-1, -2)
+default_color = Color(0.42, 0.55, 0.5, 1)
+
+[node name="Pijakan" type="StaticBody2D" parent="Simpang/Jembatan"]
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Jembatan/Pijakan"]
+shape = SubResource("Rect268x12")
+one_way_collision = true
+disabled = true
+
+[node name="Aliran" type="Line2D" parent="Simpang"]
+z_index = 3
+width = 3.0
+default_color = Color(0.5, 1, 0.85, 0.9)
+material = SubResource("Tambah")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Denyut" type="Node2D" parent="Simpang"]
+z_index = 4
+visible = false
+
+[node name="Titik" type="Sprite2D" parent="Simpang/Denyut"]
+position = Vector2(0, 0)
+texture = ExtResource("cahaya")
+scale = Vector2(0.12, 0.12)
+modulate = Color(0.6, 1, 0.9, 1)
+material = SubResource("Tambah")
+
+[node name="Cahaya" type="PointLight2D" parent="Simpang/Denyut"]
+position = Vector2(0, 0)
+color = Color(0.5, 1, 0.85, 1)
+energy = 0.8
+texture = ExtResource("cahaya")
+texture_scale = 0.6
+
+[node name="Terminal" type="Node2D" parent="Simpang"]
+position = Vector2(3210, 448)
+script = ExtResource("objek")
+titik_nara = Vector2(-30, -120)
+aktif = false
+petunjuk = Array[String](["Ada terminal tua di bawah lumut itu.", "Dekati terminal lalu tekan E."])
+
+[node name="Layar" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(0, -38)
+texture = ExtResource("term_mati")
+scale = Vector2(0.78, 0.78)
+modulate = Color(0.55, 0.7, 0.66, 1)
+
+[node name="Lumut0" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(-24, -74)
+texture = ExtResource("lumut")
+scale = Vector2(0.42, 0.42)
+modulate = Color(0.3, 0.55, 0.42, 1)
+z_index = 1
+
+[node name="Lumut1" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(20, -76)
+texture = ExtResource("lumut")
+scale = Vector2(0.36, 0.36)
+modulate = Color(0.3, 0.55, 0.42, 1)
+flip_h = true
+z_index = 1
+
+[node name="Lumut2" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(34, -30)
+texture = ExtResource("lumut")
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.3, 0.55, 0.42, 1)
+z_index = 1
+
+[node name="Lumut3" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(-36, -16)
+texture = ExtResource("lumut")
+scale = Vector2(0.28, 0.28)
+modulate = Color(0.3, 0.55, 0.42, 1)
+flip_h = true
+z_index = 1
+
+[node name="Sulur" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(30, -60)
+texture = ExtResource("sulur")
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.45, 0.7, 0.55, 1)
+z_index = 1
+
+[node name="Cahaya" type="PointLight2D" parent="Simpang/Terminal"]
+position = Vector2(0, -40)
+color = Color(0.45, 1, 0.85, 1)
+energy = 0.0
+texture = ExtResource("cahaya")
+texture_scale = 1.6
+
+[node name="Area" type="Area2D" parent="Simpang/Terminal"]
+position = Vector2(0, -40)
+collision_layer = 0
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/Terminal/Area"]
+shape = SubResource("Rect80x90")
+
+[node name="Prompt" type="Sprite2D" parent="Simpang/Terminal"]
+position = Vector2(-10, -100)
+texture = ExtResource("promptE")
+z_index = 20
+visible = false
+
+[node name="Label" type="Label" parent="Simpang/Terminal/Prompt"]
+offset_left = 9.0
+offset_top = -6.0
+offset_right = 60.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.6, 1)
+theme_override_font_sizes/font_size = 8
+text = "Arsip"
+
+[node name="Log" type="Node2D" parent="Simpang/Terminal"]
+position = Vector2(150, -118)
+visible = false
+z_index = 15
+
+[node name="Panel" type="ColorRect" parent="Simpang/Terminal/Log"]
+offset_left = -112.0
+offset_top = -34.0
+offset_right = 112.0
+offset_bottom = 34.0
+mouse_filter = 2
+color = Color(0.03, 0.16, 0.15, 0.86)
+material = SubResource("TerangSendiri")
+
+[node name="Teks" type="Label" parent="Simpang/Terminal/Log"]
+offset_left = -108.0
+offset_top = -32.0
+offset_right = 108.0
+offset_bottom = 32.0
+material = SubResource("TerangSendiri")
+theme_override_colors/font_color = Color(0.6, 1, 0.9, 1)
+theme_override_font_sizes/font_size = 7
+text = ""
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="PemicuSimpang" type="Area2D" parent="Simpang"]
+position = Vector2(1830, 540)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Bentuk" type="CollisionShape2D" parent="Simpang/PemicuSimpang"]
+shape = SubResource("Rect40x240")
+
+[node name="PemicuLonceng" type="AudioStreamPlayer2D" parent="Simpang"]
+position = Vector2(4200, 420)
+max_distance = 4200.0
+attenuation = 0.6
+
+[node name="TitikAlyaPanel" type="Marker2D" parent="Simpang"]
+position = Vector2(1800, 612)
+
+[node name="Adegan1" type="Node2D" parent="."]
+script = ExtResource("adegan1")
+
+[node name="Adegan2" type="Node2D" parent="."]
+script = ExtResource("adegan2")
+
+[node name="Alya" type="CharacterBody2D" parent="." instance=ExtResource("alya")]
+position = Vector2(262, 612)
+collision_layer = 0
+
+[node name="Nara" type="Node2D" parent="." instance=ExtResource("nara")]
+position = Vector2(300, 520)
+
+[node name="Player" type="CharacterBody2D" parent="." instance=ExtResource("player")]
+position = Vector2(230, 498)
+
+[node name="TujuanHUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." instance=ExtResource("pause")]
+process_mode = 3
+
