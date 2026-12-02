@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/panel_peringatan.png.import
-uid="uid://dujmgxnp3x63u"
-path="res://.godot/imported/panel_peringatan.png-ec31169e903ae3e9dac2a6f8a689ff27.ctex"
-========
 uid="uid://nawq21o1l4dp"
 path="res://.godot/imported/holo_kirana_2.png-dd42e461848964a774b8add339a1d4d1.ctex"
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab2_RimbaNiskala/Balairung/Gambar/holo_kirana_2.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/panel_peringatan.png.import
-source_file="res://Environment/CityRuins/Decor/panel_peringatan.png"
-dest_files=["res://.godot/imported/panel_peringatan.png-ec31169e903ae3e9dac2a6f8a689ff27.ctex"]
-========
 source_file="res://Bab2_RimbaNiskala/Balairung/Gambar/holo_kirana_2.png"
 dest_files=["res://.godot/imported/holo_kirana_2.png-dd42e461848964a774b8add339a1d4d1.ctex"]
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab2_RimbaNiskala/Balairung/Gambar/holo_kirana_2.png.import
 
 [params]
 

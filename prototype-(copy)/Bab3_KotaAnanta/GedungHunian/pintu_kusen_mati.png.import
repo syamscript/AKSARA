@@ -2,26 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/pintu_kusen_aktif.png.import
-uid="uid://da3snknf3342f"
-path="res://.godot/imported/pintu_kusen_aktif.png-03847d3cccafa6744e4a3dc27745a49e.ctex"
-========
 uid="uid://on7yndu0wlhj"
 path="res://.godot/imported/pintu_kusen_mati.png-8326c90f2cb5a5cd62d35c897ef65652.ctex"
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<<< HEAD:prototype-(copy)/Bab3_KotaAnanta/CityRuins/Decor/pintu_kusen_aktif.png.import
-source_file="res://Environment/CityRuins/Decor/pintu_kusen_aktif.png"
-dest_files=["res://.godot/imported/pintu_kusen_aktif.png-03847d3cccafa6744e4a3dc27745a49e.ctex"]
-========
 source_file="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png"
 dest_files=["res://.godot/imported/pintu_kusen_mati.png-8326c90f2cb5a5cd62d35c897ef65652.ctex"]
->>>>>>>> 1ebb2a043dc4ec645c856310418548373b6a15f6:prototype-(copy)/Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png.import
 
 [params]
 
