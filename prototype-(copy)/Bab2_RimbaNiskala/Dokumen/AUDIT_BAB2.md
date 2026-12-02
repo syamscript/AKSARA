@@ -11,6 +11,7 @@ Dibuat dengan bantuan AI (Claude); silakan direvisi tim. Aturan tetap: lihat `Ba
 | Balairung Lima Nadi | **tetap terpisah**; titik sambung disiapkan di akhir A7 |
 | Aset | CC0 + Legacy-Fantasy (aset tim), slot tim ditandai |
 Skema & denah yang disetujui: `skema_*.png`, `denah_1_hulu.png`, `denah_2_kolam.png`, `denah_3_sanctum.png` di folder ini.
+Peta keseluruhan hasil jadi (render dari game + anotasi): `peta_bab2_keseluruhan.png` (`alat_bantu/render_peta_bab2.gd` + `anotasi_peta_bab2.py`).
 
 ## Batch 1: Adegan 1–2 (`bab2_hulu.tscn`)
 | Pemeriksaan | Hasil |
@@ -29,6 +30,31 @@ Skema & denah yang disetujui: `skema_*.png`, `denah_1_hulu.png`, `denah_2_kolam.
 
 Catatan uji: proyek memakai 200 tick fisika/detik; uji memakai waktu game. Di uji headless, `last_tap_time` pemain di-reset
 sebelum menekan arah agar "ketuk dua kali = lari" (diukur jam dinding) tidak terpicu karena waktu uji dipercepat.
+
+## Batch 2: Adegan 3–7 (`bab2_hulu.tscn` lembah, `bab2_kolam.tscn`, `bab2_sanctum.tscn`)
+Pilihan tambahan pengguna: gaya Fragmen Memori **A · Ruang Memori di dunia**; skema `skema_a3.png` … `skema_a7.png` disetujui ("Setuju, bangun semua").
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Dialog persis naskah (`cek_dialog_bab2.py`) | A3 18/18, A4 22/22, A5 18/18, A6 20/20 (termasuk baris SANG PENJAGA via `gema.call`), A7 19/19. **Total Bab 2: 131/131**, 0 baris script di luar naskah |
+| `audit_path.py` | 0 masalah di file baru (temuan lama `Balairung/balairung.gd` tetap) |
+| `audit_muat.gd` (Bab 1, 2, 3, Umum) | 104 file, gagal 0 |
+| `cek_nama_ganda.py` (path node ganda di .tscn) | 3 scene Bab 2: tidak ada |
+| `uji_transisi.gd`, `uji_transisi_bab1_bab2.gd` | lulus |
+| `uji_transisi_bab2.gd` (baru) | lulus: hulu → kolam → sanctum, pemain ada di tiap scene |
+| `uji_bab2_a12.gd` (disesuaikan: batas sementara dihapus) | 0 gagal |
+| `uji_bab2_a3.gd` | 0 gagal: sunyi, mutan mengamati, arena tertutup, terjangan mendorong (tanpa HP), sisi mengeras → tertahan, punggung → goyah, jerat → lenyap, pindai, tujuan kolam |
+| `uji_bab2_a45.gd` | 0 gagal: urutan salah → reset, urutan benar → kristal terbuka, Ruang Memori, Fragmen Memori I, gerbang; celah, penyapu, panel 1/2, jembatan bisa dipijak, 2 mutan dijerat, panel utama, lubang akses |
+| `uji_bab2_a67.gd` (+ `-- lewati`, `-- lewati pindah`) | 0 gagal: lampu padam, akar menutup, serangan mendorong, tahan E simpul, Penjaga menutup simpul, fase 2, fase akhir, naik pijakan & struktur, simpul pusat → berlutut, pintu inti, A7 peta/memori/pesan sistem/jalur kereta, kartu BAB 2 SELESAI, tombol Lanjut ke Bab 3 → `city_ruins_level` |
+| Render | `out/uji3`, `out/uji45`, `out/uji67` dicek (lihat pratinjau di paket) |
+| Await memakai `(Engine.get_main_loop() as SceneTree)` | ya; tidak ada `get_tree().create_timer` di file baru |
+| Scene ditulis generator teks | ya: `buat_tscn_bab2_hulu.py`, `buat_tscn_bab2_kolam.py`, `buat_tscn_bab2_sanctum.py` (`gen_bab2.py`) |
+
+Perbaikan saat uji: siklus serangan Penjaga memakai nomor generasi (siklus lama berhenti saat dimulai ulang); Alya dilepas dari titik jaga
+sebelum dipanggil (`jaga_di(null)`); tebasan pada mutan yang goyah diteruskan ke jerat; pemain dibuka kuncinya setelah Panel 2;
+pijakan & struktur fase akhir digeser agar terjangkau lompatan biasa/ganda.
+Perbaikan dari render: Alya dipindah ke dalam arena sebelum akar menutup (sebelumnya bisa terjepit di mulut koridor);
+kamera pemain melebar & bergeser ke arah Penjaga selama bos agar Aksa dan Penjaga sama-sama terlihat (dipulihkan setelah Penjaga tenang).
 
 ## Ukuran gerak yang dipakai (Bab 2)
 - Lompatan biasa: puncak ±66 px → pijakan bertingkat **52 px** (64 px terlalu pas, gagal saat diuji).

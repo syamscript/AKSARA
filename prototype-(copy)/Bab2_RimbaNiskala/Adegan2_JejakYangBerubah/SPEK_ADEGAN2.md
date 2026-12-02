@@ -17,7 +17,7 @@ Naskah: `STORYLINE_BAB2_RIMBA_NISKALA.md` Adegan 2. Denah: `Dokumen/denah_1_hulu
 | 2560–2780 | jalur atas U2, **simpul 2** (x 2690) |
 | 2776–3044 | **jembatan akar** di atas jurang, terbentuk setelah simpul 2 |
 | 3040–3440 | jalur atas U3, **terminal tua berlumut** (x 3210) |
-| 3440–3880 | turun ke lantai 640; **batas sementara** rumpun akar di x 3880 (Adegan 3 Lembah Spora menyusul) |
+| 3440–3880 | turun ke lantai 640, lalu ke Lembah Spora (Adegan 3, lantai y 736). Batas sementara batch 1 sudah dihapus |
 Lonceng rendah: `gong_ageng.wav` diperlambat (0,62×) tiap 6,5 dt dari arah Lembah Spora (AudioStreamPlayer2D x 4200, makin dekat makin jelas).
 
 ## Alur
@@ -55,7 +55,7 @@ Lonceng rendah: `gong_ageng.wav` diperlambat (0,62×) tiap 6,5 dt dari arah Lemb
 | ✅ | Nara diam lebih lama; baris rusak berkedip; layar padam | Nara berkedip 1,4 dt; baris merah berkedip 8×; layar mati |
 | ✅ | AKSA / NARA | persis naskah |
 | ✅ | Tujuan "Temukan sumber aktivitas di Lembah Spora" | ✅ |
-| 🟡 | Melanjutkan melewati platform akar dan celah bebatuan | turunan 2 anak tangga tanah ke lantai 640; berakhir di batas sementara (Adegan 3 menyusul) |
+| ✅ | Melanjutkan melewati platform akar dan celah bebatuan | turunan 2 anak tangga tanah ke lantai 640, lalu ke Lembah Spora (Adegan 3) |
 
 **18/18 baris dialog Adegan 2 cocok persis dengan naskah** (dicek otomatis `alat_bantu/cek_dialog_bab2.py`).
 
