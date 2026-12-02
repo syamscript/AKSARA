@@ -56,6 +56,10 @@ pijakan & struktur fase akhir digeser agar terjangkau lompatan biasa/ganda.
 Perbaikan dari render: Alya dipindah ke dalam arena sebelum akar menutup (sebelumnya bisa terjepit di mulut koridor);
 kamera pemain melebar & bergeser ke arah Penjaga selama bos agar Aksa dan Penjaga sama-sama terlihat (dipulihkan setelah Penjaga tenang).
 
+Perbaikan setelah dicoba pengguna (2 Des malam): di Adegan 3 pemicu "hutan sunyi" (x 3800) ada di anak tangga, di luar dinding akar kiri (x 3858),
+sehingga dinding menutup dengan Aksa & Alya tertinggal di luar arena (mentok). Kini Aksa berjalan ke x 3990 dan Alya ke titik jaganya sebelum dinding menutup.
+`uji_bab2_a3.gd` sekarang berjalan seperti pemain (tombol dilepas begitu adegan mulai) dan mengecek posisi Aksa & Alya; uji ini gagal di kode lama dan lulus setelah perbaikan.
+
 ## Ukuran gerak yang dipakai (Bab 2)
 - Lompatan biasa: puncak ±66 px → pijakan bertingkat **52 px** (64 px terlalu pas, gagal saat diuji).
 - Celah 64 px: lompat sambil berlari (±96 px) atau lompat ganda; berjalan + lompat biasa (±58 px) tidak cukup.

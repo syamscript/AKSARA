@@ -80,6 +80,18 @@ func _masuk(b: Node) -> void:
 		"ALYA|Ia sedang menatapmu. Aku tidak suka kalau sesuatu menatap kita seperti sedang menghitung.",
 	])
 	_pemain.terkunci = true
+	# Aksa & Alya masuk ke lantai lembah dulu: pemicu sunyi ada di anak tangga (x 3800), di luar dinding akar kiri (x 3858)
+	var titik_alya: Vector2 = get_node("../Lembah/TitikAlya").global_position
+	if _alya:
+		_alya.jaga_di(null)
+		_alya.pergi_ke(titik_alya.x + 20.0, 1.4)
+	if _kaki().x < 3960.0:
+		await _jalan_aksa(3990.0, 1.0)
+	if _alya:
+		_alya.lepas_arahan()
+		if _alya.global_position.x < titik_alya.x - 10.0:
+			_alya.global_position = titik_alya
+			_alya.velocity = Vector2.ZERO
 	# akar menutup arena kiri & kanan; Alya berjaga di tepi kiri
 	_bunyi(BUNYI_AKAR, -6.0)
 	for d in dinding:

@@ -21,7 +21,7 @@ Terjangan mutan hanya mendorong Aksa mundur (`dorong_mundur`). Mutan tidak "mati
 ## Alur
 1. Aksa melewati akar patah: hutan sunyi, lonceng berhenti. ALYA / NARA.
 2. Kamera sinematik (dibatasi ke arena). Mutan keluar dari balik akar, kepalanya mengikuti Aksa (`_mengamati`). 3 baris naskah.
-3. Dinding akar menutup arena, saber aktif, mutan menerjang. Prompt naskah **"[Klik Kiri/K] Sword Saber    [Shift] Menghindar"**.
+3. Aksa berjalan turun ke lantai lembah (x 3990) dan Alya ke titik jaganya (x 3905), lalu dinding akar menutup arena, saber aktif, mutan menerjang. Prompt naskah **"[Klik Kiri/K] Sword Saber    [Shift] Menghindar"**.
 4. Saber menyilaukan mutan → mundur. Tebasan dari **sisi yang sama 2×** → sisi itu mengeras (lapisan ungu), tebasan berikutnya **tertahan**.
    Mutan juga belajar arah hindar Aksa (terjangan digeser ±90 px). Saat pertama tertahan: 3 baris naskah.
 5. Setelah terjangan, punggung mutan terbuka ±1,8 dt (berkilau). 2 tebasan punggung → **goyah/pusing** 7 dt.
