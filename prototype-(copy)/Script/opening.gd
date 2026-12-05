@@ -5,7 +5,7 @@ extends Node2D
 
 enum State { SPLASH, INTRO, TITLE, MENU, MODAL, LEAVING }
 
-const NEXT_SCENE := "res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn"
+const NEXT_SCENE := "res://Bab0_Prolog/prolog_inti.tscn"   # [Mulai] -> Prolog (Adegan 1); Prolog berakhir di Bab 1
 const FALLBACK_SCENE := "res://Scene/aksara.tscn"
 
 
