@@ -2,9 +2,9 @@
 # Naskah: storyline Bab 1 Adegan 4. Urutan:
 #   1. Pintu otomatis terbuka ke aula luas. Cahaya merah memenuhi ruangan; satu mutan (golem kristal) bangkit dari
 #      bayang-bayang (naskah: tiga mutan; dikurangi jadi satu - keputusan tim 5 Des 2026). NARA / AKSA "Alya, tetap di belakangku." / ALYA. Alya berjaga di langkan dekat pintu (jaga_di).
-#   2. Prompt Perfect Dodge + NARA (pola serangan; dialog persis naskah).
+#   2. Prompt menghindar (tanpa Perfect Dodge) + NARA (pola serangan).
 #   3. Bertarung melawan satu mutan: satu FIGHT MODE (Umum_Bab1/fight_mode.gd). Bertahan = ketik HINDAR;
-#      selesai cepat (sisa waktu >= 55%) = PERFECT DODGE (waktu melambat, mutan terhuyung).
+#      berhasil = Aksa mundur menghindar lalu maju lagi. Tidak ada Perfect Dodge (keputusan tim 5 Des 2026).
 #      Serang = TEBAS / SAYAT. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
 #   4. Setelah mutan tumbang, energi pedang mereda perlahan.
 #      AKSA / ALYA / AKSA / NARA (tersenyum bangga) / AKSA / NARA.
@@ -95,8 +95,8 @@ func _masuk(b: Node) -> void:
 	var saber = get_node("../Adegan3").saber
 	if saber:
 		saber.nyalakan()
-	# Perfect Dodge (naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge")
-	_petunjuk("Ketik [HINDAR] dengan cepat sebelum serangan musuh\nuntuk melakukan Perfect Dodge", false)   # disesuaikan untuk Fight Mode
+	# naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge" -> Perfect Dodge ditiadakan (keputusan tim)
+	_petunjuk("Ketik [HINDAR] sebelum serangan musuh mengenai Aksa\nuntuk menghindar", false)   # disesuaikan untuk Fight Mode
 	var p = _p_aktif
 	await Percakapan.putar(self, ["NARA|Aksa, perhatikan pola serangannya. Hindari saat kristal di tubuhnya menyala terang, lalu serang dari titik butanya!"])   # disesuaikan: naskah "mereka"
 	if is_instance_valid(p):
@@ -111,7 +111,7 @@ func _masuk(b: Node) -> void:
 		await g.jalan_ke(_kaki_x() + 70.0, 90.0)
 		await fight.mulai(_pemain, g, {
 			"kata_bertahan": "HINDAR", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3, "hp_pemain": 3,
-			"durasi": 3.0, "perfect": true, "saber": saber, "label_bertahan": "Hindari"})
+			"durasi": 3.0, "saber": saber, "label_bertahan": "Hindari", "gerak_hindar": true})
 		g.padam()
 		kalah += 1
 		await _tunggu(1.0)

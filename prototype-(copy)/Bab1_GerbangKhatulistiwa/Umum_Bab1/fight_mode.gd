@@ -3,21 +3,20 @@
 # Dipakai Adegan 3 (latihan) & Adegan 4.
 #   var hasil = await FightMode.buat(self).mulai(pemain, golem, {opsi})   -> true bila monster kalah
 # Opsi: kata_bertahan ("TANGKIS"), kata_serang (["TEBAS", "SAYAT"]), hp_monster (3), hp_pemain (3), durasi (3.0),
-#       tanpa_kalah (false = kalah -> ulangi monster yang sama), perfect (false = Perfect Dodge saat bertahan cepat),
-#       saber (Sword Saber untuk animasi tebasan), label_bertahan ("Tangkis").
+#       tanpa_kalah (false = kalah -> ulangi monster yang sama),
+#       saber (Sword Saber untuk animasi tebasan), label_bertahan ("Tangkis"),
+#       gerak_hindar (true = saat kata bertahan berhasil Aksa mundur sesaat lalu maju lagi; dipakai untuk HINDAR).
 # Selama Fight Mode, huruf A-Z hanya dipakai untuk mengetik (tidak memicu tombol lain).
 extends CanvasLayer
 
-signal perfect_dodge
 
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
 const BUNYI_BENAR := preload("res://SFX/UI/dialog_blip_01.wav")
 const BUNYI_SALAH := preload("res://SFX/UI/error_02.wav")
-const BUNYI_PERFECT := preload("res://SFX/UI/glitch_02.wav")
 const WARNA_TEKS := Color(0.96, 0.91, 0.68)
 const WARNA_TOMBOL := Color(0.45, 0.92, 0.88)
 const WARNA_BENAR := Color(0.45, 1.0, 0.55)
-const BATAS_PERFECT := 0.55            # sisa waktu >= 55% saat kata bertahan selesai = Perfect Dodge
+const JARAK_HINDAR := 56.0             # px mundur saat HINDAR berhasil (opsi gerak_hindar)
 
 var manager: CombatManager
 var aktif := false
@@ -25,7 +24,6 @@ var gagal_pertama := true
 var _pemain: CharacterBody2D
 var _monster: Node2D
 var _opsi := {}
-var _rasio_terakhir := 1.0
 var _kotak: PanelContainer
 var _chip: Label
 var _kata: RichTextLabel
@@ -35,6 +33,7 @@ var _hp_aksa: HBoxContainer
 var _baris_aksa: Control
 var _salah_t := 0.0
 var _hasil_terakhir := true
+var _menghindar := false
 
 static func buat(induk: Node) -> CanvasLayer:
 	var f = load("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.gd").new()
@@ -48,7 +47,6 @@ func _ready() -> void:
 	add_child(manager)
 	manager.turn_started.connect(func(_t, _p, _w) -> void: _gambar_kata())
 	manager.typed_changed.connect(func(_i) -> void:
-		_rasio_terakhir = manager.get_time_ratio()
 		_gambar_kata())
 	manager.input_error.connect(func(_a, _b) -> void:
 		_salah_t = 0.25
@@ -130,10 +128,11 @@ func _input(e: InputEvent) -> void:
 func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
 	if fase == CombatManager.Phase.DEFEND:
 		if berhasil:
-			_aksi_pemain("block", 0.35, false)
+			if _opsi.get("gerak_hindar", false):
+				_hindar_mundur()
+			else:
+				_aksi_pemain("block", 0.35, false)
 			_serang_monster()
-			if _opsi.get("perfect", false) and _rasio_terakhir >= BATAS_PERFECT:
-				_perfect()
 		else:
 			_serang_monster()
 			_kena_pemain()
@@ -153,15 +152,26 @@ func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
 		if nara:
 			nara.bicara("Ketik hurufnya berurutan sebelum garis waktunya habis, Aksa.", 3.2)   # BUKAN dari naskah
 
-func _perfect() -> void:
-	perfect_dodge.emit()
-	_bunyi(BUNYI_PERFECT, -6.0)
-	Engine.time_scale = 0.3
-	PetunjukLayar.spanduk(self, "PERFECT DODGE", 0.9)
-	await (Engine.get_main_loop() as SceneTree).create_timer(0.8, true, false, true).timeout
-	Engine.time_scale = 1.0
-	if is_instance_valid(_monster) and _monster.has_method("kena"):
-		_monster.kena(12.0)                       # musuh terhuyung; nyawanya tetap habis tepat di serangan ke-3
+## HINDAR berhasil: Aksa melompat mundur menjauhi musuh (tetap menghadap musuh), sesaat, lalu maju lagi ke tempat semula.
+func _hindar_mundur() -> void:
+	if not (is_instance_valid(_pemain) and is_instance_valid(_monster)) or _menghindar:
+		return
+	_menghindar = true
+	var x0 := _pemain.global_position.x
+	var arah := -signf(_monster.global_position.x - (x0 + 70.0))   # menjauhi musuh
+	if arah == 0.0:
+		arah = -1.0
+	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D   # bayangan transparan seperti dash [Shift]
+	var tw := _pemain.create_tween()
+	tw.tween_property(_pemain, "global_position:x", x0 + JARAK_HINDAR * arah, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if aksa:
+		tw.parallel().tween_property(aksa, "modulate:a", 0.45, 0.08)
+	tw.tween_interval(0.16)
+	if aksa:
+		tw.tween_property(aksa, "modulate:a", 1.0, 0.08)
+	tw.tween_property(_pemain, "global_position:x", x0, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	_menghindar = false
 
 func _aksi_pemain(nama: String, lama: float, maju: bool) -> void:
 	if is_instance_valid(_pemain) and _pemain.has_method("mainkan_aksi"):

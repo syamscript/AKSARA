@@ -1,6 +1,6 @@
 # SPEK Bab 1 Adegan 3: Ruang Dekontaminasi (sinematik → gameplay)
 
-Scene: `Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn` (x 3456–4416), script `adegan3_dekontaminasi.gd` pada node `Adegan3`.
+Scene: `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn` (x 3456–4416), script `adegan3_dekontaminasi.gd` pada node `Adegan3`.
 Pertarungan memakai **Fight Mode mengetik** (sistem PR #10, dipilih pengguna 5 Des 2026; sebelumnya Usulan A "potong & kurung").
 
 ## Alur

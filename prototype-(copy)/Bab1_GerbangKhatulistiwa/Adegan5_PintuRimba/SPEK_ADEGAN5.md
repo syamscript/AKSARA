@@ -1,6 +1,6 @@
 # SPEK Bab 1 Adegan 5: Pintu Rimba (gameplay lalu sinematik, Akses Lift Niskala)
 
-Scene: `Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn` (x 6080–8448), script `adegan5_pintu_rimba.gd` pada node `Adegan5`.
+Scene: `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn` (x 6080–8448), script `adegan5_pintu_rimba.gd` pada node `Adegan5`.
 Node level: `Rimba` (lorong, ruang gerbang, panel, pijakan akar, simpul, gerbang) dan `Hutan` (di balik gerbang).
 Puzzle: **Opsi 2 "Jalur Akar"** (dipilih pengguna dari `denah_adegan5.png`).
 

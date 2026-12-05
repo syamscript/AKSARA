@@ -66,7 +66,7 @@ corner_radius_bottom_left = 3
 [node name="Opening" type="Node2D" unique_id=1828580336]
 script = ExtResource("1_t52o3")
 
-[node name="BGM" type="AudioStreamPlayer" parent="."]
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=258059819]
 stream = ExtResource("8_biolm")
 volume_db = -40.0
 

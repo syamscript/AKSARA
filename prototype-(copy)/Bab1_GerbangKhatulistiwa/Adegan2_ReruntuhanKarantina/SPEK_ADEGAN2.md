@@ -1,6 +1,6 @@
 # SPEK Bab 1 Adegan 2: Reruntuhan Karantina (gameplay, Lorong Gate of Equator)
 
-Scene: `Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn` (x 1150–3520), script `adegan2_karantina.gd` pada node `Adegan2`.
+Scene: `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn` (x 1150–3520), script `adegan2_karantina.gd` pada node `Adegan2`.
 Script pendukung: `neon_kedip.gd`, `kabel_memercik.gd`, `aksara_emas.gd`. Peta: `../Dokumen/PETA_BAB1.png`.
 
 ## Tata letak (lantai y 640, plafon y 416 = 7 tile; Aksa ±58 px)
