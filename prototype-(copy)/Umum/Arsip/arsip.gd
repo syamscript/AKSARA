@@ -8,7 +8,7 @@ static var ditemukan := {}          # id -> {"judul": ..., "isi": ...}
 static var catatan := {}            # id -> {"judul": ..., "isi": ...} (non-fragmen, mis. papan arsip)
 static var total_bab3 := 8
 # ditambah dengan bantuan AI: penghitung per bab (Bab 1 punya 2 fragmen opsional; Bab 3 memakai total_bab3)
-static var total_per_bab := {"bab1": 2}
+static var total_per_bab := {"bab1": 2, "bab2": 1}   # bab2: catatan 018 (Adegan 2)
 static var bab_fragmen := {}        # id -> "bab1" / "bab3"
 
 static func catat(id: String, judul: String, isi: String) -> int:

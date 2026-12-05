@@ -34,6 +34,7 @@ const BUNYI_NADA := [
 @export var tujuan_simpul := "Alirkan Resonansi ke empat simpul (%d/4)"   # BUKAN dari naskah (teks HUD)
 @export_file("*.tscn") var scene_awal_bab1 := "res://Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn"
 @export_file("*.tscn") var scene_menu := "res://Scene/menu.tscn"
+@export_file("*.tscn") var scene_bab2 := "res://Bab2_RimbaNiskala/bab2_hulu.tscn"   # ditambah dengan bantuan AI (Bab 2)
 
 @onready var rimba: Node2D = get_node("../Rimba")
 @onready var panel: Node2D = get_node("../Rimba/Panel")
@@ -454,6 +455,7 @@ func _kartu_selesai() -> void:
 	var baris := HBoxContainer.new()
 	baris.alignment = BoxContainer.ALIGNMENT_CENTER
 	baris.add_theme_constant_override("separation", 14)
+	var btn_lanjut := _tombol("Lanjut ke Bab 2", Color(0.45, 1.0, 0.8, 0.9))      # ditambah dengan bantuan AI (Bab 2)
 	var btn_ulangi := _tombol("Ulangi Bab 1", Color(0.95, 0.85, 0.6, 0.85))
 	var btn_menu := _tombol("Kembali ke Menu", Color(0.55, 0.92, 0.86, 0.85))
 	btn_ulangi.pressed.connect(func() -> void:
@@ -461,6 +463,12 @@ func _kartu_selesai() -> void:
 		(Engine.get_main_loop() as SceneTree).change_scene_to_file(scene_awal_bab1))
 	btn_menu.pressed.connect(func() -> void:
 		(Engine.get_main_loop() as SceneTree).change_scene_to_file(scene_menu))
+	btn_lanjut.pressed.connect(func() -> void:
+		(Engine.get_main_loop() as SceneTree).change_scene_to_file(scene_bab2))
+	if scene_bab2 != "" and ResourceLoader.exists(scene_bab2):
+		baris.add_child(btn_lanjut)
+	else:
+		btn_lanjut.free()
 	baris.add_child(btn_ulangi)
 	baris.add_child(btn_menu)
 	for c in [judul, sub, ringkasan, jeda, baris]:
@@ -469,7 +477,10 @@ func _kartu_selesai() -> void:
 	lapis.add_child(tengah)
 	add_child(lapis)
 	await create_tween().tween_property(wadah, "modulate:a", 1.0, 1.5).finished
-	btn_ulangi.grab_focus()
+	if is_instance_valid(btn_lanjut):
+		btn_lanjut.grab_focus()
+	else:
+		btn_ulangi.grab_focus()
 
 func _label(teks: String, ukuran: int, warna: Color) -> Label:
 	var l := Label.new()
