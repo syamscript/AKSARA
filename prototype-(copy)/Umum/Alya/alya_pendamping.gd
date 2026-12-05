@@ -1,5 +1,5 @@
 # ALYA sebagai pendamping: mengikuti Aksa (berjalan, melompat naik, turun dari tepian), bisa berkomentar lewat gelembung.
-# Sprite memakai alya-right.png buatan tim (arah kiri = flip).
+# Sprite memakai Umum/Alya/Gambar/alya_final.png buatan tim (satu pose; arah kiri = flip; skala 0.61 agar setinggi lama).
 # Alya tidak bertabrakan dengan Aksa. Ia tetap di sisi tempatnya berdiri selama Aksa masih dekat (zona tenang),
 # jadi saat Aksa bolak-balik, Alya tidak melompati Aksa.
 # KAMERA ROMBONGAN: kalau Alya terpisah lantai/jauh dari Aksa, kamera Aksa sedikit menjauh (zoom out) dan bergeser
@@ -191,7 +191,7 @@ func _animasi() -> void:
 				sprite.play("lompat")
 		else:
 			sprite.stop()
-			sprite.frame = 1
+			sprite.frame = mini(1, sprite.sprite_frames.get_frame_count(sprite.animation) - 1)
 		if absf(velocity.x) > 8.0:
 			sprite.flip_h = velocity.x < 0.0
 		return
@@ -200,7 +200,11 @@ func _animasi() -> void:
 		sprite.speed_scale = 1.6 if absf(velocity.x) > kecepatan_jalan + 10.0 else 1.0
 		if sprite.animation != "jalan" or not sprite.is_playing():
 			sprite.play("jalan")
+		# sprite satu pose: langkah ditandai ayunan naik-turun kecil
+		if sprite.sprite_frames.get_frame_count("jalan") <= 1:
+			sprite.position.y = -absf(sin(Time.get_ticks_msec() / 1000.0 * 10.0 * sprite.speed_scale)) * 2.0
 	else:
+		sprite.position.y = 0.0
 		sprite.flip_h = (_pemain.global_position.x < global_position.x) if _pemain else sprite.flip_h
 		if hadap_paksa != 0.0:
 			sprite.flip_h = hadap_paksa < 0.0

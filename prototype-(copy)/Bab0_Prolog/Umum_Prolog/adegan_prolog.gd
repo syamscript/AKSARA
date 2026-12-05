@@ -2,6 +2,7 @@
 # Script adegan: extends "res://Bab0_Prolog/Umum_Prolog/adegan_prolog.gd"
 extends Node2D
 
+const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
@@ -51,9 +52,10 @@ func _jalan_ke(x: float, kecepatan := 120.0) -> void:
 	var arah := signf(x - dari)
 	aksa.play("walk_R" if arah > 0.0 else "walk_L")
 	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
-	_pemain.set("_aksi_sisa", absf(x - dari) / kecepatan + 0.1)
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
+	_pemain.set("_aksi_sisa", absf(dx) / kecepatan + 0.1)
 	var tw := create_tween()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), maxf(absf(x - dari) / kecepatan, 0.2))
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, maxf(absf(dx) / kecepatan, 0.2))
 	await tw.finished
 	_pemain.set("_aksi_sisa", 0.0)
 	aksa.play("idle")
@@ -65,8 +67,9 @@ func _hadapkan(kanan: bool) -> void:
 func _berguling_ke(x: float) -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	var dari := _kaki().x
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), 0.4).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, 0.4).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(aksa, "rotation", TAU * signf(x - dari), 0.4)
 	await tw.finished
 	aksa.rotation = 0.0
