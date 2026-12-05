@@ -65,6 +65,7 @@
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/pipa_besar.png" id="pipa"]
 [ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="cahaya"]
 [ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="promptE"]
+[ext_resource type="PackedScene" path="res://Script/Combat/combat_encounter.tscn" id="combatakhir"]
 
 [sub_resource type="RectangleShape2D" id="RectTerm"]
 size = Vector2(70, 80)
@@ -2586,6 +2587,9 @@ script = ExtResource("adegan4")
 
 [node name="Adegan5" type="Node2D" parent="."]
 script = ExtResource("adegan5")
+
+[node name="CombatAkhir" parent="." instance=ExtResource("combatakhir")]
+position = Vector2(6180, 640)
 
 [node name="TitikNara" type="Marker2D" parent="."]
 position = Vector2(150, 560)

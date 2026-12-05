@@ -26,6 +26,9 @@ var step_timer := FIRST_STEP_DELAY
 # --- ditambah dengan bantuan AI (Claude): kunci gerak saat percakapan + pose lompat ---
 var terkunci := false          # true = input gerak/lompat diabaikan (dipakai Umum/Dialog/percakapan.gd)
 var _skala_sprite := Vector2.ONE
+var _posisi_ui := Vector2.ZERO
+# --- ditambah dengan bantuan AI (Claude): aksi visual tempur ketik (block/punch/kick) ---
+var _aksi_sisa := 0.0
 # --- ditambah dengan bantuan AI (Claude): Shift ketuk = menghindar, tahan = lari (naskah Bab 1: [Shift] menghindar) ---
 # Proyek TANPA pertarungan: menghindar hanya gerak cepat singkat; tidak ada HP. Rintangan memanggil dorong_mundur().
 signal menghindar_dimulai
@@ -51,6 +54,7 @@ var sfx_land_heavy: AudioStreamPlayer
 func _ready() -> void:
 	add_to_group("player")
 	_skala_sprite = player_ui.scale
+	_posisi_ui = player_ui.position
 	sfx_step = _make_sfx(["footstep_concrete_01", "footstep_concrete_02", "footstep_concrete_03", "footstep_concrete_04", "footstep_concrete_05"], -10.0)
 	sfx_jump = _make_sfx(["jump_01", "jump_02"], -10.0)
 	sfx_double_jump = _make_sfx(["double_jump"], -10.0)
@@ -70,7 +74,9 @@ func _make_sfx(names: Array, volume_db: float) -> AudioStreamPlayer:
 	return audio
 
 func _physics_process(delta: float) -> void:
-	
+
+	_aksi_sisa = maxf(_aksi_sisa - delta, 0.0)
+
 	# Reset jumlah lompatan saat menyentuh lantai.
 	if is_on_floor():
 		jump_count = 0
@@ -129,8 +135,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * current_speed
 	else:
 		player_ui.flip_h = facing == "walk_L"
-		player_ui.play("idle")
-		player_ui.speed_scale = 1.0
+		# Selama aksi tempur berjalan, jangan timpa animasinya dengan idle.
+		if _aksi_sisa <= 0.0:
+			player_ui.play("idle")
+			player_ui.speed_scale = 1.0
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	_pose_udara()
@@ -181,6 +189,57 @@ func _efek_lompat_ganda() -> void:
 	player_ui.scale = Vector2(_skala_sprite.x * 1.15, _skala_sprite.y * 0.85)
 	var tw := create_tween()
 	tw.tween_property(player_ui, "scale", _skala_sprite, 0.18).set_trans(Tween.TRANS_BACK)
+
+# --- ditambah dengan bantuan AI (Claude): aksi visual tempur ketik ---
+## Mainkan aksi tempur (block/punch/kick). Bila tim sudah membuat animasi dengan
+## nama itu, animasi tersebut dipakai; kalau belum, frame placeholder dipakai.
+func mainkan_aksi(nama: String, lama := 0.3, maju := true) -> void:
+	_aksi_sisa = lama
+	if player_ui.sprite_frames.has_animation(nama):
+		player_ui.play(nama)
+		player_ui.speed_scale = 1.0
+		return
+	if maju:                      # serangan: tahan frame langkah + maju sedikit
+		player_ui.play(facing)
+		player_ui.pause()
+		player_ui.frame = 2
+		var arah := 1.0 if facing == "walk_R" else -1.0
+		var tw := create_tween()
+		tw.tween_property(player_ui, "position:x", _posisi_ui.x + 12.0 * arah, 0.08)
+		tw.tween_property(player_ui, "position:x", _posisi_ui.x, 0.16)
+	else:                         # bertahan: idle + kilau biru
+		player_ui.play("idle")
+		player_ui.speed_scale = 1.0
+		var tw := create_tween()
+		tw.tween_property(player_ui, "modulate", Color(0.7, 0.95, 1.7, 1.0), 0.08)
+		tw.tween_property(player_ui, "modulate", Color.WHITE, lama)
+
+## Kedip merah + getar kamera singkat saat terkena serangan.
+func kedip_merah(lama := 0.35) -> void:
+	var tw := create_tween()
+	tw.tween_property(player_ui, "modulate", Color(1.9, 0.45, 0.5, 1.0), 0.06)
+	tw.tween_property(player_ui, "modulate", Color.WHITE, lama)
+	var kam := get_node_or_null("Camera2D") as Camera2D
+	if kam:
+		var ktw := kam.create_tween()
+		ktw.tween_property(kam, "offset", Vector2(4, -2), 0.04)
+		ktw.tween_property(kam, "offset", Vector2(-4, 2), 0.04)
+		ktw.tween_property(kam, "offset", Vector2(2, 1), 0.04)
+		ktw.tween_property(kam, "offset", Vector2.ZERO, 0.06)
+
+## Kalah: jatuh miring + meredup. Bangkit() memulihkan pose saat Retry Fight.
+func tumbang() -> void:
+	_aksi_sisa = 0.0
+	var arah := 1.0 if facing == "walk_R" else -1.0
+	var tw := create_tween()
+	tw.tween_property(player_ui, "rotation", -1.25 * arah, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# Ditunda supaya tidak ditimpa tween kedip_merah dari pukulan terakhir.
+	tw.parallel().tween_property(player_ui, "modulate", Color(0.55, 0.45, 0.5, 1.0), 0.3).set_delay(0.35)
+
+func bangkit() -> void:
+	player_ui.rotation = 0.0
+	player_ui.modulate = Color.WHITE
+	player_ui.play("idle")
 
 # --- ditambah dengan bantuan AI (Claude): menghindar & terdorong (tanpa HP) ---
 ## Mengurus Shift (ketuk/tahan), gerak menghindar, dan dorongan rintangan.

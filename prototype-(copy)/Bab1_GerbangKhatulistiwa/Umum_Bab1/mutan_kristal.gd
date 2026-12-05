@@ -35,6 +35,7 @@ const BUNYI_GERAM := preload("res://SFX/Environment/metal_debris_01.wav")
 const BUNYI_SEMPURNA := preload("res://SFX/UI/glitch_02.wav")
 const WARNA_KRISTAL := Color(1.0, 0.85, 0.95)
 const WARNA_NYALA := Color(1.8, 1.6, 0.7)
+const WARNA_GAMBAR := Color(2.1, 1.75, 2.3)
 
 @export var frames_tim: SpriteFrames
 @export var lantai_y := 640.0
@@ -85,7 +86,7 @@ func _ready() -> void:
 		_gambar.texture = TEX_DIAM
 		_gambar.offset = Vector2(0, -27)
 		_gambar.scale = Vector2(skala, skala)
-		_gambar.modulate = Color(2.1, 1.75, 2.3)          # siluet dicerahkan supaya terlihat di ruang gelap
+		_gambar.modulate = WARNA_GAMBAR          # siluet dicerahkan supaya terlihat di ruang gelap
 		add_child(_gambar)
 		for p in [Vector2(-9, -42), Vector2(-3, -52), Vector2(5, -47)]:     # punggung & bahu (hadap kanan)
 			var k := Sprite2D.new()
@@ -145,6 +146,42 @@ func silau(jarak := 70.0) -> void:
 	tw.tween_property(self, "global_position:x", _batasi(global_position.x + arah * jarak), 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	keadaan = Keadaan.PULIH
 	_sisa = 1.4
+
+# --- ditambah dengan bantuan AI (Claude): reaksi visual tempur ketik ---
+## Serangan visual singkat (tanpa HP / logika terjang): maju ke arah Aksa lalu kembali.
+func serang_visual(jarak := 26.0) -> void:
+	var arah := _arah
+	if _pemain:
+		arah = signf(_x_aksa() - global_position.x)
+	var x0 := global_position.x
+	_bunyi(BUNYI_GERAM, -12.0)
+	var tw := create_tween()
+	tw.tween_property(self, "global_position:x", x0 + arah * jarak, 0.12)
+	tw.tween_property(self, "global_position:x", x0, 0.2)
+
+## Terkena serangan: kedip merah + terpental sedikit lalu kembali.
+func kena(jarak := 22.0) -> void:
+	var arah := -_arah
+	if _pemain:
+		arah = signf(global_position.x - _x_aksa())
+	var x0 := global_position.x
+	if _gambar:
+		var tw := create_tween()
+		tw.tween_property(_gambar, "modulate", Color(2.6, 0.55, 0.65), 0.06)
+		tw.tween_property(_gambar, "modulate", WARNA_GAMBAR, 0.25)
+	_bunyi(BUNYI_TABRAK, -12.0)
+	var tw2 := create_tween()
+	tw2.tween_property(self, "global_position:x", x0 + arah * jarak, 0.1)
+	tw2.tween_property(self, "global_position:x", x0, 0.25)
+
+## Kalah: berhenti bergerak, miring, lalu memudar (encounter yang menghapus node).
+func tumbang() -> void:
+	aktif = false
+	set_physics_process(false)
+	_bunyi(BUNYI_TABRAK, -6.0)
+	var tw := create_tween()
+	tw.tween_property(self, "rotation", 0.5 * _arah, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(self, "modulate", Color(0.7, 0.55, 0.7, 0.0), 0.6).set_delay(0.2)
 
 ## Terjangan yang diatur adegan (sinematik), ke x tertentu
 func terjang_ke(x: float) -> void:
