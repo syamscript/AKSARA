@@ -51,12 +51,12 @@ Tujuan di layar:
 | jendela_isi_makan, jendela_isi_dapur (isi: meja makan + kursi, kompor, rak panci, botol) | Oldschool FPS decoration sprites (folder Kitchen) | knekko | CC0 | https://opengameart.org/content/oldschool-fps-decoration-sprites |
 | papan holo jalan | papan_holo_1-4 dari Adegan 1 (Warped City 2) | ansimuz | CC0 | https://opengameart.org/content/warped-city-2 |
 
-Pengolahan gambar memakai script `gen_adegan2.py` (dibuat dengan bantuan AI):
+Pengolahan gambar memakai script `gen_adegan2.py`:
 - **kendaraan berdebu:** warna dipudarkan, lalu 3 piksel teratas dicampur warna debu
 - **hologram:** diwarnai sian dengan garis pindai
 - **bingkai foto:** layar digelapkan dan diberi pola retak
 
-Tambahan (script `alat_bantu/gen_adegan3.py`, dibuat dengan bantuan AI):
+Tambahan (script `alat_bantu/gen_adegan3.py`):
 - **jendela_isi_makan / jendela_isi_dapur:** isinya sprite Kitchen milik knekko yang disusun tanpa diubah. Kompor dipotong bagian cerobongnya.
 - Yang **digambar script** sebagai bentuk sederhana: bingkai, sekat jendela, warna dinding dan lantai polos di dalam rumah, serta lapisan kaca tipis.
 

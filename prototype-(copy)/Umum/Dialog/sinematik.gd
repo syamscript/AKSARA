@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Lapisan SINEMATIK: bilah hitam atas/bawah, layar hitam (fade), kartu judul bab, dan petunjuk "Tahan E untuk melewati".
 # Dipakai oleh skrip adegan (mis. Bab3_KotaAnanta/Adegan1_GerbangKota/adegan1_gerbang.gd).
 extends CanvasLayer

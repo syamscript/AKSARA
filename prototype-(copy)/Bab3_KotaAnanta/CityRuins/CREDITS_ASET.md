@@ -2,7 +2,7 @@
 
 Semua gambar di `Tilesets/`, `Props/`, dan `Backgrounds/` disusun dari aset **gratis buatan manusia**.
 Tidak ada piksel yang digambar AI. Gambar hanya dipotong, dibalik, diperbesar (integer), diubah warnanya,
-lalu disusun ulang mengikuti atlas tile yang sudah ada. Penyusunan ini dikerjakan dengan bantuan script (AI).
+lalu disusun ulang mengikuti atlas tile yang sudah ada. Penyusunan ini dikerjakan dengan bantuan script.
 
 Lisensi CC0: https://creativecommons.org/publicdomain/zero/1.0/ (bebas dipakai, kredit tidak wajib, tetap dicantumkan).
 

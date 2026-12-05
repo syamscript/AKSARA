@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # NARA: bola asisten bermata yang melayang di belakang bahu Aksa.
 # Keadaan: DIAM   (berpendar & melayang santai)
 #          BICARA (denyut cahaya + suara komunikasi + gelang Aksa berkedip)

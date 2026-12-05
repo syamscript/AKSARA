@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # "Aksara emas yang berputar di permukaan" pilar pusat arsip.
 # SEMENTARA: garis & titik emas yang bergeser (BENTUK SEDERHANA digambar script, BUKAN huruf aksara).
 # SLOT TIM: isi `tekstur_tim` dengan pita aksara emas (PNG transparan, tinggi = tinggi baris) -> ditampilkan berulang & bergeser.

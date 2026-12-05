@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Pembantu bersama script adegan Bab 2 (Adegan 3-7): akses tokoh, dialog, kamera sinematik, tunggu aman,
 # bunyi, tujuan HUD, petunjuk layar, posisi kaki Aksa, Alya mendekat, ekspresi pengganti (getar/jongkok).
 # Semua await memakai (Engine.get_main_loop() as SceneTree) supaya aman saat pindah scene.

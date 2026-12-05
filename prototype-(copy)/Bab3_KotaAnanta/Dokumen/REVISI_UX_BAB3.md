@@ -1,6 +1,6 @@
 # Revisi UX Bab 3 (dari hasil main-uji)
 
-Dibuat dengan bantuan AI (Claude). Ringkasan 13 catatan main-uji dan perbaikannya. Script yang diubah/ditambah tetap bertanda "Dibuat dengan bantuan AI" (atau "ditambah dengan bantuan AI" di file tim).
+Ringkasan 13 catatan main-uji dan perbaikannya.
 
 | # | Catatan main-uji | Perbaikan | File |
 |---|---|---|---|

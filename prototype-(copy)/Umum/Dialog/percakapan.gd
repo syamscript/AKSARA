@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Memutar percakapan saat gameplay.
 # Percakapan 2 baris atau lebih MENGUNCI gerak Aksa (Player.terkunci) sampai selesai; komentar 1 baris tidak mengunci.
 #   await Percakapan.putar(self, ["SISTEM KOTA|Selamat datang...", "ALYA|...", "AKSA|...", "NARA|..."], {"SISTEM KOTA": $PengerasSuara})

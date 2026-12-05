@@ -1,6 +1,5 @@
 # SPEK Bab 2 Adegan 4: Kolam Memori (puzzle + sinematik, Fragmen Memori I)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
 Scene: `Bab2_RimbaNiskala/bab2_kolam.tscn` (x 0–1800). Script `adegan4_kolam.gd` pada node `Adegan4`; pola aksara `simbol_aksara.gd` (@tool).
 Skema yang disetujui: `Dokumen/skema_a4.png`. Gaya fragmen memori: **A · Ruang Memori di dunia** (ruang memori dibangun di scene, x 6000).
 

@@ -21,6 +21,15 @@ const DEFENSE_WORD := "DEFENSE"
 const ATTACK_WORDS := ["PUNCH", "KICK"]
 
 @export var phase_duration := 3.0  # batas waktu mengetik per fase (detik)
+## Pengaturan per pertemuan (default = perilaku awal: DEFENSE / PUNCH-KICK, HP 3 lawan 5).
+@export var kata_bertahan := DEFENSE_WORD
+@export var kata_serang: Array[String] = ["PUNCH", "KICK"]
+@export var hp_pemain_maks := PLAYER_MAX_HP
+@export var hp_monster_maks := MONSTER_MAX_HP
+## Mode latihan: kesalahan tidak mengurangi HP pemain (pertarungan tidak bisa kalah).
+@export var tanpa_kalah := false
+## false = huruf dibaca oleh node lain (mis. pengendali Fight Mode) lewat type_character().
+@export var baca_keyboard := true
 @export var transition_delay := 1.0  # jeda sebelum fase berikutnya (detik)
 
 var player_hp := PLAYER_MAX_HP
@@ -35,12 +44,12 @@ var _timer: Timer
 
 
 func _ready() -> void:
-	set_process_unhandled_input(true)
+	set_process_unhandled_input(baca_keyboard)
 
 
 func start_combat() -> void:
-	player_hp = PLAYER_MAX_HP
-	monster_hp = MONSTER_MAX_HP
+	player_hp = hp_pemain_maks
+	monster_hp = hp_monster_maks
 	_attack_count = 0
 	turn = 0
 	_ensure_timer()
@@ -104,10 +113,10 @@ func _next_turn() -> void:
 	turn += 1
 	if turn % 2 == 1:
 		phase = Phase.DEFEND
-		target_word = DEFENSE_WORD
+		target_word = kata_bertahan
 	else:
 		phase = Phase.ATTACK
-		target_word = ATTACK_WORDS[_attack_count % ATTACK_WORDS.size()]
+		target_word = kata_serang[_attack_count % kata_serang.size()]
 		_attack_count += 1
 	typed_index = 0
 	typed_changed.emit(typed_index)
@@ -123,17 +132,35 @@ func _on_turn_timeout() -> void:
 		on_word_failed()
 
 
+## Dipanggil pengendali (mis. Perfect Dodge): kurangi HP monster di luar giliran serang.
+func lukai_monster(jumlah := 1) -> void:
+	monster_hp = maxi(monster_hp - jumlah, 0)
+	hp_changed.emit(player_hp, monster_hp)
+	if monster_hp <= 0 and phase != Phase.FINISHED:
+		if _timer:
+			_timer.stop()
+		phase = Phase.FINISHED
+		combat_ended.emit(true)
+
+
+## Hentikan pertarungan tanpa hasil (mis. adegan dilewati).
+func hentikan() -> void:
+	if _timer:
+		_timer.stop()
+	phase = Phase.FINISHED
+
+
 func _resolve_turn(success: bool) -> void:
 	if _timer == null or (phase != Phase.DEFEND and phase != Phase.ATTACK):
 		return
 	_timer.stop()
 	word_resolved.emit(success, phase, target_word)
 	if phase == Phase.DEFEND:
-		if not success:
+		if not success and not tanpa_kalah:
 			player_hp -= 1
 	elif success:
 		monster_hp -= 1
-	else:
+	elif not tanpa_kalah:
 		player_hp -= 1  # serangan balik saat serangan meleset
 	hp_changed.emit(player_hp, monster_hp)
 

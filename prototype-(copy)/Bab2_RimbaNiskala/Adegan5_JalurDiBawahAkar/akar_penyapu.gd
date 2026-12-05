@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # AKAR PENYAPU (Bab 2 Adegan 5, naskah: "menghindari akar yang bergerak"). Akar menggantung dari plafon,
 # berayun bolak-balik menyapu lantai. Ujungnya mendorong Aksa mundur (tanpa HP); bisa dilompati atau dihindari (Shift).
 # Origin = titik gantung. Anak: Akar (Line2D lurus ke bawah sepanjang `panjang`), Ujung (Area2D di ujung).

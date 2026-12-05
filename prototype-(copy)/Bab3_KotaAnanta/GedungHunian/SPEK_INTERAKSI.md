@@ -2,7 +2,7 @@
 
 Untuk: **Programmer (Faathir / Asyam)**
 Visual & scene: `Bab3_KotaAnanta/GedungHunian/Interaktif/`.
-**Update:** script versi awal sudah ada di `GedungHunian/Script/` (bersama: `Umum/`) (ditulis dengan bantuan AI, ditandai di baris pertama tiap file).
+**Update:** script versi awal sudah ada di `GedungHunian/Script/` (bersama: `Umum/`).
 Programmer tim silakan meninjau, menulis ulang, atau mengembangkannya. Yang masih TODO: ruang Unit 07, simpan ke jurnal, checkpoint.
 
 | Script | Dipasang di | Isi |

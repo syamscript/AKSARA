@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Latar depan parallax (siluet kota, z 20) disembunyikan saat Aksa berada di dalam ruangan/bawah tanah,
 # supaya siluet luar tidak terlihat "menembus" lorong, gedung, dan aula bawah tanah.
 extends Node

@@ -1,7 +1,6 @@
 # PROTOTIPE: THE LAST CONSENSUS - Sidang Lima Bayangan (Balairung Lima Nadi)
 
 **Status:** prototipe untuk diuji tim. Belum masuk storyline resmi.
-Konsep awal dibantu ChatGPT, lalu direvisi. Script `balairung.gd` ditulis dengan bantuan AI (Claude).
 Usulan posisi di cerita: **akhir Bab 2**, setelah Adegan 7 "Ingatan yang Tertinggal", sebagai gerbang transit menuju Kota Ananta.
 
 Scene: `Bab2_RimbaNiskala/Balairung/balairung_lima_nadi.tscn` (jalankan dengan F6).

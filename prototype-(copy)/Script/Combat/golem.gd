@@ -34,10 +34,16 @@ func _buat_frames() -> SpriteFrames:
 	var sf := SpriteFrames.new()
 	sf.remove_animation("default")
 	_tambah(sf, "idle", "Golem_1_idle", 8, 6.0, true)
+	_tambah(sf, "walk", "Golem_1_walk", _jumlah_bingkai("Golem_1_walk"), 10.0, true)
 	_tambah(sf, "attack", "Golem_1_attack", 11, 14.0, false)
 	_tambah(sf, "hurt", "Golem_1_hurt", 4, 14.0, false)
 	_tambah(sf, "tumbang", "Golem_1_die", 13, 16.0, false)
 	return sf
+
+
+func _jumlah_bingkai(file: String) -> int:
+	var tex: Texture2D = load(DIR + file + ".png")
+	return maxi(1, int(tex.get_width() / UKURAN.x))
 
 
 func _tambah(sf: SpriteFrames, nama: String, file: String, jumlah: int, fps: float, ulang: bool) -> void:
@@ -85,3 +91,28 @@ func kena(jarak := 22.0) -> void:
 ## Kalah: animasi runtuh; frame terakhir ditahan sampai encounter menghapus node.
 func tumbang() -> void:
 	_sprite.play("tumbang")
+
+
+# --- dipakai Fight Mode Bab 1 (Adegan 3-4) ---
+## Hadap ke kanan (1) atau kiri (-1).
+func hadap(arah: float) -> void:
+	_arah = signf(arah) if arah != 0.0 else _arah
+	if _sprite:
+		_sprite.flip_h = _arah < 0.0
+
+
+## Berjalan ke x (bisa di-await).
+func jalan_ke(x: float, kecepatan := 70.0) -> void:
+	hadap(x - global_position.x)
+	_sprite.play("walk")
+	var tw := create_tween()
+	tw.tween_property(self, "global_position:x", x, maxf(absf(x - global_position.x) / kecepatan, 0.1))
+	await tw.finished
+	_sprite.play("idle")
+
+
+## Setelah tumbang: memudar lalu hilang.
+func padam(lama := 0.8) -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "modulate:a", 0.0, lama).set_delay(0.6)
+	tw.tween_callback(queue_free)

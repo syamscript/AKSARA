@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # MUTAN ADAPTIF (Bab 2 Adegan 3 & 5). Turunan mutan_kristal.gd (Bab 1). TANPA PERTARUNGAN (revisi dosen):
 # pilihan pengguna "A · Silau Saber & Pola" (Dokumen/skema_mutan_adaptif.png).
 #   - Sword Saber di dekat mutan = SILAU (cahaya bilah), bukan melukai: mutan terdorong mundur ±70 px.

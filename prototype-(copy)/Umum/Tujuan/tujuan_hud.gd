@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # HUD TUJUAN (objective) di pojok kiri atas. Dipakai semua adegan.
 #   var hud = get_tree().get_first_node_in_group("tujuan_hud")
 #   hud.atur("Masuki Distrik Hunian Kota Ananta")   -> muncul dengan animasi + bunyi

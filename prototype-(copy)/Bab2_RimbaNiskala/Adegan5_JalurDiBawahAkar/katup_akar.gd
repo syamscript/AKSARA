@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # KATUP AKAR PUTIH (Bab 2 Adegan 5). Naskah: "Jangan injak akar yang warnanya putih. Lihat denyutnya? ... seperti katup."
 # "Akar tersebut melepaskan tekanan secara berkala. Tunggu hingga cahayanya padam sebelum melintas."
 # Siklus: MENYALA `lama_nyala` dt (semburan tekanan: Aksa yang menyentuh terdorong mundur, tanpa HP) lalu PADAM `lama_padam` dt.

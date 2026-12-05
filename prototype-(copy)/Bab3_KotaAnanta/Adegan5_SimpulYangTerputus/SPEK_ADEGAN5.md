@@ -61,7 +61,7 @@ Tidak ada gambar baru. Semua memakai aset yang sudah ada di proyek.
 - Pengolahan lapisan kota oleh script: dipotong 1400×520 px dari gambar asli lalu diperkecil 4× (nearest), tanpa mengubah piksel. Warna diatur lewat modulate. Posisi lampu kota dipilih script hanya di titik yang ada bangunannya.
 - kilat sengatan (ColorRect)
 
-### Tile oleh script (dibuat dengan bantuan AI)
+### Tile oleh script
 `alat_bantu/buat_menara_tile.gd` mengisi tile dinding, lantai, dan pijakan, lalu menyimpan scene. Tim bisa merapikan susunan tile langsung di editor.
 
 ## Suara (milik tim, `SFX/`)

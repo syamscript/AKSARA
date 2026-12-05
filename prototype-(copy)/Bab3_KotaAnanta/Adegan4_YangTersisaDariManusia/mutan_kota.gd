@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Mutan Kota untuk bagian MENYELINAP Adegan 4 (proyek tanpa pertarungan, revisi dosen).
 # Mutan berpatroli bolak-balik di satu lantai, berhenti di ujung lalu berbalik.
 # Mutan hanya "melihat" ke arah hadapnya (jarak_lihat). Aksa yang bersembunyi di balik pipa tidak terlihat.

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Area sekali pakai: saat Aksa masuk, ALYA / NARA mengucapkan baris-baris berurutan.
 # Format tiap baris: "ALYA|teks" atau "NARA|teks"
 extends Node2D

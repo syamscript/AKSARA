@@ -1,6 +1,5 @@
 # SPEK Bab 2 Adegan 5: Jalur di Bawah Akar (gameplay ↻, Kawasan Pemeliharaan)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
 Scene: `Bab2_RimbaNiskala/bab2_kolam.tscn` (x 1800–4900). Script `adegan5_jalur.gd` pada node `Adegan5`.
 Rintangan: `katup_akar.gd` (semburan uap berpola), `akar_penyapu.gd` (akar berayun). Musuh: `Umum_Bab2/mutan_adaptif.gd` ×2 + `jerat_akar.gd` ×2.
 Skema yang disetujui: `Dokumen/skema_a5.png`.

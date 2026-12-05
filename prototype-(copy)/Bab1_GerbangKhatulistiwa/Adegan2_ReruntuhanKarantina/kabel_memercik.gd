@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Kabel putus yang memercik (rintangan Adegan 2, pengganti "menghindar rintangan" di naskah).
 # Siklus: menyala `lama_nyala` detik, padam `lama_padam` detik. Lewat saat padam.
 # Tersentuh saat menyala: Aksa terdorong mundur + layar berkedip. TIDAK ADA HP (proyek tanpa pertarungan).

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Papan informasi holografis di jalan distrik yang "menyala sesekali" (Arah Suasana Bab 3).
 # Sebagian besar waktu redup, lalu menyala beberapa detik dengan kedipan, kemudian padam lagi.
 # Gambar papan memakai papan_holo_1-4 dari Adegan 1 (simbol kota masih bingkai "[ ]", tugas tim).

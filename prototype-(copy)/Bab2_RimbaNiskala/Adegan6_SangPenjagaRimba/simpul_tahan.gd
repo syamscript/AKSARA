@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # SIMPUL ARENA Sanctum Akar (Bab 2 Adegan 6): tahan [E] selama `lama` detik saat simpul SIAP untuk menyalurkan Resonansi.
 # Keadaan: MATI (abu-abu), SIAP (berdenyut hijau, hanya saat jeda serangan Penjaga), TERTUTUP (ungu, ditutup Penjaga),
 # NYALA (terang, sudah dipakai). Lingkar kemajuan digambar script.

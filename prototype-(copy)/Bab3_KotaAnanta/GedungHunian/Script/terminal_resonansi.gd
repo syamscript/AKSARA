@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Terminal Resonansi: tekan E di dekatnya -> aktif -> nyalakan lampu satu per satu, kapsul, lalu buka pintu.
 extends Node2D
 

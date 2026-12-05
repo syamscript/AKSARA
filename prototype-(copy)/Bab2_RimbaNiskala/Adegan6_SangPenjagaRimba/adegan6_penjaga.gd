@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 6: SANG PENJAGA RIMBA  (gameplay / bos, Sanctum Akar) - pengganti boss fight (revisi dosen)
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 6. Pilihan "A · Simpul pada Jeda" (Dokumen/skema_a6.png).
 #   1. Koridor: cahaya ruangan padam satu per satu. Tanah bergetar, Penjaga muncul dari balik batang pohon purba.

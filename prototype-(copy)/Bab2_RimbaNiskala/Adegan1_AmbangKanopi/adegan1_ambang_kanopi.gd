@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 1: AMBANG KANOPI  (sinematik ke gameplay, Gerbang Rimba Niskala, sesaat setelah Bab 1)
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 1. Urutan:
 #   1. Layar hitam. Tangis Alya mereda (*), mesin gerbang menutup di belakang mereka. Musik Bab 1 berakhir pada satu

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends Area2D
 ## End of the chapter (Underground Entrance). Connect `chapter_finished`
 ## to your GameManager / scene transition.

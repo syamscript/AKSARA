@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 1: GERBANG KOTA YANG HILANG  (sinematik -> gameplay)
 # Naskah: storyline Bab 3, Adegan 1. Urutan:
 #   1. Layar terbuka dari gelap; suara Rimba menjauh, angin lorong batu masuk. Kartu judul bab.

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Daun bercahaya Rimba Niskala (Bab 2 Adegan 1): menutup perlahan saat seseorang mendekat, membuka lagi setelah ditinggal.
 # Naskah: "Alya ... mengangkat tangan untuk menyentuh salah satu daun bercahaya. Daun itu menutup perlahan saat jarinya mendekat."
 # Gambar: tanaman "koral" dari Legacy-Fantasy (aset tim), menutup = sprite dipendekkan dari pangkal & meredup (slot animasi tim).

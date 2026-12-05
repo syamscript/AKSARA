@@ -1,6 +1,5 @@
 # SPEK Bab 1 Adegan 2: Reruntuhan Karantina (gameplay, Lorong Gate of Equator)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
 Scene: `Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn` (x 1150–3520), script `adegan2_karantina.gd` pada node `Adegan2`.
 Script pendukung: `neon_kedip.gd`, `kabel_memercik.gd`, `aksara_emas.gd`. Peta: `../Dokumen/PETA_BAB1.png`.
 
@@ -50,7 +49,7 @@ Semua 13 gelembung dialog dicek otomatis: persis teks naskah.
 - Petunjuk Nara bila Aksa diam lama dekat terminal: "Terminal itu masih menyala samar." / "Dekati terminal lalu tekan E." (meta `petunjuk` node `Koridor/Terminal`).
 - Fragmen arsip opsional "FRAGMEN ARSIP: Jadwal Sif Sektor Bawah" (judul & isi). Penghitung Bab 1: 2 fragmen (yang kedua untuk Adegan 4).
 
-## Mekanik bersama yang ditambahkan (ditandai `# ditambah dengan bantuan AI`)
+## Mekanik bersama yang ditambahkan
 - `Script/player.gd`: **Shift ketuk = menghindar** (360 px/dt selama 0,22 dt, jeda 0,45 dt, sprite transparan, bunyi `dash`), **Shift tahan = lari** (mulai setelah 0,18 dt). `dorong_mundur(dari_x)` untuk rintangan/mutan: terdorong + kilat, tanpa HP. Sinyal `menghindar_dimulai` dan flag `menghindar` (dipakai Adegan 4 untuk Perfect Dodge).
 - `Umum/Alya/alya_pendamping.gd`: `pergi_ke(x)` / `lepas_arahan()` / `hadap_paksa` untuk arahan adegan; perbaikan menyusul Aksa ke lantai lebih tinggi (lompatan kedua memakai kaki Alya, zona tenang tidak berlaku bila beda lantai, cadangan "macet" → menyusul). Uji Bab 3 (`uji_alya.gd`, `uji_transisi.gd`) tetap lolos.
 - `Umum/Arsip/arsip.gd`, `fragmen_arsip.gd`: penghitung per bab (`bab = "bab1"`/`"bab3"`).

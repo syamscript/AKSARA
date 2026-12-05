@@ -47,7 +47,7 @@ Scene: `adegan1_gerbang.tscn`, dipasang di `Scene/city_ruins_level.tscn` sebagai
 | jembatan_bertingkat.png: dek & penyangga jembatan | Warped City 2 – https://opengameart.org/content/warped-city-2 | ansimuz | CC0 |
 | papan_holo_1-4.png | Warped City 2 (banner-a) | ansimuz | CC0 |
 
-**Keterbukaan AI.** Pemotongan, pewarnaan ulang, dan penyusunan gambar di atas dilakukan oleh script `gen_adegan1.py` yang ditulis dengan bantuan AI (Claude). Beberapa bentuk sederhana **digambar langsung oleh script**:
+Pemotongan, pewarnaan ulang, dan penyusunan gambar di atas dilakukan oleh script `gen_adegan1.py`. Beberapa bentuk sederhana **digambar langsung oleh script**:
 - rongga gelap dan cahaya hijau di dalam terowongan
 - garis bekas air, retakan lumpur, dan lubang saluran di dinding kanal
 - pagar tipis jembatan

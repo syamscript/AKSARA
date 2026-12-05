@@ -1,7 +1,6 @@
 # CREDITS — AKSARA (Chill Chamber Studio)
 
 Kredit pusat semua aset di proyek. Rincian per bagian tetap ada di file sumber (ditautkan di bawah).
-Disusun dengan bantuan AI (Claude) dari file kredit yang sudah ada; silakan direvisi tim.
 
 **Prinsip proyek:** tidak ada gambar buatan AI. Gambar memakai aset tim atau aset gratis buatan manusia
 (sebagian besar CC0 dari OpenGameArt, diambil lewat mirror GitHub `zuujis-cc0/opengameart-2d-art-*`).
@@ -19,6 +18,7 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Font `Digital Glitch Demo.ttf`, `OriginTech personal use.ttf` | menu & UI (cek lisensi font demo/personal use sebelum rilis) |
 | Legacy-Fantasy High Forest 2.0 (Anokolisa, itch.io) — folder `Tileset/` | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5; tanah berumput, jamur/lavender/koral bercahaya, batu berlumut, stalaktit, cabang akar, batang pohon Bab 2 (dipotong `alat_bantu/buat_gambar_bab2.py`) |
 | CraftPix Clouds (CraftPix.net, CraftPix Free License — `CraftPix/License.txt`) | menu, kabut Bab 3, awan debu Bab 1 |
+| Golems Pack versi gratis — MonoPixelArt (https://monopixelart.itch.io/golems-pack), folder `Assets/Enemy/Golem/White_Swoosh_VFX/` (ditambahkan PR #10 sistem kombat) | mutan kristal (golem) Fight Mode Bab 1 Adegan 3–4 (`Script/Combat/golem.gd`) |
 
 ## 2. Gambar CC0 (OpenGameArt)
 | Aset | Pembuat | Sumber | Dipakai di |
@@ -77,6 +77,7 @@ OpenGameArt (CC0), dan paket Kenney (CC0).
 ## 6. Perlu dikonfirmasi tim
 - `Bab2_RimbaNiskala/Balairung/Gambar/lorong_ananta.png` (96×144): tampak disusun dari ubin batu City Ruins yang di-tint biru (bagian 2: Stone Platformer / Kutejnikov), tetapi asal pastinya tidak tercatat di SPEK. Mohon konfirmasi.
 - Font demo / personal use (bagian 1) perlu dicek lisensinya bila game dirilis.
+- Golems Pack (MonoPixelArt): menurut halaman itch.io boleh dipakai di proyek komersial maupun tidak, tetapi **tidak boleh dijual ulang, didistribusikan ulang, atau diedit**. Repo publik berisi file PNG aslinya — mohon tim memastikan ini masih sesuai (mis. repo privat, atau minta izin pembuat). Sprite dipakai apa adanya (tidak di-tint).
 - `Bab3_KotaAnanta/CityRuins/Lights/light_cyan.png` (diduga buatan AI) **sudah dihapus** (1 Des 2026); alat lama `build_city_ruins.gd` kini memakai `cahaya_radial.tres`.
 
 Rincian per bagian: `Bab3_KotaAnanta/CityRuins/CREDITS_ASET.md`, `Bab3_KotaAnanta/GedungHunian/CREDITS_DEKOR.md`,

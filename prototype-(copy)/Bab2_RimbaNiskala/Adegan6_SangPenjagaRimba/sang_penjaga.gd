@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # SANG PENJAGA RIMBA (Bab 2 Adegan 6). TANPA PERTARUNGAN (revisi dosen): pilihan "A · Simpul pada Jeda"
 # (Dokumen/skema_a6.png). Penjaga tidak bisa dilukai; serangannya hanya MENDORONG Aksa (tanpa HP).
 #   Pola serangan (lapisan luar menyala): SAPUAN akar (gelombang rendah sepanjang lantai -> lompat),

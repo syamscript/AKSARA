@@ -2,8 +2,7 @@
 
 Semua sprite di folder ini dipotong dari aset gratis buatan manusia, lalu diperbesar 2x (nearest) dan
 warnanya diredupkan atau di-tint agar cocok dengan palet bawah tanah. Tidak ada piksel yang digambar AI.
-Pemotongan, penyusunan, dan pembuatan scene dikerjakan dengan bantuan script (AI).
-Script di folder `Script/` **ditulis dengan bantuan AI (Claude)**; tiap file diberi tanda di baris pertama.
+Pemotongan, penyusunan, dan pembuatan scene dikerjakan dengan bantuan script.
 
 | Sprite | Aset | Pembuat | Lisensi | Sumber |
 |---|---|---|---|---|

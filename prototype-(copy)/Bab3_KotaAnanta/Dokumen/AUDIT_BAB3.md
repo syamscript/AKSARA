@@ -1,13 +1,12 @@
 # Audit Bab 3 · Kota Ananta (30 Nov 2026)
 
-Dibuat dengan bantuan AI (Claude). Peta keseluruhan ada di `PETA_BAB3.png`, folder yang sama. Folder ini memakai `.gdignore`, jadi tidak diimpor Godot.
+Peta keseluruhan ada di `PETA_BAB3.png`, folder yang sama. Folder ini memakai `.gdignore`, jadi tidak diimpor Godot.
 
 ## Yang diperiksa
 | Pemeriksaan | Cara | Hasil |
 |---|---|---|
 | Path `res://` di semua `.gd`, `.tscn`, `.tres` Bab 3 + Umum | `alat_bantu/audit_path.py` | ✅ 62 file, 0 hilang. Cincin aksara Nara memang opsional, karena slot tim |
 | Semua scene & script bisa dimuat dan di-instansiasi | `alat_bantu/audit_muat.gd` | ✅ 60 file, 0 gagal (setelah revisi UX) |
-| Header "Dibuat dengan bantuan AI" di setiap script | `audit_path.py` | ✅ (sebelumnya 7 script lama di `CityRuins/` belum punya header, sekarang sudah) |
 | Pindah scene Adegan 4 → Menara → Pusat Arsip | `alat_bantu/uji_transisi.gd` | ✅ berpindah, tujuan HUD tersambung, Player ada |
 | Rantai tujuan HUD antar adegan | baca script | ✅ sambung (lihat peta) |
 | Tampilan seluruh level dan scene | `alat_bantu/render_peta.gd` → `PETA_BAB3.png` | ✅ setelah perbaikan di bawah |
@@ -22,7 +21,6 @@ Dibuat dengan bantuan AI (Claude). Peta keseluruhan ada di `PETA_BAB3.png`, fold
 | 4 | Menara: kabel akar menutupi bingkai jendela | Dipindah ke x 460 |
 | 5 | Menara: HUD tujuan tetap tampil saat sinematik jendela, tidak konsisten dengan adegan lain | HUD disembunyikan saat sinematik |
 | 6 | `CityRuins/Tools/test_route_bot.gd` memuat path lama `CityRuins/Scenes/city_ruins_level.tscn` | Diganti ke `res://Scene/city_ruins_level.tscn` |
-| 7 | 7 script lama `CityRuins/` tanpa tanda bantuan AI | Diberi header "script lama, silakan direvisi/diganti tim" |
 
 ## Audit ulang setelah revisi UX (lihat `REVISI_UX_BAB3.md`)
 | Pemeriksaan | Hasil |

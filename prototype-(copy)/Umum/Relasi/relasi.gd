@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Variabel relasi antar tokoh (naskah Bab 3: "Pilihan dialog Aksa terhadap Alya dan Nara dicatat sebagai variabel relasi.
 # Pilihan tidak harus mengubah kejadian utama Bab 3, tetapi dapat mengubah respons, kepercayaan, dan kemungkinan ending.")
 # Disimpan sebagai static var: bertahan selama game berjalan, antar scene, tanpa mengubah project.godot (autoload).

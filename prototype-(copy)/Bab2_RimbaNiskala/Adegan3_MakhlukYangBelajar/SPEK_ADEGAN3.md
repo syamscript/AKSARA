@@ -1,6 +1,5 @@
 # SPEK Bab 2 Adegan 3: Makhluk yang Belajar (gameplay ↻, Lembah Spora)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
 Scene: `Bab2_RimbaNiskala/bab2_hulu.tscn` (Lembah, x 3830–5400, lantai y 736). Script `adegan3_makhluk.gd` pada node `Adegan3`.
 Sistem: `Umum_Bab2/mutan_adaptif.gd` (turunan `mutan_kristal.gd` Bab 1), `Umum_Bab2/jerat_akar.gd`, Sword Saber Bab 1.
 Skema yang disetujui: `Dokumen/skema_a3.png`, `Dokumen/skema_mutan_adaptif.png` (pilihan **A · Silau Saber & Pola**).

@@ -1,6 +1,5 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # PROTOTIPE puzzle "THE LAST CONSENSUS: Sidang Lima Bayangan" (Balairung Lima Nadi, akhir Bab 2).
-# Konsep puzzle berasal dari rancangan yang dibantu AI (ChatGPT) dan direvisi; perlu disetujui tim & masuk storyline.
+# Konsep puzzle perlu disetujui tim & masuk storyline.
 #
 # Aturan: tepat 2 dari 5 kesaksian benar. Pemain memilih gerbang (A-D) + 2 hologram yang jujur.
 # Kesaksian Jagat tersembunyi sampai dibuka dengan Resonance Pulse (3 Pulse; tiap Pulse meredupkan Nara).

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Simpul energi puzzle Resonansi (Bab 1 Adegan 5). Diatur oleh adegan5_pintu_rimba.gd.
 #   atur(nyala, siap): siap = simpul berikutnya di jalur aliran -> berdenyut & menunggu [E].
 # Anak node: Gambar (Sprite2D), Cahaya (PointLight2D), Area (Area2D), Prompt (Sprite2D).

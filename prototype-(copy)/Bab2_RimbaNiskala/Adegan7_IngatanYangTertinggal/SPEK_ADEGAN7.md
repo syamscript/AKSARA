@@ -1,6 +1,5 @@
 # SPEK Bab 2 Adegan 7: Ingatan yang Tertinggal (sinematik penutup, Ruang Inti Rimba)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
 Scene: `Bab2_RimbaNiskala/bab2_sanctum.tscn` (Inti, x 1960–3400; Ruang Memori x 6000). Script `adegan7_ingatan.gd` pada node `Adegan7`.
 Skema yang disetujui: `Dokumen/skema_a7.png`. Bisa dilewati dengan **tahan [E]**.
 

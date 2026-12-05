@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 2: KOTA TANPA PENGHUNI  (gameplay, Distrik Hunian, eksplorasi + pemindai)
 # Naskah: storyline Bab 3 Adegan 2. Urutan di jalan utama distrik (x 3470 - 4352):
 #   1. Pengeras suara kota: pengumuman SISTEM KOTA patah-patah -> Alya / Aksa / Nara.

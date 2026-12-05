@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 5: JALUR DI BAWAH AKAR  (gameplay, Kawasan Pemeliharaan)
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 5. Skema: Dokumen/skema_a5.png.
 #   1. Lorong pemeliharaan (dinding logam ditembus batang, indikator habitat). ALYA / NARA / AKSA / NARA.
