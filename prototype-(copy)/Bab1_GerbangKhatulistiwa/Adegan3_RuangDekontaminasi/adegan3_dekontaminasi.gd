@@ -10,6 +10,7 @@
 #   4. ALYA / AKSA / NARA ("Simpan senjatamu"). Bilah dipadamkan. Pintu ke aula terbuka.
 extends Node2D
 
+const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
@@ -213,7 +214,8 @@ func _jalan_ke(x: float) -> void:
 	aksa.play("walk_R" if arah > 0.0 else "walk_L")
 	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
 	var tw := create_tween()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), maxf(absf(x - dari) / 120.0, 0.2))
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, maxf(absf(dx) / 120.0, 0.2))
 	_pemain.velocity = Vector2(arah * 60.0, 0)
 	await tw.finished
 	_pemain.velocity = Vector2.ZERO
@@ -223,8 +225,9 @@ func _jalan_ke(x: float) -> void:
 func _berguling_ke(x: float) -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	var dari := _kaki().x
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), 0.4).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, 0.4).set_trans(Tween.TRANS_SINE)
 	var putar_awal := aksa.rotation
 	tw.tween_property(aksa, "rotation", putar_awal + TAU * signf(x - dari), 0.4)
 	await tw.finished

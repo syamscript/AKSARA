@@ -7,7 +7,7 @@ Pertarungan memakai **Fight Mode mengetik** (sistem PR #10, dipilih pengguna 5 D
 1. Masuk dari pintu otomatis → cahaya merah memenuhi aula (lampu darurat berdenyut), alarm, musik `combat.ogg`; **satu mutan (golem kristal) bangkit dari bayang-bayang** (memudar masuk di x 5150). Naskah menulis tiga mutan; dikurangi jadi satu atas keputusan tim (5 Des 2026).
 2. NARA / AKSA "Alya, tetap di belakangku." / ALYA. Alya berjaga di **langkan** dekat pintu (`jaga_di`). Fragmen arsip opsional ke-2 di langkan (R).
 3. Bilah Sword Saber menyala lagi. Prompt menghindar (disesuaikan, **tanpa Perfect Dodge** atas keputusan tim): **"Ketik [HINDAR] sebelum serangan musuh mengenai Aksa / untuk menghindar"** + NARA (pola serangan).
-4. **Satu Fight Mode**: mutan berjalan mendekati Aksa lalu Fight Mode dimulai. HUD "Kalahkan mutan".
+4. **Satu Fight Mode**: Aksa melompati langkan Alya lalu maju ke tengah aula (x 4800); mutan berjalan mendekat, Fight Mode dimulai. Serangan = pukulan. HUD "Kalahkan mutan".
    - Bertahan: ketik **HINDAR** (3 dt). Berhasil = Aksa mundur menjauhi mutan (bayangan transparan) lalu maju lagi ke tempat semula. Tidak ada Perfect Dodge / waktu melambat.
    - Serang: ketik **TEBAS** / **SAYAT** bergantian (Sword Saber menebas). Mutan tumbang di serangan ke-3 (nyawanya tidak ditampilkan); nyawa Aksa 3 hati.
    - Salah huruf / waktu habis = Aksa terkena (kedip merah). HP Aksa habis = spanduk "AKSA TERDESAK - COBA LAGI", **ulangi pertarungan** dengan nyawa penuh.
