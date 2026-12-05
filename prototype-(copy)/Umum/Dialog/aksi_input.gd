@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Menambahkan aksi input sesuai GDD bila belum ada di Project Settings:
 #   "interaksi" = E (Interaksi / Resonansi), "baca" = R (Membaca Petunjuk), "pindai" = Q (Pemindai Nara)
 extends RefCounted

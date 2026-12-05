@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 3: MAKHLUK YANG BELAJAR  (gameplay, Lembah Spora) - pertemuan pertama Mutan Adaptif
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 3. Pengganti pertarungan (revisi dosen): "A · Silau Saber & Pola"
 # (Dokumen/skema_a3.png). Alur:

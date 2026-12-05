@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Tekan R di dekat papan untuk membaca catatan. (Jurnal: panggil sistem jurnal tim di _simpan_ke_jurnal.)
 extends Node2D
 

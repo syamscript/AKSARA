@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 1: GATE OF EQUATOR - level fasilitas karantina (Adegan 1 Titik Jatuh + Adegan 2 Reruntuhan Karantina).
 # Alur adegan ada di node Adegan1 / Adegan2. Script ini hanya mengurus hal bersama:
 #   batas kamera, musik bab, dengung ruangan, dan jurang (jatuh = kembali ke tepi, tanpa HP).
@@ -7,6 +6,7 @@ extends Node2D
 
 const LAGU := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/bab1_permukaan_karantina.ogg")
 const AMB_ANGIN := preload("res://SFX/Ambience/amb_wind_ruins_loop.wav")
+const LAGU_TEGANG := preload("res://AKSARA_Musik/AKSARA_Musik/BGM/combat.ogg")   # saat mutan muncul (Adegan 3-4)
 const AMB_DENGUNG := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 
 @export var putar_sinematik := true
@@ -52,6 +52,27 @@ func _process(_d: float) -> void:
 ## Atur volume lagu bab secara halus (dipakai adegan).
 func lagu_ke(db: float, lama := 3.0) -> void:
 	create_tween().tween_property(lagu, "volume_db", db, lama)
+
+var _tegang: AudioStreamPlayer
+var _db_lagu := -12.0
+## Musik tegang (combat.ogg) saat mutan muncul; false = kembali ke lagu Bab 1.
+func musik_tegang(ya: bool, lama := 1.5) -> void:
+	if ya:
+		if _tegang:
+			return
+		_db_lagu = lagu.volume_db
+		_tegang = _putar(LAGU_TEGANG, -40.0)
+		create_tween().tween_property(_tegang, "volume_db", -11.0, lama)
+		create_tween().tween_property(lagu, "volume_db", -50.0, lama)
+	else:
+		if not _tegang:
+			return
+		var t := _tegang
+		_tegang = null
+		var tw := create_tween()
+		tw.tween_property(t, "volume_db", -50.0, lama * 2.0)
+		tw.tween_callback(t.queue_free)
+		create_tween().tween_property(lagu, "volume_db", _db_lagu, lama * 2.0)
 
 # ------------------------------------------------------------------ jurang (Adegan 2 rintangan 2)
 func _jatuh(b: Node) -> void:

@@ -1,6 +1,6 @@
 # AUDIT Bab 1 (Adegan 1–4) — 1 Des 2026
 
-Dibuat dengan bantuan AI (Claude). Mengikuti ATURAN TETAP di `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md`.
+Mengikuti ATURAN TETAP di `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md`.
 
 ## Aturan yang dipatuhi
 - Await memakai `(Engine.get_main_loop() as SceneTree)`; tidak ada `await get_tree()...` di script Bab 1.
@@ -53,6 +53,21 @@ Ditemukan & diperbaiki selama audit Adegan 3–4: mutan siluet tak terlihat di r
 Ditemukan & diperbaiki selama audit Adegan 5: `Arsip` belum di-preload (parse error); coroutine `gerbang.buka()` disimpan ke variabel (diganti sinyal `terbuka`);
 kamera di atas pijakan C tidak memperlihatkan gerbang saat terbuka (rombongan dipindah ke depan gerbang dengan layar hitam sebentar);
 lubang gerbang tampak hitam (lapisan hutan diperpanjang ke kiri); hutan terlalu terang (warna diturunkan); lumut bawah menutupi Aksa (dihapus, lumut diperkecil).
+
+## Konsistensi & Fight Mode (5 Des 2026)
+Pilihan pengguna: tutorial kontekstual + satu gaya prompt; musik tegang `combat.ogg`; **pertarungan memakai sistem kombat ketik PR #10** (dosen/tim setuju) dengan kata Indonesia dan musuh golem PR #10; bilik & sel lubang diganti Fight Mode.
+| Perubahan | Rincian |
+|---|---|
+| Tutorial kontrol (`Umum_Bab1/tutorial_kontrol.gd`, node `Tutorial`) | muncul sekali saat pertama dibutuhkan, hilang setelah tombol dipakai; disembunyikan saat dialog/sinematik/jurnal atau saat adegan menampilkan prompt lain: "[A] [D] Bergerak" (setelah kendali di Adegan 1), "[Space] Melompat" (x ≥ 1470), "[Space] lagi di udara: Lompat Ganda" (x 1650–1880), "[E] Interaksi" (terminal, teks naskah), "Tahan [Shift] Berlari" (x 2280–2760), "[R] Baca fragmen arsip" → "[J] Buka Jurnal" |
+| Gaya prompt (`petunjuk_layar.gd`) | kotak gelap di tepi bawah, "[Tombol]" jadi chip, baris baru "\n", teks panjang dibungkus, lapis 45; dipakai juga oleh Bab 2 |
+| Fight Mode (`Umum_Bab1/fight_mode.gd`) | di atas `Script/Combat/combat_manager.gd`; nyawa Aksa 3 hati di kanan atas (nyawa musuh tidak ditampilkan; musuh tumbang tepat di serangan ke-3), kata di tengah atas. Adegan 3 = latihan (TANGKIS / TEBAS / SAYAT, 4 dt, HP mutan 3, tanpa kalah). Adegan 4 = 1 mutan (naskah: tiga; dikurangi atas keputusan tim) (HINDAR / TEBAS / SAYAT, 3 dt, nyawa Aksa 3 hati, mutan tumbang di serangan ke-3, HINDAR berhasil = Aksa mundur lalu maju lagi; tanpa Perfect Dodge, kalah = ulangi pertarungan) |
+| `combat_manager.gd` / `golem.gd` (PR #10) | ditambah pengaturan per pertemuan (kata, HP, `tanpa_kalah`, `baca_keyboard`, `lukai_monster`, `hentikan`) dan golem `walk`/`hadap`/`jalan_ke`/`padam`; default PR #10 tidak berubah |
+| Dihapus dari level | `CombatAkhir` (lorong Adegan 5, tidak ada di naskah), bilik dekontaminasi + kabel (A3), 3 sel lubang + kabel (A4; lantai aula kembali utuh) |
+| Musik | `musik_tegang()` di `bab1_fasilitas.gd`: `combat.ogg` saat mutan jatuh (A3) & lampu merah aula (A4), kembali ke lagu Bab 1 sesudahnya |
+| Teks | prompt A3 "[Klik Kiri] / [K] untuk Serang" (naskah + K); kartu penutup "GATE OF EQUATOR"; tujuan akhir A4 "Cari jalan menuju Rimba Niskala"; isi fragmen Papan Prosedur Aula disesuaikan |
+
+Uji: `uji_bab1_kombat.gd` (A3 latihan: salah ketik tidak mengurangi HP, 3 serangan → menang; A4: HINDAR membuat Aksa mundur lalu kembali, kalah → ulangi dengan nyawa penuh, 1 mutan tumbang, dialog akhir & pintu Rimba terbuka), `uji_bab1_tutorial.gd`, `uji_bab1_a5.gd`, `audit_path.py`, `audit_muat.gd`. `uji_bab1_a34.gd` lama tidak berlaku lagi (bilik/sel sudah dihapus).
+**Tidak disentuh (Prioritas 1, dikerjakan pengguna/tim):** scene utama proyek, tombol "Mulai" Opening, tombol "Kembali ke Menu" (→ `Scene/menu.tscn` lama), menu jeda (Esc).
 
 ## Belum / untuk adegan berikutnya
 - Bab 1 **belum disambungkan** ke alur menu (Menu → Opening → Bab 3 tetap). Untuk mencoba: buka `bab1_fasilitas.tscn` lalu F6. Sambungan Prolog/menu → Bab 1 menunggu keputusan tim.

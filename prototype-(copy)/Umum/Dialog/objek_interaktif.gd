@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Objek interaktif serba guna untuk adegan:
 #   - tombol = "interaksi" (E): pemain di dalam anak node "Area" lalu menekan E -> sinyal `dipakai`
 #   - tombol = "pindai"  (Q): gelombang pindai Nara mengenai objek ini -> sinyal `dipakai`

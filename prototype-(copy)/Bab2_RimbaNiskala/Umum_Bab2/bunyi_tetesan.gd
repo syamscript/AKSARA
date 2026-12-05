@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Bunyi tetesan air (Bab 2: "gema tetesan air"). Tidak ada rekaman tetesan di SFX proyek, jadi bunyi ini
 # DIBUAT SCRIPT: gelombang sinus pendek yang nadanya naik lalu meluruh (bukan rekaman, bukan AI). Slot SFX tim.
 #   var s: AudioStreamWAV = BunyiTetesan.buat()

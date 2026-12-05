@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends SceneTree
 ## Builds city_ruins_tileset.tres and Scenes/city_ruins_level.tscn from the
 ## generated sprite sheets + JSON metadata. Run from the project folder:
@@ -266,7 +265,7 @@ func build_level(ts: TileSet) -> Node2D:
 	var lights := Node2D.new()
 	lights.name = "Lights"
 	root.add_child(lights)
-	# ditambah dengan bantuan AI: light_cyan.png (diduga buatan AI) dihapus -> pakai gradien bawaan Godot
+	# light_cyan.png (diduga buatan AI) dihapus -> pakai gradien bawaan Godot
 	var ltex: Texture2D = load("res://Umum/Cahaya/cahaya_radial.tres")
 	var i := 0
 	for l in data.lights:

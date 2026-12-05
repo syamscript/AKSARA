@@ -1,6 +1,5 @@
 # SPEK Bab 2 Adegan 1: Ambang Kanopi (sinematik ke gameplay, Gerbang Rimba Niskala)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
 Scene: `Bab2_RimbaNiskala/bab2_hulu.tscn` (x 0–1150), script `adegan1_ambang_kanopi.gd` pada node `Adegan1`.
 Naskah: `STORYLINE_BAB2_RIMBA_NISKALA.md` Adegan 1. Denah: `Dokumen/denah_1_hulu.png` (disetujui pengguna).
 Masuk dari Bab 1: kartu "BAB 1 SELESAI" kini punya tombol **Lanjut ke Bab 2** (`adegan5_pintu_rimba.gd`, export `scene_bab2`).

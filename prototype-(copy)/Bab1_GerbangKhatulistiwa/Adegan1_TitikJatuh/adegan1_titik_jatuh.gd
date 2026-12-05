@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 1 - ADEGAN 1: TITIK JATUH  (sinematik, Dasar Lift Tambat-9)
 # Naskah: storyline Bab 1 Adegan 1. Urutan:
 #   1. Mesin lift menderu, lift turun menyusuri tiang tambat, berderak lalu berhenti dengan hentakan kasar; debu tebal.

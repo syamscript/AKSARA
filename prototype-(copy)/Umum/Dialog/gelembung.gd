@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Gelembung teks di dunia game, dua gaya:
 #   "mengambang" : latar transparan tanpa ekor - untuk suara tanpa wujud (NARA, catatan arsip)
 #   "bubble"     : bingkai bubblechat.png + ekor yayaya.png milik tim - untuk tokoh yang terlihat (Alya, Echo warga)

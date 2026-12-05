@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # SWORD SABER sebagai ALAT ENERGI (revisi dosen: proyek TANPA pertarungan).
 # Bilah hanya memotong benda di grup "bisa_ditebas" (kabel penahan, akar). Bilah TIDAK berpengaruh pada mutan.
 # Kontrol: [Klik Kiri] atau [K] = tebas (aksi "tebas" ditambahkan saat runtime).

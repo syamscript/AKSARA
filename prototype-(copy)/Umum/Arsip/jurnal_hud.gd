@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Panel Jurnal Arsip (tombol J): membaca ulang fragmen arsip dan papan catatan yang sudah ditemukan.
 extends CanvasLayer
 

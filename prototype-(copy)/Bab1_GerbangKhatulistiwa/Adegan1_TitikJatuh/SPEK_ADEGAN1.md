@@ -1,7 +1,6 @@
 # SPEK Bab 1 Adegan 1: Titik Jatuh (sinematik, Dasar Lift Tambat-9)
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim.
-Scene: `Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn` (level yang sama dengan Adegan 2), script `adegan1_titik_jatuh.gd` pada node `Adegan1`.
+Scene: `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn` (level yang sama dengan Adegan 2), script `adegan1_titik_jatuh.gd` pada node `Adegan1`.
 Tahan **E** untuk melewati. Untuk menguji tanpa sinematik: `putar_sinematik = false` di node akar `Bab1Fasilitas`.
 Peta: `../Dokumen/PETA_BAB1.png`.
 

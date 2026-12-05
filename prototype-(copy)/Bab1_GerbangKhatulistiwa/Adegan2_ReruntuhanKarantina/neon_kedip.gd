@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Lampu neon plafon yang berkedip mati-nyala tidak beraturan (naskah Bab 1 Adegan 2:
 # "lampu neon yang berkedip mati-nyala"). Anak: Tabung (Sprite2D), Cahaya (PointLight2D).
 extends Node2D

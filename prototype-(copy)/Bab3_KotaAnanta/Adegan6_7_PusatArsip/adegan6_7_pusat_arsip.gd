@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 6: NAMA DI DALAM SISTEM  +  ADEGAN 7: PINTU MENUJU INGATAN  (scene terpisah pusat_arsip.tscn)
 # Naskah: storyline Bab 3 Adegan 6 & 7. Masuk dari pintu keluar Menara Distribusi (Adegan 5).
 # Adegan 6:

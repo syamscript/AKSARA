@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends SceneTree
 # Bot test: a body with the player's physics (gravity 2300, jump -550 + double jump, speed 120)
 # walks right from PlayerSpawn and jumps whenever blocked. Reports progress per area.

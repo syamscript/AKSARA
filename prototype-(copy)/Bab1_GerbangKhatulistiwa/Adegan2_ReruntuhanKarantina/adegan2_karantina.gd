@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 1 - ADEGAN 2: Reruntuhan KARANTINA  (gameplay, Lorong Gate of Equator)
 # Naskah: storyline Bab 1 Adegan 2. Urutan:
 #   1. Kontrol diserahkan (sesudah Adegan 1). Koridor remang, neon berkedip, brankar medis berkarat.

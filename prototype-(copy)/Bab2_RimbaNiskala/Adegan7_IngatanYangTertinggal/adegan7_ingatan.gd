@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 7: INGATAN YANG TERTINGGAL  (sinematik penutup, Ruang Inti Rimba). Tahan E untuk melewati.
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 7. Skema: Dokumen/skema_a7.png. Gaya memori: Ruang Memori di dunia.
 #   1. Ruang inti sunyi; bunga raksasa logam & akar; kristal menyala -> peta 3D kota purba. NARA / ALYA / NARA / AKSA / NARA.

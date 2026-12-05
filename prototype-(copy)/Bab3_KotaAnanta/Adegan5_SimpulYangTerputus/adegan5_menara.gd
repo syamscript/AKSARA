@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 5: SIMPUL YANG TERPUTUS  (Menara Distribusi Energi, scene terpisah)
 # Naskah: storyline Bab 3 Adegan 5. Masuk dari pintu blast di ujung Adegan 4.
 # Urutan:

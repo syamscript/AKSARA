@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # ZONA KURUNG: bilik dekontaminasi (Adegan 3) / sel karantina (Adegan 4). Pengganti "membunuh mutan" (revisi dosen).
 # Bentuk (koordinat lokal, origin = lantai di tepi kiri zona):
 #   - bukaan di sisi `arah_buka` (-1 kiri, 1 kanan), dinding belakang RENDAH di sisi lain (Aksa bisa melompatinya,

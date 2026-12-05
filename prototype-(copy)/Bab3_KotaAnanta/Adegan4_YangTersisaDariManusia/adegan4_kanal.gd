@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 4: YANG TERSISA DARI MANUSIA  (Kanal & Distrik Industri, x 8320 - 9536)
 # Naskah: storyline Bab 3 Adegan 4. PERUBAHAN: proyek tanpa pertarungan (revisi dosen), jadi
 # "Pertarungan dimulai / setelah musuh dikalahkan" diganti bagian MENYELINAP di KANAL DUA TINGKAT:

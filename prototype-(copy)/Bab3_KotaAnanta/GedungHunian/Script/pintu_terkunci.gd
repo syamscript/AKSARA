@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Terkunci sampai buka() dipanggil (oleh terminal). Setelah terbuka, E = masuk (sementara: Nara berkomentar).
 extends Node2D
 

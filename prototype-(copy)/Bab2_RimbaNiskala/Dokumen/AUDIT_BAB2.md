@@ -1,6 +1,6 @@
 # AUDIT Bab 2 Rimba Niskala
 
-Dibuat dengan bantuan AI (Claude); silakan direvisi tim. Aturan tetap: lihat `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md` (bagian ATURAN TETAP).
+Aturan tetap: lihat `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md` (bagian ATURAN TETAP).
 
 ## Keputusan pengguna (2 Des 2026)
 | Pertanyaan | Pilihan |

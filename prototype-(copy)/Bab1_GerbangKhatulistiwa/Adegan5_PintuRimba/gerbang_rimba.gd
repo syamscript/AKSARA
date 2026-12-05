@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Gerbang Rimba (Bab 1 Adegan 5): bingkai berlumut dililit akar bercahaya hijau.
 #   buka(): akar melonggar & bergerak mundur "seolah memiliki nyawa" (Line2D memendek sambil menggeliat),
 #           bingkai menyala, dua daun gerbang bergeser masuk ke tiang, penghalang dimatikan. Bisa di-await.

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends Camera2D
 ## Free-fly camera for previewing the level without the player.
 ## Arrows / WASD = pan, Shift = faster, Q/E = zoom out/in, 1-5 = jump to an area.

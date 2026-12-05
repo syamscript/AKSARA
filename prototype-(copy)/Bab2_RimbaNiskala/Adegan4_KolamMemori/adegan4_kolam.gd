@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 4: KOLAM MEMORI  (gameplay lalu sinematik) - puzzle tiga simpul akar & Fragmen Memori I
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 4. Skema: Dokumen/skema_a4.png. Gaya memori: "A · Ruang Memori di dunia".
 #   1. Masuk dari Scene 1. Kolam tidak memantulkan Aksa & Alya, tetapi kilasan ruang putih, sosok berjalan, menara runtuh.

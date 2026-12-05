@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Efek "aksara emas menjalar" dari tangan Aksa ke panel terminal (naskah Bab 1 Adegan 2).
 # SEMENTARA: BENTUK SEDERHANA digambar script (garis patah & titik emas), BUKAN huruf aksara.
 # SLOT TIM: isi `tekstur_tim` dengan gambar satu huruf/ornamen aksara emas (PNG transparan, +-8-12 px)

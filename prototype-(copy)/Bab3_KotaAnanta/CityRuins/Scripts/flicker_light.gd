@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends PointLight2D
 ## Old technology that still sputters: random flicker on a cyan light.
 

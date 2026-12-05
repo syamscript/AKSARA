@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Fragmen arsip opsional: kristal data kecil yang melayang. Dekati lalu tekan R untuk membaca.
 # Sesudah dibaca: kristal meredup, muncul catatan "FRAGMEN ARSIP n/5" di pojok kanan atas.
 # Origin node = titik di lantai; kristal melayang di atasnya.
@@ -13,7 +12,7 @@ const BUNYI := preload("res://SFX/Interaction/archive_pickup.wav")
 @export var id := "fragmen"
 @export var judul := "FRAGMEN ARSIP"
 @export_multiline var isi := ""
-@export var bab := "bab3"          # ditambah dengan bantuan AI: penghitung per bab ("bab1", "bab3")
+@export var bab := "bab3"          # penghitung per bab ("bab1", "bab3")
 
 var _dekat := false
 var _gelembung
@@ -48,7 +47,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	var durasi: float = Percakapan.hitung_durasi(isi)
 	_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -60), judul, isi, durasi)
 	if not Arsip.sudah(id):
-		Arsip.catat_bab(id, bab)          # ditambah dengan bantuan AI
+		Arsip.catat_bab(id, bab)
 		Arsip.catat(id, judul, isi)
 		var n: int = Arsip.jumlah_bab(bab)
 		var s := AudioStreamPlayer.new()

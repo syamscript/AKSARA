@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 3 - ADEGAN 3: HARI TERAKHIR ANANTA  (gameplay lalu sinematik, Alun-alun Arsip, x 6990 - 7940)
 # Naskah: storyline Bab 3 Adegan 3. Urutan:
 #   1. Masuk alun-alun (tujuan "Temukan Arsip Distrik" selesai). Dekat monumen: Alya (pola lantai) / Nara (aktifkan simpul).

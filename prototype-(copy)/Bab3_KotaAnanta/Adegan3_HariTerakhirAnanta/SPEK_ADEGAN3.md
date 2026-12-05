@@ -63,7 +63,7 @@ Untuk patung, ganti texture node `Patung1/2`. Kaki patung berada di y = 1056, ja
 
 Gambar diunduh dari mirror GitHub `zuujis-cc0/opengameart-2d-art-*` (CC0).
 
-### Pengolahan oleh script (dibuat dengan bantuan AI)
+### Pengolahan oleh script
 Script yang dipakai: `alat_bantu/gen_adegan3.py`.
 - **Kristal:** latar hitam dibuat transparan, kristal paling sian dipilih otomatis, lalu diperbesar 3×. Versi redup digelapkan.
 - **Alas & patung sementara:** warna diubah ke gradasi batu (#2a313b → #7d8794) dan diperbesar 3× / 2×. Untuk alas, hanya bagian bawah yang dipotong.
@@ -95,5 +95,5 @@ Tidak ada gambar baru yang digambar dari nol.
 | File | Keterangan |
 |---|---|
 | `adegan3_alun_alun.gd/.tscn` | alur adegan (AI) |
-| `cincin_monumen.gd` | lingkaran monumen yang digambar script (AI) |
+| `cincin_monumen.gd` | lingkaran monumen yang digambar script |
 | `Gambar/` | hasil olahan gambar CC0 (lihat kredit) |

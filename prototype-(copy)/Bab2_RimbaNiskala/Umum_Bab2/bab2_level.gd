@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2: RIMBA NISKALA - script level bersama (dipakai bab2_hulu, bab2_kolam, bab2_sanctum).
 # Mengurus hal bersama: batas kamera, musik bab, suasana (dedaunan, dengung mesin jauh, tetesan air, lonceng opsional),
 # Sword Saber di tangan Aksa (diperoleh di Bab 1), dan jurang (jatuh = kembali ke titik aman terdekat, tanpa HP).

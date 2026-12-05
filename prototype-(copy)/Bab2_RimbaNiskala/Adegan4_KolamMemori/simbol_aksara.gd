@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Pola aksara sederhana untuk puzzle Kolam Memori (Bab 2 Adegan 4): tiga pola berbeda pada simpul & relief.
 # BENTUK DIGAMBAR SCRIPT (garis & lingkaran), BUKAN huruf aksara sungguhan. SLOT TIM: `tekstur_tim` (PNG pola aksara)
 # menggantikan gambar garis bila diisi.

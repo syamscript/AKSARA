@@ -1,6 +1,6 @@
 # Bab 3 · Fragmen Arsip (opsional)
 
-Dibuat dengan bantuan AI (Claude). Tujuannya memberi fungsi pada ruang yang sebelumnya kosong, sesuai GDD (fragmen arsip opsional).
+Tujuannya memberi fungsi pada ruang yang sebelumnya kosong, sesuai GDD (fragmen arsip opsional).
 
 - Scene: `fragmen_kota.tscn`, dipasang di `Scene/city_ruins_level.tscn` sebagai node `FragmenArsipKota`.
 - Objek: `res://Umum/Arsip/fragmen_arsip.tscn`. Kristal kecil melayang dengan cahaya hijau. Dekati, lalu tekan **R** untuk membaca.
@@ -23,4 +23,4 @@ Petunjuk Nara di dekat fragmen ("Ada fragmen arsip di dekat sini. Dekati dan tek
 |---|---|---|---|---|
 | `Umum/Arsip/Gambar/fragmen.png` (kristal 16×32) | Hexagonal Gemstones | binarystep | CC0 | https://opengameart.org/content/hexagonal-gemstones (salinan: github zuujis-cc0/opengameart-2d-art-8) |
 
-Pengolahan oleh script (AI): satu kristal hijau dipotong dari lembar aset, tanpa mengubah piksel. Cahaya di sekitarnya memakai `Umum/Cahaya/cahaya_radial.tres` (GradientTexture2D bawaan Godot).
+Pengolahan oleh script: satu kristal hijau dipotong dari lembar aset, tanpa mengubah piksel. Cahaya di sekitarnya memakai `Umum/Cahaya/cahaya_radial.tres` (GradientTexture2D bawaan Godot).

@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Kotak pilihan dialog. Tombol 1/2/3 langsung memilih; W/S (atau panah) + E juga bisa.
 # Pakai:  var i: int = await Pilihan.tampil(self, ["A — ...", "B — ...", "C — ..."])
 # Tampilan = Panel/Label bawaan Godot (bentuk sederhana), warna mengikuti gelembung dialog.

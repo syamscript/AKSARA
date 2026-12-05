@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Lingkaran monumen yang mengelilingi kristal (naskah Adegan 3: "monumen berbentuk lingkaran yang mengelilingi kristal besar").
 # BENTUK SEDERHANA YANG DIGAMBAR SCRIPT (busur + titik), bukan aset gambar.
 # Tim boleh mengganti node ini dengan sprite lingkaran bermotif aksara (lihat SPEK_ADEGAN3.md).

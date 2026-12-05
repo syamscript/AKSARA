@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # MUTAN AWAL bertubuh kristal (Bab 1 Adegan 3-4). TANPA PERTARUNGAN (revisi dosen): mutan tidak bisa dilukai/dibunuh.
 # Perilaku: TIDUR -> (bangkit) -> MENDEKAT ke Aksa (lambat) -> BERSIAP: kristal menyala makin terang (= akan menerjang)
 #   -> MENERJANG lurus ke arah Aksa -> menabrak dinding: PUSING (di dalam zona kurung: kabel penahan bisa ditebas)
@@ -147,7 +146,7 @@ func silau(jarak := 70.0) -> void:
 	keadaan = Keadaan.PULIH
 	_sisa = 1.4
 
-# --- ditambah dengan bantuan AI (Claude): reaksi visual tempur ketik ---
+# --- reaksi visual tempur ketik ---
 ## Serangan visual singkat (tanpa HP / logika terjang): maju ke arah Aksa lalu kembali.
 func serang_visual(jarak := 26.0) -> void:
 	var arah := _arah

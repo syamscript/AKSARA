@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends Node2D
 ## Root of the Abandoned City Ruins chapter level.
 ## Gives other nodes (player camera, game manager) the level bounds and spawn point.

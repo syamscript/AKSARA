@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Efek gelombang pindai Nara: lingkaran yang membesar lalu memudar (digambar prosedural, bukan gambar).
 extends Node2D
 

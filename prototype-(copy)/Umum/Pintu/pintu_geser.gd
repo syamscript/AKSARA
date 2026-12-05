@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Pembantu pintu: daun pintu bergeser naik MASUK ke dalam kusen (bagian atas dipotong lewat region),
 # jadi daun tidak keluar dari bingkai. Di belakang daun sebaiknya ada ColorRect "Gelap" agar bukaan
 # pintu tampak gelap (bukan dinding).

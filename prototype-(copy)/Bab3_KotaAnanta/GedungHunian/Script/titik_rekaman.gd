@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Titik rekaman kota (Bab 3, Adegan 2-3): Nara terbang ke sini dan memproyeksikan rekaman,
 # hologram warga (Echo Kota) muncul dan berbicara, Alya menanggapi, lalu rekaman padam.
 extends Node2D

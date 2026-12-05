@@ -1,13 +1,12 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
-# BAB 1 - ADEGAN 3: RUANG DEKONTAMINASI  (sinematik -> gameplay)  - Usulan A "potong & kurung" (revisi dosen: tanpa pertarungan)
+# BAB 1 - ADEGAN 3: RUANG DEKONTAMINASI  (sinematik -> gameplay)  - Fight Mode mengetik (latihan)
 # Naskah: storyline Bab 1 Adegan 3. Urutan:
 #   0. Pintu dekontaminasi terbuka setelah peringatan Nara (Adegan 2); masuk -> pintu menutup di belakang.
-#   1. Ruangan bundar besar; mayat penjaga memegang gagang logam. Mutan kristal jatuh dari ventilasi di belakang Aksa.
+#   1. Ruangan bundar besar; mayat penjaga memegang gagang logam. Mutan kristal (golem) jatuh dari ventilasi di belakang Aksa.
 #      ALYA (mundur) "Aksa, di belakangmu!" -> waktu melambat + prompt [Shift]: AKSA (menghindar) "Gerakannya lebih lambat..."
-#   2. Mutan menerjang; Aksa berguling ke mayat penjaga & mengambil gagang. Prompt [Klik Kiri]: bilah energi biru menyala
-#      (kilat menyilaukan mutan) -> "SWORD SABER DIPEROLEH". NARA / AKSA.
-#   3. DIGANTI (tutorial serangan 3 hit): pancing mutan menerjang ke dalam bilik dekontaminasi (Aksa di balik dinding kaca
-#      rendah) -> mutan menabrak kaca & pusing -> tebas 3 kabel penahan -> rana jatuh -> mutan terkurung (bukan melebur).
+#   2. Mutan menerjang; Aksa berguling ke mayat penjaga & mengambil gagang. Prompt "[Klik Kiri] untuk Serang": bilah energi
+#      biru menyala (kilat menyilaukan mutan) -> "SWORD SABER DIPEROLEH". NARA / AKSA.
+#   3. Tutorial serangan 3 hit = FIGHT MODE latihan (Umum_Bab1/fight_mode.gd): ketik TANGKIS saat diserang, TEBAS / SAYAT
+#      untuk menyerang; HP mutan 3 (= 3 hit); salah ketik tidak mengurangi HP Aksa. Mutan tumbang lalu memudar.
 #   4. ALYA / AKSA / NARA ("Simpan senjatamu"). Bilah dipadamkan. Pintu ke aula terbuka.
 extends Node2D
 
@@ -16,20 +15,19 @@ const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
 const SwordSaber = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/sword_saber.gd")
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
+const FightMode = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.gd")
+const Golem = preload("res://Script/Combat/golem.gd")
 const BUNYI_JATUH := preload("res://SFX/Player/land_heavy_02.wav")
 const BUNYI_PINTU := preload("res://SFX/Environment/blast_door.wav")
 const BUNYI_KILAT := preload("res://SFX/Resonansi/resonance_activate.wav")
 
-@export var tujuan_bilik := "Pancing mutan ke dalam bilik dekontaminasi"   # BUKAN dari naskah (teks HUD)
+@export var tujuan_lawan := "Kalahkan mutan dengan Sword Saber"            # BUKAN dari naskah (teks HUD)
 @export var tujuan_akhir := "Masuki aula utama"                            # BUKAN dari naskah (teks HUD)
 @export var x_berhenti := 3730.0        # kaki Aksa saat mutan jatuh
 @export var x_mayat := 3862.0           # kaki Aksa setelah berguling ke mayat penjaga
 
 @onready var pintu_masuk: Node2D = get_node("../Koridor/PintuDekontaminasi")
 @onready var ventilasi: Node2D = get_node("../Dekontaminasi/Ventilasi")
-@onready var mutan = get_node("../Dekontaminasi/Mutan")
-@onready var bilik = get_node("../Dekontaminasi/Bilik")
-@onready var kabel = get_node("../Dekontaminasi/KabelBilik")
 @onready var gagang: Line2D = get_node("../Dekontaminasi/Gagang")
 @onready var pintu_aula: Node2D = get_node("../Dekontaminasi/PintuAula")
 
@@ -42,16 +40,13 @@ var saber
 var pintu_terbuka := false
 var mulai := false
 var selesai := false
-var _petunjuk_tebas := false
-var _petunjuk_pusing := false
+var mutan: Node2D
+var fight
 
 func _ready() -> void:
 	_akar = get_parent()
 	SwordSaber.pastikan_aksi()
 	get_node("../Dekontaminasi/PemicuMasuk").body_entered.connect(_masuk)
-	bilik.terkurung.connect(_terkurung)
-	kabel.ditolak.connect(_kabel_ditolak)
-	mutan.pusing_dimulai.connect(_mutan_pusing)
 	_siapkan.call_deferred()
 
 func _siapkan() -> void:
@@ -90,9 +85,14 @@ func _masuk(b: Node) -> void:
 	await _jalan_ke(x_berhenti)
 	await _tunggu(0.6)
 	# 1 - mutan kristal jatuh dari ventilasi di belakang Aksa
+	if _akar.has_method("musik_tegang"):
+		_akar.musik_tegang(true, 0.6)
+	mutan = Golem.new()
+	mutan.lantai_y = ventilasi.global_position.y + 30.0
+	mutan.set("_arah", 1.0)
+	get_node("../Dekontaminasi").add_child(mutan)
 	mutan.global_position = ventilasi.global_position + Vector2(0, 30)
-	mutan.modulate = Color.WHITE
-	mutan.keadaan = mutan.Keadaan.DIAM
+	mutan.hadap(1.0)
 	var tw := create_tween()
 	tw.tween_property(mutan, "global_position:y", 640.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
@@ -104,10 +104,8 @@ func _masuk(b: Node) -> void:
 	if _alya:
 		_alya.lepas_arahan()
 	# AKSA (menghindar): waktu melambat, prompt [Shift]
-	mutan.keadaan = mutan.Keadaan.BERSIAP
-	mutan.set("_sisa", 99.0)
-	mutan.set("_terang", 1.0)
 	Engine.time_scale = 0.25
+	mutan.serang_visual(18.0)
 	_petunjuk("[Shift] Menghindar")
 	_pemain.terkunci = false
 	_pemain.boleh_menghindar = true
@@ -117,10 +115,9 @@ func _masuk(b: Node) -> void:
 	_tutup_petunjuk()
 	await _tunggu(0.35)
 	_pemain.terkunci = true
-	mutan.keadaan = mutan.Keadaan.DIAM
 	await Percakapan.putar(self, ["AKSA|Gerakannya lebih lambat dari yang di atas, tapi..."])
 	# 2 - mutan menerjang; Aksa berguling ke mayat penjaga & mengambil gagang logam
-	mutan.terjang_ke(_kaki().x - 40.0)
+	mutan.serang_visual(40.0)
 	_pemain.menghindar = true                      # berguling = tidak terkena
 	await _berguling_ke(x_mayat)
 	gagang.visible = false
@@ -128,55 +125,44 @@ func _masuk(b: Node) -> void:
 	_pemain.add_child(saber)
 	saber.visible = true
 	_pemain.menghindar = false
-	mutan.diam()
 	await _tunggu(0.4)
-	_petunjuk("[Klik Kiri] Nyalakan Sword Saber")          # DIGANTI: naskah "[Klik Kiri] untuk Serang"
+	_petunjuk("[Klik Kiri] / [K] untuk Serang")          # naskah "[Klik Kiri] untuk Serang" (+ tombol K)
 	while Input.is_action_pressed("tebas"):           # tunggu dilepas dulu, lalu ditekan
 		await _frame()
 	while not Input.is_action_pressed("tebas"):
 		await _frame()
 	_tutup_petunjuk()
 	saber.nyalakan()
+	saber.ayun()
 	_bunyi(BUNYI_KILAT, -4.0)
 	_kilat_layar()
-	mutan.silau(80.0)
+	mutan.kena(40.0)                                # silau & terdorong
 	await PetunjukLayar.spanduk(self, "SWORD SABER DIPEROLEH", 2.0)
 	await Percakapan.putar(self, [
 		"NARA|Itu Sword Saber tipe standar. Pegangannya dirancang agar selaras dengan aliran energi penggunanya. Jangan ragu, Aksa! Ayunkan!",
 		"AKSA|Baiklah, mari kita coba benda ini!",
 	])
-	# 3 - tutorial (pengganti serangan 3 hit): pancing ke bilik, tebas 3 kabel penahan
-	_sin.bilah(false)
-	_pemain.terkunci = false
-	_atur_tujuan(tujuan_bilik)
+	# 3 - tutorial serangan 3 hit: FIGHT MODE latihan
 	if _alya:
 		_alya.jaga_di(Vector2(pintu_masuk.global_position.x + 120.0, 612.0))   # Alya tetap mundur di dekat pintu
-	mutan.kejar(true)
-	_petunjuk("Masuk bilik, lompati kaca. Kristal menyala = mutan akan menerjang", false, 6.0)
+	await mutan.jalan_ke(_kaki().x - 64.0, 80.0)
+	_atur_tujuan(tujuan_lawan)
+	_petunjuk("Ketik kata yang muncul: [TANGKIS] saat diserang, [TEBAS] / [SAYAT] untuk menyerang", false, 6.0)   # BUKAN dari naskah
+	fight = FightMode.buat(self)
+	await fight.mulai(_pemain, mutan, {
+		"kata_bertahan": "TANGKIS", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3,
+		"durasi": 4.0, "tanpa_kalah": true, "saber": saber, "label_bertahan": "Tangkis"})
+	_sin.bilah(false)
+	await _menang()
 
-func _mutan_pusing(z) -> void:
-	if z != bilik or _petunjuk_pusing or selesai:
-		return
-	_petunjuk_pusing = true
-	_petunjuk("[Klik Kiri] x3 di kotak kabel: putuskan kabel penahan rana")   # DIGANTI: tutorial serangan 3 hit
-	var p = _p_aktif
-	while is_instance_valid(p) and not selesai and mutan.sedang_pusing():
-		await _frame()
-	if is_instance_valid(p):
-		p.tutup()
-	if not selesai:
-		_petunjuk_pusing = false
-
-func _kabel_ditolak() -> void:
-	if not _petunjuk_tebas:
-		_petunjuk_tebas = true
-		_petunjuk("Kabel hanya bisa diputus saat mutan pusing di dalam bilik", false, 3.0)
-
-func _terkurung(_m) -> void:
+func _menang() -> void:
 	if selesai:
 		return
 	selesai = true
-	mutan.kejar(false)
+	if is_instance_valid(mutan) and mutan.has_method("padam"):
+		mutan.padam()
+	if _akar.has_method("musik_tegang"):
+		_akar.musik_tegang(false)
 	_tutup_petunjuk()
 	if _alya:
 		_alya.jaga_di(null)

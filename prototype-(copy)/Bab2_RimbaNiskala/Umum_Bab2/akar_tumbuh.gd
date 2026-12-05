@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # Akar yang TUMBUH, MUNDUR, atau BERGERAK (Bab 2 Rimba Niskala: "jalur berubah", tangga akar, lintasan, jembatan).
 #   tumbuh (0..1)      : bagian akar yang terlihat, dihitung dari PANGKAL (titik pertama tiap Line2D).
 #   await tumbuh_ke(v, lama)

@@ -1,0 +1,361 @@
+# FIGHT MODE Bab 1: pertarungan mengetik memakai CombatManager (Script/Combat/combat_manager.gd).
+# Tampilan mengikuti gaya prompt Bab 1 (kotak gelap, chip, teks krem): kata di tengah atas, nyawa Aksa (3 hati) di kanan atas; nyawa musuh tidak ditampilkan (mati di serangan ke-3).
+# Dipakai Adegan 3 (latihan) & Adegan 4.
+#   var hasil = await FightMode.buat(self).mulai(pemain, golem, {opsi})   -> true bila monster kalah
+# Opsi: kata_bertahan ("TANGKIS"), kata_serang (["TEBAS", "SAYAT"]), hp_monster (3), hp_pemain (3), durasi (3.0),
+#       tanpa_kalah (false = kalah -> ulangi monster yang sama),
+#       saber (Sword Saber untuk animasi tebasan), label_bertahan ("Tangkis"),
+#       gerak_hindar (true = saat kata bertahan berhasil Aksa mundur sesaat lalu maju lagi; dipakai untuk HINDAR).
+# Selama Fight Mode, huruf A-Z hanya dipakai untuk mengetik (tidak memicu tombol lain).
+extends CanvasLayer
+
+
+const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
+const BUNYI_BENAR := preload("res://SFX/UI/dialog_blip_01.wav")
+const BUNYI_SALAH := preload("res://SFX/UI/error_02.wav")
+const WARNA_TEKS := Color(0.96, 0.91, 0.68)
+const WARNA_TOMBOL := Color(0.45, 0.92, 0.88)
+const WARNA_BENAR := Color(0.45, 1.0, 0.55)
+const JARAK_HINDAR := 56.0             # px mundur saat HINDAR berhasil (opsi gerak_hindar)
+
+var manager: CombatManager
+var aktif := false
+var gagal_pertama := true
+var _pemain: CharacterBody2D
+var _monster: Node2D
+var _opsi := {}
+var _kotak: PanelContainer
+var _chip: Label
+var _kata: RichTextLabel
+var _waktu: ColorRect
+var _waktu_latar: ColorRect
+var _hp_aksa: HBoxContainer
+var _baris_aksa: Control
+var _salah_t := 0.0
+var _hasil_terakhir := true
+var _menghindar := false
+
+static func buat(induk: Node) -> CanvasLayer:
+	var f = load("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.gd").new()
+	f.layer = 46
+	induk.get_tree().current_scene.add_child(f)
+	return f
+
+func _ready() -> void:
+	manager = CombatManager.new()
+	manager.baca_keyboard = false
+	add_child(manager)
+	manager.turn_started.connect(func(_t, _p, _w) -> void: _gambar_kata())
+	manager.typed_changed.connect(func(_i) -> void:
+		_gambar_kata())
+	manager.input_error.connect(func(_a, _b) -> void:
+		_salah_t = 0.25
+		_bunyi(BUNYI_SALAH, -16.0)
+		_gambar_kata())
+	manager.hp_changed.connect(func(_p, _m) -> void: _gambar_hp())
+	manager.word_resolved.connect(func(ok, _f, _w) -> void: _hasil_terakhir = ok)
+	manager.word_resolved.connect(_selesai_kata)
+	_bangun_ui()
+	visible = false
+
+## Mulai pertarungan; selesai (await) saat monster kalah. Kalah = ulangi otomatis (kecuali tanpa_kalah).
+func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
+	_pemain = pemain
+	_monster = monster
+	_opsi = opsi
+	manager.kata_bertahan = opsi.get("kata_bertahan", "TANGKIS")
+	var serang: Array[String] = []
+	for k in opsi.get("kata_serang", ["TEBAS", "SAYAT"]):
+		serang.append(str(k))
+	manager.kata_serang = serang
+	manager.hp_monster_maks = opsi.get("hp_monster", 3)
+	manager.hp_pemain_maks = opsi.get("hp_pemain", 3)
+	manager.phase_duration = opsi.get("durasi", 3.0)
+	manager.tanpa_kalah = opsi.get("tanpa_kalah", false)
+	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa
+	_pemain.velocity = Vector2.ZERO
+	_hadapkan()
+	visible = true
+	aktif = true
+	while true:
+		manager.start_combat()
+		_gambar_hp()
+		var menang: bool = await manager.combat_ended
+		if menang:
+			break
+		# kalah: Aksa terdesak, lalu ulangi lawan yang sama (tanpa kehilangan kemajuan adegan)
+		aktif = false
+		if _pemain.has_method("tumbang"):
+			_pemain.tumbang()
+		await PetunjukLayar.spanduk(self, "AKSA TERDESAK - COBA LAGI", 1.8)      # BUKAN dari naskah
+		if _pemain.has_method("bangkit"):
+			_pemain.bangkit()
+		aktif = true
+	aktif = false
+	visible = false
+	if is_instance_valid(_monster) and _monster.has_method("tumbang"):
+		_monster.tumbang()
+	return true
+
+func hentikan() -> void:
+	aktif = false
+	manager.hentikan()
+	visible = false
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	_waktu.size.x = 150.0 * manager.get_time_ratio()
+	_waktu.color = Color(1.0, 0.45, 0.35) if manager.get_time_ratio() < 0.3 else WARNA_TOMBOL
+	if _salah_t > 0.0:
+		_salah_t -= delta
+		if _salah_t <= 0.0:
+			_gambar_kata()
+
+func _input(e: InputEvent) -> void:
+	if not aktif:
+		return
+	if e is InputEventKey and e.pressed and not e.echo and e.unicode > 0:
+		var c := String.chr(e.unicode).to_upper()
+		if c >= "A" and c <= "Z":
+			get_viewport().set_input_as_handled()
+			var sebelum := manager.typed_index
+			manager.type_character(c)
+			if manager.typed_index > sebelum:
+				_bunyi(BUNYI_BENAR, -20.0)
+
+# ------------------------------------------------------------------ hasil tiap kata
+func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
+	if fase == CombatManager.Phase.DEFEND:
+		if berhasil:
+			if _opsi.get("gerak_hindar", false):
+				_hindar_mundur()
+			else:
+				_aksi_pemain("block", 0.35, false)
+			_serang_monster()
+		else:
+			_serang_monster()
+			_kena_pemain()
+	elif berhasil:
+		var saber = _opsi.get("saber")
+		if saber and is_instance_valid(saber):
+			saber.ayun()
+		_aksi_pemain("serang", 0.3, true)
+		if is_instance_valid(_monster) and _monster.has_method("kena"):
+			_monster.kena()
+	else:
+		_serang_monster()
+		_kena_pemain()
+	if not berhasil and manager.tanpa_kalah and gagal_pertama:
+		gagal_pertama = false
+		var nara = get_tree().get_first_node_in_group("nara")
+		if nara:
+			nara.bicara("Ketik hurufnya berurutan sebelum garis waktunya habis, Aksa.", 3.2)   # BUKAN dari naskah
+
+## HINDAR berhasil: Aksa melompat mundur menjauhi musuh (tetap menghadap musuh), sesaat, lalu maju lagi ke tempat semula.
+func _hindar_mundur() -> void:
+	if not (is_instance_valid(_pemain) and is_instance_valid(_monster)) or _menghindar:
+		return
+	_menghindar = true
+	var x0 := _pemain.global_position.x
+	var arah := -signf(_monster.global_position.x - (x0 + 70.0))   # menjauhi musuh
+	if arah == 0.0:
+		arah = -1.0
+	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D   # bayangan transparan seperti dash [Shift]
+	var tw := _pemain.create_tween()
+	tw.tween_property(_pemain, "global_position:x", x0 + JARAK_HINDAR * arah, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if aksa:
+		tw.parallel().tween_property(aksa, "modulate:a", 0.45, 0.08)
+	tw.tween_interval(0.16)
+	if aksa:
+		tw.tween_property(aksa, "modulate:a", 1.0, 0.08)
+	tw.tween_property(_pemain, "global_position:x", x0, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	_menghindar = false
+
+func _aksi_pemain(nama: String, lama: float, maju: bool) -> void:
+	if is_instance_valid(_pemain) and _pemain.has_method("mainkan_aksi"):
+		_pemain.mainkan_aksi(nama, lama, maju)
+
+func _serang_monster() -> void:
+	if is_instance_valid(_monster) and _monster.has_method("serang_visual"):
+		_monster.serang_visual()
+
+func _kena_pemain() -> void:
+	if is_instance_valid(_pemain) and _pemain.has_method("kedip_merah"):
+		_pemain.kedip_merah()
+
+func _hadapkan() -> void:
+	if not (is_instance_valid(_pemain) and is_instance_valid(_monster)):
+		return
+	var kanan := _monster.global_position.x > _pemain.global_position.x + 70.0
+	_pemain.set("facing", "walk_R" if kanan else "walk_L")
+	if _monster.has_method("hadap"):
+		_monster.hadap(-1.0 if kanan else 1.0)
+
+# ------------------------------------------------------------------ tampilan
+func _bangun_ui() -> void:
+	var akar := Control.new()
+	akar.set_anchors_preset(Control.PRESET_FULL_RECT)
+	akar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(akar)
+	# nyawa Aksa: pojok kanan atas, 3 hati piksel (nyawa musuh sengaja tidak ditampilkan)
+	var hp := PanelContainer.new()
+	hp.add_theme_stylebox_override("panel", _gaya(Color(0.02, 0.03, 0.05, 0.78)))
+	hp.anchor_left = 1.0
+	hp.anchor_right = 1.0
+	hp.offset_right = -8.0
+	hp.offset_top = 8.0
+	hp.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	akar.add_child(hp)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	hp.add_child(v)
+	var judul := _label("FIGHT MODE", 7, Color(0.95, 0.82, 0.45))
+	v.add_child(judul)
+	_baris_aksa = _baris_hp("AKSA")
+	_hp_aksa = _baris_aksa.get_child(1)
+	v.add_child(_baris_aksa)
+	# kata: tengah atas, di bawah bilah sinematik (tidak menutupi tokoh di lantai)
+	_kotak = PanelContainer.new()
+	_kotak.add_theme_stylebox_override("panel", _gaya(Color(0.02, 0.03, 0.05, 0.85)))
+	_kotak.anchor_left = 0.5
+	_kotak.anchor_right = 0.5
+	_kotak.offset_top = 46.0
+	_kotak.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_kotak.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	akar.add_child(_kotak)
+	var isi := VBoxContainer.new()
+	isi.add_theme_constant_override("separation", 3)
+	_kotak.add_child(isi)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 6)
+	isi.add_child(h)
+	var chip := PanelContainer.new()
+	var g := StyleBoxFlat.new()
+	g.bg_color = Color(0.06, 0.2, 0.21, 0.95)
+	g.border_color = WARNA_TOMBOL
+	g.set_border_width_all(1)
+	g.set_corner_radius_all(2)
+	g.content_margin_left = 3
+	g.content_margin_right = 3
+	chip.add_theme_stylebox_override("panel", g)
+	_chip = _label("Ketik", 8, WARNA_TOMBOL)
+	chip.add_child(_chip)
+	h.add_child(chip)
+	_kata = RichTextLabel.new()
+	_kata.bbcode_enabled = true
+	_kata.fit_content = true
+	_kata.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_kata.scroll_active = false
+	_kata.custom_minimum_size = Vector2(84, 0)
+	_kata.add_theme_font_size_override("normal_font_size", 14)
+	_kata.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(_kata)
+	var bar := Control.new()
+	bar.custom_minimum_size = Vector2(150, 3)
+	isi.add_child(bar)
+	_waktu_latar = ColorRect.new()
+	_waktu_latar.color = Color(0.2, 0.22, 0.24)
+	_waktu_latar.size = Vector2(150, 3)
+	bar.add_child(_waktu_latar)
+	_waktu = ColorRect.new()
+	_waktu.color = WARNA_TOMBOL
+	_waktu.size = Vector2(150, 3)
+	bar.add_child(_waktu)
+
+func _baris_hp(nama: String) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 4)
+	var l := _label(nama, 7, WARNA_TEKS)
+	l.custom_minimum_size = Vector2(30, 0)
+	h.add_child(l)
+	var kotak := HBoxContainer.new()
+	kotak.add_theme_constant_override("separation", 3)
+	h.add_child(kotak)
+	return h
+
+func _gambar_hp() -> void:
+	_isi_hp(_hp_aksa, manager.player_hp, manager.hp_pemain_maks, Color(0.95, 0.35, 0.35))
+
+func _isi_hp(wadah: HBoxContainer, isi: int, maks: int, warna: Color) -> void:
+	for c in wadah.get_children():
+		c.queue_free()
+	for i in maks:
+		var hati := Hati.new()
+		hati.penuh = i < isi
+		hati.warna = warna
+		wadah.add_child(hati)
+
+## Hati piksel 9x8 untuk nyawa Aksa (digambar dengan kode, tanpa aset).
+class Hati extends Control:
+	const POLA := [
+		".XX...XX.",
+		"XXXX.XXXX",
+		"XXXXXXXXX",
+		"XXXXXXXXX",
+		".XXXXXXX.",
+		"..XXXXX..",
+		"...XXX...",
+		"....X....",
+	]
+	var penuh := true
+	var warna := Color(0.95, 0.3, 0.3)
+	func _init() -> void:
+		custom_minimum_size = Vector2(9, 8)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw() -> void:
+		var isi := warna if penuh else Color(0.22, 0.2, 0.2)
+		for y in POLA.size():
+			var baris: String = POLA[y]
+			for x in baris.length():
+				if baris[x] == "X":
+					draw_rect(Rect2(x, y, 1, 1), isi)
+		if penuh:
+			draw_rect(Rect2(2, 1, 1, 1), Color(1, 0.85, 0.85))   # kilau kecil
+
+func _gambar_kata() -> void:
+	if manager.phase == CombatManager.Phase.FINISHED or manager.target_word == "":
+		_kata.text = ""
+		return
+	var w := manager.target_word
+	if manager.phase == CombatManager.Phase.TRANSITION:
+		# jeda antar giliran: label tetap milik giliran yang baru selesai; warna sesuai hasilnya
+		var warna := WARNA_BENAR if _hasil_terakhir else Color(1.0, 0.35, 0.31)
+		_kata.text = "[center][color=#%s]%s[/color][/center]" % [warna.to_html(false), w]
+		return
+	var bertahan := manager.phase == CombatManager.Phase.DEFEND
+	_chip.text = _opsi.get("label_bertahan", "Tangkis") if bertahan else "Serang"
+	if _salah_t > 0.0:
+		_kata.text = "[center][color=#ff5a50]%s[/color][/center]" % w
+		return
+	_kata.text = "[center][color=#%s]%s[/color][color=#%s]%s[/color][/center]" % [
+		WARNA_BENAR.to_html(false), w.substr(0, manager.typed_index), WARNA_TEKS.to_html(false), w.substr(manager.typed_index)]
+
+func _label(t: String, ukuran: int, warna: Color) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", ukuran)
+	l.add_theme_color_override("font_color", warna)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+func _gaya(warna: Color) -> StyleBoxFlat:
+	var g := StyleBoxFlat.new()
+	g.bg_color = warna
+	g.set_corner_radius_all(3)
+	g.content_margin_left = 7
+	g.content_margin_right = 7
+	g.content_margin_top = 4
+	g.content_margin_bottom = 4
+	return g
+
+func _bunyi(s: AudioStream, db: float) -> void:
+	var p := AudioStreamPlayer.new()
+	p.stream = s
+	p.volume_db = db
+	add_child(p)
+	p.play()
+	p.finished.connect(p.queue_free)

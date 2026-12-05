@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (sesi sebelumnya) untuk AKSARA - script lama, silakan direvisi/diganti tim.
 extends TileMapLayer
 ## Fake walls: drawn like solid ground but without collision.
 ## When the player stands inside one, the layer fades so the hidden path is revealed.

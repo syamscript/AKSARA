@@ -88,7 +88,7 @@ Dialog AKSA dan NARA saat mutan muncul tetap **persis naskah**, termasuk kalimat
 | hologram petugas & warga | `GedungHunian/echo_2.png`, `echo_4.png` (Warped City 2) | ansimuz | CC0 | https://opengameart.org/content/warped-city-2 |
 | ikon menara di peta | `Bab2_RimbaNiskala/Balairung/Gambar/pilar.png` (Stone Platformer Tileset) | ArlanTR | CC0 | https://opengameart.org/content/stone-platformer-tileset |
 
-### Pengolahan oleh script (dibuat dengan bantuan AI)
+### Pengolahan oleh script
 Script yang dipakai: `alat_bantu/gen_adegan4.py`.
 - **Mutan:** satu kolom tampak samping dari spritesheet The Guard dipotong, lalu dijadikan siluet gelap dengan sisi kiri lebih terang.
 - **Pipa & pelat:** dipotong dari tileset megabot, lalu diwarnai ulang ke abu-hijau logam. Pipa diperbesar 2×.

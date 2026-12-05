@@ -1,13 +1,12 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
-# BAB 1 - ADEGAN 4: UJIAN PERTAMA  (gameplay, Aula Utama Karantina) - Usulan A "potong & kurung" (revisi dosen: tanpa pertarungan)
+# BAB 1 - ADEGAN 4: UJIAN PERTAMA  (gameplay, Aula Utama Karantina) - Fight Mode mengetik
 # Naskah: storyline Bab 1 Adegan 4. Urutan:
-#   1. Pintu otomatis terbuka ke aula luas. Cahaya merah memenuhi ruangan; tiga mutan awal bangkit dari bayang-bayang.
-#      NARA / AKSA "Alya, tetap di belakangku." / ALYA. Alya berjaga di langkan dekat pintu (jaga_di).
-#   2. Prompt [Shift] Perfect Dodge (teks naskah) + NARA (pola serangan; dialog persis naskah).
-#   3. DIGANTI (bertarung melawan tiga mutan): mutan 1 mengejar; setelah satu terjangan dihindari, tujuan: pancing
-#      mutan ke sel lubang di lantai (menerjang ke arah Aksa di seberang lubang -> terperosok & pusing) -> tebas 3 kabel
-#      -> jeruji menutup lubang (jadi lantai). Setelah sel pertama, dua mutan lain ikut mengejar. 3 sel = selesai.
-#   4. DIGANTI ("setelah musuh terakhir mati"): setelah jeruji sel terakhir menutup, energi pedang mereda perlahan.
+#   1. Pintu otomatis terbuka ke aula luas. Cahaya merah memenuhi ruangan; satu mutan (golem kristal) bangkit dari
+#      bayang-bayang (naskah: tiga mutan; dikurangi jadi satu - keputusan tim 5 Des 2026). NARA / AKSA "Alya, tetap di belakangku." / ALYA. Alya berjaga di langkan dekat pintu (jaga_di).
+#   2. Prompt menghindar (tanpa Perfect Dodge) + NARA (pola serangan).
+#   3. Bertarung melawan satu mutan: satu FIGHT MODE (Umum_Bab1/fight_mode.gd). Bertahan = ketik HINDAR;
+#      berhasil = Aksa mundur menghindar lalu maju lagi. Tidak ada Perfect Dodge (keputusan tim 5 Des 2026).
+#      Serang = TEBAS / SAYAT. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
+#   4. Setelah mutan tumbang, energi pedang mereda perlahan.
 #      AKSA / ALYA / AKSA / NARA (tersenyum bangga) / AKSA / NARA.
 extends Node2D
 
@@ -15,16 +14,17 @@ const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
+const FightMode = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.gd")
+const Golem = preload("res://Script/Combat/golem.gd")
 const BUNYI_ALARM := preload("res://SFX/UI/error_02.wav")
 
-@export var tujuan_lewati := "Hindari terjangan mutan"                     # BUKAN dari naskah (teks HUD)
-@export var tujuan_sel := "Pancing mutan ke sel lantai (%d/3)"            # BUKAN dari naskah (teks HUD)
-@export var tujuan_akhir := "Cari akses lift menuju Rimba Niskala"        # BUKAN dari naskah (teks HUD)
+@export var tujuan_lawan := "Kalahkan mutan"                       # BUKAN dari naskah (teks HUD)
+@export var tujuan_akhir := "Cari jalan menuju Rimba Niskala"        # BUKAN dari naskah (teks HUD)
 ## Adegan 5 (Pintu Rimba): true = pintu di ujung aula terbuka setelah ujian selesai (false = tetap terkunci).
 @export var adegan5_siap := true
+@export var x_tarung := 4800.0          # kaki Aksa saat Fight Mode (tengah aula)
 
-@onready var mutan := [get_node("../Aula/Mutan1"), get_node("../Aula/Mutan2"), get_node("../Aula/Mutan3")]
-@onready var sel := [get_node("../Aula/Sel1"), get_node("../Aula/Sel2"), get_node("../Aula/Sel3")]
+@onready var titik_mutan := [get_node("../Aula/TitikMutan1")]   # satu mutan (TitikMutan2/3 tidak dipakai)
 @onready var merah := [get_node("../Aula/Merah0"), get_node("../Aula/Merah1"), get_node("../Aula/Merah2"), get_node("../Aula/Merah3")]
 @onready var titik_alya: Node2D = get_node("../Aula/TitikAlya")
 
@@ -35,17 +35,14 @@ var _nara
 var _sin
 var mulai := false
 var selesai := false
-var terkurung := 0
-var _fase_sel := false
+var kalah := 0                      # 1 = mutan sudah tumbang
+var mutan: Array = []
+var fight
 var _t := 0.0
 
 func _ready() -> void:
 	_akar = get_parent()
 	get_node("../Aula/PemicuMasuk").body_entered.connect(_masuk)
-	for s in sel:
-		s.terkurung.connect(_satu_terkurung)
-	for m in mutan:
-		m.dihindari.connect(_terjangan_dihindari)
 	_siapkan.call_deferred()
 
 func _siapkan() -> void:
@@ -58,9 +55,6 @@ func _process(delta: float) -> void:
 	if mulai and not selesai:
 		for i in merah.size():          # lampu darurat merah berdenyut
 			merah[i].energy = 0.75 + 0.25 * sin(_t * 3.0 + i)
-	# tujuan sel juga terpasang bila Aksa sudah melewati mutan pertama tanpa menghindar
-	if mulai and not _fase_sel and _pemain and _pemain.global_position.x + 70.0 > sel[0].global_position.x - 60.0:
-		_mulai_fase_sel()
 
 # ------------------------------------------------------------------ ALUR
 func _masuk(b: Node) -> void:
@@ -74,71 +68,63 @@ func _masuk(b: Node) -> void:
 	_sin = Sinematik.new()
 	add_child(_sin)
 	_sin.bilah(true)
-	# cahaya merah memenuhi ruangan; tiga mutan bangkit dari bayang-bayang
+	# cahaya merah memenuhi ruangan; mutan bangkit dari bayang-bayang
 	_bunyi(BUNYI_ALARM, -10.0)
+	if _akar.has_method("musik_tegang"):
+		_akar.musik_tegang(true, 1.0)
 	for l in merah:
 		create_tween().tween_property(l, "energy", 0.9, 1.2)
-	for i in mutan.size():
-		mutan[i].bangkit(1.2)
+	for i in titik_mutan.size():
+		var g = Golem.new()
+		g.mulai_tidur = true
+		g.lantai_y = 640.0
+		g.set("_arah", -1.0)
+		get_node("../Aula").add_child(g)
+		g.global_position = titik_mutan[i].global_position
+		mutan.append(g)
+		g.bangkit(1.2)
 		await _tunggu(0.45)
 	await _tunggu(0.8)
 	await Percakapan.putar(self, [
-		"NARA|Tiga target mendekat. Mereka bergerak merespons suara dan fluktuasi energi.",
+		"NARA|Satu target mendekat. Ia bergerak merespons suara dan fluktuasi energi.",   # disesuaikan: naskah "Tiga target"
 		"AKSA|Alya, tetap di belakangku.",
 		"ALYA|Jangan khawatirkan aku, aku bisa menjaga diriku sendiri. Pikirkan saja bagaimana cara tidak terbunuh!",
 	])
 	if _alya:
 		_alya.jaga_di(titik_alya.global_position)       # Alya berjaga di langkan dekat pintu
-	var a3_saber = get_node("../Adegan3").saber
-	if a3_saber:
-		a3_saber.nyalakan()
-	# tutorial tempur lanjutan -> Perfect Dodge (teks prompt dari naskah)
-	_petunjuk("[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge", false)
+	var saber = get_node("../Adegan3").saber
+	if saber:
+		saber.nyalakan()
+	# naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge" -> Perfect Dodge ditiadakan (keputusan tim)
+	_petunjuk("Ketik [HINDAR] sebelum serangan musuh mengenai Aksa\nuntuk menghindar", false)   # disesuaikan untuk Fight Mode
 	var p = _p_aktif
-	await Percakapan.putar(self, ["NARA|Aksa, perhatikan pola serangan mereka. Hindari saat kristal di tubuh mereka menyala terang, lalu serang dari titik butanya!"])
-	_sin.bilah(false)
-	_pemain.terkunci = false
-	_atur_tujuan(tujuan_lewati)
-	mutan[0].kejar(true)
-	await _tunggu(5.0)
+	await Percakapan.putar(self, ["NARA|Aksa, perhatikan pola serangannya. Hindari saat kristal di tubuhnya menyala terang, lalu serang dari titik butanya!"])   # disesuaikan: naskah "mereka"
 	if is_instance_valid(p):
 		p.tutup()
-
-func _terjangan_dihindari(_sempurna: bool) -> void:
-	if not _fase_sel:
+	# 3 - satu Fight Mode; Aksa maju ke tengah aula (menjauh dari langkan Alya)
+	_pemain.terkunci = true
+	await _jalan_ke(x_tarung)
+	fight = FightMode.buat(self)
+	for i in mutan.size():
+		var g = mutan[i]
+		_atur_tujuan(tujuan_lawan)
+		await g.jalan_ke(_kaki_x() + 70.0, 90.0)
+		await fight.mulai(_pemain, g, {
+			"kata_bertahan": "HINDAR", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3, "hp_pemain": 3,
+			"durasi": 3.0, "saber": saber, "label_bertahan": "Hindari", "gerak_hindar": true})
+		g.padam()
+		kalah += 1
 		await _tunggu(1.0)
-		_mulai_fase_sel()
-
-func _mulai_fase_sel() -> void:
-	if _fase_sel:
-		return
-	_fase_sel = true
-	var hud = get_tree().get_first_node_in_group("tujuan_hud")
-	if hud and hud.tujuan_sekarang == tujuan_lewati:
-		hud.selesai()
-		await _tunggu(2.6)
-	_atur_tujuan(tujuan_sel % terkurung)
-	_petunjuk("Lompati lubang sel, tunggu mutan menerjang ke arahmu", false, 5.0)
-
-func _satu_terkurung(_m) -> void:
-	terkurung += 1
-	if terkurung == 1:
-		mutan[1].kejar(true)
-		mutan[2].kejar(true)
-	if terkurung < 3:
-		_atur_tujuan(tujuan_sel % terkurung)
-		return
-	if selesai:
-		return
 	selesai = true
-	_tutup_petunjuk()
+	_sin.bilah(false)
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud:
 		hud.selesai()
 	# energi dari pedang mereda perlahan; lampu merah padam
-	var a3_saber = get_node("../Adegan3").saber
-	if a3_saber:
-		a3_saber.redupkan(0.15, 2.5)
+	if _akar.has_method("musik_tegang"):
+		_akar.musik_tegang(false)
+	if saber:
+		saber.redupkan(0.15, 2.5)
 	for l in merah:
 		create_tween().tween_property(l, "energy", 0.0, 2.5)
 	await _tunggu(2.2)
@@ -164,6 +150,23 @@ func _satu_terkurung(_m) -> void:
 		var pintu := get_node("../Aula/PintuRimba")
 		PintuGeser.buka(pintu.get_node("Daun"), 1.0)
 		(pintu.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
+
+func _jalan_ke(x: float) -> void:
+	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
+	var dari := _kaki_x()
+	var arah := signf(x - dari)
+	aksa.play("walk_R" if arah > 0.0 else "walk_L")
+	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
+	_pemain.velocity = Vector2(arah * 60.0, 0)
+	var tw := create_tween()
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), maxf(absf(x - dari) / 120.0, 0.2))
+	await tw.finished
+	_pemain.velocity = Vector2.ZERO
+	aksa.play("idle")
+
+func _kaki_x() -> float:
+	var s := _pemain.get_node("CollisionShape2D") as CollisionShape2D
+	return s.global_position.x
 
 # ------------------------------------------------------------------ pembantu
 ## Petunjuk layar: yang baru menutup yang lama. lama > 0 = tutup otomatis.

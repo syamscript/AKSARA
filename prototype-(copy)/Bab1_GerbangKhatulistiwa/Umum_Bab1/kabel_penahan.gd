@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # KOTAK KABEL PENAHAN: kabel yang menahan rana/jeruji zona kurung. Ditebas Sword Saber (grup "bisa_ditebas").
 # Pengganti "serangan kombinasi 3 hit" (revisi dosen): 3 tebasan memutus 3 kabel -> rana jatuh.
 # Kabel hanya bisa diputus saat ada mutan PUSING di dalam zona (kalau tidak: bilah memantul + percikan, tidak putus).

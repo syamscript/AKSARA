@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 2 - ADEGAN 2: JEJAK YANG BERUBAH  (gameplay, Jalur Bioluminesen) - eksplorasi & puzzle Resonansi
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 2. Urutan:
 #   1. Menyusuri akar besar yang membentuk jembatan alami; sebagian jalur runtuh; lonceng rendah berkala (level).

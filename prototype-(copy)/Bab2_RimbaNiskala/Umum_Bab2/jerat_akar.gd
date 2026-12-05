@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # JERAT AKAR (Bab 2 Adegan 3 & 5): pengganti "mengalahkan mutan" (revisi dosen, pola "potong & kurung" Bab 1).
 # Lingkar akar di lantai (origin = lantai di tepi kiri, lebar `lebar`). Di tiang kanan ada 3 SIMPUL PENAHAN.
 #   - Simpul penahan hanya bisa ditebas Sword Saber saat ada Mutan Adaptif GOYAH di dalam lingkar jerat.

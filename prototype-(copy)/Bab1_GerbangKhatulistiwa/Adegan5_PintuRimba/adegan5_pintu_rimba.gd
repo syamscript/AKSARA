@@ -1,4 +1,3 @@
-# Dibuat dengan bantuan AI (Claude) untuk AKSARA - silakan direvisi tim.
 # BAB 1 - ADEGAN 5: PINTU RIMBA  (gameplay lalu sinematik, Akses Lift Niskala) - mekanik: Puzzle Resonansi
 # Naskah: storyline Bab 1 Adegan 5. Pilihan puzzle: Opsi 2 "Jalur Akar" (denah_adegan5.png).
 #   1. Ujung fasilitas: gerbang besar berlumut & akar bercahaya hijau, panel dengan 4 simpul mati.
@@ -32,9 +31,9 @@ const BUNYI_NADA := [
 
 @export var lama_energi := 35.0                                           # detik
 @export var tujuan_simpul := "Alirkan Resonansi ke empat simpul (%d/4)"   # BUKAN dari naskah (teks HUD)
-@export_file("*.tscn") var scene_awal_bab1 := "res://Bab1_GerbangKhatulistiwa/bab1_fasilitas.tscn"
+@export_file("*.tscn") var scene_awal_bab1 := "res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn"
 @export_file("*.tscn") var scene_menu := "res://Scene/menu.tscn"
-@export_file("*.tscn") var scene_bab2 := "res://Bab2_RimbaNiskala/bab2_hulu.tscn"   # ditambah dengan bantuan AI (Bab 2)
+@export_file("*.tscn") var scene_bab2 := "res://Bab2_RimbaNiskala/bab2_hulu.tscn"
 
 @onready var rimba: Node2D = get_node("../Rimba")
 @onready var panel: Node2D = get_node("../Rimba/Panel")
@@ -448,14 +447,14 @@ func _kartu_selesai() -> void:
 	wadah.add_theme_constant_override("separation", 8)
 	wadah.modulate.a = 0.0
 	var judul := _label("BAB 1 SELESAI", 20, Color(0.95, 0.85, 0.6))              # BUKAN dari naskah
-	var sub := _label("Gate of Equator", 9, Color(0.55, 0.92, 0.86))
+	var sub := _label("GATE OF EQUATOR", 9, Color(0.55, 0.92, 0.86))
 	var ringkasan := _label("Fragmen Arsip: %d / %d" % [Arsip.jumlah_bab("bab1"), Arsip.total_bab("bab1")], 9, Color(0.75, 0.95, 0.82))
 	var jeda := Control.new()
 	jeda.custom_minimum_size = Vector2(0, 6)
 	var baris := HBoxContainer.new()
 	baris.alignment = BoxContainer.ALIGNMENT_CENTER
 	baris.add_theme_constant_override("separation", 14)
-	var btn_lanjut := _tombol("Lanjut ke Bab 2", Color(0.45, 1.0, 0.8, 0.9))      # ditambah dengan bantuan AI (Bab 2)
+	var btn_lanjut := _tombol("Lanjut ke Bab 2", Color(0.45, 1.0, 0.8, 0.9))
 	var btn_ulangi := _tombol("Ulangi Bab 1", Color(0.95, 0.85, 0.6, 0.85))
 	var btn_menu := _tombol("Kembali ke Menu", Color(0.55, 0.92, 0.86, 0.85))
 	btn_ulangi.pressed.connect(func() -> void:
