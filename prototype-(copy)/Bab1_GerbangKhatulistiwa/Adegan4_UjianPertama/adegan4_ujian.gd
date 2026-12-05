@@ -1,12 +1,12 @@
 # BAB 1 - ADEGAN 4: UJIAN PERTAMA  (gameplay, Aula Utama Karantina) - Fight Mode mengetik
 # Naskah: storyline Bab 1 Adegan 4. Urutan:
-#   1. Pintu otomatis terbuka ke aula luas. Cahaya merah memenuhi ruangan; tiga mutan awal (golem kristal) bangkit dari
-#      bayang-bayang. NARA / AKSA "Alya, tetap di belakangku." / ALYA. Alya berjaga di langkan dekat pintu (jaga_di).
+#   1. Pintu otomatis terbuka ke aula luas. Cahaya merah memenuhi ruangan; satu mutan (golem kristal) bangkit dari
+#      bayang-bayang (naskah: tiga mutan; dikurangi jadi satu - keputusan tim 5 Des 2026). NARA / AKSA "Alya, tetap di belakangku." / ALYA. Alya berjaga di langkan dekat pintu (jaga_di).
 #   2. Prompt Perfect Dodge + NARA (pola serangan; dialog persis naskah).
-#   3. Bertarung melawan tiga mutan: tiga FIGHT MODE berurutan (Umum_Bab1/fight_mode.gd). Bertahan = ketik HINDAR;
+#   3. Bertarung melawan satu mutan: satu FIGHT MODE (Umum_Bab1/fight_mode.gd). Bertahan = ketik HINDAR;
 #      selesai cepat (sisa waktu >= 55%) = PERFECT DODGE (waktu melambat, mutan terhuyung).
-#      Serang = TEBAS / SAYAT. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi mutan itu saja.
-#   4. Setelah mutan terakhir tumbang, energi pedang mereda perlahan.
+#      Serang = TEBAS / SAYAT. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
+#   4. Setelah mutan tumbang, energi pedang mereda perlahan.
 #      AKSA / ALYA / AKSA / NARA (tersenyum bangga) / AKSA / NARA.
 extends Node2D
 
@@ -18,13 +18,13 @@ const FightMode = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.g
 const Golem = preload("res://Script/Combat/golem.gd")
 const BUNYI_ALARM := preload("res://SFX/UI/error_02.wav")
 
-@export var tujuan_lawan := "Kalahkan mutan (%d/3)"                       # BUKAN dari naskah (teks HUD)
+@export var tujuan_lawan := "Kalahkan mutan"                       # BUKAN dari naskah (teks HUD)
 @export var tujuan_akhir := "Cari jalan menuju Rimba Niskala"        # BUKAN dari naskah (teks HUD)
 ## Adegan 5 (Pintu Rimba): true = pintu di ujung aula terbuka setelah ujian selesai (false = tetap terkunci).
 @export var adegan5_siap := true
 @export var x_tarung := 4800.0          # kaki Aksa saat Fight Mode (tengah aula)
 
-@onready var titik_mutan := [get_node("../Aula/TitikMutan1"), get_node("../Aula/TitikMutan2"), get_node("../Aula/TitikMutan3")]
+@onready var titik_mutan := [get_node("../Aula/TitikMutan1")]   # satu mutan (TitikMutan2/3 tidak dipakai)
 @onready var merah := [get_node("../Aula/Merah0"), get_node("../Aula/Merah1"), get_node("../Aula/Merah2"), get_node("../Aula/Merah3")]
 @onready var titik_alya: Node2D = get_node("../Aula/TitikAlya")
 
@@ -35,7 +35,7 @@ var _nara
 var _sin
 var mulai := false
 var selesai := false
-var kalah := 0                      # jumlah mutan yang sudah tumbang
+var kalah := 0                      # 1 = mutan sudah tumbang
 var mutan: Array = []
 var fight
 var _t := 0.0
@@ -68,7 +68,7 @@ func _masuk(b: Node) -> void:
 	_sin = Sinematik.new()
 	add_child(_sin)
 	_sin.bilah(true)
-	# cahaya merah memenuhi ruangan; tiga mutan bangkit dari bayang-bayang
+	# cahaya merah memenuhi ruangan; mutan bangkit dari bayang-bayang
 	_bunyi(BUNYI_ALARM, -10.0)
 	if _akar.has_method("musik_tegang"):
 		_akar.musik_tegang(true, 1.0)
@@ -86,7 +86,7 @@ func _masuk(b: Node) -> void:
 		await _tunggu(0.45)
 	await _tunggu(0.8)
 	await Percakapan.putar(self, [
-		"NARA|Tiga target mendekat. Mereka bergerak merespons suara dan fluktuasi energi.",
+		"NARA|Satu target mendekat. Ia bergerak merespons suara dan fluktuasi energi.",   # disesuaikan: naskah "Tiga target"
 		"AKSA|Alya, tetap di belakangku.",
 		"ALYA|Jangan khawatirkan aku, aku bisa menjaga diriku sendiri. Pikirkan saja bagaimana cara tidak terbunuh!",
 	])
@@ -98,16 +98,16 @@ func _masuk(b: Node) -> void:
 	# Perfect Dodge (naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge")
 	_petunjuk("Ketik [HINDAR] dengan cepat sebelum serangan musuh\nuntuk melakukan Perfect Dodge", false)   # disesuaikan untuk Fight Mode
 	var p = _p_aktif
-	await Percakapan.putar(self, ["NARA|Aksa, perhatikan pola serangan mereka. Hindari saat kristal di tubuh mereka menyala terang, lalu serang dari titik butanya!"])
+	await Percakapan.putar(self, ["NARA|Aksa, perhatikan pola serangannya. Hindari saat kristal di tubuhnya menyala terang, lalu serang dari titik butanya!"])   # disesuaikan: naskah "mereka"
 	if is_instance_valid(p):
 		p.tutup()
-	# 3 - tiga Fight Mode berurutan; Aksa maju ke tengah aula (menjauh dari langkan Alya)
+	# 3 - satu Fight Mode; Aksa maju ke tengah aula (menjauh dari langkan Alya)
 	_pemain.terkunci = true
 	await _jalan_ke(x_tarung)
 	fight = FightMode.buat(self)
 	for i in mutan.size():
 		var g = mutan[i]
-		_atur_tujuan(tujuan_lawan % kalah)
+		_atur_tujuan(tujuan_lawan)
 		await g.jalan_ke(_kaki_x() + 70.0, 90.0)
 		await fight.mulai(_pemain, g, {
 			"kata_bertahan": "HINDAR", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3, "hp_pemain": 3,
