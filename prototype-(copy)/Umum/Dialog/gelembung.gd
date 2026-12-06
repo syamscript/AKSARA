@@ -4,8 +4,8 @@
 # Teks muncul huruf demi huruf dengan bunyi "blip" (SFX/UI/dialog_blip_*.wav).
 # Bila pembicara di luar layar, gelembung ditahan di tepi layar agar tetap terbaca, dan PANAH kecil di sisi gelembung
 # menunjuk ke arah pembicara (supaya jelas siapa yang bicara walau tokohnya tidak terlihat).
-# PERCAKAPAN (Aksa terkunci): gelembung TIDAK hilang sendiri - pemain menekan [E] / [Enter] / klik untuk lanjut
-# (tekan saat teks masih diketik = tampilkan penuh). Saat Aksa bebas bergerak (puzzle/jelajah) gelembung tetap
+# PERCAKAPAN (Aksa terkunci): gelembung TIDAK hilang sendiri - pemain menekan [Spasi] / [Enter] / klik untuk lanjut
+# (tekan saat teks masih diketik = tampilkan penuh). Tahan [E] = lewati seluruh percakapan. Saat Aksa bebas bergerak (puzzle/jelajah) gelembung tetap
 # hilang otomatis setelah `durasi`, supaya [E] tetap dipakai untuk interaksi. Engine.meta "dialog_otomatis" = selalu otomatis (uji).
 extends Node2D
 
@@ -17,6 +17,11 @@ const TEX_BUBBLE := preload("res://bubblechat.png")
 const TEX_EKOR := preload("res://yayaya.png")
 
 static var aktif: Array = []
+static var lewati_diminta := false      # tahan [E] = lewati seluruh percakapan (dibaca percakapan.gd)
+
+static func minta_lewati() -> void:
+	lewati_diminta = true
+	tutup_semua()
 
 var panel: PanelContainer
 var ekor: Sprite2D
@@ -29,6 +34,7 @@ var _tw: Tween
 var _jumlah := 0
 var _durasi := 3.0
 var _menunggu := false
+var _tahan := 0.0
 var _petunjuk: Label
 var _panah: Polygon2D
 
@@ -94,7 +100,7 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 	label_nama.add_theme_color_override("font_color", warna_nama)
 	baris_nama.add_child(label_nama)
 	_petunjuk = Label.new()
-	_petunjuk.text = "[E]"
+	_petunjuk.text = "[Spasi] lanjut · tahan [E] = lewati"
 	_petunjuk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_petunjuk.add_theme_font_size_override("font_size", 6)
@@ -207,9 +213,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	var klik: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	var tombol_lanjut := false
 	if Aksi.terkunci(self):
-		if e.is_action_pressed("interaksi") and not e.is_echo():
-			tombol_lanjut = true
-		elif e is InputEventKey and e.pressed and not e.echo and (e.physical_keycode == KEY_ENTER or e.physical_keycode == KEY_KP_ENTER):
+		# lanjut = [Spasi] / [Enter] / klik; [E] hanya untuk tahan = lewati
+		if e is InputEventKey and e.pressed and not e.echo and (
+				e.physical_keycode == KEY_SPACE or e.physical_keycode == KEY_ENTER or e.physical_keycode == KEY_KP_ENTER):
 			tombol_lanjut = true
 	if klik or tombol_lanjut:
 		percepat()
@@ -222,6 +228,21 @@ func _process(d: float) -> void:
 			_mulai_tunggu()          # kendali kembali ke pemain -> hilang otomatis
 		elif is_instance_valid(_petunjuk):
 			_petunjuk.modulate.a = 0.5 + 0.5 * sin(_umur * 6.0)
+	# tahan [E] = lewati seluruh percakapan (sama seperti skip sinematik), selama percakapan mengunci pemain
+	if _umur > 0.25 and not _selesai_tutup and _harus_tunggu():
+		if InputMap.has_action("interaksi") and Input.is_action_pressed("interaksi"):
+			_tahan += d
+			if is_instance_valid(_petunjuk):
+				_petunjuk.visible = true
+				_petunjuk.text = "Melewati" + ".".repeat(int(_tahan * 6.0) % 4)
+			if _tahan >= 0.8:
+				_tahan = 0.0
+				minta_lewati()
+		elif _tahan > 0.0:
+			_tahan = 0.0
+			if is_instance_valid(_petunjuk):
+				_petunjuk.visible = _menunggu
+				_petunjuk.text = "[Spasi] lanjut · tahan [E] = lewati"
 	if panel == null:
 		return
 	var sz := panel.get_combined_minimum_size()

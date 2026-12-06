@@ -88,8 +88,9 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		_kam_y = _kam.position.y
 		create_tween().tween_property(_kam, "position:y", _kam_y + KAMERA_TURUN, 0.35)
 	visible = true
+	await _pemberitahuan()                     # peringatan dulu, input ketik baru aktif setelahnya
 	aktif = true
-	
+
 	while true:
 		manager.start_combat()
 		_gambar_hp()
@@ -100,7 +101,14 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		aktif = false
 		if _pemain.has_method("tumbang"):
 			_pemain.tumbang()
-		await PetunjukLayar.spanduk(self, "AKSA TERDESAK - COBA LAGI", 1.8)      # BUKAN dari naskah
+		var pilihan: String = await _pilihan_kalah()
+		if pilihan == "menu":
+			_pemain.set("mode_fight", false)
+			Engine.time_scale = 1.0
+			var tree := get_tree()                        # simpan: node ini keluar dari tree saat scene diganti
+			tree.change_scene_to_file(SCENE_MENU)
+			while true:                                   # adegan ini akan dibuang bersama scene lama
+				await tree.process_frame
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		aktif = true
@@ -114,6 +122,127 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		_monster.tumbang()
 	return true
 
+## Kalah: panel "AKSA TUMBANG" dengan pilihan Coba Lagi / Kembali ke Menu (teks BUKAN dari naskah).
+func _pilihan_kalah() -> String:
+	if Engine.has_meta("dialog_otomatis"):
+		await get_tree().create_timer(0.5).timeout       # uji otomatis: langsung coba lagi
+		return "coba"
+	var tengah := CenterContainer.new()
+	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if is_instance_valid(_kotak):
+		_kotak.visible = false                       # kotak "Ketik" disembunyikan selama panel tampil
+	var redup := ColorRect.new()                      # latar layar penuh: gelap kemerahan di belakang panel
+	redup.color = Color(0.05, 0.01, 0.02, 0.72)
+	redup.set_anchors_preset(Control.PRESET_FULL_RECT)
+	redup.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(redup)
+	redup.modulate.a = 0.0
+	create_tween().tween_property(redup, "modulate:a", 1.0, 0.4)
+	var latar := PanelContainer.new()
+	var gaya_panel := _gaya(Color(0.03, 0.05, 0.08, 0.94))
+	gaya_panel.border_color = Color(0.95, 0.4, 0.35, 0.9)
+	gaya_panel.set_border_width_all(1)
+	gaya_panel.content_margin_left = 16
+	gaya_panel.content_margin_right = 16
+	gaya_panel.content_margin_top = 10
+	gaya_panel.content_margin_bottom = 10
+	latar.add_theme_stylebox_override("panel", gaya_panel)
+	var wadah := VBoxContainer.new()
+	wadah.alignment = BoxContainer.ALIGNMENT_CENTER
+	wadah.add_theme_constant_override("separation", 8)
+	var judul := _label("AKSA TUMBANG", 14, Color(0.98, 0.55, 0.5))
+	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	judul.add_theme_font_override("font", FONT_JUDUL)
+	judul.add_theme_font_size_override("font_size", 22)
+	wadah.add_child(judul)
+	var baris := HBoxContainer.new()
+	baris.alignment = BoxContainer.ALIGNMENT_CENTER
+	baris.add_theme_constant_override("separation", 12)
+	var hasil := [""]
+	var btn_coba := _tombol_pilihan("Coba Lagi", Color(0.45, 1.0, 0.8, 0.9))
+	var btn_menu := _tombol_pilihan("Kembali ke Menu", Color(0.55, 0.92, 0.86, 0.85))
+	btn_coba.pressed.connect(func() -> void: hasil[0] = "coba")
+	btn_menu.pressed.connect(func() -> void: hasil[0] = "menu")
+	baris.add_child(btn_coba)
+	baris.add_child(btn_menu)
+	wadah.add_child(baris)
+	latar.add_child(wadah)
+	tengah.add_child(latar)
+	add_child(tengah)
+	tengah.modulate.a = 0.0
+	create_tween().tween_property(tengah, "modulate:a", 1.0, 0.4)
+	# Fokus di panel, bukan tombol: Spasi/Enter (kebiasaan memajukan dialog / lompat) dulu langsung
+	# memicu "Coba Lagi" sehingga panel hilang sebelum pemain sempat memilih. Panah = pindah fokus.
+	latar.focus_mode = Control.FOCUS_ALL
+	latar.focus_neighbor_left = latar.get_path_to(btn_coba)
+	latar.focus_neighbor_top = latar.get_path_to(btn_coba)
+	latar.focus_neighbor_right = latar.get_path_to(btn_menu)
+	latar.focus_neighbor_bottom = latar.get_path_to(btn_menu)
+	latar.grab_focus()
+	while hasil[0] == "":
+		await get_tree().process_frame
+	tengah.queue_free()
+	redup.queue_free()
+	if is_instance_valid(_kotak):
+		_kotak.visible = true
+	return hasil[0]
+
+func _tombol_pilihan(teks: String, warna_tepi: Color) -> Button:
+	var b := Button.new()
+	b.text = teks
+	b.focus_mode = Control.FOCUS_ALL
+	b.add_theme_font_override("font", FONT_JUDUL)
+	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_color_override("font_color", Color(0.92, 0.95, 0.96))
+	var gaya := StyleBoxFlat.new()
+	gaya.bg_color = Color(0.04, 0.07, 0.1, 0.9)
+	gaya.border_color = warna_tepi
+	gaya.set_border_width_all(1)
+	gaya.set_corner_radius_all(3)
+	gaya.content_margin_left = 12
+	gaya.content_margin_right = 12
+	gaya.content_margin_top = 5
+	gaya.content_margin_bottom = 5
+	var sorot := gaya.duplicate() as StyleBoxFlat
+	sorot.bg_color = Color(0.09, 0.16, 0.22, 0.95)
+	b.add_theme_stylebox_override("normal", gaya)
+	b.add_theme_stylebox_override("hover", sorot)
+	b.add_theme_stylebox_override("focus", sorot)
+	b.add_theme_stylebox_override("pressed", sorot)
+	return b
+
+## Peringatan di layar sesaat sebelum pertarungan dimulai (teks BUKAN dari naskah).
+func _pemberitahuan() -> void:
+	var tengah := CenterContainer.new()
+	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tengah.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := PanelContainer.new()
+	var gaya := _gaya(Color(0.02, 0.03, 0.05, 0.92))
+	gaya.border_color = Color(0.95, 0.55, 0.4, 0.9)
+	gaya.set_border_width_all(1)
+	gaya.content_margin_left = 14
+	gaya.content_margin_right = 14
+	gaya.content_margin_top = 8
+	gaya.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", gaya)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	var judul := _label("PERTARUNGAN DIMULAI", 14, Color(0.98, 0.7, 0.45))
+	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	judul.add_theme_font_override("font", FONT_JUDUL)
+	v.add_child(judul)
+	var sub := _label("Bersiaplah mengetik, Aksa", 8, WARNA_TEKS)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+	panel.add_child(v)
+	tengah.add_child(panel)
+	add_child(tengah)
+	tengah.modulate.a = 0.0
+	create_tween().tween_property(tengah, "modulate:a", 1.0, 0.3)
+	await get_tree().create_timer(4.0).timeout
+	await create_tween().tween_property(tengah, "modulate:a", 0.0, 0.4).finished
+	tengah.queue_free()
 
 func _pasang_pukulan() -> void:
 	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa

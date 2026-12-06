@@ -12,6 +12,7 @@ static func hitung_durasi(teks: String) -> float:
 	return clampf(1.2 + teks.length() / 24.0, 2.0, 5.5)
 
 static func putar(induk: Node, baris: Array, sumber := {}, batal := Callable()) -> void:
+	Gelembung.lewati_diminta = false
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
 		return
@@ -27,7 +28,7 @@ static func putar(induk: Node, baris: Array, sumber := {}, batal := Callable()) 
 	if kunci:
 		pemain.terkunci = true
 	for item in baris:
-		if batal.is_valid() and batal.call():
+		if (batal.is_valid() and batal.call()) or Gelembung.lewati_diminta:
 			break
 		var p: PackedStringArray = String(item).split("|", true, 1)
 		var nama := p[0]
@@ -45,6 +46,9 @@ static func putar(induk: Node, baris: Array, sumber := {}, batal := Callable()) 
 							nara.hentikan_bicara()
 							Gelembung.tutup_semua()
 							break
+						if Gelembung.lewati_diminta:
+							nara.hentikan_bicara()
+							break
 						await tree.process_frame
 			"AKSA":
 				if pemain:
@@ -56,7 +60,7 @@ static func putar(induk: Node, baris: Array, sumber := {}, batal := Callable()) 
 				if n is Node2D:
 					var titik := func() -> Vector2: return n.global_position + (n.get_meta("kepala", Vector2(0, -40)) as Vector2)
 					await _gelembung(tree, induk, titik, nama, teks, durasi, n.get_meta("warna", Color(0.45, 0.9, 0.85)), n.get_meta("gaya", "bubble"), batal)
-		if batal.is_valid() and batal.call():
+		if (batal.is_valid() and batal.call()) or Gelembung.lewati_diminta:
 			break
 		await tree.create_timer(0.15).timeout
 	if kunci and is_instance_valid(pemain):
@@ -65,7 +69,7 @@ static func putar(induk: Node, baris: Array, sumber := {}, batal := Callable()) 
 static func _gelembung(tree: SceneTree, induk: Node, titik: Callable, nama: String, teks: String, durasi: float, warna: Color, gaya: String, batal := Callable()) -> void:
 	var g = Gelembung.tampil(induk, titik.call(), nama, teks, durasi, warna, gaya)
 	while is_instance_valid(g):
-		if batal.is_valid() and batal.call():
+		if (batal.is_valid() and batal.call()) or Gelembung.lewati_diminta:
 			g.tutup_cepat()
 			break
 		g.titik = titik.call()
