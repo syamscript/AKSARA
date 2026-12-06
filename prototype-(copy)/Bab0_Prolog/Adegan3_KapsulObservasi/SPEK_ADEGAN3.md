@@ -35,3 +35,7 @@ Scene: `Bab0_Prolog/prolog_saranjana.tscn` (x 0–1088), script `adegan3_kapsul.
 ## Gambar
 Kapsul (Warped Sci-Fi Lab), monitor & neon (Indoor Office Appliances), pintu (Tech Base Modules), brankar (Bab 1).
 Digambar script: goresan hitungan hari, kaca & bingkai, kamera pengawas, interkom, panel pintu, aksara emas di lengan.
+
+## Revisi (7 Des 2026)
+- Pembuka: Aksa berdiri **di dalam tabung kapsul** (kaki x 150, y 582, di balik kaca), bukan di depan dasar kapsul. Kaca naik masuk ke kepala kapsul sambil memudar, lalu Aksa melangkah turun ke lantai (x 196) dan berjalan ke x 210. Tanpa sinematik: Aksa mulai di x 196.
+- Tembakan Aron: sinar **oranye** (beda dari mutan bot toska); tembakan penjaga bot: **merah** (mata bot merah). Sinar keluar dari tangan sprite tim. `siluet_tokoh.gd` → `warna_tembakan`.

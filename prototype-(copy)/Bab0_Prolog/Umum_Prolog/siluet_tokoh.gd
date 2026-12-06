@@ -15,6 +15,7 @@ const BUNYI_TEMBAK := [preload("res://SFX/Combat/enemy_shot_01.wav"), preload("r
 @export var warna := Color(0.14, 0.13, 0.16)
 @export var senjata := false                 # senapan energi (Aron)
 @export var frames_tim: SpriteFrames
+@export var warna_tembakan := Color(1.0, 0.62, 0.22)   # oranye: beda dari mutan bot toska; penjaga bot = merah (mata merah)
 
 var sprite: AnimatedSprite2D
 var _laras: Line2D
@@ -78,17 +79,22 @@ func jalan_ke(x: float, kecepatan := 110.0) -> void:
 ## Tembakan energi ke titik dunia (garis cahaya singkat + bunyi). Tanpa HP: hanya visual.
 func tembak(sasaran: Vector2) -> void:
 	hadap(signf(sasaran.x - global_position.x))
-	var asal := global_position + Vector2(20.0 * arah, -39)
+	var asal := global_position + (Vector2(14.0 * arah, -24) if frames_tim else Vector2(20.0 * arah, -39))   # sprite tim: tangan
 	var bolt := Line2D.new()
 	bolt.points = PackedVector2Array([asal, sasaran])
 	bolt.width = 3.0
-	bolt.default_color = Color(0.5, 0.95, 1.0)
+	bolt.default_color = warna_tembakan
 	bolt.top_level = true
 	bolt.z_index = 10
 	add_child(bolt)
+	var inti := Line2D.new()                         # inti terang di tengah sinar
+	inti.points = bolt.points
+	inti.width = 1.0
+	inti.default_color = warna_tembakan.lerp(Color(1, 1, 0.9), 0.7)
+	bolt.add_child(inti)
 	var cahaya := PointLight2D.new()
 	cahaya.texture = TEX_CAHAYA
-	cahaya.color = Color(0.5, 0.95, 1.0)
+	cahaya.color = warna_tembakan
 	cahaya.energy = 1.4
 	cahaya.texture_scale = 0.8
 	cahaya.top_level = true

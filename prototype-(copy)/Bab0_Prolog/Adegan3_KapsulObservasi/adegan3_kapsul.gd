@@ -22,6 +22,9 @@ const BUNYI_RAUNG := preload("res://SFX/UI/glitch_01.wav")
 @export var tujuan_awal := "Keluar dari ruang observasi"         # BUKAN dari naskah (teks HUD)
 @export var tujuan_keluar := "Cari jalan keluar dari Sektor 07"   # BUKAN dari naskah (teks HUD)
 
+@export var kaki_dalam_kapsul := Vector2(150.0, 582.0)   # lantai tabung kapsul (kapsul_aktif.png skala 1,5, dasar kaca y 84)
+@export var kaki_luar_kapsul := Vector2(196.0, 640.0)    # Aksa melangkah turun ke lantai ruangan
+
 @onready var kamar: Node2D = get_node("../Kamar")
 
 var kendali := false
@@ -45,7 +48,9 @@ func _siapkan() -> void:
 	if _akar.putar_sinematik:
 		_pembuka()
 	else:
-		kamar.get_node("TutupKapsul").position.y = -130.0
+		kamar.get_node("TutupKapsul").position.y = -60.0
+		(kamar.get_node("TutupKapsul") as CanvasItem).modulate.a = 0.0
+		_pemain.global_position = kaki_luar_kapsul - Vector2(70, 142)
 		kendali = true
 		_atur_tujuan(tujuan_awal)
 
@@ -57,6 +62,14 @@ func _pembuka() -> void:
 	sin.boleh_lewati = false
 	var tutup := kamar.get_node("TutupKapsul") as Polygon2D
 	tutup.z_index = 6
+	# Aksa berdiri di dalam tabung kapsul, di balik kaca (fisika dimatikan supaya tidak jatuh ke lantai ruangan)
+	_pemain.set_physics_process(false)
+	_pemain.velocity = Vector2.ZERO
+	_pemain.global_position = kaki_dalam_kapsul - Vector2(70, 142)
+	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
+	_pemain.facing = "kanan"
+	aksa.flip_h = false
+	aksa.play("idle")
 	# detak jantung yang makin cepat (bunyi detak diturunkan nadanya)
 	var jeda := 0.9
 	for i in 9:
@@ -70,11 +83,13 @@ func _pembuka() -> void:
 	# mata terbuka; tutup kapsul terbuka berdesis
 	_bunyi(BUNYI_DESIS, -6.0)
 	var tw := create_tween()
-	tw.tween_property(tutup, "position:y", -130.0, 0.9).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(tutup, "position:y", -60.0, 0.9).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(tutup, "modulate:a", 0.0, 0.9)      # kaca masuk ke kepala kapsul (tidak menggantung di atas)
 	await tw.finished
 	tutup.z_index = -1
 	_akar.ledakan_jauh(-6.0, 5.0)
 	await _tunggu(0.6)
+	await _turun_dari_kapsul()
 	await _jalan_ke(210.0, 70.0)
 	await Percakapan.putar(self, ["AKSA|Ini bukan jadwal bangunku."])      # (bergumam)
 	await _tunggu(0.4)
@@ -101,6 +116,24 @@ func _pembuka() -> void:
 	_pemain.terkunci = false
 	kendali = true
 	_atur_tujuan(tujuan_awal)
+
+## Aksa melangkah keluar dari tabung kapsul: lengkung pendek turun ke lantai ruangan, lalu fisika aktif lagi.
+func _turun_dari_kapsul() -> void:
+	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
+	if aksa.sprite_frames.has_animation("lompat"):
+		aksa.play("lompat")
+	var p0 := _pemain.global_position
+	var p1 := kaki_luar_kapsul - Vector2(70, 142)
+	var tw := create_tween()
+	tw.tween_method(func(t: float) -> void:
+		var p := p0.lerp(p1, t)
+		p.y -= sin(t * PI) * 14.0
+		_pemain.global_position = p, 0.0, 1.0, 0.45)
+	await tw.finished
+	_bunyi(preload("res://SFX/Player/jump_01.wav"), -12.0)
+	aksa.play("idle")
+	_pemain.velocity = Vector2.ZERO
+	_pemain.set_physics_process(true)
 
 # ------------------------------------------------------------------ 3. kaca observasi (opsional)
 func _kaca() -> void:

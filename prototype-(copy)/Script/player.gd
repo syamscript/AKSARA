@@ -130,7 +130,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			player_ui.play("walk")
 			player_ui.speed_scale = 1.0
-			velocity.x = direction * current_speed
+		velocity.x = direction * current_speed   # juga saat lari (dulu hanya saat jalan: lari kanan lalu belok kiri jadi diam/terus ke kanan)
 	elif direction > 0:
 		facing = "kanan"
 		player_ui.flip_h = false
