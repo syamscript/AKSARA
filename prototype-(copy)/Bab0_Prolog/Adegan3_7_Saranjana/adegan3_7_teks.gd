@@ -1,0 +1,53 @@
+# PROLOG - ADEGAN 3-7: SARANJANA 3187 (kapsul observasi, koridor Sektor 07, Ruang Artefak, Dek Tambat-9, turun)
+# Versi LAYAR TEKS RINGKAS (keputusan tim 6 Des 2026: Prolog seluruhnya teks, bagian ini dibuat singkat).
+# Baris dialog = kutipan PERSIS naskah Prolog Adegan 3-7 (dipilih, tidak semua baris dipakai).
+# Baris "~" = ringkasan arahan/kejadian adegan - BUKAN kutipan naskah. Baris "!" = isyarat suasana (BUKAN dari naskah).
+# Diputar Umum_Prolog/layar_teks.gd lewat prolog_inti.gd; sesudahnya langsung Bab 1 Adegan 1.
+extends RefCounted
+
+const NASKAH := [
+	"!halaman",
+	"~Kamar observasi Sektor 07. Alarm berbunyi; Aksa terbangun sebelum waktunya.",
+	"AKSA|Ini bukan jadwal bangunku.",
+	"SAGARA (interkom)|Tetap di tempatmu, Aksa. Tolong.",
+	"AKSA|Aku cuma ingin ada satu hal dalam hidupku yang benar-benar kupilih sendiri.",
+	"!bunyi:aksara",
+	"~Aksa meninggalkan kamarnya. Dari kegelapan, sebuah suara memanggil.",
+	"SUARA|Subjek 07. Akhirnya.",
+	"!halaman",
+	"~Koridor Sektor 07. Mutan manusia-akar naik ke sektor itu. Aron datang menolong Aksa.",
+	"ARON|Karena sesuatu di bawah sana memanggilmu. Dan mereka mengikuti panggilannya.",
+	"ARON|Dr. Sagara yang memerintahkan mereka mengambilmu.",
+	"ARON|Reaktor Saranjana sekarat. Jaringan purba yang menopangnya tidak lagi stabil. Mereka ingin menyambungkan seseorang yang bisa \"berbicara\" langsung dengan jaringan itu. Seseorang itu kau.",
+	"AKSA|Kau tetap di sampingku selama itu.",
+	"ARON|Itu tidak membuat sangkarnya jadi rumah, Nak.",
+	"!bunyi:runtuh",
+	"~Pintu pembatas besi jatuh memisahkan mereka.",
+	"ARON|AKSA! Terus lewat Ruang Artefak! Aku buka jalur dari sisi lain! Temui aku di Dek Tambat-9!",
+	"!halaman",
+	"!bunyi:nada",
+	"~Ruang Artefak. Aksa menyalakan kembali jalur energi; sebuah kristal terbangun.",
+	"NARA|...Sinyal terdeteksi. Frekuensi... dikenali. Sistem aktif. Aku... Nara.",
+	"NARA|Karena kaulah yang membangunkanku. Dan karena kurasa aku tidak ditinggalkan di sini tanpa alasan.",
+	"!halaman",
+	"!musik:lagu",
+	"~Dek Tambat-9. Untuk pertama kalinya Aksa melihat langit. Dr. Sagara dan para penjaga menghadang.",
+	"AKSA|Jadi ini langit...",
+	"SAGARA|Kau akan menyelamatkan mereka.",
+	"AKSA|Kau bahkan tidak bertanya apakah aku mau.",
+	"SAGARA|Kau memang bagian dari tempat ini.",
+	"AKSA|Bagian, atau komponen?",
+	"!halaman",
+	"~Aron dan Alya datang. Aron memasangkan gelang berukir lima nama di lengan Aksa; kristal Nara terpasang di gelang itu.",
+	"ARON|Alya… jaga dirimu baik-baik, ayah sangat menyayangimu. Aksa aku titipkan Alya padamu.",
+	"ARON|Dengar baik-baik. Di bawah sana, sistem itu akan memanggilmu \"Subjek 07\". Jangan jawab panggilan itu.",
+	"AKSA|Lalu aku harus menjawab apa?",
+	"ARON|Namamu. Nama yang kupilih, bukan yang mereka tulis. Dulu aku membawamu naik. Sekarang waktunya kau turun.",
+	"!bunyi:tembak", "!kilat:putih",
+	"~Aron menarik tuas. Pintu lift tertutup.",
+	"AKSA|ARON!",
+	"!halaman", "!bunyi:lift",
+	"~Lift kargo meluncur turun menembus awan, menuju dasar dunia.",
+	"!musik:henti",
+	"#AKSARA",
+]

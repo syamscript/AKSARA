@@ -1,4 +1,4 @@
-# Tutorial kontrol Bab 1. Bila pemain datang dari Prolog (Engine.meta "prolog_selesai"), kontrol dasar dilewati.
+# Tutorial kontrol Bab 1. Prolog kini berupa layar teks, jadi semua kontrol dasar diajarkan di sini.
 # Prompt muncul SEKALI di tempat tombol itu pertama dibutuhkan, lalu hilang setelah tombol dipakai.
 # Disembunyikan selama dialog/sinematik (pemain terkunci) atau saat adegan sedang menampilkan prompt lain.
 # Semua teks di sini BUKAN dari naskah, kecuali "[E] Interaksi" (naskah Adegan 2).
@@ -33,11 +33,6 @@ func _ready() -> void:
 
 func _siapkan() -> void:
 	_pemain = get_tree().current_scene.find_child("Player", true, false) as CharacterBody2D
-	# Datang dari Prolog: kontrol dasar sudah diajarkan di sana (Bab0_Prolog/Umum_Prolog/tutorial_prolog.gd).
-	# Yang tetap diajarkan di Bab 1: lari, baca fragmen, jurnal.
-	if Engine.has_meta("prolog_selesai"):
-		for id in ["gerak", "lompat", "ganda", "interaksi"]:
-			selesai[id] = true
 
 func _catat_tombol() -> void:
 	for a in ["lompat", "interaksi", "baca", "jurnal"]:

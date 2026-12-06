@@ -11,5 +11,5 @@ Versi sinematik siluet sebelumnya (adegan1_inti.gd, architect.gd, bayi.gd) dihap
 | Arahan naskah dalam kurung siku | baris narasi abu-abu `[ … ]` (`~`) |
 | Bunyi tetes/langkah/pintu/relay/tembakan, kilat merah/putih, musik `boss_architect.ogg` | isyarat `!` — **BUKAN dari naskah**, hanya penanda suasana |
 
-Kendali: [E]/[Enter]/klik = lanjut (saat mengetik: baris tampil penuh); tahan [E] = lewati ke Adegan 3.
+Kendali: [E]/[Enter]/klik = lanjut (saat mengetik: baris tampil penuh); tahan [E] = lewati seluruh Prolog ke Bab 1.
 Mesin: `Umum_Prolog/layar_teks.gd` (Pixelify Sans untuk teks, Silkscreen untuk nama; keduanya OFL).

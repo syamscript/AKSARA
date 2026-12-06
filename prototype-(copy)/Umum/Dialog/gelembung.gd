@@ -3,6 +3,9 @@
 #   "bubble"     : bingkai bubblechat.png + ekor yayaya.png milik tim - untuk tokoh yang terlihat (Alya, Echo warga)
 # Teks muncul huruf demi huruf dengan bunyi "blip" (SFX/UI/dialog_blip_*.wav).
 # Bila pembicara di luar layar, gelembung ditahan di tepi layar agar tetap terbaca.
+# PERCAKAPAN (Aksa terkunci): gelembung TIDAK hilang sendiri - pemain menekan [E] / [Enter] / klik untuk lanjut
+# (tekan saat teks masih diketik = tampilkan penuh). Saat Aksa bebas bergerak (puzzle/jelajah) gelembung tetap
+# hilang otomatis setelah `durasi`, supaya [E] tetap dipakai untuk interaksi. Engine.meta "dialog_otomatis" = selalu otomatis (uji).
 extends Node2D
 
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
@@ -24,6 +27,8 @@ var _label_teks: Label
 var _tw: Tween
 var _jumlah := 0
 var _durasi := 3.0
+var _menunggu := false
+var _petunjuk: Label
 
 static func tampil(induk: Node, posisi: Vector2, nama: String, teks: String, durasi := 3.0,
 		warna_nama := Color(0.95, 0.78, 0.42), gaya := "mengambang", ikon: Texture2D = null) -> Node2D:
@@ -86,6 +91,14 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 	label_nama.add_theme_font_size_override("font_size", 6)
 	label_nama.add_theme_color_override("font_color", warna_nama)
 	baris_nama.add_child(label_nama)
+	_petunjuk = Label.new()
+	_petunjuk.text = "[E]"
+	_petunjuk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_petunjuk.add_theme_font_size_override("font_size", 6)
+	_petunjuk.add_theme_color_override("font_color", Color(1, 1, 1, 0.7))
+	_petunjuk.visible = false
+	baris_nama.add_child(_petunjuk)
 	var label_teks := Label.new()
 	label_teks.text = teks
 	label_teks.add_theme_font_size_override("font_size", 6)
@@ -128,9 +141,29 @@ func _selesai_ketik() -> void:
 	_mengetik = false
 	_mulai_tunggu()
 
+## Percakapan (Aksa terkunci) menunggu tombol; selain itu hilang otomatis.
+## Pengecualian (tetap otomatis): Engine.meta "dialog_otomatis" (uji), atau node aktif di grup "dialog_otomatis"
+## (Fight Mode Bab 1, puzzle yang mengunci Aksa) - node itu dianggap aktif bila properti `aktif` true atau tidak ada.
+static func _harus_tunggu() -> bool:
+	if Engine.has_meta("dialog_otomatis") or not Aksi.terkunci():
+		return false
+	var tree := Engine.get_main_loop() as SceneTree
+	for n in tree.get_nodes_in_group("dialog_otomatis"):
+		if n.get("aktif") == null or n.get("aktif"):
+			return false
+	return true
+
 func _mulai_tunggu() -> void:
 	if _tw and _tw.is_valid():
 		_tw.kill()
+	if _harus_tunggu():
+		_menunggu = true
+		if is_instance_valid(_petunjuk):
+			_petunjuk.visible = true
+		return
+	_menunggu = false
+	if is_instance_valid(_petunjuk):
+		_petunjuk.visible = false
 	_tw = create_tween()
 	_tw.tween_interval(_durasi)
 	_tw.tween_property(self, "modulate:a", 0.0, 0.25)
@@ -177,6 +210,11 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _process(d: float) -> void:
 	_umur += d
+	if _menunggu and not _selesai_tutup:
+		if not _harus_tunggu():
+			_mulai_tunggu()          # kendali kembali ke pemain -> hilang otomatis
+		elif is_instance_valid(_petunjuk):
+			_petunjuk.modulate.a = 0.5 + 0.5 * sin(_umur * 6.0)
 	if panel == null:
 		return
 	var sz := panel.get_combined_minimum_size()

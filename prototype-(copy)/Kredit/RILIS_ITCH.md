@@ -5,7 +5,7 @@ Daftar kerja sebelum dan saat mengunggah game. Centang `[x]` bila selesai.
 ## A. Keputusan tim (tertunda)
 - [x] **Font menu**: diganti Pixelify Sans (judul) + Silkscreen (menu), keduanya OFL (6 Des 2026).
 - [x] **Golem**: tetap Golems Pack (MonoPixelArt), dipakai apa adanya — karena itu repo harus privat (di bawah).
-- [x] **Prolog visual teks**: Adegan 1–2 jadi layar teks gaya 1 (layar hitam); Adegan 3–7 tetap gameplay.
+- [x] **Prolog visual teks**: seluruh Prolog jadi layar teks gaya 1 (Adegan 3–7 ringkas), lalu langsung Bab 1.
 - [ ] **Jadikan repo GitHub privat** (keputusan tim): ketentuan CraftPix Clouds dan Golems Pack (MonoPixelArt) melarang file aslinya
       disebarkan ulang sebagai aset lepas; memakainya di game rilis boleh. Pemilik repo: Settings → General → Danger Zone →
       Change visibility → Private. Lalu Settings → Collaborators → undang anggota tim & dosen.

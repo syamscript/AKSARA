@@ -2,15 +2,11 @@
 
 | Folder | Bab | Isi |
 |---|---|---|
-| `Bab0_Prolog/` | Prolog (Bab 0) - The Child Beneath the World | Sinematik `prolog_inti.tscn` (Adegan 1–2) + level Saranjana 3187 `prolog_saranjana.tscn` (Adegan 3–7). Dibuka tombol [Mulai]. Generator: `alat_bantu/buat_tscn_prolog.py`, ubin: `alat_bantu/buat_prolog_tile.gd`. Rencana & keputusan: `SPEK_PROLOG.md` |
+| `Bab0_Prolog/` | Prolog (Bab 0) - The Child Beneath the World | Seluruhnya **layar teks** `prolog_inti.tscn` (Adegan 1–2 lengkap, Adegan 3–7 ringkas), lalu langsung Bab 1. Dibuka tombol [Mulai]. Rencana & keputusan: `SPEK_PROLOG.md` |
 | `Bab0_Prolog/Adegan1_IntiAksara/` | Prolog (Adegan 1) | Layar teks `prolog_inti.tscn`: ekspedisi 3170, tujuh kapsul, The Architect, Aron membawa bayi. Lihat `SPEK_ADEGAN1.md` |
-| `Bab0_Prolog/Adegan2_Pulang/` | Prolog (Adegan 2) | Sinematik dermaga Saranjana, nama "Aksa", montase 17 tahun. Lihat `SPEK_ADEGAN2.md` |
-| `Bab0_Prolog/Adegan3_KapsulObservasi/` | Prolog (Adegan 3) | Bangun di kapsul observasi, interkom Dr. Sagara, kaca observasi & terminal (opsional), Resonansi pertama membuka pintu, bisikan "Subjek 07". Lihat `SPEK_ADEGAN3.md` |
-| `Bab0_Prolog/Adegan4_KoridorSektor07/` | Prolog (Adegan 4) | Koridor rusak, bersembunyi di ceruk dari mutan berpatroli, ventilasi (lompat ganda), [Shift] menghindar, Aron & kisah ekspedisi, pintu pembatas. Lihat `SPEK_ADEGAN4.md` |
-| `Bab0_Prolog/Adegan5_RuangArtefak/` | Prolog (Adegan 5) | Kotak kaca & Kristal Inti, Nara bangun, puzzle tiga simpul (bawa arus dari sel cadangan, [R] sorot jalur). Lihat `SPEK_ADEGAN5.md` |
-| `Bab0_Prolog/Adegan6_DekTambat9/` | Prolog (Adegan 6) | Langit fajar, konfrontasi Dr. Sagara, Aron & Alya, mutan naik ke dek, gelang lima nama, pintu lift menutup. Lihat `SPEK_ADEGAN6.md` |
-| `Bab0_Prolog/Adegan7_Turun/` | Prolog (Adegan 7) | Lift turun menembus awan, judul AKSARA, lanjut ke Bab 1. Lihat `SPEK_ADEGAN7.md` |
-| `Bab0_Prolog/Umum_Prolog/` | Prolog | Pembantu adegan, siluet tokoh sementara, mutan akar, ceruk, tutorial kontrol Prolog |
+| `Bab0_Prolog/Adegan2_Pulang/` | Prolog (Adegan 2) | Layar teks: dermaga Saranjana, nama "Aksa", montase 17 tahun. Lihat `SPEK_ADEGAN2.md` |
+| `Bab0_Prolog/Adegan3_7_Saranjana/` | Prolog (Adegan 3–7) | Layar teks ringkas: Aksa kabur dari kapsul observasi, Aron, Nara, Dek Tambat-9, lift turun. Lihat `SPEK_PROLOG.md` |
+| `Bab0_Prolog/Umum_Prolog/` | Prolog | Mesin layar teks `layar_teks.gd` |
 | `Bab1_GerbangKhatulistiwa/` | Bab 1 - Gate of Equator | Level fasilitas karantina `bab1_fasilitas.tscn` (satu scene untuk Adegan 1-5). Alat ubin: `alat_bantu/buat_bab1_tile.gd`. Peta & audit di `Dokumen/` |
 | `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/` | Bab 1 (Adegan 1) | Sinematik Lift Tambat-9 turun di kaki tiang tambat, judul bab, Nara muncul dari gelang. Lihat `SPEK_ADEGAN1.md` |
 | `Bab1_GerbangKhatulistiwa/Adegan2_ReruntuhanKarantina/` | Bab 1 (Adegan 2) | Koridor karantina: neon berkedip, brankar, rintangan tanpa HP (lubang, kabel memercik), terminal Log 442 dengan aksara emas, fragmen arsip. Lihat `SPEK_ADEGAN2.md` |

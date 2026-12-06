@@ -10,4 +10,4 @@ Bentuk: **layar teks gaya 1** — keputusan tim 6 Des 2026. Versi sinematik silu
 | Arahan (lift dermaga, petugas medis, Aron menunduk, montase 5 panel) | baris narasi `[ … ]`, diringkas dari arahan naskah |
 | Musik `bab0_prolog_saranjana.ogg`, bunyi lift | isyarat `!` — BUKAN dari naskah |
 
-Tahun ekspedisi tetap 3170 (keputusan tim, lihat SPEK_PROLOG.md). Selesai → `prolog_saranjana.tscn` (Adegan 3).
+Tahun ekspedisi tetap 3170 (keputusan tim, lihat SPEK_PROLOG.md). Selesai → Adegan 3–7 ringkas (`Adegan3_7_Saranjana/adegan3_7_teks.gd`), lalu Bab 1.
