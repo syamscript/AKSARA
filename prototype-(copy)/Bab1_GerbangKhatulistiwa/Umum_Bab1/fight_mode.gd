@@ -91,6 +91,9 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	await _pemberitahuan()                     # peringatan dulu, input ketik baru aktif setelahnya
 	aktif = true
 
+	var SCENE_MENU
+
+
 	while true:
 		manager.start_combat()
 		_gambar_hp()
@@ -122,6 +125,7 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		_monster.tumbang()
 	return true
 
+var FONT_JUDUL
 ## Kalah: panel "AKSA TUMBANG" dengan pilihan Coba Lagi / Kembali ke Menu (teks BUKAN dari naskah).
 func _pilihan_kalah() -> String:
 	if Engine.has_meta("dialog_otomatis"):
