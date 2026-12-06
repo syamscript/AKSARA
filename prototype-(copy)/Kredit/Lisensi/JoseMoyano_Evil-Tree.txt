@@ -1,0 +1,13 @@
+Evil Tree Pixel Art Animated
+Pembuat : Jose Moyano
+Sumber  : https://jose-moyano.itch.io/evil-tree-pixel-art (file tronchungo3.zip, gratis / "name your own price")
+Folder  : Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/
+
+STATUS: halaman aset tidak mencantumkan lisensi dan paket tidak berisi file lisensi.
+Perlu izin pembuat sebelum rilis (lihat Kredit/CREDITS.md bagian 6). Tempel jawaban pembuat di bawah ini.
+
+Yang dipakai: baris diam, jalan, serang, raung (mouth), kena, tumbang dari tronchungo3.png,
+dipotong ke sel 64x48 tanpa mengubah warna (alat_bantu/buat_penjaga_bab2.py).
+
+Jawaban pembuat:
+(belum ada)

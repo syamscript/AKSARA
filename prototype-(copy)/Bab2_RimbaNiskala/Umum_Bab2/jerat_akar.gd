@@ -1,6 +1,6 @@
 # JERAT AKAR (Bab 2 Adegan 3 & 5): pengganti "mengalahkan mutan" (revisi dosen, pola "potong & kurung" Bab 1).
 # Lingkar akar di lantai (origin = lantai di tepi kiri, lebar `lebar`). Di tiang kanan ada 3 SIMPUL PENAHAN.
-#   - Simpul penahan hanya bisa ditebas Sword Saber saat ada Mutan Adaptif GOYAH di dalam lingkar jerat.
+#   - Simpul penahan hanya bisa diputus Gelombang Resonansi saat ada Mutan Adaptif GOYAH di dalam lingkar jerat.
 #   - 3 simpul putus -> sangkar akar (anak "Sangkar", akar_tumbuh.gd) tumbuh menutup -> mutan.lenyap() (debu energi terserap akar).
 #   - Jerat yang sudah dipakai tidak bisa dipakai lagi.
 # Anak (dibuat generator): Sangkar (Node2D berisi akar_tumbuh), Penahan (Node2D: Simpul1..3 Sprite2D), Cahaya (PointLight2D).

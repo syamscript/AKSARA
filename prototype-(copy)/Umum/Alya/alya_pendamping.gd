@@ -1,5 +1,6 @@
 # ALYA sebagai pendamping: mengikuti Aksa (berjalan, melompat naik, turun dari tepian), bisa berkomentar lewat gelembung.
-# Sprite memakai Umum/Alya/Gambar/alya_final.png buatan tim (satu pose; arah kiri = flip; skala 0.61 agar setinggi lama).
+# Sprite memakai Umum/Alya/Gambar/alya_final_lari_diam.png buatan tim (lari 8 frame, diam 4 frame, sel 128x128;
+# arah kiri = flip; skala 0.61 agar setinggi lama). alya_final.png (satu pose) tetap disimpan.
 # Alya tidak bertabrakan dengan Aksa. Ia tetap di sisi tempatnya berdiri selama Aksa masih dekat (zona tenang),
 # jadi saat Aksa bolak-balik, Alya tidak melompati Aksa.
 # KAMERA ROMBONGAN: kalau Alya terpisah lantai/jauh dari Aksa, kamera Aksa sedikit menjauh (zoom out) dan bergeser
@@ -170,10 +171,13 @@ func _atur_kamera(delta: float, jarak: float) -> void:
 		_zoom_dasar = _kamera.zoom
 	if not _kamera.is_current():
 		return          # sinematik memakai kamera lain
+	if _kamera.get_meta("kamera_adegan", false):
+		return          # adegan sedang mengatur kamera pemain sendiri (mis. arena bos Bab 2)
+	var dasar: Vector2 = _kamera.get_meta("zoom_dasar", _zoom_dasar)    # zoom area puzzle (bantu_adegan Bab 2)
 	var faktor := 1.0
 	var geser := Vector2.ZERO
 	if titik_jaga == null and jarak < jarak_teleport and modulate.a > 0.9:
-		var layar := get_viewport_rect().size / _zoom_dasar     # luas dunia yang terlihat pada zoom asli
+		var layar := get_viewport_rect().size / dasar           # luas dunia yang terlihat pada zoom dasar
 		var beda := (global_position - _pemain.global_position).abs()
 		var perlu := Vector2(beda.x + 200.0, beda.y + 150.0)
 		faktor = clampf(minf(layar.x / perlu.x, layar.y / perlu.y), zoom_terjauh, 1.0)
@@ -181,7 +185,7 @@ func _atur_kamera(delta: float, jarak: float) -> void:
 			var k := clampf((1.0 - faktor) / 0.08, 0.0, 1.0)
 			geser = (global_position - _pemain.global_position) * 0.5 * k
 	var t := clampf(delta * 2.2, 0.0, 1.0)
-	_kamera.zoom = _kamera.zoom.lerp(_zoom_dasar * faktor, t)
+	_kamera.zoom = _kamera.zoom.lerp(dasar * faktor, t)
 	_kamera.offset = _kamera.offset.lerp(geser, t)
 
 func _animasi() -> void:
@@ -208,8 +212,13 @@ func _animasi() -> void:
 		sprite.flip_h = (_pemain.global_position.x < global_position.x) if _pemain else sprite.flip_h
 		if hadap_paksa != 0.0:
 			sprite.flip_h = hadap_paksa < 0.0
-		sprite.stop()
-		sprite.frame = 0
+		sprite.speed_scale = 1.0
+		if sprite.sprite_frames.has_animation("diam"):
+			if sprite.animation != "diam" or not sprite.is_playing():
+				sprite.play("diam")          # Alya final: napas diam 4 frame
+		else:
+			sprite.stop()
+			sprite.frame = 0
 
 ## Menyusul Aksa: muncul tepat di belakangnya di lantai yang sama (memudar masuk), dengan jeda supaya tidak berulang.
 func _susul() -> void:

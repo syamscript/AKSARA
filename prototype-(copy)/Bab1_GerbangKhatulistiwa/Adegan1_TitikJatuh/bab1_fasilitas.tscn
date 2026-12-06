@@ -2346,7 +2346,7 @@ position = Vector2(92, 612)
 position = Vector2(113, 567)
 
 [node name="Player" parent="." unique_id=1847417360 instance=ExtResource("player")]
-position = Vector2(128, 565)
+position = Vector2(56, 498)
 
 [node name="TujuanHUD" type="CanvasLayer" parent="." unique_id=579631905]
 script = ExtResource("hud")

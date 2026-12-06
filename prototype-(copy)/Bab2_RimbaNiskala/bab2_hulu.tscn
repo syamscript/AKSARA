@@ -59,6 +59,7 @@
 [ext_resource type="PackedScene" path="res://Scene/pause.tscn" id="pause"]
 [ext_resource type="PackedScene" path="res://Umum/Nara/nara.tscn" id="nara"]
 [ext_resource type="PackedScene" path="res://Umum/Alya/alya_pendamping.tscn" id="alya"]
+[ext_resource type="SpriteFrames" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_adaptif_frames.tres" id="mutan_serigala"]
 
 [sub_resource type="CanvasItemMaterial" id="TerangSendiri"]
 light_mode = 1
@@ -3317,6 +3318,8 @@ position = Vector2(3905, 708)
 [node name="Mutan" type="Node2D" parent="Lembah"]
 position = Vector2(4430, 736)
 script = ExtResource("mutan")
+frames_tim = ExtResource("mutan_serigala")
+skala = 0.8
 lantai_y = 736.0
 x_min = 3878.0
 x_max = 4942.0

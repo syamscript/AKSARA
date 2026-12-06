@@ -90,14 +90,20 @@ func _kamera_arena(delta: float) -> void:
 	if _zoom_asal == Vector2.ZERO:
 		_zoom_asal = kam.zoom
 	var aktif_arena := bertarung and not selesai
+	kam.set_meta("kamera_adegan", aktif_arena)      # kamera rombongan Alya tidak ikut mengatur selama arena
 	var geser := 0.0
+	var geser_y := 0.0
 	var zoom := _zoom_asal
 	if aktif_arena:
+		# dasar zoom arena = ZOOM_AREA (Penjaga pohon setinggi ±216 px harus terlihat utuh), lalu melebar sesuai jarak
+		var dasar := Vector2(minf(ZOOM_AREA, _zoom_asal.x), minf(ZOOM_AREA, _zoom_asal.y))
 		var jarak: float = penjaga.global_position.x - _pemain.global_position.x
 		geser = clampf(jarak * 0.5, -260.0, 260.0)
-		zoom = _zoom_asal * clampf(480.0 / maxf(absf(jarak) + 220.0, 1.0), 0.66, 1.0)
+		geser_y = -45.0
+		zoom = dasar * clampf(480.0 / maxf(absf(jarak) + 220.0, 1.0), 0.85, 1.0)
 	var k := minf(delta * 2.5, 1.0)
 	kam.offset.x = lerpf(kam.offset.x, geser, k)
+	kam.offset.y = lerpf(kam.offset.y, geser_y, k)
 	kam.zoom = kam.zoom.lerp(zoom, k)
 
 # ------------------------------------------------------------------ 1. KORIDOR & KEMUNCULAN

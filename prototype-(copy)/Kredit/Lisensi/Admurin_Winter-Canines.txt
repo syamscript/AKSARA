@@ -1,0 +1,14 @@
+FREE Enemy: Winter Canines
+Pembuat : Admurin
+Sumber  : https://admurin.itch.io/mega-admurins-freebies (paket berdiri sendiri "FREE Enemy: Winter Canines", Enemy_Single_Winter_Canines.zip)
+Folder  : Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/
+
+Paket tidak berisi file lisensi. Ringkasan ketentuan pembuat (bukan teks resmi):
+- Boleh dipakai di proyek komersial maupun tidak.
+- Boleh diubah (dipotong, diwarnai ulang, diperbesar).
+- Tidak boleh menyebarkan ulang paket aset (asli maupun hasil ubahan) sebagai paket tersendiri.
+- Kredit tidak wajib, tetapi dihargai.
+
+Yang dipakai: Canine_Gray (Idle, Run, Attack, Hit, Death), dibalik menghadap kanan, diwarnai ulang biru-ungu,
+ditambah 3 serpih kristal merah muda, diperbesar 3x (alat_bantu/buat_mutan_bab2.py).
+Catatan tim: repo GitHub dijadikan privat (keputusan tim 6 Des 2026). Lihat Kredit/RILIS_ITCH.md.

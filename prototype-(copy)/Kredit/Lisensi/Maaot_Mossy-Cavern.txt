@@ -1,0 +1,14 @@
+Mossy Cavern
+Pembuat : Maaot
+Sumber  : https://maaot.itch.io/mossy-cavern (gratis / "name your own price", file Mossy_Assets.zip)
+Folder  : Bab2_RimbaNiskala/Adegan7_IngatanYangTertinggal/Gambar/
+
+Paket tidak berisi file lisensi. Ringkasan ketentuan di halaman pembuat (bukan teks resmi):
+- Boleh dipakai di proyek gratis maupun komersial.
+- Boleh diubah sesuai kebutuhan.
+- Kredit tidak wajib, tetapi dihargai.
+- Tidak boleh mengemas ulang, menyebarkan ulang, atau menjual ulang aset, walau sudah diubah.
+
+Yang dipakai: sulur berpilin, daun melengkung, tunas bercahaya, rumput (Decorations&Hazards, Hanging Plants) dan satu
+kuntum daun kecil, disusun menjadi bunga raksasa, digeser ke hijau-toska, diperkecil (alat_bantu/buat_bunga_inti.py).
+Catatan tim: repo GitHub dijadikan privat (keputusan tim 6 Des 2026). Lihat Kredit/RILIS_ITCH.md.

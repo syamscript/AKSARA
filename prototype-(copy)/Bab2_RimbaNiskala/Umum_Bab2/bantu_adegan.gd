@@ -93,6 +93,33 @@ func _kamera_selesai(lama := 1.0) -> void:
 	_kamera.queue_free()
 	_kamera = null
 
+## Kamera pemain mundur (zoom lebih kecil) selama puzzle/arena supaya panel & area terlihat utuh.
+## lebar = true: zoom ZOOM_AREA; false: kembali ke zoom asli kamera pemain. lama 0 = langsung.
+const ZOOM_AREA := 1.2
+func _zoom_area(lebar: bool, lama := 0.8) -> void:
+	var kam := _pemain.get_node_or_null("Camera2D") as Camera2D if _pemain else null
+	if kam == null:
+		return
+	if not kam.has_meta("zoom_asli"):
+		kam.set_meta("zoom_asli", kam.zoom)
+	var asli: Vector2 = kam.get_meta("zoom_asli")
+	var ke := Vector2(minf(ZOOM_AREA, asli.x), minf(ZOOM_AREA, asli.y)) if lebar else asli
+	# kamera rombongan Alya ikut memakai zoom ini sebagai dasar (tidak menarik kembali ke zoom asli)
+	if lebar:
+		kam.set_meta("zoom_dasar", ke)
+	elif kam.has_meta("zoom_dasar"):
+		kam.remove_meta("zoom_dasar")
+	if kam.has_meta("tween_zoom"):
+		var lama_tw = kam.get_meta("tween_zoom")
+		if lama_tw is Tween and (lama_tw as Tween).is_valid():
+			(lama_tw as Tween).kill()
+	if lama <= 0.0:
+		kam.zoom = ke
+		return
+	var tw := kam.create_tween()
+	tw.tween_property(kam, "zoom", ke, lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	kam.set_meta("tween_zoom", tw)
+
 # ------------------------------------------------------------------ Aksa
 func _kaki() -> Vector2:
 	var s := _pemain.get_node_or_null("CollisionShape2D") as CollisionShape2D

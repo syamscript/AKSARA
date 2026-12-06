@@ -1,6 +1,6 @@
 # MUTAN ADAPTIF (Bab 2 Adegan 3 & 5). Turunan mutan_kristal.gd (Bab 1). TANPA PERTARUNGAN (revisi dosen):
 # pilihan pengguna "A · Silau Saber & Pola" (Dokumen/skema_mutan_adaptif.png).
-#   - Sword Saber di dekat mutan = SILAU (cahaya bilah), bukan melukai: mutan terdorong mundur ±70 px.
+#   - Gelombang Resonansi (dulu Sword Saber) mengenai mutan = SILAU (cahaya gelombang), bukan melukai: mutan terdorong mundur ±70 px.
 #   - Silau BERULANG dari SISI yang sama (2×) -> kristal sisi itu MENGERAS (lapisan ungu): silau berikutnya dari sisi itu
 #     TERTAHAN (sinyal `tertahan`). Naskah: "Jika pemain mengulang kombinasi serangan yang sama, lapisan kristal pada sisi
 #     tubuh mutan mengeras. Serangan berikutnya tertahan."
@@ -10,7 +10,8 @@
 #     Silau punggung saat menyala 2× -> GOYAH (kehilangan kestabilan, pusing lama). Saat goyah, silau hanya mendorongnya.
 #   - Goyah di dalam JERAT AKAR (jerat_akar.gd): 3 simpul penahan ditebas -> sangkar akar menutup -> mutan meredup,
 #     menjadi debu energi yang terserap akar (naskah) -> `lenyap()`.
-# Terkena terjangan: terdorong mundur, TANPA HP. Gambar: sama dengan mutan kristal Bab 1 (slot tim `frames_tim`).
+# Terkena terjangan: terdorong mundur, TANPA HP. Gambar: slot tim `frames_tim` = serigala kristal
+# (Umum_Bab2/Gambar/Mutan, olahan Winter Canines - Admurin, lihat Kredit/CREDITS.md); tanpa frames_tim = siluet Bab 1.
 extends "res://Bab1_GerbangKhatulistiwa/Umum_Bab1/mutan_kristal.gd"
 
 signal disilau(sisi: int)
@@ -53,8 +54,9 @@ func _ready() -> void:
 		var l := Sprite2D.new()
 		l.texture = TEX_KRISTAL
 		l.scale = Vector2(0.55, 0.95) * skala
-		l.position = Vector2(s * 15.0, -26.0) * skala
-		l.rotation = s * 0.25
+		# lapisan keras di dada / pinggul (tubuh serigala memanjang) atau di bahu siluet Bab 1
+		l.position = (Vector2(s * 36.0, -34.0) if _anim else Vector2(s * 15.0, -26.0)) * skala
+		l.rotation = s * (0.5 if _anim else 0.25)
 		l.modulate = Color(WARNA_KERAS, 0.0)
 		var m := CanvasItemMaterial.new()
 		m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
@@ -62,8 +64,8 @@ func _ready() -> void:
 		add_child(l)
 		_lapisan[s] = l
 
-# ------------------------------------------------------------------ Sword Saber
-## Dipanggil sword_saber.gd saat ayunan mengenai mutan (grup "bisa_ditebas").
+# ------------------------------------------------------------------ Gelombang Resonansi
+## Dipanggil gelombang_resonansi.gd saat gelombang mengenai mutan (grup "bisa_ditebas").
 func ditebas(_saber) -> void:
 	if sudah_lenyap or keadaan in [Keadaan.TERKURUNG, Keadaan.TIDUR]:
 		return
@@ -222,12 +224,20 @@ func _tampilan_adaptif() -> void:
 			k.modulate = WARNA_PUNGGUNG.lerp(Color(1.4, 1.2, 0.6), d)
 		_cahaya.color = Color(1.0, 0.85, 0.35)
 		_cahaya.energy = 0.9 + 0.5 * d
+		if _anim:
+			_anim.modulate = Color(1, 1, 1).lerp(WARNA_PUNGGUNG, 0.35 + 0.25 * d)
 	elif sedang_goyah:
 		for k in _kristal:
 			k.modulate = Color(0.7, 0.75, 0.9)
 		_cahaya.energy = 0.25 + 0.15 * sin(_t * 5.0)
 		if _gambar:
 			_gambar.rotation = sin(_t * 5.0) * 0.14
+		if _anim:
+			_anim.rotation = sin(_t * 5.0) * 0.1
+			_anim.modulate = Color(0.8, 0.85, 1.0)
+	elif _anim:
+		_anim.rotation = 0.0
+		_anim.modulate = Color.WHITE
 
 func punggung_menyala() -> bool:
 	return _punggung > 0.0
