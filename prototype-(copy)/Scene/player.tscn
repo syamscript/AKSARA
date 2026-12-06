@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bn7gjorpmnvp" path="res://Script/player.gd" id="1_nohji"]
 [ext_resource type="Texture2D" uid="uid://cymfl4oxuugxa" path="res://Aksa_final.png" id="2_58ae2"]
 [ext_resource type="Texture2D" uid="uid://c8itir6cvw2i" path="res://right.png" id="3_gklq8"]
+[ext_resource type="Texture2D" uid="uid://pesvt3lgak73" path="res://Aksa_hit.png" id="3_r6jsd"]
+[ext_resource type="Texture2D" uid="uid://bd1a5jtmdsy3u" path="res://Aksa_kick.png" id="5_p6qlh"]
 [ext_resource type="PackedScene" uid="uid://dwn3dllgcipf7" path="res://Scene/coin_ui.tscn" id="50_wyle6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivevv"]
@@ -37,6 +39,10 @@ region = Rect2(64, 128, 64, 64)
 atlas = ExtResource("2_58ae2")
 region = Rect2(128, 128, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ao7i"]
+atlas = ExtResource("3_r6jsd")
+region = Rect2(0, 0, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_tmdkp"]
 atlas = ExtResource("3_gklq8")
 region = Rect2(640, 0, 64, 64)
@@ -52,6 +58,18 @@ region = Rect2(768, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_xmvmh"]
 atlas = ExtResource("3_gklq8")
 region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3k0r"]
+atlas = ExtResource("2_58ae2")
+region = Rect2(0, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enslk"]
+atlas = ExtResource("5_p6qlh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e740p"]
+atlas = ExtResource("2_58ae2")
+region = Rect2(64, 384, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fn0wv"]
 atlas = ExtResource("2_58ae2")
@@ -215,6 +233,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_4ao7i")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_tmdkp")
 }, {
 "duration": 1.0,
@@ -228,6 +254,20 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3k0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enslk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e740p")
+}],
+"loop": 1,
+"name": &"kick",
 "speed": 5.0
 }, {
 "frames": [{
@@ -358,9 +398,9 @@ texture_filter = 1
 position = Vector2(116.666664, 190.4)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6sywf")
-animation = &"block"
+animation = &"hit"
 autoplay = "idle"
-frame_progress = 0.67810357
+frame_progress = 0.9058057
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814921988]
 position = Vector2(116.66666, 188.9)

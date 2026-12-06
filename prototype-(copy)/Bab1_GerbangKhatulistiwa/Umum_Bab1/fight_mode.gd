@@ -284,7 +284,7 @@ func _input(e: InputEvent) -> void:
 				_bunyi(BUNYI_BENAR, -20.0)
 
 # ------------------------------------------------------------------ hasil tiap kata
-func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
+func _selesai_kata(berhasil: bool, fase: int, kata: String) -> void:
 	if fase == CombatManager.Phase.DEFEND:
 		if berhasil:
 			if _opsi.get("gerak_hindar", false):
@@ -296,7 +296,8 @@ func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
 			_serang_monster()
 			_kena_pemain()
 	elif berhasil:
-		_aksi_pemain("punch", 0.36, true)                     # animasi pukulan (Umum/Aksa/Gambar/aksa_pukul.png)
+		var anim_serang := "kick" if kata == "HANTAM" else "punch"
+		_aksi_pemain(anim_serang, 0.36, true)
 		if is_instance_valid(_monster) and _monster.has_method("kena"):
 			_monster.kena()
 	else:
@@ -339,6 +340,7 @@ func _serang_monster() -> void:
 		_monster.serang_visual()   
 
 func _kena_pemain() -> void:
+	_aksi_pemain("hit", 0.35, false)
 	if is_instance_valid(_pemain) and _pemain.has_method("kedip_merah"):
 		_pemain.kedip_merah()
 
