@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" path="res://Scene/player.tscn" id="e39"]
 [ext_resource type="Script" path="res://Umum/Tujuan/tujuan_hud.gd" id="e40"]
 [ext_resource type="PackedScene" path="res://Scene/pause.tscn" id="e41"]
+[ext_resource type="SpriteFrames" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_frames.tres" id="penjaga_pohon"]
 
 [sub_resource type="CanvasItemMaterial" id="TerangSendiri"]
 light_mode = 1
@@ -1169,6 +1170,7 @@ position = Vector2(1120, 640)
 script = ExtResource("e24")
 x_kiri = 640.0
 x_kanan = 1940.0
+frames_tim = ExtResource("penjaga_pohon")
 z_index = 5
 
 [node name="Tubuh" type="Node2D" parent="Sanctum/Penjaga"]

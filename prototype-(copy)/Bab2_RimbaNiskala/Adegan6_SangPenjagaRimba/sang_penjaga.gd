@@ -5,7 +5,9 @@
 #   (tanda cahaya dulu). Setelah serangkaian serangan: JEDA (lapisan redup) -> adegan membuka simpul arena.
 #   kumpul_energi(): fase akhir, energi di pusat tubuh; habis = hentakan besar.
 # Tubuh = susunan potongan gambar (batu & batang Legacy-Fantasy, rangka MegaBot, simpul Tech Base) + lengan Line2D akar.
-# SLOT TIM: sprite/animasi Penjaga khusus.
+# SLOT TIM: `frames_tim` (SpriteFrames: diam, jalan, serang, raung, kena) menggantikan susunan potongan di atas.
+#   Dipakai: pohon jahat "Evil Tree" (Jose Moyano, lihat Kredit/CREDITS.md), dipotong oleh alat_bantu/buat_penjaga_bab2.py.
+#   Simpul1-3 & Cahaya tetap tampil di atas sprite (mekanik tidak berubah).
 extends Node2D
 
 signal jeda_mulai
@@ -27,6 +29,8 @@ const KULIT := preload("res://Bab1_GerbangKhatulistiwa/Gambar/kulit_akar.png")
 @export var lama_jeda := 2.6
 @export var laju_sapuan := 260.0
 @export var laju_hentakan := 340.0
+@export var frames_tim: SpriteFrames
+@export var skala_tim := 4.5
 
 var fase := 1
 var aktif := false
@@ -39,6 +43,7 @@ var _gelombang: Array = []
 var _pemain: CharacterBody2D
 var _kepala_dasar := Vector2.ZERO
 var _tenang := false
+var _pohon: AnimatedSprite2D
 
 @onready var tubuh: Node2D = $Tubuh
 @onready var kepala: Node2D = $Tubuh/Kepala
@@ -50,9 +55,36 @@ var _tenang := false
 
 func _ready() -> void:
 	_kepala_dasar = kepala.position
+	if frames_tim:
+		_pasang_pohon()
 	for l in lengan:
 		l.set_meta("asli", (l as Line2D).points)
 	_cari_pemain.call_deferred()
+
+## Sprite tim menggantikan kaki/rangka/badan/lapisan/lengan/kepala lama (node tetap ada, disembunyikan).
+func _pasang_pohon() -> void:
+	for n in ["KakiKiri", "KakiKanan", "Rangka", "Badan", "Lapisan", "LenganKiri", "LenganKanan", "Kepala"]:
+		var c := tubuh.get_node_or_null(n) as CanvasItem
+		if c:
+			c.visible = false
+	_pohon = AnimatedSprite2D.new()
+	_pohon.name = "Pohon"
+	_pohon.sprite_frames = frames_tim
+	_pohon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_pohon.scale = Vector2(skala_tim, skala_tim)
+	_pohon.offset = Vector2(0, -frames_tim.get_frame_texture("diam", 0).get_height() / 2.0)
+	tubuh.add_child(_pohon)
+	tubuh.move_child(_pohon, 0)                  # di belakang simpul & cahaya
+	_pohon.animation_finished.connect(func(): if not _tenang: _anim("diam"))
+	_anim("diam")
+
+## Mainkan animasi sprite tim (tanpa sprite tim: tidak melakukan apa-apa).
+func _anim(nama: String, arah := 0.0) -> void:
+	if _pohon == null or not _pohon.sprite_frames.has_animation(nama):
+		return
+	if arah != 0.0:
+		_pohon.flip_h = arah < 0.0             # efek tebasan di lembar asli mengarah ke kanan
+	_pohon.play(nama)
 
 func _cari_pemain() -> void:
 	var sc := get_tree().current_scene
@@ -64,10 +96,12 @@ func muncul(dari_x: float, lama := 2.0) -> void:
 	global_position.x = dari_x
 	modulate.a = 0.0
 	_bunyi(BUNYI_GERAM, -4.0)
+	_anim("jalan")
 	var tw := create_tween().set_parallel()
 	tw.tween_property(self, "modulate:a", 1.0, lama * 0.6)
 	tw.tween_property(self, "global_position:x", ke, lama).set_trans(Tween.TRANS_SINE)
 	await tw.finished
+	_anim("diam")
 
 func mulai_serang() -> void:
 	if aktif:
@@ -86,6 +120,7 @@ func hentikan() -> void:
 func goyah() -> void:
 	_putus = true
 	_bunyi(BUNYI_GOYAH, -4.0)
+	_anim("kena")
 	var tw := create_tween()
 	tw.tween_property(tubuh, "rotation", -0.12, 0.15)
 	tw.tween_property(tubuh, "rotation", 0.1, 0.15)
@@ -93,9 +128,11 @@ func goyah() -> void:
 
 ## Berpindah menjaga sisi tertentu (setelah menutup simpul).
 func jaga_ke(x: float, lama := 1.2) -> void:
+	_anim("jalan")
 	var tw := create_tween()
 	tw.tween_property(self, "global_position:x", clampf(x, x_kiri + 120.0, x_kanan - 120.0), lama).set_trans(Tween.TRANS_SINE)
 	await tw.finished
+	_anim("diam")
 
 ## Fase akhir: mengumpulkan energi di pusat tubuh selama `lama` detik (adegan menampilkan bar). Bisa diputus.
 func kumpul_energi(lama: float) -> void:
@@ -107,6 +144,8 @@ func kumpul_energi(lama: float) -> void:
 		t += dt
 		sapu -= dt
 		_menyala = 0.4 + 0.6 * (t / lama)
+		if _pohon and not _pohon.is_playing():
+			_anim("raung")
 		for s in simpul_tubuh:
 			(s as CanvasItem).modulate = Color(1, 1, 1).lerp(Color(2.4, 2.0, 0.8), t / lama)
 		if sapu <= 0.0:
@@ -126,6 +165,9 @@ func berlutut() -> void:
 	_putus = true
 	_tenang = true
 	_menyala = 0.0
+	if _pohon:
+		_pohon.play("diam")
+		_pohon.speed_scale = 0.35               # tenang: napas pelan
 	for g in _gelombang:
 		if is_instance_valid(g):
 			g.queue_free()
@@ -139,6 +181,8 @@ func berlutut() -> void:
 	for m in mata:
 		tw.tween_property(m, "modulate", Color(0.5, 1.4, 1.2), 1.6)
 	tw.tween_property(cahaya, "color", Color(0.4, 1.0, 0.85), 1.6)
+	if _pohon:
+		tw.tween_property(_pohon, "modulate", Color(0.8, 1.05, 1.0), 1.6)
 	await tw.finished
 
 func angkat_kepala(lama := 1.0) -> void:
@@ -197,10 +241,12 @@ func _sapuan(arah: float, laju: float) -> void:
 		arah = 1.0
 	_bunyi(BUNYI_SAPU, -4.0)
 	_ayun_lengan(arah)
+	_anim("serang", arah)
 	_buat_gelombang(arah, laju, 26.0, false)
 
 func _hentakan() -> void:
 	_bunyi(BUNYI_HENTAK, -2.0)
+	_anim("raung")
 	var tw := create_tween()
 	tw.tween_property(tubuh, "position:y", -14.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(tubuh, "position:y", 0.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -210,6 +256,7 @@ func _hentakan() -> void:
 
 ## Akar duri dari lantai di posisi Aksa: tanda cahaya 0,8 dt, lalu duri muncul 0,5 dt.
 func _duri() -> void:
+	_anim("raung")
 	var x := _x_aksa()
 	var tanda := Sprite2D.new()
 	tanda.texture = TEX_CAHAYA
@@ -300,6 +347,9 @@ func _physics_process(delta: float) -> void:
 			lengan[i].points = pts
 	var nyala := _menyala * (0.75 + 0.25 * sin(_t * 10.0))
 	lapisan.modulate.a = lerpf(lapisan.modulate.a, 0.55 * nyala, 0.2)
+	if _pohon and not _tenang:
+		# sprite tim: lapisan luar menyala = kulit pohon memanas jingga
+		_pohon.modulate = Color.WHITE.lerp(Color(1.45, 1.1, 0.7), 0.6 * nyala)
 	if not _tenang:
 		cahaya.energy = 0.35 + 0.8 * nyala
 		cahaya.color = Color(1.0, 0.8, 0.45) if _menyala > 0.1 else Color(0.5, 0.9, 0.8)

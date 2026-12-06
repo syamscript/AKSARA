@@ -53,6 +53,8 @@
 [ext_resource type="PackedScene" path="res://Scene/player.tscn" id="e51"]
 [ext_resource type="Script" path="res://Umum/Tujuan/tujuan_hud.gd" id="e52"]
 [ext_resource type="PackedScene" path="res://Scene/pause.tscn" id="e53"]
+[ext_resource type="SpriteFrames" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_adaptif_frames.tres" id="mutan_serigala"]
+[ext_resource type="SpriteFrames" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/kristal_kolam_frames.tres" id="kristal_kolam"]
 
 [sub_resource type="CanvasItemMaterial" id="TerangSendiri"]
 light_mode = 1
@@ -452,23 +454,6 @@ end_cap_mode = 2
 position = Vector2(-1, -2)
 default_color = Color(0.42, 0.55, 0.5, 1)
 width_curve = SubResource("Runcing")
-
-[node name="Air" type="ColorRect" parent="Kolam"]
-z_index = 5
-offset_left = 600.0
-offset_top = 626.0
-offset_right = 1100.0
-offset_bottom = 664.0
-mouse_filter = 2
-color = Color(0.25, 0.65, 0.75, 0.5)
-material = SubResource("TerangSendiri")
-
-[node name="Permukaan" type="Line2D" parent="Kolam"]
-z_index = 5
-points = PackedVector2Array(600, 626, 1100, 626)
-width = 2.0
-default_color = Color(0.7, 1, 1, 0.7)
-material = SubResource("Tambah")
 
 [node name="CahayaKolam" type="PointLight2D" parent="Kolam"]
 position = Vector2(850, 610)
@@ -872,11 +857,12 @@ texture = ExtResource("e23")
 z_index = 20
 visible = false
 
-[node name="Gambar" type="Sprite2D" parent="Kolam/Kristal"]
-position = Vector2(0, -40)
-texture = ExtResource("e24")
-scale = Vector2(0.42, 0.42)
-modulate = Color(0.75, 1.0, 1.15, 1)
+[node name="Gambar" type="AnimatedSprite2D" parent="Kolam/Kristal"]
+position = Vector2(0, 2)
+scale = Vector2(1.4, 1.4)
+texture_filter = 1
+sprite_frames = ExtResource("kristal_kolam")
+autoplay = "default"
 material = SubResource("TerangSendiri")
 
 [node name="Cahaya" type="PointLight2D" parent="Kolam/Kristal"]
@@ -2797,6 +2783,8 @@ texture_scale = 1.0
 [node name="Mutan1" type="Node2D" parent="Pemeliharaan"]
 position = Vector2(3600, 640)
 script = ExtResource("e44")
+frames_tim = ExtResource("mutan_serigala")
+skala = 0.8
 lantai_y = 640.0
 x_min = 3420.0
 x_max = 4380.0
@@ -2805,6 +2793,8 @@ mulai_tidur = true
 [node name="Mutan2" type="Node2D" parent="Pemeliharaan"]
 position = Vector2(4240, 640)
 script = ExtResource("e44")
+frames_tim = ExtResource("mutan_serigala")
+skala = 0.8
 lantai_y = 640.0
 x_min = 3420.0
 x_max = 4380.0

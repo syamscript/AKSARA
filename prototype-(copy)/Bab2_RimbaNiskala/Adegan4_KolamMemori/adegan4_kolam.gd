@@ -93,6 +93,7 @@ func _tepi_kolam(b: Node) -> void:
 		"ALYA|Seperti ingatan yang ditanam di dalam hutan.",
 	])
 	puzzle_aktif = true
+	_zoom_area(true)                         # panel simbol relief terlihat utuh
 	relief.atur_aktif(true)
 	for s in simpul:
 		s.atur(false, true)
@@ -155,7 +156,8 @@ func _buka_kristal() -> void:
 		if a.has_method("tumbuh_ke"):
 			a.tumbuh_ke(0.0, 1.6)
 	var g := kristal.get_node("Gambar") as Node2D
-	create_tween().tween_property(g, "position:y", g.position.y + 10.0, 1.6).set_trans(Tween.TRANS_SINE)
+	# kristal berdiri di tanah (kolam tanpa air, keputusan tim): saat terbuka kristal menyala lebih terang, tidak turun
+	create_tween().tween_property(g, "modulate", Color(1.5, 1.5, 1.7), 1.6).set_trans(Tween.TRANS_SINE)
 	create_tween().tween_property(kristal.get_node("Cahaya"), "energy", 1.4, 1.2)
 	await _tunggu(1.6)
 	kristal.atur_aktif(true)
@@ -164,6 +166,7 @@ func _buka_kristal() -> void:
 # ------------------------------------------------------------------ 3. FRAGMEN MEMORI I
 func _sentuh_kristal() -> void:
 	_tutup_petunjuk()
+	_zoom_area(false, 0.6)
 	_sinematik_mulai()
 	if _alya:
 		_alya.jaga_di(_alya.global_position)

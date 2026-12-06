@@ -31,6 +31,9 @@ const BAGIAN := [
 		"Legacy-Fantasy High Forest — Anokolisa (anokolisa.itch.io)",
 		"Clouds — CraftPix.net (CraftPix File License)",
 		"Golems Pack — MonoPixelArt (monopixelart.itch.io)",
+		"Winter Canines — Admurin (admurin.itch.io)",
+		"Free Glowing Crystal — Frakassets (frakassets.itch.io), CC BY 4.0",
+		"Evil Tree Pixel Art — Jose Moyano (jose-moyano.itch.io)",
 	]],
 	["MUSIK (CC0 — OpenGameArt.org)", [
 		"\"Biolumina\", \"Osmotic Memory\", \"Moonlit Lullaby for the Lost\" — Tsorthan Grove",

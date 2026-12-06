@@ -1,13 +1,13 @@
 # BAB 2: RIMBA NISKALA - script level bersama (dipakai bab2_hulu, bab2_kolam, bab2_sanctum).
 # Mengurus hal bersama: batas kamera, musik bab, suasana (dedaunan, dengung mesin jauh, tetesan air, lonceng opsional),
-# Sword Saber di tangan Aksa (diperoleh di Bab 1), dan jurang (jatuh = kembali ke titik aman terdekat, tanpa HP).
+# Gelombang Resonansi di gelang Aksa (pengganti Sword Saber, keputusan tim), dan jurang (jatuh = kembali ke titik aman terdekat, tanpa HP).
 # Naskah bagian 3: "Suara dedaunan, dengung mesin jauh, dan gema tetesan air membentuk kesan bahwa hutan sedang bernapas."
 # Jurang = setiap Area2D di grup "jurang_bab2"; titik aman = anak node "TitikKembali" (Marker2D).
 # Untuk menguji tanpa sinematik pembuka: set `putar_sinematik = false`.
 extends Node2D
 
 const BunyiTetesan = preload("res://Bab2_RimbaNiskala/Umum_Bab2/bunyi_tetesan.gd")
-const SwordSaber = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/sword_saber.gd")
+const GelombangResonansi = preload("res://Bab2_RimbaNiskala/Umum_Bab2/gelombang_resonansi.gd")
 const AMB_HUTAN := preload("res://SFX/Ambience/amb_overgrown_loop.wav")
 const AMB_DENGUNG := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 const LONCENG := preload("res://SFX/Resonansi/gong_ageng.wav")
@@ -31,7 +31,7 @@ var _t_tetes := 2.0
 var _t_lonceng := 3.0
 var suasana_aktif := false
 var lonceng_aktif := true
-var saber
+var saber                                                   # Gelombang Resonansi (nama variabel dipertahankan)
 
 func _ready() -> void:
 	lagu = _putar(lagu_bab, -60.0)
@@ -43,9 +43,9 @@ func _ready() -> void:
 		var cam := _pemain.get_node_or_null("Camera2D") as Camera2D
 		if cam:
 			atur_batas(cam)
-		# Sword Saber sudah dipegang Aksa sejak Bab 1 (bilah redup sampai dipakai)
-		SwordSaber.pastikan_aksi()
-		saber = SwordSaber.new()
+		# Gelombang Resonansi: gelang Aksa redup sampai dipakai (keputusan tim: pedang tidak dipakai di Bab 2)
+		GelombangResonansi.pastikan_aksi()
+		saber = GelombangResonansi.new()
 		_pemain.add_child(saber)
 		saber.visible = true
 		saber.aktif = true

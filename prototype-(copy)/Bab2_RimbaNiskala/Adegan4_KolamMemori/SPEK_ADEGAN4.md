@@ -57,3 +57,9 @@ Skema yang disetujui: `Dokumen/skema_a4.png`. Gaya fragmen memori: **A · Ruang 
 ## Slot tim
 - `simbol_aksara.gd` punya `tekstur_tim`: isi dengan gambar aksara buatan tim untuk menggantikan pola garis.
 - Ilustrasi laboratorium purba khusus.
+
+## Keputusan tim 6 Des 2026
+- **Air kolam dihapus** (`Kolam/Air` & `Kolam/Permukaan` di `bab2_kolam.tscn`) karena tidak kontras dengan latar. Dialog naskah tetap persis.
+- **Kristal memori baru**: Free Glowing Crystal (Frakassets, CC BY 4.0) diwarnai ulang biru-sian, 12 frame berpendar,
+  berdiri di tanah (`Kolam/Kristal/Gambar`, AnimatedSprite2D). Saat simpul selesai kristal menyala lebih terang (tidak turun lagi).
+- **Kamera mundur ke zoom 1,2** selama puzzle simbol (setelah dialog tepi kolam sampai kristal disentuh) supaya panel relief terlihat utuh.

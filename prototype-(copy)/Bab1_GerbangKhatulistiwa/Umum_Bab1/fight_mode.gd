@@ -44,6 +44,7 @@ static func buat(induk: Node) -> CanvasLayer:
 	return f
 
 func _ready() -> void:
+	add_to_group("dialog_otomatis")      # selama Fight Mode aktif, gelembung dialog tetap hilang otomatis
 	manager = CombatManager.new()
 	manager.baca_keyboard = false
 	add_child(manager)

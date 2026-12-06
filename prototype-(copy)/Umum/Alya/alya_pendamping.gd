@@ -170,10 +170,13 @@ func _atur_kamera(delta: float, jarak: float) -> void:
 		_zoom_dasar = _kamera.zoom
 	if not _kamera.is_current():
 		return          # sinematik memakai kamera lain
+	if _kamera.get_meta("kamera_adegan", false):
+		return          # adegan sedang mengatur kamera pemain sendiri (mis. arena bos Bab 2)
+	var dasar: Vector2 = _kamera.get_meta("zoom_dasar", _zoom_dasar)    # zoom area puzzle (bantu_adegan Bab 2)
 	var faktor := 1.0
 	var geser := Vector2.ZERO
 	if titik_jaga == null and jarak < jarak_teleport and modulate.a > 0.9:
-		var layar := get_viewport_rect().size / _zoom_dasar     # luas dunia yang terlihat pada zoom asli
+		var layar := get_viewport_rect().size / dasar           # luas dunia yang terlihat pada zoom dasar
 		var beda := (global_position - _pemain.global_position).abs()
 		var perlu := Vector2(beda.x + 200.0, beda.y + 150.0)
 		faktor = clampf(minf(layar.x / perlu.x, layar.y / perlu.y), zoom_terjauh, 1.0)
@@ -181,7 +184,7 @@ func _atur_kamera(delta: float, jarak: float) -> void:
 			var k := clampf((1.0 - faktor) / 0.08, 0.0, 1.0)
 			geser = (global_position - _pemain.global_position) * 0.5 * k
 	var t := clampf(delta * 2.2, 0.0, 1.0)
-	_kamera.zoom = _kamera.zoom.lerp(_zoom_dasar * faktor, t)
+	_kamera.zoom = _kamera.zoom.lerp(dasar * faktor, t)
 	_kamera.offset = _kamera.offset.lerp(geser, t)
 
 func _animasi() -> void:

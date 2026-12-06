@@ -33,6 +33,9 @@ Teks/ketentuan lisensi tiap baris ada di folder `Kredit/Lisensi/`.
 | Legacy-Fantasy High Forest 2.0 — folder `Tileset/` (juga `Tileset/Final/`, `Assets/Tileset/`) | Anokolisa — https://anokolisa.itch.io/sidescroller-pixelart-sprites-asset-pack-forest-16x16 | bebas dipakai termasuk komersial, kredit opsional (`Kredit/Lisensi/Anokolisa_Legacy-Fantasy.txt`) | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5; tanah berumput, jamur/lavender/koral bercahaya, batu berlumut, stalaktit, cabang akar, batang pohon Bab 2 (dipotong `alat_bantu/buat_gambar_bab2.py`) |
 | CraftPix Clouds — folder `CraftPix/` | CraftPix.net — https://craftpix.net/file-licenses/ | CraftPix File License: boleh di proyek komersial, **tidak boleh disebarkan ulang sebagai aset lepas** (`Kredit/Lisensi/CraftPix_Free_License.txt`) | menu, kabut Bab 3, awan debu Bab 1, awan Prolog |
 | Golems Pack versi gratis — `Assets/Enemy/Golem/White_Swoosh_VFX/` (PR #10) | MonoPixelArt — https://monopixelart.itch.io/golems-pack | ketentuan pembuat: boleh dipakai di proyek apa pun, **tidak boleh dijual/disebarkan ulang atau diubah** (`Kredit/Lisensi/MonoPixelArt_Golems-Pack.txt`) | mutan kristal (golem) Fight Mode Bab 1 Adegan 3–4 (`Script/Combat/golem.gd`), dipakai apa adanya |
+| FREE Enemy: Winter Canines (Canine Gray) — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/` | Admurin — https://admurin.itch.io/mega-admurins-freebies (paket berdiri sendiri "FREE Enemy: Winter Canines") | ketentuan pembuat: boleh dipakai & **diubah** di proyek komersial maupun tidak, **tidak boleh disebarkan ulang sebagai paket aset** (`Kredit/Lisensi/Admurin_Winter-Canines.txt`) | Mutan Adaptif Bab 2 Adegan 3 & 5 (serigala kristal): dibalik menghadap kanan, diwarnai ulang biru-ungu + 3 serpih kristal merah muda, diperbesar 3× (`alat_bantu/buat_mutan_bab2.py`) |
+| Free Glowing Crystal — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/` | Frakassets — https://frakassets.itch.io/free-glowing-crystal | **CC BY 4.0** — wajib mencantumkan nama pembuat (`Kredit/Lisensi/CC-BY-4.0_Frakassets-Glowing-Crystal.txt`) | kristal memori Kolam Memori Bab 2 Adegan 4: `crystal_5_64x64_12f_20d.png`, diwarnai ulang biru-sian |
+| Evil Tree Pixel Art Animated — `Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/` | Jose Moyano — https://jose-moyano.itch.io/evil-tree-pixel-art | gratis ("name your own price"); **halaman tidak mencantumkan lisensi** — lihat bagian 6 (`Kredit/Lisensi/JoseMoyano_Evil-Tree.txt`) | tubuh Sang Penjaga Rimba Bab 2 Adegan 6 (diam, jalan, serang, raung, kena), dipotong ke sel 64×48 (`alat_bantu/buat_penjaga_bab2.py`), warna asli |
 | Font Pixelify Sans (`Umum/Font/PixelifySans.ttf`, judul `pixelify_judul.tres` tebal 700) | The Pixelify Sans Project Authors — https://github.com/eifetx/Pixelify-Sans | **SIL OFL 1.1** (`Kredit/Lisensi/OFL-1.1_Pixelify-Sans.txt`) | judul AKSARA (`Scene/opening.tscn`, `Scene/menu.tscn`), teks Prolog Adegan 1–2 |
 | Font Silkscreen (`Umum/Font/Silkscreen-Regular.ttf`) | The Silkscreen Project Authors (Jason Kottke) — https://github.com/googlefonts/silkscreen | **SIL OFL 1.1** (`Kredit/Lisensi/OFL-1.1_Silkscreen.txt`) | tombol & teks menu, layar Kredit, nama tokoh Prolog |
 
@@ -68,7 +71,7 @@ Aset bawaan materi praktikum kuliah. Tetap disimpan; asal pastinya ditanyakan ke
 | Boy Npc | Blind Harpy Gamedev | https://opengameart.org/content/boy-npc | Echo Anak; siluet anak di memori terakhir Bab 2 Adegan 7 |
 | Framed Artwork | GotMop | https://opengameart.org/content/framed-artwork | bingkai foto |
 | Oldschool FPS decoration sprites | knekko | https://opengameart.org/content/oldschool-fps-decoration-sprites | isi jendela dapur/makan |
-| The Guard | knekko | https://opengameart.org/content/the-guard | siluet Mutan Kota (sementara) & badan mutan kristal Bab 1 (dicerahkan); badan Mutan Adaptif Bab 2 (turunan mutan kristal Bab 1) |
+| The Guard | knekko | https://opengameart.org/content/the-guard | siluet Mutan Kota (sementara) & badan mutan kristal Bab 1 (dicerahkan) |
 | Hexagonal Gemstones | binarystep | https://opengameart.org/content/hexagonal-gemstones | kristal monumen, fragmen arsip; kristal mutan Bab 1 (warna digeser ke merah muda); Mutan Adaptif, kepompong, kristal memori & kristal ruang inti Bab 2 Adegan 3–7 |
 | Shrine or Gravestone | simranzenov | https://opengameart.org/content/shrine-or-gravestone | alas monumen, patung sementara |
 | Blue Ball | Pixel Archer | https://opengameart.org/content/blue-ball | badan NARA |
@@ -327,6 +330,7 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 | Akar raksasa | `bab1_fasilitas.tscn` node `Akar/*` | Line2D melengkung dengan tekstur kulit dari Nature Props (Reactorcore) |
 | Aksara emas menjalar | `Bab1_.../Adegan2_ReruntuhanKarantina/aksara_emas.gd` | garis patah & titik emas, **bukan huruf aksara**. Slot tim `tekstur_tim`. |
 | Gagang & bilah Sword Saber | `Bab1_.../Umum_Bab1/sword_saber.gd` | garis cahaya & gagang digambar script. **Slot tim** `tekstur_gagang`. |
+| Gelombang Resonansi (pengganti Sword Saber di Bab 2) | `Bab2_RimbaNiskala/Umum_Bab2/gelombang_resonansi.gd` | busur cahaya & cahaya gelang digambar `_draw()`; pose dorong telapak = `Umum/Aksa/Gambar/aksa_pukul.png` milik tim |
 | Kabel penahan, kaca bilik, rantai jeruji, dasar sel lubang | `Bab1_.../Umum_Bab1/kabel_penahan.gd`, `bab1_fasilitas.tscn` | garis / ColorRect |
 | Akar gerbang bercahaya, pijakan akar, aliran energi, bar Resonansi, partikel kunang | `bab1_fasilitas.tscn` node `Rimba/*`, `Hutan/Kunang`; `Bab1_.../Adegan5_PintuRimba/adegan5_pintu_rimba.gd` | Line2D (tekstur kulit akar + lapisan pendar), ColorRect, GPUParticles2D bertekstur `cahaya_radial`. Ekspresi Alya/Aksa diganti getar & sprite dipendekkan — **slot tim** animasi |
 | Langit debu | `bab1_fasilitas.tscn` node `Latar/Langit` | GradientTexture2D bawaan Godot |
@@ -340,6 +344,7 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 ## 6. Perlu dikonfirmasi tim
 - **Repo GitHub harus dijadikan privat** (keputusan tim 6 Des 2026): file asli CraftPix Clouds dan Golems Pack (MonoPixelArt) tidak boleh disebarkan ulang sebagai aset lepas. Memakainya di game rilis (itch.io) boleh. Anggota tim & dosen diundang sebagai collaborator.
 - Aset praktikum (bagian 1b): asal pastinya ditanyakan ke dosen/asisten.
+- **Evil Tree (Jose Moyano)**: halaman itch.io tidak mencantumkan lisensi. Sebelum rilis, kirim pesan ke pembuat (komentar di halaman aset) untuk meminta izin dipakai & dipotong di AKSARA; simpan jawabannya di `Kredit/Lisensi/JoseMoyano_Evil-Tree.txt`. Bila tidak diizinkan, `sang_penjaga.gd` kembali ke susunan potongan lama cukup dengan mengosongkan `frames_tim` di `bab2_sanctum.tscn`.
 - Selesai 6 Des 2026: font demo diganti Pixelify Sans + Silkscreen (OFL); Prolog Adegan 1–2 jadi layar teks. Golem tetap Golems Pack (MonoPixelArt), dipakai apa adanya (tidak boleh diubah) — sama di Adegan 3 dan 4.
 - `Bab3_KotaAnanta/CityRuins/Lights/light_cyan.png` (diduga buatan AI) **sudah dihapus** (1 Des 2026); alat lama `build_city_ruins.gd` kini memakai `cahaya_radial.tres`.
 
@@ -353,6 +358,9 @@ Ikut tersebar bersama game lewat filter ekspor (`Kredit/RILIS_ITCH.md`).
 | `Kredit/Lisensi/Anokolisa_Legacy-Fantasy.txt` | ubin & dekor Legacy-Fantasy (Anokolisa) |
 | `Kredit/Lisensi/CraftPix_Free_License.txt` | CraftPix Clouds |
 | `Kredit/Lisensi/MonoPixelArt_Golems-Pack.txt` | golem Fight Mode Bab 1 |
+| `Kredit/Lisensi/Admurin_Winter-Canines.txt` | serigala kristal (Mutan Adaptif) Bab 2 |
+| `Kredit/Lisensi/CC-BY-4.0_Frakassets-Glowing-Crystal.txt` | kristal Kolam Memori Bab 2 |
+| `Kredit/Lisensi/JoseMoyano_Evil-Tree.txt` | Sang Penjaga Rimba Bab 2 (lisensi belum ada, lihat bagian 6) |
 | `Kredit/Lisensi/OFL-1.1_Pixelify-Sans.txt` | font Pixelify Sans |
 | `Kredit/Lisensi/OFL-1.1_Silkscreen.txt` | font Silkscreen |
 
