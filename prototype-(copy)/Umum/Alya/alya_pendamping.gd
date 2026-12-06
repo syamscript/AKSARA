@@ -32,6 +32,7 @@ var _kamera: Camera2D
 var titik_jaga = null
 # arahan adegan (mis. Bab 1 "melihat-lihat brankar kosong")
 var _macet := 0.0
+var _lompat_celah := 0.0                  # arah lompatan menyeberangi celah/jurang (0 = tidak sedang menyeberang)
 var tujuan_paksa = null                   # float x dunia; selama tidak null Alya berjalan ke sana & tidak menyusul
 var hadap_paksa := 0.0                    # -1 kiri, 1 kanan, 0 = otomatis (menghadap Aksa)
 var gravitasi: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -123,6 +124,33 @@ func _physics_process(delta: float) -> void:
 			and kaki.y < global_position.y + _tinggi_kaki() - 8.0:
 		velocity.y = lompatan * 0.9
 		_lompat_ke = 2
+
+	# celah/jurang di depan: lompati bila ada lantai di seberang, berhenti di tepi bila tidak ada
+	if is_on_floor():
+		_lompat_celah = 0.0
+	if not _bicara and is_on_floor() and absf(selisih) > 14.0:
+		var arah_x := signf(selisih)
+		var kaki_a := global_position + Vector2(0, _tinggi_kaki())
+		if not _ada_lantai(kaki_a.x + arah_x * 12.0, kaki_a.y, 170.0):     # tanpa lantai sampai 170 px di bawah = jurang (bukan anak tangga turun)
+			var seberang := false
+			for d in [48.0, 80.0, 112.0, 144.0, 176.0, 208.0]:
+				if _ada_lantai(kaki_a.x + arah_x * d, kaki_a.y):
+					# titik tujuan sendiri di atas jurang (Aksa berdiri di tepi) -> jangan melompat bolak-balik
+					seberang = absf(selisih) >= d or _ada_lantai(target_x, kaki_a.y)
+					break
+			if seberang:
+				velocity.y = lompatan
+				velocity.x = arah_x * kecepatan_lari
+				_lompat_ke = 1
+				_lompat_celah = arah_x
+			else:
+				velocity.x = 0.0                 # tepi jurang tanpa seberang: tunggu di tepi
+	elif _lompat_celah != 0.0 and not is_on_floor():
+		velocity.x = _lompat_celah * kecepatan_lari
+		# lompatan kedua di puncak bila di bawahnya masih jurang
+		if _lompat_ke == 1 and velocity.y > -60.0 and not _ada_lantai(global_position.x, global_position.y + _tinggi_kaki() + 60.0):
+			velocity.y = lompatan * 0.9
+			_lompat_ke = 2
 
 	var _x_lama := global_position.x
 	move_and_slide()
@@ -257,6 +285,14 @@ func lepas_arahan() -> void:
 	hadap_paksa = 0.0
 
 # jarak pusat badan ke kaki (dari bentuk tabrakan)
+## Ada lantai di sekitar titik kaki (x, y)? (dari 10 px di atas sampai `dalam` px di bawah)
+func _ada_lantai(x: float, y: float, dalam := 48.0) -> bool:
+	var q := PhysicsRayQueryParameters2D.create(Vector2(x, y - 10.0), Vector2(x, y + dalam), collision_mask)
+	q.exclude = [get_rid()]
+	if is_instance_valid(_pemain):
+		q.exclude.append(_pemain.get_rid())
+	return not get_world_2d().direct_space_state.intersect_ray(q).is_empty()
+
 func _tinggi_kaki() -> float:
 	var s := get_node_or_null("CollisionShape2D") as CollisionShape2D
 	if s and s.shape is CapsuleShape2D:
