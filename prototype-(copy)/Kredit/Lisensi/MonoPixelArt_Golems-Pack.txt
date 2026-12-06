@@ -1,0 +1,12 @@
+Golems Pack (versi gratis)
+Pembuat : MonoPixelArt
+Sumber  : https://monopixelart.itch.io/golems-pack
+Folder  : Assets/Enemy/Golem/
+
+Halaman paket tidak memakai lisensi baku. Ringkasan catatan pembuat (bukan teks resmi):
+- Boleh dipakai di proyek apa pun, komersial maupun tidak.
+- Tidak boleh dijual ulang, disebarkan ulang, atau dimodifikasi.
+  Karena itu sprite dipakai apa adanya (tidak diwarnai ulang).
+
+Catatan tim: karena file PNG aslinya ada di repo, repo GitHub dijadikan privat (keputusan tim 6 Des 2026).
+Lihat Kredit/RILIS_ITCH.md.

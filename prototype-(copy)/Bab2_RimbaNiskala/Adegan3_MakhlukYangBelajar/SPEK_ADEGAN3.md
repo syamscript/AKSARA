@@ -57,7 +57,7 @@ Terjangan mutan hanya mendorong Aksa mundur (`dorong_mundur`). Mutan tidak "mati
 - Jerat & dinding arena: Line2D bertekstur kulit akar (Nature Props, Reactorcore, CC0); simpul penahan `simpul_nyala.png` (Tech Base Modules, CC0).
 - Lembah: potongan Legacy-Fantasy (aset tim) dari `Umum_Bab2/Gambar/`.
 - Pola gelombang pindai & debu energi: **digambar script** (Line2D/partikel), bukan AI.
-- Bunyi: `energy_hit_01`, `energy_hit_metal_02`, `glass_break_01`, `glass_crunch_02`, `resonance_activate` (mutan); `metal_clang_02`, `rubble_fall_02`, `wood_creak_01/02` (jerat); `scanner_sweep` (lihat `SFX/CREDITS.md`).
+- Bunyi: `energy_hit_01`, `energy_hit_metal_02`, `glass_break_01`, `glass_crunch_02`, `resonance_activate` (mutan); `metal_clang_02`, `rubble_fall_02`, `wood_creak_01/02` (jerat); `scanner_sweep` (lihat `Kredit/CREDITS.md (bagian 4)`).
 
 ## Slot tim
 - Sprite Mutan Adaptif khusus (berkaki empat, serat tumbuhan), termasuk animasi mengeras dan pusing.

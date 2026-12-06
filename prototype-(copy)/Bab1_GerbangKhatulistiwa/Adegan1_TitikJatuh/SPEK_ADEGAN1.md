@@ -48,7 +48,7 @@ Batas lore: Nara sebagai ibu hanya tersirat lewat tatapan & jeda; tidak ada teks
 | `Gambar/kisi_tiang.png` | Tech Base Modules solid 5 (menara tangga) | dipotong bagian tengah yang bisa diulang |
 | `Gambar/awan_debu.png` | CraftPix Clouds 7/4 (sudah ada di proyek) | dijadikan abu-abu kecokelatan |
 | `../Gambar/kulit_akar.png` | Nature Props Surface Forest (Reactorcore, CC0) — batang pohon | dipotong 12×34 & diputar 90°; tekstur Line2D akar raksasa |
-| beton, peti, tong, batu, lengan robot, pagar | `CityRuins/Props/props_urban.png`, `terrain_city.png` (lihat CREDITS_ASET) | AtlasTexture, di-tint |
+| beton, peti, tong, batu, lengan robot, pagar | `CityRuins/Props/props_urban.png`, `terrain_city.png` (lihat Kredit/CREDITS.md bagian 2a) | AtlasTexture, di-tint |
 | siluet kota jauh | `CityRuins/Backgrounds/bg_2_midground.png` (Buildings, Kutejnikov) | di-tint gelap |
 | gedung runtuh | ubin `city_ruins_tileset.tres` (layer `RuntuhBelakang`, tanpa tabrakan) | di-tint |
 | musik | `bab1_permukaan_karantina.ogg` (Lone Scavenger, vitalezzz, CC0) | – |

@@ -42,11 +42,11 @@ tombol "Lanjut ke Bab 3" membuka Balairung dulu. Kosong (sekarang) → langsung 
 - (Petunjuk lewati memakai sistem `Sinematik` bersama dari Bab 1, tidak ada teks baru.)
 
 ## Kredit & pengolahan gambar (tanpa AI)
-- Peta: `kota_jauh/tengah/dekat.png` (Bab 3 Adegan 5, Quantiset, lihat `CREDITS.md`). Kristal: `kristal.png` (Hexagonal Gemstones, CC0).
+- Peta: `kota_jauh/tengah/dekat.png` (Bab 3 Adegan 5, Quantiset, lihat `Kredit/CREDITS.md`). Kristal: `kristal.png` (Hexagonal Gemstones, CC0).
 - Ruang Memori: `echo_2.png`, `echo_anak_1.png` (Bab 3), `panel_dinding.png`, `balok_plafon.png` (Tech Base Modules, CC0).
 - Bunga: `pipa_besar.png` (MegaBot Areas Pack 1, CC0) + akar Line2D (Nature Props, CC0). Jalur kereta: `balok_plafon.png` + titik cahaya.
 - **Digambar script / dibuat script** (bukan AI): garis peta jaringan, gangguan cahaya, senandung (rangkaian nada `resonance_note_*`).
-- Musik: `bab2_rimba_niskala.ogg` → `bab3_kota_ananta.ogg` (CC0, lihat `AKSARA_Musik/CREDITS.md`). Bunyi: `glitch_02` (statis gelang), `neon_flicker_01`, `scanner_ping`, `resonance_activate`, `resonance_note_1/3/5` (senandung).
+- Musik: `bab2_rimba_niskala.ogg` → `bab3_kota_ananta.ogg` (CC0, lihat `Kredit/CREDITS.md (bagian 3)`). Bunyi: `glitch_02` (statis gelang), `neon_flicker_01`, `scanner_ping`, `resonance_activate`, `resonance_note_1/3/5` (senandung).
 
 ## Slot tim
 - Ilustrasi ruang inti/bunga raksasa & peta 3D khusus; motif senandung buatan tim (sekarang nada Resonansi).

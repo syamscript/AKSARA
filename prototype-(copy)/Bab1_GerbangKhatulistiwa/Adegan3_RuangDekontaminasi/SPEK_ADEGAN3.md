@@ -9,7 +9,7 @@ Pertarungan memakai **Fight Mode mengetik** (sistem PR #10, dipilih pengguna 5 D
 2. ALYA (mundur sedikit) "Aksa, di belakangmu!" → mutan mengayun, **waktu melambat** (×0,25) + prompt **[Shift] Menghindar** → AKSA "Gerakannya lebih lambat dari yang di atas, tapi…"
 3. Mutan menerjang; Aksa **berguling** ke mayat penjaga dan mengambil gagang.
 4. Prompt naskah **"[Klik Kiri] / [K] untuk Serang"** → bilah energi biru menyala dan menebas, kilat layar, mutan terdorong → spanduk **SWORD SABER DIPEROLEH**. NARA / AKSA.
-5. **Tutorial serangan 3 hit = FIGHT MODE latihan** (`Umum_Bab1/fight_mode.gd`): mutan mendekat; HUD "Kalahkan mutan dengan Sword Saber"; petunjuk "Ketik kata yang muncul: [TANGKIS] saat diserang, [TEBAS] / [SAYAT] untuk menyerang". Giliran bergantian: **TANGKIS** (bertahan) lalu **TEBAS / SAYAT** (serang), 4 dt per kata. HP mutan 3 (= 3 hit). Latihan: salah ketik **tidak** mengurangi HP Aksa; salah pertama → Nara memberi petunjuk. Mutan tumbang lalu memudar.
+5. **Tutorial serangan 3 hit = FIGHT MODE latihan** (`Umum_Bab1/fight_mode.gd`): mutan mendekat; HUD "Kalahkan mutan dengan Sword Saber"; petunjuk "Ketik kata yang muncul: [TANGKIS] saat diserang, [PUKUL] / [HANTAM] untuk menyerang". Giliran bergantian: **TANGKIS** (bertahan) lalu **PUKUL / HANTAM** (serang), 4 dt per kata. HP mutan 3 (= 3 hit). Latihan: salah ketik **tidak** mengurangi HP Aksa; salah pertama → Nara memberi petunjuk. Mutan tumbang lalu memudar.
 6. ALYA / AKSA / NARA "…Simpan senjatamu, Aksa…" → bilah dipadamkan, musik kembali. Pintu otomatis ke aula terbuka. HUD "Masuki aula utama".
 
 ## Checklist naskah
@@ -29,9 +29,9 @@ Pertarungan memakai **Fight Mode mengetik** (sistem PR #10, dipilih pengguna 5 D
 
 ## Teks BUKAN dari naskah
 - HUD: "Kalahkan mutan dengan Sword Saber", "Masuki aula utama".
-- Petunjuk: "[Shift] Menghindar" (kata dari arahan naskah), "Ketik kata yang muncul: [TANGKIS] saat diserang, [TEBAS] / [SAYAT] untuk menyerang".
+- Petunjuk: "[Shift] Menghindar" (kata dari arahan naskah), "Ketik kata yang muncul: [TANGKIS] saat diserang, [PUKUL] / [HANTAM] untuk menyerang".
 - Nara saat salah ketik pertama: "Ketik hurufnya berurutan sebelum garis waktunya habis, Aksa."
-- Fight Mode: kata TANGKIS / TEBAS / SAYAT, label "FIGHT MODE", "AKSA", "MUTAN", "Tangkis", "Serang".
+- Fight Mode: kata TANGKIS / PUKUL / HANTAM, label "FIGHT MODE", "AKSA", "MUTAN", "Tangkis", "Serang".
 
 ## Sistem
 - `Umum_Bab1/fight_mode.gd`: tampilan & kendali Fight Mode Bab 1 di atas `Script/Combat/combat_manager.gd` (PR #10). Nyawa Aksa = 3 hati piksel di kanan atas (di latihan tidak berkurang); nyawa musuh tidak ditampilkan. Kata di tengah atas (huruf benar hijau; saat jeda, kata gagal merah). Selama Fight Mode huruf A–Z hanya untuk mengetik dan Aksa dikunci.

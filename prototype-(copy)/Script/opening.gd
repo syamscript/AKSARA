@@ -5,7 +5,7 @@ extends Node2D
 
 enum State { SPLASH, INTRO, TITLE, MENU, MODAL, LEAVING }
 
-const NEXT_SCENE := "res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn"
+const NEXT_SCENE := "res://Bab0_Prolog/prolog_inti.tscn"   # [Mulai] -> Prolog (Adegan 1); Prolog berakhir di Bab 1
 const FALLBACK_SCENE := "res://Scene/aksara.tscn"
 
 
@@ -23,6 +23,7 @@ const BGM_SILENT_DB := -40.0
 const SFX_HOVER := preload("res://SFX/UI/hover_01.wav")
 const SFX_CONFIRM := preload("res://SFX/UI/confirm_01.wav")
 const SFX_BACK := preload("res://SFX/UI/back_01.wav")
+const LayarKredit := preload("res://Kredit/layar_kredit.gd")
 
 var state: State = State.SPLASH
 var tween: Tween
@@ -57,6 +58,7 @@ var mute_hover := false
 @onready var btn_lanjutkan: Button = $UI/Menu/BtnLanjutkan
 @onready var btn_jurnal: Button = $UI/Menu/BtnJurnal
 @onready var btn_pengaturan: Button = $UI/Menu/BtnPengaturan
+@onready var btn_kredit: Button = get_node_or_null("UI/Menu/BtnKredit")
 @onready var btn_keluar: Button = $UI/Menu/BtnKeluar
 
 @onready var modal_popup: Control = $UI/ModalPopup
@@ -140,7 +142,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Tutup modal jika tombol cancel ditekan saat di modal
-	if state == State.MODAL and event.is_action_pressed("ui_cancel"):
+	if state == State.MODAL and modal_popup.visible and event.is_action_pressed("ui_cancel"):
 		_on_modal_tutup_pressed()
 		get_viewport().set_input_as_handled()
 		return
@@ -237,6 +239,7 @@ func _setup_buttons() -> void:
 		btn_lanjutkan,
 		btn_jurnal,
 		btn_pengaturan,
+		btn_kredit,
 		btn_keluar,
 		btn_modal_tutup
 	]
@@ -262,6 +265,8 @@ func _setup_buttons() -> void:
 	btn_lanjutkan.pressed.connect(_on_btn_lanjutkan_pressed)
 	btn_jurnal.pressed.connect(_on_btn_jurnal_pressed)
 	btn_pengaturan.pressed.connect(_on_btn_pengaturan_pressed)
+	if btn_kredit:
+		btn_kredit.pressed.connect(_on_btn_kredit_pressed)
 	btn_keluar.pressed.connect(_on_btn_keluar_pressed)
 	btn_modal_tutup.pressed.connect(_on_modal_tutup_pressed)
 
@@ -357,6 +362,18 @@ func _on_btn_pengaturan_pressed() -> void:
 		"PENGATURAN",
 		"Resolusi Dasar: 576 x 324 (16:9 Pixel Art)\nFilter Tekstur: Nearest Sharp Pixel\nMode Layar Penuh: Tekan F11"
 	)
+
+
+func _on_btn_kredit_pressed() -> void:
+	if state != State.MENU:
+		return
+	_play_click(SFX_CONFIRM)
+	last_focused_btn = btn_kredit
+	state = State.MODAL
+	var kredit = LayarKredit.buka(self, btn_kredit.get_theme_font("font"))
+	await kredit.ditutup
+	state = State.MENU
+	_focus_silently(btn_kredit)
 
 
 func _show_modal(title_text: String, body_text: String) -> void:

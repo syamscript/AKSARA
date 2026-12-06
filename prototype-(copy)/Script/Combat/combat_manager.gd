@@ -150,18 +150,23 @@ func hentikan() -> void:
 	phase = Phase.FINISHED
 
 
+## tanpa_kalah (latihan): nyawa tetap berkurang supaya terlihat, tetapi berhenti di 1 (tidak bisa kalah).
+func _kurangi_hp_pemain() -> void:
+	player_hp = maxi(1, player_hp - 1) if tanpa_kalah else player_hp - 1
+
+
 func _resolve_turn(success: bool) -> void:
 	if _timer == null or (phase != Phase.DEFEND and phase != Phase.ATTACK):
 		return
 	_timer.stop()
 	word_resolved.emit(success, phase, target_word)
 	if phase == Phase.DEFEND:
-		if not success and not tanpa_kalah:
-			player_hp -= 1
+		if not success:
+			_kurangi_hp_pemain()
 	elif success:
 		monster_hp -= 1
-	elif not tanpa_kalah:
-		player_hp -= 1  # serangan balik saat serangan meleset
+	else:
+		_kurangi_hp_pemain()  # serangan balik saat serangan meleset
 	hp_changed.emit(player_hp, monster_hp)
 
 	if player_hp <= 0 or monster_hp <= 0:

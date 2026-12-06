@@ -44,7 +44,7 @@ Tidak ada gambar baru. Semua memakai aset yang sudah ada di proyek.
 
 | Bagian | Aset | Pembuat | Lisensi | Sumber |
 |---|---|---|---|---|
-| dinding, lantai, pijakan, platform bergerak | `CityRuins/city_ruins_tileset.tres` (lihat `CityRuins/CREDITS_ASET.md`) | – | CC0 | – |
+| dinding, lantai, pijakan, platform bergerak | `CityRuins/city_ruins_tileset.tres` (lihat `Kredit/CREDITS.md (bagian 2a)`) | – | CC0 | – |
 | kota di jendela (3 lapis: `Gambar/kota_jauh.png`, `kota_tengah.png`, `kota_dekat.png`) | City Scrollable Background Pixel Art | Quantiset | CC0 | https://opengameart.org/content/city-scrollable-background-pixel-art |
 | gerbang Pusat Arsip di kejauhan | `GedungHunian/pintu_kusen_mati.png`, `pintu_daun.png` (Tech Base Modules), skala 0,38 | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
 | menara jauh | `Bab2_RimbaNiskala/Balairung/Gambar/pilar.png` (Stone Platformer Tileset) | ArlanTR | CC0 | https://opengameart.org/content/stone-platformer-tileset |

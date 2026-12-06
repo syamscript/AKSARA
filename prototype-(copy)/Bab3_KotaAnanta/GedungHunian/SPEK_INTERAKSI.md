@@ -99,7 +99,7 @@ Posisi boleh digeser di editor Godot karena semua Node2D biasa.
 
 ## Catatan
 - Prompt E/R memakai sprite dari *Simple Keyboard Input Prompts* (CC0). Kalau HUD tim sudah punya prompt sendiri, ganti saja.
-- Kredit semua sprite ada di `CREDITS_DEKOR.md`.
+- Kredit semua sprite ada di `Kredit/CREDITS.md (bagian 2b)`.
 
 
 ## Fitur NARA tambahan (prioritas 5)
