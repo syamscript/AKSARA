@@ -157,6 +157,9 @@ func _jalankan() -> void:
 	await _tunggu(1.6)
 	if _dilewati: return
 	# 2 - pintu besi lift perlahan terbuka; Aksa melangkah keluar lebih dulu
+	if _alya:
+		_alya.hadap_paksa = 1.0
+		_alya.sprite.flip_h = false
 	_bunyi(BUNYI_PINTU, -6.0)
 	_buka_pintu(1.6)
 	_akar.lagu_ke(-16.0, 5.0)
@@ -183,6 +186,8 @@ func _jalankan() -> void:
 	await _ucap_alya("Secara fisik? Ya. Secara mental? Aku baru saja meninggalkan ayahku di atas sana melawan monster, lalu jatuh ribuan meter ke tempat yang terlihat seperti tempat sampah raksasa.")
 	await _tunggu(0.5)                                    # (tersenyum tipis)
 	await _ucap_alya("Tapi setidaknya pemandangannya... lebih luas dari Sektor 07.")
+	if _alya:
+		_alya.lepas_arahan()
 	if _dilewati: return
 	# 5 - Aksa menatap ke atas, ke tiang tambat yang menjulang hilang di balik awan
 	_pemain.get_node("Aksa").flip_h = true                # menoleh ke arah tiang (kiri)
@@ -194,6 +199,9 @@ func _jalankan() -> void:
 	await _gerak_kamera(_tengah_rombongan(), 1.6, 2.6)
 	await _ucap_aksa("Aron pasti baik-baik saja. Dia pria paling keras kepala yang pernah kukenal.")
 	_pemain.get_node("Aksa").flip_h = false
+	if _alya:
+		_alya.hadap_paksa = 1.0
+		_alya.sprite.flip_h = false
 	await _ucap_alya("Kau benar. Ayah tidak akan kalah semudah itu.")
 	if _dilewati: return
 	# 6 - gelang berpendar biru-hijau; proyeksi Nara muncul dan menatap Aksa lebih lama
