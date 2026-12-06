@@ -5,7 +5,7 @@ Aturan tetap: lihat `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md` (bagian ATURAN TETAP
 ## Keputusan pengguna (2 Des 2026)
 | Pertanyaan | Pilihan |
 |---|---|
-| Pengganti pertarungan Mutan Adaptif (A3, A5) | **A · Silau Saber & Pola** (silau dari sisi sama 2× → sisi itu mengeras; silau punggung → pusing → jerat akar) |
+| Pengganti pertarungan Mutan Adaptif (A3, A5) | **A · Silau Saber & Pola** (silau dari sisi sama 2× → sisi itu mengeras; silau punggung → pusing → jerat akar). 6 Des 2026: saber diganti **Gelombang Resonansi** |
 | Pengganti boss Sang Penjaga Rimba (A6) | **A · Simpul pada Jeda** (hindari serangan, nyalakan simpul arena saat jeda; Penjaga menutup simpul terakhir; simpul pusat di fase akhir) |
 | Pembagian scene | **3 scene**: `bab2_hulu` (A1–3), `bab2_kolam` (A4–5), `bab2_sanctum` (A6–7). Urutan kerja A1–2 → A3–4 → A5–7 |
 | Balairung Lima Nadi | **tetap terpisah**; titik sambung disiapkan di akhir A7 |

@@ -1,0 +1,10 @@
+Free Glowing Crystal - Animated Pixel Art
+Pembuat : Frakassets
+Sumber  : https://frakassets.itch.io/free-glowing-crystal
+Lisensi : Creative Commons Attribution 4.0 International (CC BY 4.0)
+          https://creativecommons.org/licenses/by/4.0/
+          Teks hukum lengkap: https://creativecommons.org/licenses/by/4.0/legalcode
+Folder  : Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/
+
+Atribusi (wajib): "Free Glowing Crystal" oleh Frakassets, CC BY 4.0.
+Perubahan: crystal_5_64x64_12f_20d.png diwarnai ulang biru-sian (kristal_kolam.png). Tercantum juga di layar Kredit game.

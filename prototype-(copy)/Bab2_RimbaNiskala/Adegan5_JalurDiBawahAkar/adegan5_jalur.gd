@@ -4,7 +4,7 @@
 #   2. Celah, akar penyapu bergerak, celah lompat ganda. Panel Resonansi 1 (Aksa) + panel manual (Alya, area aman).
 #      ALYA / AKSA / ALYA / NARA. Jalur bawah: dua katup akar putih (lewati saat padam). Panel Resonansi 2 -> jembatan turun.
 #   3. Kepompong dinding terbuka: dua Mutan Adaptif di ruang sempit. ALYA / AKSA / NARA. Pilar akar memisahkan gerakan;
-#      tiap mutan dijerat (pengganti pertarungan, "A · Silau Saber & Pola").
+#      tiap mutan dijerat (pengganti pertarungan, "A · Silau Saber & Pola"; saber diganti Gelombang Resonansi).
 #   4. Panel utama: Alya membaca diagram, Nara menerjemahkan. 7 baris. Tujuan "Buka Akses Menuju Sanctum Akar".
 #   5. Lubang akar menurun -> bab2_sanctum.tscn.
 extends "res://Bab2_RimbaNiskala/Umum_Bab2/bantu_adegan.gd"
@@ -76,6 +76,7 @@ func _masuk(b: Node) -> void:
 		"NARA|Kemungkinan besar.",
 	])
 	p1.atur_aktif(true)
+	_zoom_area(true)                         # panel, katup & jembatan terlihat utuh
 	_atur_tujuan("Turunkan jembatan pemeliharaan")                 # BUKAN dari naskah (teks HUD)
 
 # ------------------------------------------------------------------ 2. PANEL & JEMBATAN
@@ -131,6 +132,17 @@ func _panel_dua() -> void:
 	(jembatan.get_node("Badan/Bentuk") as CollisionShape2D).set_deferred("disabled", false)
 	# titik aman di atas jembatan / seberang
 	await _tunggu(0.4)
+	# Alya ikut menyeberang jembatan (sebelumnya tertinggal di panel manual, di luar layar saat berbicara)
+	if _alya:
+		_alya.jaga_di(null)
+		_alya.hadap_paksa = 0.0
+		var x_alya := jembatan.global_position.x - 30.0
+		await _alya.pergi_ke(x_alya, 4.5)
+		if absf(_alya.global_position.x - x_alya) > 60.0:
+			_alya.global_position = Vector2(x_alya, _alya.global_position.y)
+			_alya.velocity = Vector2.ZERO
+		_alya.lepas_arahan()
+		_alya.jaga_di(_alya.global_position)
 	# kepompong di dinding terbuka: dua Mutan Adaptif
 	_bunyi(BUNYI_KEPOMPONG, -4.0)
 	for k in a5.get_node("Kepompong").get_children():
@@ -175,6 +187,7 @@ func _panel_utama(b: Node) -> void:
 	if b != _pemain or panel_utama or dijerat < 2:
 		return
 	panel_utama = true
+	_zoom_area(false, 1.0)
 	_sinematik_mulai()
 	var panel: Node2D = a5.get_node("PanelUtama")
 	create_tween().tween_property(panel.get_node("Cahaya"), "energy", 0.9, 0.5)

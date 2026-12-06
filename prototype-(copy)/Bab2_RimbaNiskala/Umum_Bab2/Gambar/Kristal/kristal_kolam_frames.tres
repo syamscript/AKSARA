@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/kristal_kolam.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="k0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k1"]
+atlas = ExtResource("1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k2"]
+atlas = ExtResource("1")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k3"]
+atlas = ExtResource("1")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k4"]
+atlas = ExtResource("1")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k5"]
+atlas = ExtResource("1")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k6"]
+atlas = ExtResource("1")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k7"]
+atlas = ExtResource("1")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k8"]
+atlas = ExtResource("1")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k9"]
+atlas = ExtResource("1")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k10"]
+atlas = ExtResource("1")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="k11"]
+atlas = ExtResource("1")
+region = Rect2(704, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("k0")
+}, {
+"duration": 1.0,
+"texture": SubResource("k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("k2")
+}, {
+"duration": 1.0,
+"texture": SubResource("k3")
+}, {
+"duration": 1.0,
+"texture": SubResource("k4")
+}, {
+"duration": 1.0,
+"texture": SubResource("k5")
+}, {
+"duration": 1.0,
+"texture": SubResource("k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("k8")
+}, {
+"duration": 1.0,
+"texture": SubResource("k9")
+}, {
+"duration": 1.0,
+"texture": SubResource("k10")
+}, {
+"duration": 1.0,
+"texture": SubResource("k11")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

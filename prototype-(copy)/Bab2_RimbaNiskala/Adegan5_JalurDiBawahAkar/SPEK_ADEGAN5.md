@@ -59,3 +59,11 @@ Skema yang disetujui: `Dokumen/skema_a5.png`.
 
 ## Slot tim
 - Sprite katup uap & akar penyapu khusus; sprite kepompong.
+
+## Keputusan tim 6 Des 2026
+- **Alya ikut menyeberang jembatan** setelah Panel 2 (sebelumnya tertinggal di panel manual, di luar layar saat dialog "Dua lagi!").
+  Ia berjalan ke ujung jembatan (x ±3270) sebelum kepompong terbuka; bila tersangkut, dipindah ke sana.
+- **Penanda pembicara di luar layar** (`Umum/Dialog/gelembung.gd`, berlaku untuk semua bab): bila tokoh yang bicara di luar layar,
+  gelembung ditahan di tepi layar dan panah kecil berwarna nama tokoh menunjuk ke arahnya.
+- **Kamera mundur ke zoom 1,2** dari masuk lorong pemeliharaan sampai kedua mutan dijerat (panel, katup & jembatan terlihat utuh).
+- Dua mutan = serigala kristal & Gelombang Resonansi (lihat `SPEK_ADEGAN3.md`).

@@ -66,5 +66,24 @@ Skema yang disetujui: `Dokumen/skema_a6.png`, `Dokumen/skema_sang_penjaga.png` (
 - Musik: `boss_guardian.ogg` (Epic Trial, Eldritch Grim, CC0). Bunyi: `land_heavy_02`, `metal_debris_02`, `rubble_fall_01/02`, `wood_creak_01/02` (Penjaga); `resonance_charge_01`, `resonance_note_6` (simpul); `neon_flicker_02` (lampu padam), `gong_ageng` (diperlambat, gema), `resonance_puzzle_solved`.
 
 ## Slot tim
-- Sprite & animasi Sang Penjaga Rimba khusus (sekarang disusun dari potongan aset).
+- Sprite & animasi Sang Penjaga Rimba khusus (sekarang: Evil Tree, Jose Moyano — lihat bawah).
 - Efek gelombang energi & duri akar khusus.
+
+## Keputusan tim 6 Des 2026
+- **Tubuh Sang Penjaga = pohon jahat "Evil Tree"** (Jose Moyano, `Gambar/penjaga_*.png`, `penjaga_frames.tres`), skala 4,5 (±216 px).
+  Dipasang lewat slot `frames_tim` di `sang_penjaga.gd`; potongan lama (kaki, rangka, badan, lapisan, lengan, kepala) disembunyikan.
+  **Mekanik tidak berubah**: 3 simpul tubuh tetap tampil, gelombang/duri/jeda/kumpul energi sama.
+  Simpul tubuh = kristal getah kecil (Hexagonal Gemstones, binarystep, CC0) yang tertanam di kulit pohon: mahkota kiri, dahi kanan,
+  batang kiri (ikut tercermin saat pohon menghadap kiri). Tiap frame sprite rata dasar supaya akar selalu menapak tanah;
+  hentakan = tubuh memendek lalu kembali (tidak melompat), berlutut = merunduk tanpa masuk ke tanah.
+  | Aksi | Animasi |
+  |---|---|
+  | diam / berlutut (pelan) | diam |
+  | muncul, pindah jaga | jalan |
+  | sapuan akar | serang (menghadap arah sapuan) |
+  | hentakan, akar duri, kumpul energi | raung |
+  | goyah (simpul arena dipakai) | kena |
+  | lapisan luar menyala | sprite memanas jingga |
+- Lisensi Evil Tree belum tercantum di halaman pembuat — minta izin sebelum rilis (`Kredit/CREDITS.md` bagian 6).
+- **Kamera arena** berdasar zoom 1,2 (melebar sampai ±1,02 bila jauh) dan digeser 45 px ke atas, supaya pohon terlihat utuh.
+  Kamera rombongan Alya tidak ikut mengatur selama arena.

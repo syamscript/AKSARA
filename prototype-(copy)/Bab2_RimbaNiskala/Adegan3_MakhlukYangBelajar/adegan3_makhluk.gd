@@ -1,9 +1,9 @@
 # BAB 2 - ADEGAN 3: MAKHLUK YANG BELAJAR  (gameplay, Lembah Spora) - pertemuan pertama Mutan Adaptif
-# Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 3. Pengganti pertarungan (revisi dosen): "A · Silau Saber & Pola"
+# Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 3. Pengganti pertarungan (revisi dosen): "A · Silau Saber & Pola" (saber diganti Gelombang Resonansi, keputusan tim)
 # (Dokumen/skema_a3.png). Alur:
 #   1. Melewati akar patah -> suara hutan menghilang. ALYA / NARA.
 #   2. Mutan keluar dari balik akar, mengamati Aksa. AKSA / NARA / ALYA. Akar menutup arena.
-#   3. Mutan menerjang; prompt Sword Saber & [Shift] Menghindar. Silau depan membuat mutan mundur.
+#   3. Mutan menerjang; prompt Gelombang Resonansi & [Shift] Menghindar. Silau depan membuat mutan mundur.
 #   4. Silau berulang dari sisi sama -> mengeras -> tertahan. AKSA / NARA / ALYA (mutan berhenti selama dialog).
 #   5. Punggung menyala -> silau punggung -> goyah -> dorong ke jerat akar -> tebas 3 simpul -> debu energi terserap akar.
 #   6. AKSA / NARA / ALYA / AKSA / ALYA / AKSA / NARA; Alya tertawa pendek (*).
@@ -100,6 +100,7 @@ func _masuk(b: Node) -> void:
 	if _akar.saber:
 		_akar.saber.nyalakan(0.4)
 	await _tunggu(0.6)
+	_zoom_area(true, 0.0)                    # arena: kamera mundur (kamera sinematik ikut menyesuaikan saat kembali)
 	await _kamera_selesai(0.8)
 	_sinematik_selesai()
 	_mengamati = false
@@ -108,7 +109,7 @@ func _masuk(b: Node) -> void:
 	bertarung = true
 	mutan.kejar(true)
 	mutan.terjang_ke(_kaki().x - 60.0)
-	_petunjuk("[Klik Kiri/K] Sword Saber    [Shift] Menghindar", false, 7.0)
+	_petunjuk("[Klik Kiri/K] Gelombang Resonansi    [Shift] Menghindar", false, 7.0)   # naskah: "Sword Saber" (diganti keputusan tim, lihat SPEK)
 	_atur_tujuan("Hadapi organisme yang beradaptasi")          # BUKAN dari naskah (teks HUD)
 
 # ------------------------------------------------------------------ 4. ADAPTASI
@@ -118,7 +119,7 @@ func _saat_tertahan(_sisi: int) -> void:
 	dialog_adaptasi = true
 	mutan.diam()
 	await _ucap([
-		"AKSA|Pedangku tidak lagi menembus lapisannya!",
+		"AKSA|Gelombangku tidak lagi menembus lapisannya!",          # naskah: "Pedangku ..." (diganti keputusan tim, lihat SPEK)
 		"NARA|Organisme itu sedang beradaptasi terhadap pola seranganmu. Jangan ulangi gerakan yang sama. Amati bagian tubuh yang belum terlindungi.",
 		"ALYA|Bagian punggungnya menyala setiap kali ia mengubah posisi! Mungkin itu titik yang belum sempat dilindungi!",
 	])
@@ -148,6 +149,7 @@ func _saat_dijerat(_m) -> void:
 	_akar.lagu_ke(_akar.volume_lagu, 2.0)
 	if _akar.saber:
 		_akar.saber.redupkan(0.0, 1.5)
+	_zoom_area(false, 1.2)
 	await _tunggu(0.8)
 	await _kumpulkan_alya()
 	await _ucap([
