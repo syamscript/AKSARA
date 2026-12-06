@@ -70,14 +70,17 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	manager.kata_serang = serang
 	manager.hp_monster_maks = opsi.get("hp_monster", 3)
 	manager.hp_pemain_maks = opsi.get("hp_pemain", 3)
-	manager.phase_duration = opsi.get("durasi", 3.0)
+	manager.phase_duration = opsi.get("durasi", 1.0)
 	manager.tanpa_kalah = opsi.get("tanpa_kalah", false)
 	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa
 	_pemain.velocity = Vector2.ZERO
 	_hadapkan()
 	visible = true
 	aktif = true
+	
 	while true:
+		_hp_sisa = manager.hp_pemain_maks          # reset tiap ulangan, termasuk setelah tumbang
+		manager.set("player_hp", _hp_sisa)
 		manager.start_combat()
 		_gambar_hp()
 		var menang: bool = await manager.combat_ended
@@ -181,9 +184,17 @@ func _serang_monster() -> void:
 	if is_instance_valid(_monster) and _monster.has_method("serang_visual"):
 		_monster.serang_visual()
 
+var _hp_sisa := 3    # nyawa Aksa dihitung di sini, bukan mengandalkan manager
+				   
+
 func _kena_pemain() -> void:
 	if is_instance_valid(_pemain) and _pemain.has_method("kedip_merah"):
 		_pemain.kedip_merah()
+	if _hp_sisa <= 0:
+		return
+	_hp_sisa -= 1
+	manager.set("player_hp", _hp_sisa)   # samakan ke manager supaya syarat kalahnya ikut terpenuhi
+	_gambar_hp()
 
 func _hadapkan() -> void:
 	if not (is_instance_valid(_pemain) and is_instance_valid(_monster)):
@@ -279,6 +290,7 @@ func _baris_hp(nama: String) -> HBoxContainer:
 
 func _gambar_hp() -> void:
 	_isi_hp(_hp_aksa, manager.player_hp, manager.hp_pemain_maks, Color(0.95, 0.35, 0.35))
+
 
 func _isi_hp(wadah: HBoxContainer, isi: int, maks: int, warna: Color) -> void:
 	for c in wadah.get_children():
