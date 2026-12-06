@@ -5,7 +5,7 @@
 #      ALYA (mundur) "Aksa, di belakangmu!" -> waktu melambat + prompt [Shift]: AKSA (menghindar) "Gerakannya lebih lambat..."
 #   2. Mutan menerjang; Aksa berguling ke mayat penjaga & mengambil gagang. Prompt "[Klik Kiri] untuk Serang": bilah energi
 #      biru menyala (kilat menyilaukan mutan) -> "SWORD SABER DIPEROLEH". NARA / AKSA.
-#   3. Tutorial serangan 3 hit = FIGHT MODE latihan (Umum_Bab1/fight_mode.gd): ketik TANGKIS saat diserang, TEBAS / SAYAT
+#   3. Tutorial serangan 3 hit = FIGHT MODE latihan (Umum_Bab1/fight_mode.gd): ketik TANGKIS saat diserang, PUKUL / HANTAM
 #      untuk menyerang; HP mutan 3 (= 3 hit); salah ketik tidak mengurangi HP Aksa. Mutan tumbang lalu memudar.
 #   4. ALYA / AKSA / NARA ("Simpan senjatamu"). Bilah dipadamkan. Pintu ke aula terbuka.
 extends Node2D
@@ -148,10 +148,10 @@ func _masuk(b: Node) -> void:
 		_alya.jaga_di(Vector2(pintu_masuk.global_position.x + 120.0, 612.0))   # Alya tetap mundur di dekat pintu
 	await mutan.jalan_ke(_kaki().x - 64.0, 80.0)
 	_atur_tujuan(tujuan_lawan)
-	_petunjuk("Ketik kata yang muncul: [TANGKIS] saat diserang, [TEBAS] / [SAYAT] untuk menyerang", false, 6.0)   # BUKAN dari naskah
+	_petunjuk("Ketik kata yang muncul: [TANGKIS] saat diserang, [PUKUL] / [HANTAM] untuk menyerang", false, 6.0)   # BUKAN dari naskah
 	fight = FightMode.buat(self)
 	await fight.mulai(_pemain, mutan, {
-		"kata_bertahan": "TANGKIS", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3,
+		"kata_bertahan": "TANGKIS", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3,
 		"durasi": 4.0, "tanpa_kalah": true, "saber": saber, "label_bertahan": "Tangkis"})
 	_sin.bilah(false)
 	await _menang()

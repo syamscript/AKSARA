@@ -2,7 +2,7 @@
 # Tampilan mengikuti gaya prompt Bab 1 (kotak gelap, chip, teks krem): kata di tengah atas, nyawa Aksa (3 hati) di kanan atas; nyawa musuh tidak ditampilkan (mati di serangan ke-3).
 # Dipakai Adegan 3 (latihan) & Adegan 4.
 #   var hasil = await FightMode.buat(self).mulai(pemain, golem, {opsi})   -> true bila monster kalah
-# Opsi: kata_bertahan ("TANGKIS"), kata_serang (["TEBAS", "SAYAT"]), hp_monster (3), hp_pemain (3), durasi (3.0),
+# Opsi: kata_bertahan ("TANGKIS"), kata_serang (["PUKUL", "HANTAM"]), hp_monster (3), hp_pemain (3), durasi (3.0),
 #       tanpa_kalah (false = kalah -> ulangi monster yang sama),
 #       saber (Sword Saber: disembunyikan selama bertarung, serangan = pukulan), label_bertahan ("Tangkis"),
 #       gerak_hindar (true = saat kata bertahan berhasil Aksa mundur sesaat lalu maju lagi; dipakai untuk HINDAR).
@@ -67,7 +67,7 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	_opsi = opsi
 	manager.kata_bertahan = opsi.get("kata_bertahan", "TANGKIS")
 	var serang: Array[String] = []
-	for k in opsi.get("kata_serang", ["TEBAS", "SAYAT"]):
+	for k in opsi.get("kata_serang", ["PUKUL", "HANTAM"]):
 		serang.append(str(k))
 	manager.kata_serang = serang
 	manager.hp_monster_maks = opsi.get("hp_monster", 3)

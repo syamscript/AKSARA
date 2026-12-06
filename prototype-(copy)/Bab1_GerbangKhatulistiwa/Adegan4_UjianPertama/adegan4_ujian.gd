@@ -5,7 +5,7 @@
 #   2. Prompt menghindar (tanpa Perfect Dodge) + NARA (pola serangan).
 #   3. Bertarung melawan satu mutan: satu FIGHT MODE (Umum_Bab1/fight_mode.gd). Bertahan = ketik HINDAR;
 #      berhasil = Aksa mundur menghindar lalu maju lagi. Tidak ada Perfect Dodge (keputusan tim 5 Des 2026).
-#      Serang = TEBAS / SAYAT. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
+#      Serang = PUKUL / HANTAM. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
 #   4. Setelah mutan tumbang, energi pedang mereda perlahan.
 #      AKSA / ALYA / AKSA / NARA (tersenyum bangga) / AKSA / NARA.
 extends Node2D
@@ -115,7 +115,7 @@ func _masuk(b: Node) -> void:
 		_atur_tujuan(tujuan_lawan)
 		await g.jalan_ke(_kaki_x() + 70.0, 90.0)
 		await fight.mulai(_pemain, g, {
-			"kata_bertahan": "HINDAR", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3, "hp_pemain": 3,
+			"kata_bertahan": "HINDAR", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3, "hp_pemain": 3,
 			"durasi": 3.0, "saber": saber, "label_bertahan": "Hindari", "gerak_hindar": true})
 		g.padam()
 		kalah += 1
