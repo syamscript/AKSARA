@@ -37,7 +37,7 @@ const BUNYI_MEKANIS := preload("res://SFX/Environment/metal_debris_02.wav")
 @export var tujuan_lift := "Masuki lift arsip"            # BUKAN dari naskah (penghubung ke Adegan 7)
 @export var putar_sinematik := true
 @export_file("*.tscn") var scene_awal_bab3 := "res://Scene/city_ruins_level.tscn"
-@export_file("*.tscn") var scene_menu := "res://Scene/menu.tscn"
+@export_file("*.tscn") var scene_menu := "res://Scene/opening.tscn"
 
 @onready var pita = $Pilar/Pita
 @onready var lingkaran = $Pilar/Lingkaran
