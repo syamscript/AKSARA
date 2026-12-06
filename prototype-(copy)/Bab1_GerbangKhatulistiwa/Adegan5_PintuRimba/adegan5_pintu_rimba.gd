@@ -381,7 +381,7 @@ func _adegan_hutan() -> void:
 		_nara.pindah_ke(null)
 		create_tween().tween_property(_nara, "redup", 1.0, 1.5)
 	await _tunggu(0.8)
-	var saber = get_node("../Adegan3").saber if get_node_or_null("../Adegan3") else null
+	var saber = get_node("../Adegan3").get("saber") if get_node_or_null("../Adegan3") else null
 	if saber:
 		saber.nyalakan(0.35)                    # (menggenggam Sword Saber-nya)
 	await _tunggu(0.5)

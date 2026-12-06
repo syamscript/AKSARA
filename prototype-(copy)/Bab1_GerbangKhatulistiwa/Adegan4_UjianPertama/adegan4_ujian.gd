@@ -94,7 +94,8 @@ func _masuk(b: Node) -> void:
 	])
 	if _alya:
 		_alya.jaga_di(titik_alya.global_position)       # Alya berjaga di langkan dekat pintu
-	var saber = get_node("../Adegan3").saber
+	var a3_saber := get_node_or_null("../Adegan3")
+	var saber = a3_saber.get("saber") if a3_saber else null     # Sword Saber sudah dihapus dari Adegan 3 (commit combat)
 	if saber:
 		saber.nyalakan()
 	# naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge" -> Perfect Dodge ditiadakan (keputusan tim)

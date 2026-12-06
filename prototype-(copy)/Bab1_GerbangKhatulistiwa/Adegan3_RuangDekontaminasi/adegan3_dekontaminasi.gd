@@ -107,7 +107,7 @@ func _masuk(b: Node) -> void:
 	tw_awal.tween_property(mutan, "global_position:y", y_pemicu, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw_awal.finished
 	time_stop_mulai()
-	_petunjuk("[Shift] Menghindar")
+	# prompt [Shift] baru muncul saat jendela menghindar terbuka (dulu muncul di awal, padahal Shift saat itu menghanguskan kesempatan)
 	# fase lambat pertama: belum boleh menghindar, Shift ditekan sekarang tidak dihitung
 	_pemain.terkunci = true
 	_pemain.boleh_menghindar = false
@@ -127,6 +127,7 @@ func _masuk(b: Node) -> void:
 	if not kesempatan_hangus:
 		_pemain.terkunci = false
 		_pemain.boleh_menghindar = true
+		_petunjuk("[Shift] Menghindar")
 	var tw_lambat := create_tween()
 	tw_lambat.set_ignore_time_scale(true)           # jangan dilambatkan time_scale lagi
 	tw_lambat.tween_property(mutan, "global_position:y", y_rambut, 0.35).set_trans(Tween.TRANS_LINEAR)
@@ -204,7 +205,7 @@ func _masuk(b: Node) -> void:
 	await _tunggu(0.08)        # ancang-ancang: pukulan belum diluncurkan
 	# time stop dimulai tepat saat mutan hendak meluncurkan pukulan; sisa terjangan melambat
 	time_stop_mulai()
-	_petunjuk("[Shift] Menghindar")
+	# prompt [Shift] baru muncul saat jendela menghindar terbuka (dulu muncul di awal, padahal Shift saat itu menghanguskan kesempatan)
 	# fase lambat pertama: belum boleh menghindar, Shift ditekan sekarang menghanguskan kesempatan (anti-spam)
 
 	var waktu := 0.0
@@ -217,6 +218,7 @@ func _masuk(b: Node) -> void:
 	if not kesempatan_hangus:
 		_pemain.terkunci = false
 		_pemain.boleh_menghindar = true
+		_petunjuk("[Shift] Menghindar")
 
 	while waktu < 0.60 and not _pemain.menghindar:
 		await _tunggu(0.05)
