@@ -170,13 +170,19 @@ func _kumpulkan_alya(jarak := 160.0) -> void:
 		await _tunggu(0.8)
 
 ## Ekspresi pengganti: sprite dipendekkan dengan kaki tetap di lantai (jongkok/berlutut/terhuyung).
-func _jongkok(spr: Node2D, kaki_lokal: float, rasio: float, lama: float) -> void:
+func _jongkok(spr: Node2D, _kaki_lokal: float, rasio: float, _lama: float) -> void:
 	if not spr.has_meta("asli"):
 		spr.set_meta("asli", [spr.scale, spr.position.y])
 	var asli: Array = spr.get_meta("asli")
-	var tw := spr.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
-	tw.tween_property(spr, "scale:y", (asli[0] as Vector2).y * rasio, lama)
-	tw.tween_property(spr, "position:y", kaki_lokal - (kaki_lokal - float(asli[1])) * rasio, lama)
+	# ukuran sprite tidak lagi dipendekkan (tampak gepeng); animasi "jongkok" tim dipakai bila ada
+	spr.scale = asli[0]
+	spr.position.y = float(asli[1])
+	var anim := spr as AnimatedSprite2D
+	if anim and anim.sprite_frames:
+		if rasio < 1.0 and anim.sprite_frames.has_animation("jongkok"):
+			anim.play("jongkok")
+		elif rasio >= 1.0 and anim.animation == "jongkok":
+			anim.play("idle" if anim.sprite_frames.has_animation("idle") else "diam")
 
 func _jongkok_aksa(rasio: float, lama: float) -> void:
 	if _aksa:
@@ -226,7 +232,7 @@ func _bunyi(s: AudioStream, db: float, nada := 1.0) -> AudioStreamPlayer:
 	return p
 
 func _tunggu(detik: float) -> void:
-	await (Engine.get_main_loop() as SceneTree).create_timer(detik, true, false, true).timeout
+	await (Engine.get_main_loop() as SceneTree).create_timer(detik, false, false, true).timeout
 
 func _frame() -> void:
 	await (Engine.get_main_loop() as SceneTree).process_frame

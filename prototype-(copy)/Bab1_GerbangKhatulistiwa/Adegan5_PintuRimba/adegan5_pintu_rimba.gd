@@ -356,7 +356,7 @@ func _adegan_hutan() -> void:
 		await _akhiri()
 		return
 	# [Aksa ikut berlutut & memeluk Alya (*): Aksa merapat & merendah, keduanya diam]
-	await _jalan_aksa(titik_alya.x + 22.0 - 16.0, 0.5)
+	await _jalan_aksa(titik_alya.x + 22.0 - 30.0, 0.5)     # merapat ke Alya tanpa menumpuk
 	_aksa.flip_h = false
 	_jongkok_aksa(0.78, 0.4)
 	await _tunggu(1.2)
@@ -560,10 +560,17 @@ func _jongkok_aksa(rasio: float, lama: float) -> void:
 	var kaki := (_kaki_aksa().y - _pemain.global_position.y) / _pemain.scale.y
 	_tween_jongkok(_aksa, asli[0], asli[1], kaki, rasio, lama)
 
-func _tween_jongkok(spr: Node2D, skala: Vector2, pos_y: float, kaki: float, rasio: float, lama: float) -> void:
-	var tw := spr.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
-	tw.tween_property(spr, "scale:y", skala.y * rasio, lama)
-	tw.tween_property(spr, "position:y", kaki - (kaki - pos_y) * rasio, lama)
+## Dulu sprite dipendekkan (scale.y) sebagai pengganti pose duduk -> tampak gepeng & melayang. Sekarang ukuran sprite
+## tidak diubah; bila tim menambah animasi "jongkok" di sprite, animasi itu yang diputar (slot tim).
+func _tween_jongkok(spr: Node2D, skala: Vector2, pos_y: float, _kaki: float, rasio: float, _lama: float) -> void:
+	spr.scale = skala
+	spr.position.y = pos_y
+	var anim := spr as AnimatedSprite2D
+	if anim and anim.sprite_frames:
+		if rasio < 1.0 and anim.sprite_frames.has_animation("jongkok"):
+			anim.play("jongkok")
+		elif rasio >= 1.0 and anim.animation == "jongkok":
+			anim.play("idle" if anim.sprite_frames.has_animation("idle") else "diam")
 
 func _kaki_aksa() -> Vector2:
 	var cs := _pemain.get_node_or_null("CollisionShape2D") as CollisionShape2D
@@ -629,4 +636,4 @@ func _bunyi(s: AudioStream, db: float) -> void:
 	p.finished.connect(p.queue_free)
 
 func _tunggu(detik: float) -> void:
-	await (Engine.get_main_loop() as SceneTree).create_timer(detik, true, false, true).timeout
+	await (Engine.get_main_loop() as SceneTree).create_timer(detik, false, false, true).timeout
