@@ -122,7 +122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _tunggu(d: float) -> void:
-	await get_tree().create_timer(d).timeout
+	await get_tree().create_timer(d, false).timeout
 
 
 func _tunggu_lanjut() -> void:

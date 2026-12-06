@@ -355,7 +355,8 @@ func _tunggu(detik: float) -> void:
 	var t := 0.0
 	while t < detik and not _dilewati:
 		await _frame()
-		t += get_process_delta_time()
+		if not (Engine.get_main_loop() as SceneTree).paused:     # menu jeda: waktu adegan ikut berhenti
+			t += get_process_delta_time()
 
 func _tunggu_nyata(detik: float) -> void:
-	await (Engine.get_main_loop() as SceneTree).create_timer(detik).timeout
+	await (Engine.get_main_loop() as SceneTree).create_timer(detik, false).timeout

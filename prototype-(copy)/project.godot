@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Controller="*res://Script/controller.gd"
+MenuJeda="*res://Scene/pause.tscn"
 
 [display]
 

@@ -191,4 +191,4 @@ func _frame() -> void:
 	await (Engine.get_main_loop() as SceneTree).process_frame
 
 func _tunggu(detik: float) -> void:
-	await (Engine.get_main_loop() as SceneTree).create_timer(detik).timeout
+	await (Engine.get_main_loop() as SceneTree).create_timer(detik, false).timeout
