@@ -32,6 +32,7 @@ var _jendela_dilihat := false
 var _patroli_mulai := false
 var _tertangkap := false
 var _aron_ikut := false
+var _aron_jalan_t := 0.0        # jeda kecil: jangan kedip "jalan"/"diam" tiap frame saat menyusul
 var _pemanjat: Array[Sprite2D] = []
 
 func _ready() -> void:
@@ -79,10 +80,14 @@ func _process(delta: float) -> void:
 		var dx := tujuan - aron.global_position.x
 		if absf(dx) > 6.0:
 			aron.hadap(signf(dx))
-			aron.sprite.play("jalan")
 			aron.global_position.x += signf(dx) * minf(absf(dx), 210.0 * delta)
+			_aron_jalan_t = 0.12
 		else:
-			aron.sprite.play("diam")
+			_aron_jalan_t = maxf(_aron_jalan_t - delta, 0.0)
+		# ganti animasi hanya saat status berubah (play tiap frame = animasi jalan selalu ter-reset)
+		var anim := "jalan" if _aron_jalan_t > 0.0 else "diam"
+		if aron.sprite.animation != anim:
+			aron.sprite.play(anim)
 
 # ------------------------------------------------------------------ 1. mutan pincang di balik kaca retak
 func _kaca(b: Node) -> void:

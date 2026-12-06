@@ -90,8 +90,9 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		_kam_y = _kam.position.y
 		create_tween().tween_property(_kam, "position:y", _kam_y + KAMERA_TURUN, 0.35)
 	visible = true
+	await _pemberitahuan()                     # peringatan dulu, input ketik baru aktif setelahnya
 	aktif = true
-	
+
 	while true:
 		manager.start_combat()
 		_gambar_hp()
@@ -204,6 +205,39 @@ func _tombol_pilihan(teks: String, warna_tepi: Color) -> Button:
 	b.add_theme_stylebox_override("focus", sorot)
 	b.add_theme_stylebox_override("pressed", sorot)
 	return b
+
+## Peringatan di layar sesaat sebelum pertarungan dimulai (teks BUKAN dari naskah).
+func _pemberitahuan() -> void:
+	var tengah := CenterContainer.new()
+	tengah.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tengah.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := PanelContainer.new()
+	var gaya := _gaya(Color(0.02, 0.03, 0.05, 0.92))
+	gaya.border_color = Color(0.95, 0.55, 0.4, 0.9)
+	gaya.set_border_width_all(1)
+	gaya.content_margin_left = 14
+	gaya.content_margin_right = 14
+	gaya.content_margin_top = 8
+	gaya.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", gaya)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	var judul := _label("PERTARUNGAN DIMULAI", 14, Color(0.98, 0.7, 0.45))
+	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	judul.add_theme_font_override("font", FONT_JUDUL)
+	v.add_child(judul)
+	var sub := _label("Bersiaplah mengetik, Aksa", 8, WARNA_TEKS)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+	panel.add_child(v)
+	tengah.add_child(panel)
+	add_child(tengah)
+	tengah.modulate.a = 0.0
+	create_tween().tween_property(tengah, "modulate:a", 1.0, 0.3)
+	await get_tree().create_timer(4.0).timeout
+	await create_tween().tween_property(tengah, "modulate:a", 0.0, 0.4).finished
+	tengah.queue_free()
 
 func _pasang_pukulan() -> void:
 	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa

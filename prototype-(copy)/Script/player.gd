@@ -30,6 +30,8 @@ var _skala_sprite := Vector2.ONE
 var _posisi_ui := Vector2.ZERO
 # --- aksi visual tempur ketik (block/punch/kick) ---
 var _aksi_sisa := 0.0
+var _x_terakhir := 0.0         # x frame sebelumnya: mendeteksi Aksa digeser skrip (jalan sinematik)
+var _diam_t := 1.0             # lama (detik) tanpa pergeseran; dulu idle langsung menimpa walk di fps rendah
 # --- Shift ketuk = menghindar, tahan = lari (naskah Bab 1: [Shift] menghindar) ---
 # Proyek TANPA pertarungan: menghindar hanya gerak cepat singkat; tidak ada HP. Rintangan memanggil dorong_mundur().
 signal menghindar_dimulai
@@ -54,6 +56,7 @@ var sfx_land_heavy: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("player")
+	_x_terakhir = global_position.x
 	_skala_sprite = player_ui.scale
 	_posisi_ui = player_ui.position
 	sfx_step = _make_sfx(["footstep_concrete_01", "footstep_concrete_02", "footstep_concrete_03", "footstep_concrete_04", "footstep_concrete_05"], -10.0)
@@ -75,6 +78,15 @@ func _make_sfx(names: Array, volume_db: float) -> AudioStreamPlayer:
 	return audio
 
 func _physics_process(delta: float) -> void:
+	# Kalau skrip/sinematik menggeser Aksa tanpa input, animasi "walk" tetap tampil (dulu langsung ditimpa "idle").
+	# Tween hanya menggeser posisi sekali per frame render, jadi di bawah 60 fps ada tick fisika tanpa geser;
+	# beri jeda supaya animasi walk tidak berkedip idle-walk tiap tick.
+	var geser := global_position.x - _x_terakhir
+	_x_terakhir = global_position.x
+	if absf(geser) > 0.05:
+		_diam_t = 0.0
+	else:
+		_diam_t += delta
 
 	_aksi_sisa = maxf(_aksi_sisa - delta, 0.0)
 
@@ -141,10 +153,15 @@ func _physics_process(delta: float) -> void:
 		player_ui.speed_scale = 1.0
 		velocity.x = direction * current_speed
 	else:
-		player_ui.flip_h = facing == "kiri"
-		# Selama aksi tempur berjalan, jangan timpa animasinya dengan idle.
+		# Selama aksi tempur berjalan, jangan timpa animasinya.
 		if _aksi_sisa <= 0.0:
-			player_ui.play("fight" if mode_fight else "idle")
+			if absf(geser) > 0.05:          # digerakkan skrip/sinematik: tetap animasi jalan
+				facing = "kanan" if geser > 0.0 else "kiri"
+				player_ui.flip_h = geser < 0.0
+				player_ui.play("walk")
+			elif _diam_t >= 0.15:           # benar-benar berhenti (bukan sekadar tick tanpa geser)
+				player_ui.flip_h = facing == "kiri"
+				player_ui.play("fight" if mode_fight else "idle")
 			player_ui.speed_scale = 1.0
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
