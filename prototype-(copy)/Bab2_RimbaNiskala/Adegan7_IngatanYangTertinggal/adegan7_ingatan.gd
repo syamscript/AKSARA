@@ -1,6 +1,7 @@
 # BAB 2 - ADEGAN 7: INGATAN YANG TERTINGGAL  (sinematik penutup, Ruang Inti Rimba). Tahan E untuk melewati.
 # Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 7. Skema: Dokumen/skema_a7.png. Gaya memori: Ruang Memori di dunia.
-#   1. Ruang inti sunyi; bunga raksasa logam & akar; kristal menyala -> peta 3D kota purba. NARA / ALYA / NARA / AKSA / NARA.
+#   1. Ruang inti sunyi; bunga raksasa dari akar (Mossy Cavern) dengan benih cahaya di pusatnya (pengganti fragmen kristal,
+#      keputusan tim); benih menyala -> peta 3D kota purba. NARA / ALYA / NARA / AKSA / NARA.
 #   2. Aksa menyentuh kristal -> memori terakhir: ilmuwan sendirian di depan peta, wajah tertutup gangguan cahaya,
 #      siluet anak kecil (rusak). SUARA MEMORI x2. Gambar berhenti pada anak; senandung singkat.
 #   3. Nara membeku, berkedip, tangan terangkat (*). AKSA / NARA / AKSA / NARA / ALYA.
@@ -49,6 +50,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	# benih cahaya di pusat bunga (pengganti fragmen kristal, keputusan tim): berdenyut pelan, makin terang saat menyala
+	var benih := kristal.get_node("Gambar") as Sprite2D
+	var nyala := clampf((kristal.get_node("Cahaya") as PointLight2D).energy - 0.4, 0.0, 1.0)
+	benih.scale = Vector2.ONE * (1.0 + (0.05 + 0.05 * nyala) * sin(_t_bantu * 2.4))
+	benih.modulate = Color.WHITE.lerp(Color(1.5, 1.6, 1.6), nyala)
 	if peta.visible:
 		var titik := peta.get_node("Pusat") as CanvasItem
 		titik.modulate.a = 0.6 + 0.4 * sin(_t_bantu * 5.0)

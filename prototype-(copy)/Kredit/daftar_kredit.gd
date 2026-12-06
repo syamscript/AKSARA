@@ -34,6 +34,7 @@ const BAGIAN := [
 		"Winter Canines — Admurin (admurin.itch.io)",
 		"Free Glowing Crystal — Frakassets (frakassets.itch.io), CC BY 4.0",
 		"Evil Tree Pixel Art — Jose Moyano (jose-moyano.itch.io)",
+		"Mossy Cavern — Maaot (maaot.itch.io)",
 	]],
 	["MUSIK (CC0 — OpenGameArt.org)", [
 		"\"Biolumina\", \"Osmotic Memory\", \"Moonlit Lullaby for the Lost\" — Tsorthan Grove",

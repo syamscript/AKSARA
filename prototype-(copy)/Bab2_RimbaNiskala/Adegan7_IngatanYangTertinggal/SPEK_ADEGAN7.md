@@ -22,7 +22,7 @@ tombol "Lanjut ke Bab 3" membuka Balairung dulu. Kosong (sekarang) → langsung 
 | | Arahan / dialog | Implementasi |
 |---|---|---|
 | ✅ | Ruang inti lebih sunyi | suasana diturunkan, hanya tetesan |
-| ✅ | Bunga raksasa dari logam & akar; kristal menggantung di pusat | tangkai pipa + 7 kelopak akar bercahaya + kristal |
+| ✅↻ | Bunga raksasa dari logam & akar; kristal menggantung di pusat | bunga raksasa dari akar (Mossy Cavern) + benih cahaya di cawan daun (keputusan tim, lihat bawah) |
 | ✅ | Kristal menyala & membuka peta tiga dimensi | peta berlapis (kota jauh/tengah/dekat) muncul berurutan |
 | ✅ | Memori terakhir: ilmuwan sendirian, peta jaringan sama, wajah terganggu cahaya | Ruang Memori + `Gangguan` berkedip |
 | ✅ | Siluet anak kecil, rusak | sprite gelap + kotak rusak |
@@ -50,3 +50,11 @@ tombol "Lanjut ke Bab 3" membuka Balairung dulu. Kosong (sekarang) → langsung 
 
 ## Slot tim
 - Ilustrasi ruang inti/bunga raksasa & peta 3D khusus; motif senandung buatan tim (sekarang nada Resonansi).
+
+## Keputusan tim 6 Des 2026 (mengubah arahan naskah)
+- **Bunga raksasa** diganti susunan tanaman Mossy Cavern (Maaot): tiga sulur berpilin sebagai tangkai, enam daun melengkung
+  sebagai kelopak, tunas bercahaya & rumput di pangkal (`Gambar/bunga_inti.png`, node `Inti/Bunga/Tanaman`). **Tanpa rangka logam**
+  (pilihan tim); pipa logam & 7 kelopak Line2D lama dihapus.
+- **Fragmen kristal diganti benih cahaya** (`Gambar/benih_cahaya.png`) yang duduk di cawan daun (`Gambar/cawan_daun.png`) di puncak
+  tangkai, tanpa tali gantung. Benih berdenyut pelan dan makin terang saat menyala (`adegan7_ingatan.gd`). Dialog naskah tidak
+  menyebut kristal, jadi tidak ada teks yang berubah; nama node `Inti/Kristal` dipertahankan.
