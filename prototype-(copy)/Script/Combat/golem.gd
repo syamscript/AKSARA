@@ -100,6 +100,16 @@ func hadap(arah: float) -> void:
 	if _sprite:
 		_sprite.flip_h = _arah < 0.0
 
+## Tahan animasi di frame pertama (dipakai saat jatuh dari ventilasi agar tidak terlihat mantul dari animasi idle).
+func bekukan() -> void:
+	if _sprite:
+		_sprite.stop()
+
+
+## Lanjutkan animasi idle.
+func lanjutkan() -> void:
+	if _sprite:
+		_sprite.play("idle")
 
 ## Berjalan ke x (bisa di-await).
 func jalan_ke(x: float, kecepatan := 70.0) -> void:

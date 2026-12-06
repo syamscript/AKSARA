@@ -5,6 +5,8 @@ const SFX_CLOSE := preload("res://SFX/UI/pause_close.wav")
 
 var sfx: AudioStreamPlayer
 
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	sfx = AudioStreamPlayer.new()

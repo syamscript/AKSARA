@@ -14,7 +14,6 @@ const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
-const SwordSaber = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/sword_saber.gd")
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
 const FightMode = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.gd")
 const Golem = preload("res://Script/Combat/golem.gd")
@@ -22,14 +21,14 @@ const BUNYI_JATUH := preload("res://SFX/Player/land_heavy_02.wav")
 const BUNYI_PINTU := preload("res://SFX/Environment/blast_door.wav")
 const BUNYI_KILAT := preload("res://SFX/Resonansi/resonance_activate.wav")
 
-@export var tujuan_lawan := "Kalahkan mutan dengan Sword Saber"            # BUKAN dari naskah (teks HUD)
+@export var tujuan_lawan := "Kalahkan mutan"            # BUKAN dari naskah (teks HUD)
 @export var tujuan_akhir := "Masuki aula utama"                            # BUKAN dari naskah (teks HUD)
 @export var x_berhenti := 3730.0        # kaki Aksa saat mutan jatuh
 @export var x_mayat := 3862.0           # kaki Aksa setelah berguling ke mayat penjaga
 
 @onready var pintu_masuk: Node2D = get_node("../Koridor/PintuDekontaminasi")
 @onready var ventilasi: Node2D = get_node("../Dekontaminasi/Ventilasi")
-@onready var gagang: Line2D = get_node("../Dekontaminasi/Gagang")
+
 @onready var pintu_aula: Node2D = get_node("../Dekontaminasi/PintuAula")
 
 var _akar: Node2D
@@ -37,16 +36,15 @@ var _pemain: CharacterBody2D
 var _alya
 var _nara
 var _sin
-var saber
 var pintu_terbuka := false
 var mulai := false
 var selesai := false
 var mutan: Node2D
 var fight
+var lapis_time_stop = null
 
 func _ready() -> void:
 	_akar = get_parent()
-	SwordSaber.pastikan_aksi()
 	get_node("../Dekontaminasi/PemicuMasuk").body_entered.connect(_masuk)
 	_siapkan.call_deferred()
 
@@ -85,65 +83,178 @@ func _masuk(b: Node) -> void:
 	# Aksa melangkah ke tengah ruangan, menatap mayat penjaga
 	await _jalan_ke(x_berhenti)
 	await _tunggu(0.6)
-	# 1 - mutan kristal jatuh dari ventilasi di belakang Aksa
+	# 1 - mutan kristal jatuh perlahan dari ventilasi tepat di atas Aksa
 	if _akar.has_method("musik_tegang"):
 		_akar.musik_tegang(true, 0.6)
 	mutan = Golem.new()
 	mutan.lantai_y = ventilasi.global_position.y + 30.0
 	mutan.set("_arah", 1.0)
 	get_node("../Dekontaminasi").add_child(mutan)
-	mutan.global_position = ventilasi.global_position + Vector2(0, 30)
+	mutan.global_position = Vector2(_kaki().x, ventilasi.global_position.y + 30.0)
 	mutan.hadap(1.0)
-	var tw := create_tween()
-	tw.tween_property(mutan, "global_position:y", 640.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await tw.finished
-	_bunyi(BUNYI_JATUH, -2.0)
-	_guncang()
+	mutan.bekukan() # <- cuma baris ini yang baru, sisipkan di sini
 	if _alya:
 		_alya.pergi_ke(_alya.global_position.x - 40.0, 0.8)        # (mundur)
 	await Percakapan.putar(self, ["ALYA|Aksa, di belakangmu!"])
 	if _alya:
 		_alya.lepas_arahan()
-	# AKSA (menghindar): waktu melambat, prompt [Shift]
-	Engine.time_scale = 0.25
-	mutan.serang_visual(18.0)
+	_pemain.terkunci = true
+	_pemain.boleh_menghindar = false
+	_pemain.velocity = Vector2.ZERO
+	# mutan sudah terlihat di kamera Aksa: melayang sebentar sebelum benar-benar terjatuh
+	await _tunggu(0.6)
+	var y_pemicu := maxf(mutan.global_position.y + 10.0, _kaki().y - 110.0)
+	var tw_awal := create_tween()
+	tw_awal.set_ignore_time_scale(true)
+	tw_awal.tween_property(mutan, "global_position:y", y_pemicu, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw_awal.finished
+	time_stop_mulai()
 	_petunjuk("[Shift] Menghindar")
-	_pemain.terkunci = false
-	_pemain.boleh_menghindar = true
-	_pemain.facing = "walk_R"
-	await _pemain.menghindar_dimulai
-	Engine.time_scale = 1.0
+	# fase lambat pertama: belum boleh menghindar, Shift ditekan sekarang tidak dihitung
+	_pemain.terkunci = true
+	_pemain.boleh_menghindar = false
+	# titik kena = rambut Aksa, BUKAN tanah (640.0)
+	var y_rambut := _kaki().y - 104.0
+	var y_sempurna := y_rambut - 36.0
+	var tw_tunggu := create_tween()
+	tw_tunggu.set_ignore_time_scale(true)           # jangan dilambatkan time_scale lagi
+	tw_tunggu.tween_property(mutan, "global_position:y", y_sempurna, 1.25).set_trans(Tween.TRANS_LINEAR)
+	# anti-spam: Shift ditekan/ditahan sebelum jendelanya = kesempatan hangus
+	var kesempatan_hangus := false
+	while tw_tunggu.is_running():
+		if Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT):
+			kesempatan_hangus = true
+		await _frame()
+	# jendela perfect dodge dibuka hanya kalau Shift belum pernah ditekan
+	if not kesempatan_hangus:
+		_pemain.terkunci = false
+		_pemain.boleh_menghindar = true
+	var tw_lambat := create_tween()
+	tw_lambat.set_ignore_time_scale(true)           # jangan dilambatkan time_scale lagi
+	tw_lambat.tween_property(mutan, "global_position:y", y_rambut, 0.35).set_trans(Tween.TRANS_LINEAR)
+	# easter egg: mutan hendak menyentuh batas tumbang -> kunci Aksa diam-diam dibuka
+	var easter_egg_terbuka := false
+	while tw_lambat.is_running() and not _pemain.menghindar:
+		if not easter_egg_terbuka and mutan.global_position.y >= y_rambut - 18.0:
+			easter_egg_terbuka = true
+			_pemain.terkunci = false
+		await _frame()
 	_tutup_petunjuk()
+	var lolos_easter_egg := easter_egg_terbuka and absf(_kaki().x - mutan.global_position.x) > 32.0
+	if not _pemain.menghindar and not lolos_easter_egg:
+		# gagal menghindar: mutan menimpa Aksa -> Aksa tumbang, efek selesai, ulang dari Adegan 2
+		time_stop_selesai()
+		var tw_pukul := create_tween()
+		tw_pukul.tween_property(mutan, "global_position:y", 640.0, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_bunyi(BUNYI_JATUH, -2.0)
+		_guncang()
+		_pemain.terkunci = true
+		_pemain.boleh_menghindar = false
+		if _pemain.has_method("tumbang"):
+			_pemain.tumbang()
+		time_stop_selesai()
+		await _tunggu(1.4)
+		if is_instance_valid(mutan):
+			mutan.queue_free()
+		if _akar.has_method("musik_tegang"):
+			_akar.musik_tegang(false)
+		_sin.bilah(false)
+		mulai = false
+		if _pemain.has_method("bangkit"):
+			_pemain.bangkit()
+		_pemain.velocity = Vector2.ZERO
+		_pemain.global_position = Vector2(pintu_masuk.global_position.x - 90.0, 612.0)
+		PintuGeser.buka(pintu_masuk.get_node("Daun"), 1.0)
+		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
+		pintu_terbuka = true
+		_pemain.terkunci = false
+		return
+	# berhasil menghindar (Shift ditekan): efek selesai, sisa jatuhnya dijatuhkan cepat
+	time_stop_selesai()
+	tw_lambat.kill()
+	if mutan.global_position.y < 639.0:
+		var tw_jatuh := create_tween()
+		tw_jatuh.set_ignore_time_scale(true)           # <- tambahkan baris ini
+		tw_jatuh.tween_property(mutan, "global_position:y", 640.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await tw_jatuh.finished
+		mutan.lanjutkan()
+	_bunyi(BUNYI_JATUH, -2.0)
+	_guncang()
+	# Aksa spontan menghadap mutan yang baru jatuh
+	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
+	var kanan := mutan.global_position.x > _pemain.global_position.x
+	_pemain.facing = "kanan" if kanan else "kiri"
+	aksa.flip_h = not kanan
+	aksa.play("idle")
+	if _alya:
+		_alya.pergi_ke(_alya.global_position.x - 40.0, 0.8)        # (mundur)
+	await Percakapan.putar(self, ["ALYA|Aksa, di belakangmu!"])
+	if _alya:
+		_alya.lepas_arahan()
+	# kunci Aksa sejak awal urutan jatuh: tidak bisa berjalan selama mutan melayang & terjatuh
+	_pemain.terkunci = true
+	_pemain.boleh_menghindar = false
+	_pemain.velocity = Vector2.ZERO
+	
+
+	# AKSA (menghindar): mutan menerjang normal dulu ke arah Aksa, Aksa terkunci
+	_pemain.terkunci = true
+	_pemain.boleh_menghindar = false
+	_pemain.velocity = Vector2.ZERO
+	mutan.serang_visual(18.0)
+	await _tunggu(0.08)        # ancang-ancang: pukulan belum diluncurkan
+	# time stop dimulai tepat saat mutan hendak meluncurkan pukulan; sisa terjangan melambat
+	time_stop_mulai()
+	_petunjuk("[Shift] Menghindar")
+	# fase lambat pertama: belum boleh menghindar, Shift ditekan sekarang menghanguskan kesempatan (anti-spam)
+
+	var waktu := 0.0
+	while waktu < 0.25 and not _pemain.menghindar:
+		await _tunggu(0.05)
+		waktu += 0.05
+	_tutup_petunjuk()
+	# easter egg: kesempatan rahasia terakhir — Shift di saat paling akhir tetap dihitung menghindar
+	if not _pemain.menghindar:
+		_pemain.terkunci = false
+		_pemain.boleh_menghindar = true
+		var tunggu_easter := 0.0
+		while tunggu_easter < 0.10 and not _pemain.menghindar:
+			await _tunggu(0.02)
+			tunggu_easter += 0.02
+	if not _pemain.menghindar:
+		# serangan mutan berhasil mengenai Aksa -> Aksa tumbang, efek selesai, ulang dari Adegan 2
+		time_stop_selesai()
+		_pemain.terkunci = true
+		_pemain.boleh_menghindar = false
+		if _pemain.has_method("kedip_merah"):
+			_pemain.kedip_merah()
+		_guncang()
+		if _pemain.has_method("tumbang"):
+			_pemain.tumbang()
+		time_stop_selesai()
+		await _tunggu(1.4)
+		if is_instance_valid(mutan):
+			mutan.queue_free()
+		if _akar.has_method("musik_tegang"):
+			_akar.musik_tegang(false)
+		_sin.bilah(false)
+		mulai = false
+		if _pemain.has_method("bangkit"):
+			_pemain.bangkit()
+		_pemain.velocity = Vector2.ZERO
+		_pemain.global_position = Vector2(pintu_masuk.global_position.x - 90.0, 612.0)
+		PintuGeser.buka(pintu_masuk.get_node("Daun"), 1.0)
+		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
+		pintu_terbuka = true
+		_pemain.terkunci = false
+		return
+	# berhasil menghindar (Shift ditekan): efek selesai, waktu kembali normal
+	time_stop_selesai()
 	await _tunggu(0.35)
 	_pemain.terkunci = true
 	await Percakapan.putar(self, ["AKSA|Gerakannya lebih lambat dari yang di atas, tapi..."])
-	# 2 - mutan menerjang; Aksa berguling ke mayat penjaga & mengambil gagang logam
-	mutan.serang_visual(40.0)
-	_pemain.menghindar = true                      # berguling = tidak terkena
-	await _berguling_ke(x_mayat)
-	gagang.visible = false
-	saber = SwordSaber.new()
-	_pemain.add_child(saber)
-	saber.visible = true
-	_pemain.menghindar = false
-	await _tunggu(0.4)
-	_petunjuk("[Klik Kiri] / [K] untuk Serang")          # naskah "[Klik Kiri] untuk Serang" (+ tombol K)
-	while Input.is_action_pressed("tebas"):           # tunggu dilepas dulu, lalu ditekan
-		await _frame()
-	while not Input.is_action_pressed("tebas"):
-		await _frame()
-	_tutup_petunjuk()
-	saber.nyalakan()
-	saber.ayun()
-	_bunyi(BUNYI_KILAT, -4.0)
-	_kilat_layar()
-	mutan.kena(40.0)                                # silau & terdorong
-	await PetunjukLayar.spanduk(self, "SWORD SABER DIPEROLEH", 2.0)
-	await Percakapan.putar(self, [
-		"NARA|Itu Sword Saber tipe standar. Pegangannya dirancang agar selaras dengan aliran energi penggunanya. Jangan ragu, Aksa! Ayunkan!",
-		"AKSA|Baiklah, mari kita coba benda ini!",
-	])
-	# 3 - tutorial serangan 3 hit: FIGHT MODE latihan
+	
+	# 3 - tutorial serangan 3 hit: FIGHT MODE 
 	if _alya:
 		_alya.jaga_di(Vector2(pintu_masuk.global_position.x + 120.0, 612.0))   # Alya tetap mundur di dekat pintu
 	await mutan.jalan_ke(_kaki().x - 64.0, 80.0)
@@ -152,7 +263,7 @@ func _masuk(b: Node) -> void:
 	fight = FightMode.buat(self)
 	await fight.mulai(_pemain, mutan, {
 		"kata_bertahan": "TANGKIS", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3,
-		"durasi": 4.0, "tanpa_kalah": true, "saber": saber, "label_bertahan": "Tangkis"})
+		"durasi": 2.0, "tanpa_kalah": true, "label_bertahan": "Tangkis"})
 	_sin.bilah(false)
 	await _menang()
 
@@ -173,11 +284,11 @@ func _menang() -> void:
 	await _tunggu(1.2)
 	_pemain.terkunci = true
 	await Percakapan.putar(self, [
-		"ALYA|Wow. Aku tidak tahu uji coba di Sektor 07 termasuk latihan pedang.",
-		"AKSA|Gerakanku hanya insting. Seolah-olah... lenganku tahu cara mengayunkannya.",
-		"NARA|Tubuhmu menyimpan memori lebih dari yang kau sadari. Simpan senjatamu, Aksa. Ada lebih banyak dari mereka di depan.",
+		"ALYA|Wow. Aku tidak tahu uji coba di Sektor 07 termasuk latihan bela diri.",
+		"AKSA|Gerakanku hanya insting. Seolah-olah... lenganku tahu cara bertarung.",
+		"NARA|Tubuhmu menyimpan memori lebih dari yang kau sadari. Ada lebih banyak dari mereka di depan.",
 	])
-	saber.redupkan(0.0, 0.6)                        # "Simpan senjatamu"
+
 	_pemain.terkunci = false
 	# pintu otomatis menuju aula terbuka
 	_bunyi(BUNYI_PINTU, -6.0)
@@ -211,8 +322,9 @@ func _jalan_ke(x: float) -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	var dari := _kaki().x
 	var arah := signf(x - dari)
-	aksa.play("walk_R" if arah > 0.0 else "walk_L")
-	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
+	aksa.play("walk")
+	aksa.flip_h = arah < 0.0
+	_pemain.facing = "kanan" if arah > 0.0 else "kiri"
 	var tw := create_tween()
 	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
 	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, maxf(absf(dx) / 120.0, 0.2))
@@ -267,6 +379,33 @@ func _kilat_layar() -> void:
 	add_child(lapis)
 	var tw := r.create_tween()
 	tw.tween_property(r, "color:a", 0.0, 0.5)
+	tw.tween_callback(lapis.queue_free)
+	
+## Efek time stop: lapisan biru pucat + slow-mo menyala terus sampai _time_stop_selesai() dipanggil.
+func time_stop_mulai() -> void:
+	Engine.time_scale = 0.25
+	var lapis := CanvasLayer.new()
+	lapis.layer = 40
+	var r := ColorRect.new()
+	r.color = Color(0.55, 0.85, 1.0, 0.30)
+	r.size = Vector2(576, 324)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lapis.add_child(r)
+	add_child(lapis)
+	lapis_time_stop = lapis
+
+## Akhiri efek time stop: waktu kembali normal, lapisan memudar lalu dibuang.
+func time_stop_selesai() -> void:
+	Engine.time_scale = 1.0
+	if lapis_time_stop == null or not is_instance_valid(lapis_time_stop):
+		lapis_time_stop = null
+		return
+	var lapis = lapis_time_stop
+	lapis_time_stop = null
+	var r := lapis.get_child(0) as ColorRect
+	var tw := r.create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(r, "color:a", 0.0, 0.25)
 	tw.tween_callback(lapis.queue_free)
 
 func _atur_tujuan(teks: String) -> void:

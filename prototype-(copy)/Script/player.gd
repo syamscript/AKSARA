@@ -18,13 +18,14 @@ const LAND_HEAVY_SPEED := 800.0
 @onready var player_ui: AnimatedSprite2D = $Aksa
 
 var jump_count := 0
-var facing := "walk_R"
+var facing := "kanan"
 var is_running := false
 var last_tap_time := 0.0
 var last_tap_direction := 0.0
 var step_timer := FIRST_STEP_DELAY
 # --- kunci gerak saat percakapan + pose lompat ---
 var terkunci := false          # true = input gerak/lompat diabaikan (dipakai Umum/Dialog/percakapan.gd)
+var mode_fight := false        # true selama Fight Mode: pose diam memakai animasi "fight", bukan "idle"
 var _skala_sprite := Vector2.ONE
 var _posisi_ui := Vector2.ZERO
 # --- aksi visual tempur ketik (block/punch/kick) ---
@@ -122,22 +123,28 @@ func _physics_process(delta: float) -> void:
 	var current_speed := RUN_SPEED if is_running or shift_running else SPEED
 	
 	if direction < 0:
-		facing = "walk_L"
-		player_ui.flip_h = false
-		player_ui.play("walk_L")
-		player_ui.speed_scale = 1.6 if is_running or shift_running else 1.0
-		velocity.x = direction * current_speed
+		facing = "kiri"
+		player_ui.flip_h = true
+		if is_running or shift_running:
+			player_ui.play("lari")
+		else:
+			player_ui.play("walk")
+			player_ui.speed_scale = 1.0
+			velocity.x = direction * current_speed
 	elif direction > 0:
-		facing = "walk_R"
+		facing = "kanan"
 		player_ui.flip_h = false
-		player_ui.play("walk_R")
-		player_ui.speed_scale = 1.6 if is_running or shift_running else 1.0
+		if is_running or shift_running:
+			player_ui.play("lari")
+		else:
+			player_ui.play("walk")
+		player_ui.speed_scale = 1.0
 		velocity.x = direction * current_speed
 	else:
-		player_ui.flip_h = facing == "walk_L"
+		player_ui.flip_h = facing == "kiri"
 		# Selama aksi tempur berjalan, jangan timpa animasinya dengan idle.
 		if _aksi_sisa <= 0.0:
-			player_ui.play("idle")
+			player_ui.play("fight" if mode_fight else "idle")
 			player_ui.speed_scale = 1.0
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
@@ -168,20 +175,15 @@ func _physics_process(delta: float) -> void:
 ## Pose di udara (lompat/jatuh), juga saat melompat dari diam.
 ## Kalau tim menambah animasi "jump_R"/"jump_L" di sprite Aksa, animasi itu yang dipakai.
 ## Selama belum ada, dipakai satu frame langkah (kaki terbuka) yang ditahan.
+## Pose di udara (lompat/jatuh), juga saat melompat dari diam.
+## Memakai animasi "lompat"; arah kiri dibalik dengan flip_h.
 func _pose_udara() -> void:
 	if is_on_floor():
 		return
-	var nama := "jump_L" if facing == "walk_L" else "jump_R"
-	if player_ui.sprite_frames.has_animation(nama):
-		player_ui.flip_h = false
-		if player_ui.animation != nama:
-			player_ui.play(nama)
-		return
-	player_ui.flip_h = false
-	if player_ui.animation != facing:
-		player_ui.play(facing)
-	player_ui.pause()
-	player_ui.frame = 2 if velocity.y < 0.0 else 5
+	player_ui.flip_h = facing == "kiri"
+	if player_ui.animation != "lompat":
+		player_ui.play("lompat")
+	player_ui.speed_scale = 1.0
 
 ## Lompat ganda: sprite sedikit memipih lalu kembali (penanda visual).
 func _efek_lompat_ganda() -> void:
@@ -194,15 +196,22 @@ func _efek_lompat_ganda() -> void:
 ## nama itu, animasi tersebut dipakai; kalau belum, frame placeholder dipakai.
 func mainkan_aksi(nama: String, lama := 0.3, maju := true) -> void:
 	_aksi_sisa = lama
+	player_ui.flip_h = facing == "kiri"
+	if player_ui.sprite_frames.has_animation(nama):
+		player_ui.play(nama)
+		player_ui.speed_scale = 1.0
+		return
+
+		
 	if player_ui.sprite_frames.has_animation(nama):
 		player_ui.play(nama)
 		player_ui.speed_scale = 1.0
 		return
 	if maju:                      # serangan: tahan frame langkah + maju sedikit
-		player_ui.play(facing)
+		player_ui.play("walk")
 		player_ui.pause()
 		player_ui.frame = 2
-		var arah := 1.0 if facing == "walk_R" else -1.0
+		var arah := 1.0 if facing == "kanan" else -1.0
 		var tw := create_tween()
 		tw.tween_property(player_ui, "position:x", _posisi_ui.x + 12.0 * arah, 0.08)
 		tw.tween_property(player_ui, "position:x", _posisi_ui.x, 0.16)
@@ -229,7 +238,7 @@ func kedip_merah(lama := 0.35) -> void:
 ## Kalah: jatuh miring + meredup. Bangkit() memulihkan pose saat Retry Fight.
 func tumbang() -> void:
 	_aksi_sisa = 0.0
-	var arah := 1.0 if facing == "walk_R" else -1.0
+	var arah := 1.0 if facing == "kanan" else -1.0
 	var tw := create_tween()
 	tw.tween_property(player_ui, "rotation", -1.25 * arah, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	# Ditunda supaya tidak ditimpa tween kedip_merah dari pukulan terakhir.
@@ -238,7 +247,7 @@ func tumbang() -> void:
 func bangkit() -> void:
 	player_ui.rotation = 0.0
 	player_ui.modulate = Color.WHITE
-	player_ui.play("idle")
+	player_ui.play("fight" if mode_fight else "idle")
 
 # --- menghindar & terdorong (tanpa HP) ---
 ## Mengurus Shift (ketuk/tahan), gerak menghindar, dan dorongan rintangan.
@@ -275,7 +284,7 @@ func mulai_menghindar() -> void:
 	if not boleh_menghindar or _hindar_jeda > 0.0 or _dorong_sisa > 0.0:
 		return
 	var arah := Input.get_axis("kiri", "kanan")
-	_hindar_arah = signf(arah) if arah != 0.0 else (-1.0 if facing == "walk_L" else 1.0)
+	_hindar_arah = signf(arah) if arah != 0.0 else (-1.0 if facing == "kiri" else 1.0)
 	_hindar_sisa = LAMA_HINDAR
 	_hindar_jeda = LAMA_HINDAR + JEDA_HINDAR
 	menghindar = true

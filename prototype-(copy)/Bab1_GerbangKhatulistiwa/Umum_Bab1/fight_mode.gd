@@ -4,7 +4,6 @@
 #   var hasil = await FightMode.buat(self).mulai(pemain, golem, {opsi})   -> true bila monster kalah
 # Opsi: kata_bertahan ("TANGKIS"), kata_serang (["PUKUL", "HANTAM"]), hp_monster (3), hp_pemain (3), durasi (3.0),
 #       tanpa_kalah (false = kalah -> ulangi monster yang sama),
-#       saber (Sword Saber: disembunyikan selama bertarung, serangan = pukulan), label_bertahan ("Tangkis"),
 #       gerak_hindar (true = saat kata bertahan berhasil Aksa mundur sesaat lalu maju lagi; dipakai untuk HINDAR).
 # Selama Fight Mode, huruf A-Z hanya dipakai untuk mengetik (tidak memicu tombol lain).
 extends CanvasLayer
@@ -17,7 +16,6 @@ const WARNA_TEKS := Color(0.96, 0.91, 0.68)
 const WARNA_TOMBOL := Color(0.45, 0.92, 0.88)
 const WARNA_BENAR := Color(0.45, 1.0, 0.55)
 const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
-const PUKULAN := preload("res://Umum/Aksa/Gambar/aksa_pukul.png")
 const JARAK_HINDAR := 56.0             # px mundur saat HINDAR berhasil (opsi gerak_hindar)
 
 var manager: CombatManager
@@ -65,28 +63,28 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	_pemain = pemain
 	_monster = monster
 	_opsi = opsi
-	manager.kata_bertahan = opsi.get("kata_bertahan", "TANGKIS")
+	manager.kata_bertahan = opsi.get("kata_bertahan", "DEFENSE")
 	var serang: Array[String] = []
 	for k in opsi.get("kata_serang", ["PUKUL", "HANTAM"]):
 		serang.append(str(k))
+		
 	manager.kata_serang = serang
 	manager.hp_monster_maks = opsi.get("hp_monster", 3)
 	manager.hp_pemain_maks = opsi.get("hp_pemain", 3)
 	manager.phase_duration = opsi.get("durasi", 1.0)
 	manager.tanpa_kalah = opsi.get("tanpa_kalah", false)
+	manager.tanpa_kalah = false
 	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa
 	_pasang_pukulan()
-	var saber = opsi.get("saber")
-	if saber and is_instance_valid(saber):
-		saber.visible = false                  # bertarung dengan tangan kosong (pukulan); saber kembali sesudahnya
+	if _pemain.has_method("bangkit"):
+		_pemain.bangkit()
 	_pemain.velocity = Vector2.ZERO
 	_hadapkan()
+	
 	visible = true
 	aktif = true
 	
 	while true:
-		_hp_sisa = manager.hp_pemain_maks          # reset tiap ulangan, termasuk setelah tumbang
-		manager.set("player_hp", _hp_sisa)
 		manager.start_combat()
 		_gambar_hp()
 		var menang: bool = await manager.combat_ended
@@ -102,28 +100,18 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		aktif = true
 	aktif = false
 	visible = false
-	if saber and is_instance_valid(saber):
-		saber.visible = true
 	if is_instance_valid(_monster) and _monster.has_method("tumbang"):
+		if is_instance_valid(_pemain):
+			_pemain.set("mode_fight", false)
 		_monster.tumbang()
 	return true
 
-## Tambahkan animasi "serang" = pukulan (7 frame 64x64, aset tim) ke SpriteFrames Aksa. SpriteFrames diduplikasi
-## supaya Scene/player.tscn tidak berubah. mainkan_aksi("serang") di player.gd otomatis memakai animasi ini.
+
 func _pasang_pukulan() -> void:
-	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D
-	if aksa == null or aksa.sprite_frames.has_animation("serang"):
-		return
-	var sf := aksa.sprite_frames.duplicate() as SpriteFrames
-	sf.add_animation("serang")
-	sf.set_animation_loop("serang", false)
-	sf.set_animation_speed("serang", 20.0)
-	for i in 7:
-		var at := AtlasTexture.new()
-		at.atlas = PUKULAN
-		at.region = Rect2(i * 64, 0, 64, 64)
-		sf.add_frame("serang", at)
-	aksa.sprite_frames = sf
+	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa
+	_pemain.set("mode_fight", true)            # pose diam selama bertarung = animasi "fight"
+	if _pemain.has_method("bangkit"):
+		_pemain.bangkit()
 
 func hentikan() -> void:
 	aktif = false
@@ -165,7 +153,7 @@ func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
 			_serang_monster()
 			_kena_pemain()
 	elif berhasil:
-		_aksi_pemain("serang", 0.36, true)                     # animasi pukulan (Umum/Aksa/Gambar/aksa_pukul.png)
+		_aksi_pemain("punch", 0.36, true)                     # animasi pukulan (Umum/Aksa/Gambar/aksa_pukul.png)
 		if is_instance_valid(_monster) and _monster.has_method("kena"):
 			_monster.kena()
 	else:
@@ -205,25 +193,20 @@ func _aksi_pemain(nama: String, lama: float, maju: bool) -> void:
 
 func _serang_monster() -> void:
 	if is_instance_valid(_monster) and _monster.has_method("serang_visual"):
-		_monster.serang_visual()
-
-var _hp_sisa := 3    # nyawa Aksa dihitung di sini, bukan mengandalkan manager
-				   
+		_monster.serang_visual()   
 
 func _kena_pemain() -> void:
 	if is_instance_valid(_pemain) and _pemain.has_method("kedip_merah"):
 		_pemain.kedip_merah()
-	if _hp_sisa <= 0:
-		return
-	_hp_sisa -= 1
-	manager.set("player_hp", _hp_sisa)   # samakan ke manager supaya syarat kalahnya ikut terpenuhi
-	_gambar_hp()
 
 func _hadapkan() -> void:
 	if not (is_instance_valid(_pemain) and is_instance_valid(_monster)):
 		return
 	var kanan := _monster.global_position.x > _pemain.global_position.x + 70.0
-	_pemain.set("facing", "walk_R" if kanan else "walk_L")
+	_pemain.set("facing", "kanan" if kanan else "kiri")
+	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D
+	if aksa:
+		aksa.flip_h = not kanan
 	if _monster.has_method("hadap"):
 		_monster.hadap(-1.0 if kanan else 1.0)
 
