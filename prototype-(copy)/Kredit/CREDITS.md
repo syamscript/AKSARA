@@ -25,6 +25,7 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Sprite Alya baru (`Umum/Alya/Gambar/alya_final.png`, satu pose) | `Umum/Alya/alya_pendamping.tscn` (semua bab & Prolog) |
 | Animasi pukulan Aksa (`Umum/Aksa/Gambar/aksa_pukul.png`, 7 frame 64×64) | Fight Mode Bab 1 (`Umum_Bab1/fight_mode.gd`, animasi "serang") |
 | Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
+| Bingkai Jurnal Arsip dengan Aksa mengintip (`Umum/Arsip/Gambar/bingkai_jurnal.png`, 98×81, dibuat anggota tim) | panel Jurnal Arsip [J] (`Umum/Arsip/jurnal_hud.gd`), diperbesar 3× |
 
 ## 1a. Aset pihak luar berlisensi khusus (bukan CC0)
 Teks/ketentuan lisensi tiap baris ada di folder `Kredit/Lisensi/`.

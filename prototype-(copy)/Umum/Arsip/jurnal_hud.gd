@@ -1,4 +1,5 @@
 # Panel Jurnal Arsip (tombol J): membaca ulang fragmen arsip dan papan catatan yang sudah ditemukan.
+# Bingkai: gambar jurnal buatan tim (Umum/Arsip/Gambar/bingkai_jurnal.png): bar atas = judul, kiri = daftar, kanan = isi.
 extends CanvasLayer
 
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
@@ -16,6 +17,7 @@ var _suara: AudioStreamPlayer
 var _entri: Array = []
 var _tombol: Array[Button] = []
 var _indeks := 0
+var _gulir_isi: ScrollContainer
 
 func _ready() -> void:
 	layer = 65
@@ -27,99 +29,106 @@ func _ready() -> void:
 	_bangun_ui()
 	visible = false
 
+const BINGKAI := preload("res://Umum/Arsip/Gambar/bingkai_jurnal.png")   # bingkai jurnal buatan tim (98x81)
+const SKALA := 3                        # diperbesar bilangan bulat supaya piksel tetap tajam
+# daerah di dalam bingkai (koordinat gambar asli, sebelum diperbesar)
+const R_ATAS := Rect2(3, 17, 92, 13)
+const R_KIRI := Rect2(5, 35, 40, 40)
+const R_KANAN := Rect2(52, 35, 40, 40)
+
 func _bangun_ui() -> void:
 	var latar := ColorRect.new()
 	latar.set_anchors_preset(Control.PRESET_FULL_RECT)
 	latar.color = Color(0.0, 0.01, 0.02, 0.65)
 	add_child(latar)
 
-	_panel = PanelContainer.new()
-	_panel.anchor_left = 0.5
-	_panel.anchor_right = 0.5
-	_panel.anchor_top = 0.5
-	_panel.anchor_bottom = 0.5
-	_panel.offset_left = -250.0
-	_panel.offset_right = 250.0
-	_panel.offset_top = -132.0
-	_panel.offset_bottom = 132.0
-	var gaya := StyleBoxFlat.new()
-	gaya.bg_color = Color(0.03, 0.05, 0.08, 0.94)
-	gaya.border_color = Color(0.45, 0.9, 0.95, 0.85)
-	gaya.set_border_width_all(1)
-	gaya.set_corner_radius_all(3)
-	gaya.set_content_margin_all(10)
-	_panel.add_theme_stylebox_override("panel", gaya)
-	add_child(_panel)
+	var ukuran := Vector2(BINGKAI.get_width(), BINGKAI.get_height()) * SKALA
+	var bingkai := Control.new()
+	bingkai.anchor_left = 0.5
+	bingkai.anchor_right = 0.5
+	bingkai.anchor_top = 0.5
+	bingkai.anchor_bottom = 0.5
+	bingkai.offset_left = -ukuran.x / 2.0
+	bingkai.offset_right = ukuran.x / 2.0
+	bingkai.offset_top = -ukuran.y / 2.0 + 8.0
+	bingkai.offset_bottom = ukuran.y / 2.0 + 8.0
+	add_child(bingkai)
+	var gambar := TextureRect.new()
+	gambar.texture = BINGKAI
+	gambar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	gambar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	gambar.size = ukuran
+	bingkai.add_child(gambar)
+	_panel = PanelContainer.new()          # dipertahankan untuk kompatibilitas (tidak terlihat)
+	_panel.visible = false
+	bingkai.add_child(_panel)
 
-	var akar := VBoxContainer.new()
-	akar.add_theme_constant_override("separation", 6)
-	_panel.add_child(akar)
-
+	# bar atas: judul + hitungan
 	var atas := HBoxContainer.new()
+	_taruh(atas, R_ATAS)
+	bingkai.add_child(atas)
 	var tajuk := Label.new()
 	tajuk.text = "JURNAL ARSIP"
+	tajuk.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tajuk.add_theme_font_size_override("font_size", 10)
 	tajuk.add_theme_color_override("font_color", Color(0.55, 0.92, 0.86))
 	_hitungan = Label.new()
 	_hitungan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_hitungan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hitungan.add_theme_font_size_override("font_size", 8)
+	_hitungan.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hitungan.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hitungan.add_theme_font_size_override("font_size", 7)
 	_hitungan.add_theme_color_override("font_color", Color(0.75, 0.95, 0.82))
-	var petunjuk := Label.new()
-	petunjuk.text = "[W/S] Pilih · [J/Esc] Tutup"
-	petunjuk.add_theme_font_size_override("font_size", 7)
-	petunjuk.add_theme_color_override("font_color", Color(0.7, 0.78, 0.82))
 	atas.add_child(tajuk)
 	atas.add_child(_hitungan)
-	atas.add_child(petunjuk)
-	akar.add_child(atas)
 
-	var garis := ColorRect.new()
-	garis.custom_minimum_size = Vector2(0, 1)
-	garis.color = Color(0.45, 0.9, 0.95, 0.35)
-	akar.add_child(garis)
-
-	var belah := HBoxContainer.new()
-	belah.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	belah.add_theme_constant_override("separation", 10)
-	akar.add_child(belah)
-
+	# halaman kiri: daftar entri
 	var gulir_kiri := ScrollContainer.new()
-	gulir_kiri.custom_minimum_size = Vector2(175, 0)
-	gulir_kiri.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_taruh(gulir_kiri, R_KIRI)
+	gulir_kiri.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_daftar = VBoxContainer.new()
 	_daftar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_daftar.add_theme_constant_override("separation", 3)
+	_daftar.add_theme_constant_override("separation", 2)
 	gulir_kiri.add_child(_daftar)
-	belah.add_child(gulir_kiri)
+	bingkai.add_child(gulir_kiri)
 
-	var pembatas := ColorRect.new()
-	pembatas.custom_minimum_size = Vector2(1, 0)
-	pembatas.color = Color(0.45, 0.9, 0.95, 0.25)
-	belah.add_child(pembatas)
-
+	# halaman kanan: isi entri
 	var gulir_kanan := ScrollContainer.new()
-	gulir_kanan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	gulir_kanan.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_taruh(gulir_kanan, R_KANAN)
+	gulir_kanan.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var kanan := VBoxContainer.new()
 	kanan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	kanan.add_theme_constant_override("separation", 5)
+	kanan.add_theme_constant_override("separation", 3)
 	_kategori = Label.new()
 	_kategori.add_theme_font_size_override("font_size", 6)
 	_kategori.add_theme_color_override("font_color", Color(0.55, 0.92, 0.86))
 	_judul = Label.new()
-	_judul.add_theme_font_size_override("font_size", 10)
+	_judul.add_theme_font_size_override("font_size", 8)
 	_judul.add_theme_color_override("font_color", Color(0.95, 0.85, 0.6))
 	_judul.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_isi = Label.new()
-	_isi.add_theme_font_size_override("font_size", 8)
+	_isi.add_theme_font_size_override("font_size", 7)
 	_isi.add_theme_color_override("font_color", Color(0.9, 0.94, 0.96))
 	_isi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	kanan.add_child(_kategori)
 	kanan.add_child(_judul)
 	kanan.add_child(_isi)
 	gulir_kanan.add_child(kanan)
-	belah.add_child(gulir_kanan)
+	bingkai.add_child(gulir_kanan)
+	_gulir_isi = gulir_kanan
+
+	# petunjuk tombol di bawah bingkai
+	var petunjuk := Label.new()
+	petunjuk.text = "[W/S] Pilih · [J/Esc] Tutup"
+	petunjuk.position = Vector2(0, ukuran.y + 2)
+	petunjuk.size = Vector2(ukuran.x, 10)
+	petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	petunjuk.add_theme_font_size_override("font_size", 7)
+	petunjuk.add_theme_color_override("font_color", Color(0.7, 0.78, 0.82))
+	bingkai.add_child(petunjuk)
+
+func _taruh(c: Control, r: Rect2) -> void:
+	c.position = r.position * SKALA
+	c.size = r.size * SKALA
 
 func _input(e: InputEvent) -> void:
 	if visible:
@@ -171,10 +180,11 @@ func _muat_isi() -> void:
 		b.text = String(item.get("judul", ""))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		b.add_theme_font_size_override("font_size", 7)
+		b.add_theme_font_size_override("font_size", 6)
+		b.custom_minimum_size = Vector2(R_KIRI.size.x * SKALA - 4, 0)
 		var g := StyleBoxFlat.new()
 		g.bg_color = Color(0.06, 0.1, 0.14, 0.75)
-		g.set_content_margin_all(4)
+		g.set_content_margin_all(3)
 		b.add_theme_stylebox_override("normal", g)
 		b.pressed.connect(_pilih.bind(i))
 		_daftar.add_child(b)
@@ -187,5 +197,7 @@ func _pilih(i: int) -> void:
 	_kategori.text = String(item.get("kategori", ""))
 	_judul.text = String(item.get("judul", ""))
 	_isi.text = String(item.get("isi", ""))
+	if _gulir_isi:
+		_gulir_isi.scroll_vertical = 0
 	for j in _tombol.size():
 		_tombol[j].add_theme_color_override("font_color", Color(1.0, 0.85, 0.45) if j == i else Color(0.8, 0.88, 0.9))
