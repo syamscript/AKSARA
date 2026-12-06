@@ -1,60 +1,54 @@
-# PROLOG (Bab 0) - sinematik pembuka: Adegan 1 (Inti Aksara, 3170) lalu Adegan 2 (Pulang, Dermaga Saranjana).
-# Sinematik penuh (tanpa kendali pemain). Tahan [E] untuk melewati -> langsung ke Adegan 3 (prolog_saranjana.tscn).
-# Tombol [Mulai] di menu membuka scene ini (Script/opening.gd).
+# PROLOG (Bab 0) - pembuka versi LAYAR TEKS (gaya 1, keputusan tim 6 Des 2026):
+# Adegan 1 (Inti Aksara, 3170) lalu Adegan 2 (Pulang, Dermaga Saranjana) sebagai teks di layar hitam.
+# Isi: Adegan1_IntiAksara/adegan1_teks.gd, Adegan2_Pulang/adegan2_teks.gd. Mesin: Umum_Prolog/layar_teks.gd.
+# [E] lanjut, tahan [E] = lewati -> Adegan 3 (prolog_saranjana.tscn). Tombol [Mulai] di menu membuka scene ini.
 extends Node2D
 
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
+const LayarTeks = preload("res://Bab0_Prolog/Umum_Prolog/layar_teks.gd")
+const Adegan1 = preload("res://Bab0_Prolog/Adegan1_IntiAksara/adegan1_teks.gd")
+const Adegan2 = preload("res://Bab0_Prolog/Adegan2_Pulang/adegan2_teks.gd")
 const AMB := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 
 @export var scene_berikut := "res://Bab0_Prolog/prolog_saranjana.tscn"
 
 var sin
+var layar
 var amb: AudioStreamPlayer
-var musik: AudioStreamPlayer
 var _pindah := false
 
 func _ready() -> void:
 	Aksi.pastikan()
+	layar = LayarTeks.new()
+	add_child(layar)
 	sin = Sinematik.new()
 	add_child(sin)
-	sin.langsung_hitam()
-	sin.bilah(true, 0.01)
 	sin.boleh_lewati = true
 	sin.minta_lewati.connect(_lanjut)
 	amb = AudioStreamPlayer.new()
 	amb.stream = AMB
-	amb.volume_db = -16.0
+	amb.volume_db = -18.0
 	amb.finished.connect(amb.play)
 	add_child(amb)
 	amb.play()
-	musik = AudioStreamPlayer.new()
-	musik.volume_db = -60.0
-	add_child(musik)
 	_jalankan.call_deferred()
 
 func _jalankan() -> void:
-	await get_node("Adegan1").mainkan()
+	await layar.mainkan(Adegan1.NASKAH)
 	if _pindah:
 		return
-	await get_node("Adegan2").mainkan()
+	create_tween().tween_property(amb, "volume_db", -60.0, 1.5)
+	await layar.mainkan(Adegan2.NASKAH)
 	_lanjut()
-
-## Putar musik dengan masuk perlahan (dipakai adegan).
-func putar_musik(s: AudioStream, db := -12.0, lama := 2.0) -> void:
-	musik.stream = s
-	musik.volume_db = -40.0
-	musik.play()
-	create_tween().tween_property(musik, "volume_db", db, lama)
-
-func hentikan_musik(lama := 1.5) -> void:
-	create_tween().tween_property(musik, "volume_db", -60.0, lama)
 
 func _lanjut() -> void:
 	if _pindah:
 		return
 	_pindah = true
+	layar.hentikan()
 	sin.boleh_lewati = false
+	create_tween().tween_property(layar.musik, "volume_db", -60.0, 0.8)
 	await sin.pudar(false, 0.8)
 	if is_inside_tree():
 		get_tree().change_scene_to_file(scene_berikut)

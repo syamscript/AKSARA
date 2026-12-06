@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bel2jmidtk1a4" path="res://CraftPix/Clouds/Clouds 3/2.png" id="3_wep7f"]
 [ext_resource type="Texture2D" uid="uid://6epk4ktnu0aq" path="res://CraftPix/Clouds/Clouds 3/3.png" id="4_gnxbj"]
 [ext_resource type="Texture2D" uid="uid://dgjgfkpnb18vj" path="res://CraftPix/Clouds/Clouds 3/4.png" id="5_8wpmx"]
-[ext_resource type="FontFile" uid="uid://bbm7g7kihvorj" path="res://OriginTech personal use.ttf" id="6_m5aml"]
-[ext_resource type="FontFile" uid="uid://bvdillf2j5sk3" path="res://Digital Glitch Demo.ttf" id="7_eh1y6"]
+[ext_resource type="FontFile" path="res://Umum/Font/Silkscreen-Regular.ttf" id="6_m5aml"]
+[ext_resource type="FontVariation" path="res://Umum/Font/pixelify_judul.tres" id="7_eh1y6"]
 [ext_resource type="AudioStream" uid="uid://g3qxovuy148t" path="res://AKSARA_Musik/AKSARA_Musik/BGM/menu_biolumina.ogg" id="8_biolm"]
 
 [sub_resource type="Environment" id="Environment_nxcy4"]
@@ -190,7 +190,7 @@ offset_right = 577.0
 offset_bottom = 51.0
 theme_override_colors/font_color = Color(0.1, 0.25, 0.55, 0.6)
 theme_override_fonts/font = ExtResource("7_eh1y6")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 44
 text = "A K S A R A"
 horizontal_alignment = 1
 
@@ -200,7 +200,7 @@ offset_right = 576.0
 offset_bottom = 50.0
 theme_override_colors/font_color = Color(0.8666667, 0.9647059, 1, 1)
 theme_override_fonts/font = ExtResource("7_eh1y6")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 44
 text = "A K S A R A"
 horizontal_alignment = 1
 

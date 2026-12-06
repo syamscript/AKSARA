@@ -48,6 +48,10 @@ const BAGIAN := [
 		"Fridge Loop 1 — Kresiek The Furry (CC0)",
 		"Impact Sounds, Sci-Fi Sounds, RPG Audio, Digital Audio — Kenney (kenney.nl, CC0)",
 	]],
+	["FONT (SIL Open Font License 1.1)", [
+		"Pixelify Sans — The Pixelify Sans Project Authors",
+		"Silkscreen — The Silkscreen Project Authors",
+	]],
 	["MESIN", [
 		"Dibuat dengan Godot Engine (godotengine.org) — lisensi MIT",
 	]],

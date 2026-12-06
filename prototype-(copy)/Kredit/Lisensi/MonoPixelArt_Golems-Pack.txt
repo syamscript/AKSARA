@@ -8,5 +8,5 @@ Halaman paket tidak memakai lisensi baku. Ringkasan catatan pembuat (bukan teks 
 - Tidak boleh dijual ulang, disebarkan ulang, atau dimodifikasi.
   Karena itu sprite dipakai apa adanya (tidak diwarnai ulang).
 
-Catatan tim: repo GitHub publik berisi file PNG aslinya. Pengganti berlisensi CC-BY 4.0
-(Enemy Galore I - Admurin) sudah disiapkan dan menunggu persetujuan tim. Lihat Kredit/RILIS_ITCH.md.
+Catatan tim: karena file PNG aslinya ada di repo, repo GitHub dijadikan privat (keputusan tim 6 Des 2026).
+Lihat Kredit/RILIS_ITCH.md.

@@ -9,4 +9,5 @@ Ringkasan (bukan teks resmi; teks lengkap ada di tautan di atas):
 - File aset TIDAK boleh dijual ulang atau disebarkan ulang sebagai aset lepas.
   Memakai aset di dalam game yang dirilis (termasuk di itch.io) diperbolehkan.
 
-Catatan tim: repo GitHub publik berisi file PNG aslinya. Lihat Kredit/RILIS_ITCH.md bagian "Keputusan tertunda".
+Catatan tim: karena file PNG aslinya ada di repo, repo GitHub dijadikan privat (keputusan tim 6 Des 2026).
+Lihat Kredit/RILIS_ITCH.md.

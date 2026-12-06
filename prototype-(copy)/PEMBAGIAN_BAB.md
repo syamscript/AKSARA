@@ -3,7 +3,7 @@
 | Folder | Bab | Isi |
 |---|---|---|
 | `Bab0_Prolog/` | Prolog (Bab 0) - The Child Beneath the World | Sinematik `prolog_inti.tscn` (Adegan 1–2) + level Saranjana 3187 `prolog_saranjana.tscn` (Adegan 3–7). Dibuka tombol [Mulai]. Generator: `alat_bantu/buat_tscn_prolog.py`, ubin: `alat_bantu/buat_prolog_tile.gd`. Rencana & keputusan: `SPEK_PROLOG.md` |
-| `Bab0_Prolog/Adegan1_IntiAksara/` | Prolog (Adegan 1) | Sinematik `prolog_inti.tscn`: ekspedisi 3170, tujuh kapsul, The Architect, Aron membawa bayi. Lihat `SPEK_ADEGAN1.md` |
+| `Bab0_Prolog/Adegan1_IntiAksara/` | Prolog (Adegan 1) | Layar teks `prolog_inti.tscn`: ekspedisi 3170, tujuh kapsul, The Architect, Aron membawa bayi. Lihat `SPEK_ADEGAN1.md` |
 | `Bab0_Prolog/Adegan2_Pulang/` | Prolog (Adegan 2) | Sinematik dermaga Saranjana, nama "Aksa", montase 17 tahun. Lihat `SPEK_ADEGAN2.md` |
 | `Bab0_Prolog/Adegan3_KapsulObservasi/` | Prolog (Adegan 3) | Bangun di kapsul observasi, interkom Dr. Sagara, kaca observasi & terminal (opsional), Resonansi pertama membuka pintu, bisikan "Subjek 07". Lihat `SPEK_ADEGAN3.md` |
 | `Bab0_Prolog/Adegan4_KoridorSektor07/` | Prolog (Adegan 4) | Koridor rusak, bersembunyi di ceruk dari mutan berpatroli, ventilasi (lompat ganda), [Shift] menghindar, Aron & kisah ekspedisi, pintu pembatas. Lihat `SPEK_ADEGAN4.md` |

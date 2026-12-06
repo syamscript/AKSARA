@@ -3,14 +3,12 @@
 Daftar kerja sebelum dan saat mengunggah game. Centang `[x]` bila selesai.
 
 ## A. Keputusan tim (tertunda)
-- [ ] **Font menu**: `Digital Glitch Demo.ttf` & `OriginTech personal use.ttf` berlisensi demo/personal use → diganti font OFL.
-      Pilihan (preview sudah dibuat): A Rubik Glitch + Orbitron · B Audiowide + Share Tech Mono · C Pixelify Sans + Silkscreen.
-- [ ] **Golem & CraftPix di repo publik**: ketentuan Golems Pack (MonoPixelArt) dan CraftPix Clouds melarang file aslinya
-      disebarkan ulang sebagai aset lepas. Memakainya di game rilis boleh. Pilihan:
-      (1) repo GitHub dijadikan privat (anggota & dosen diundang sebagai collaborator), atau
-      (2) golem diganti Enemy Galore I — Admurin (CC-BY 4.0; preview warna asli / merah muda / biru sudah dibuat).
-      Catatan: file lama tetap ada di riwayat commit; hanya opsi (1) yang menutupnya.
-- [ ] **Prolog visual teks**: gaya 1 layar hitam / 2 teks + latar redup / 3 transkrip rekaman; hibrida (Adegan 1–2 teks) atau seluruhnya.
+- [x] **Font menu**: diganti Pixelify Sans (judul) + Silkscreen (menu), keduanya OFL (6 Des 2026).
+- [x] **Golem**: tetap Golems Pack (MonoPixelArt), dipakai apa adanya — karena itu repo harus privat (di bawah).
+- [x] **Prolog visual teks**: Adegan 1–2 jadi layar teks gaya 1 (layar hitam); Adegan 3–7 tetap gameplay.
+- [ ] **Jadikan repo GitHub privat** (keputusan tim): ketentuan CraftPix Clouds dan Golems Pack (MonoPixelArt) melarang file aslinya
+      disebarkan ulang sebagai aset lepas; memakainya di game rilis boleh. Pemilik repo: Settings → General → Danger Zone →
+      Change visibility → Private. Lalu Settings → Collaborators → undang anggota tim & dosen.
 - [ ] **Aset praktikum** (`Assets/Character/Player/`, `Assets/Collection/`, `lorong_ananta.png`): tanyakan asalnya ke dosen/asisten,
       lalu lengkapi `Kredit/CREDITS.md` bagian 1b.
 
@@ -45,6 +43,7 @@ Dibuat dengan Godot Engine (MIT).
 Gambar (CC0, OpenGameArt.org): ArlanTR, Kutejnikov, Emcee Flesher, FabinhoSC, Quantiset, Septh, Reactorcore,
 ansimuz, semtex99, matepore, Blind Harpy Gamedev, GotMop, knekko, binarystep, simranzenov, Pixel Archer, Pixel 3D X.
 Gambar (lisensi pembuat): Legacy-Fantasy High Forest — Anokolisa; Clouds — CraftPix.net; Golems Pack — MonoPixelArt.
+Font (SIL OFL 1.1): Pixelify Sans, Silkscreen.
 
 Musik (CC0, OpenGameArt.org): Tsorthan Grove, Gena Sealov, vitalezzz, beardalaxy, sperrylion (Sperry Lion LLC),
 Eldritch Grim, Umplix, Centurion_of_war.

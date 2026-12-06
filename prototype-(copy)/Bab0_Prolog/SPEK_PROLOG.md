@@ -1,25 +1,25 @@
 # SPEK Prolog (Bab 0) — "The Child Beneath the World"
 
-Sumber cerita: naskah Prolog (storyline & script dialog, GDD v1.2). 7 adegan: 2 sinematik pembuka, 4 gameplay, 1 sinematik penutup.
+Sumber cerita: naskah Prolog (storyline & script dialog, GDD v1.2). 7 adegan: 2 pembuka berupa **layar teks** (keputusan tim 6 Des 2026, karena aset tokoh belum ada), 4 gameplay, 1 sinematik penutup.
 **Tanpa pertarungan** (sesuai naskah; Fight Mode hanya di Bab 1). Dialog dipakai persis naskah.
 
 ## Rencana scene
 | Scene | Adegan | Status |
 |---|---|---|
-| `prolog_inti.tscn` | 1 Inti Aksara (3170), 2 Pulang (Dermaga Saranjana) — sinematik (tahan [E] = lewati) | tahap 3 ✅ |
+| `prolog_inti.tscn` | 1 Inti Aksara (3170), 2 Pulang (Dermaga Saranjana) — **layar teks gaya 1** (layar hitam, mesin tik, nama berwarna; [E] lanjut, tahan [E] = lewati). Mesin `Umum_Prolog/layar_teks.gd`, isi `Adegan1_IntiAksara/adegan1_teks.gd`, `Adegan2_Pulang/adegan2_teks.gd` | ✅ 6 Des 2026 |
 | `prolog_saranjana.tscn` | 3 Kapsul Observasi, 4 Koridor Sektor 07 | tahap 1 ✅ |
 | `prolog_saranjana.tscn` (lanjutan) | 5 Ruang Artefak, 6 Dek Tambat-9 | tahap 2 ✅ |
 | `prolog_saranjana.tscn` (lanjutan) | 7 Turun (lift Tambat-9) → Bab 1 Adegan 1 | tahap 3 ✅ |
 
 Alur game: Menu [Mulai] (`Script/opening.gd`) → `prolog_inti.tscn` (Adegan 1–2) → `prolog_saranjana.tscn` (Adegan 3–7)
 → Bab 1 Adegan 1 (kabin lift jatuh = sambungan langsung). Tanda `Engine.meta "prolog_selesai"` membuat tutorial Bab 1
-melewati kontrol dasar yang sudah diajarkan Prolog. Durasi sinematik Adegan 1–2 ±7 menit bila dibiarkan (dialog naskah panjang);
+melewati kontrol dasar yang sudah diajarkan Prolog. Adegan 1–2 kini dibaca pemain sendiri (tiap baris menunggu [E]);
 [E] mempercepat baris, tahan [E] melewati.
 
 ## Keputusan tim (5 Des 2026)
 | Hal | Keputusan |
 |---|---|
-| Tokoh tanpa sprite (Aron, Dr. Sagara, 5 anggota ekspedisi, penjaga, The Architect) | **siluet sementara** dari aset CC0 (`Umum_Prolog/siluet_tokoh.gd`); sprite tim tinggal mengisi `frames_tim` |
+| Tokoh tanpa sprite (Aron, Dr. Sagara, penjaga di Adegan 4 & 6) | Adegan 1–2 jadi layar teks (tanpa tokoh). Adegan 3–7: **siluet sementara** dari aset CC0 (`Umum_Prolog/siluet_tokoh.gd`); sprite tim tinggal mengisi `frames_tim` |
 | Mutan manusia-akar | `Umum_Prolog/mutan_akar.gd` (siluet The Guard + akar & serat cahaya digambar script); sprite tim: `frames_tim` |
 | [S] Jongkok & [W] Panjat (belum ada di `Script/player.gd`) | **diganti di Prolog**: bersembunyi di ceruk dengan [E]; ventilasi dicapai dengan lompat ganda. `player.gd` tidak diubah |
 | Adegan 7 (naskah belum punya dialog) | sinematik tanpa dialog: lift turun menembus awan, judul AKSARA, lanjut ke Bab 1 |

@@ -2,18 +2,18 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bbm7g7kihvorj"
-path="res://.godot/imported/OriginTech personal use.ttf-ae79c0e5edc5df8191b4248e6be75fd0.fontdata"
+uid="uid://6cq8vd3qqqr3"
+path="res://.godot/imported/PixelifySans.ttf-fa8bc2e950e9c4c4bd38da6c650ea8cc.fontdata"
 
 [deps]
 
-source_file="res://OriginTech personal use.ttf"
-dest_files=["res://.godot/imported/OriginTech personal use.ttf-ae79c0e5edc5df8191b4248e6be75fd0.fontdata"]
+source_file="res://Umum/Font/PixelifySans.ttf"
+dest_files=["res://.godot/imported/PixelifySans.ttf-fa8bc2e950e9c4c4bd38da6c650ea8cc.fontdata"]
 
 [params]
 
 Rendering=null
-antialiasing=1
+antialiasing=0
 generate_mipmaps=false
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false
