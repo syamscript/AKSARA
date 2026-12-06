@@ -28,7 +28,6 @@ var _kam: Camera2D
 var _kam_y := 0.0
 var _opsi := {}
 var _kotak: PanelContainer
-var _chip: Label
 var _kata: RichTextLabel
 var _waktu: ColorRect
 var _waktu_latar: ColorRect
@@ -262,18 +261,6 @@ func _bangun_ui() -> void:
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 6)
 	isi.add_child(h)
-	var chip := PanelContainer.new()
-	var g := StyleBoxFlat.new()
-	g.bg_color = Color(0.06, 0.2, 0.21, 0.95)
-	g.border_color = WARNA_TOMBOL
-	g.set_border_width_all(1)
-	g.set_corner_radius_all(2)
-	g.content_margin_left = 3
-	g.content_margin_right = 3
-	chip.add_theme_stylebox_override("panel", g)
-	_chip = _label("Ketik", 8, WARNA_TOMBOL)
-	chip.add_child(_chip)
-	h.add_child(chip)
 	_kata = RichTextLabel.new()
 	_kata.bbcode_enabled = true
 	_kata.fit_content = true
@@ -356,8 +343,6 @@ func _gambar_kata() -> void:
 		var warna := WARNA_BENAR if _hasil_terakhir else Color(1.0, 0.35, 0.31)
 		_kata.text = "[center][color=#%s]%s[/color][/center]" % [warna.to_html(false), w]
 		return
-	var bertahan := manager.phase == CombatManager.Phase.DEFEND
-	_chip.text = _opsi.get("label_bertahan", "Tangkis") if bertahan else "Serang"
 	if _salah_t > 0.0:
 		_kata.text = "[center][color=#ff5a50]%s[/color][/center]" % w
 		return

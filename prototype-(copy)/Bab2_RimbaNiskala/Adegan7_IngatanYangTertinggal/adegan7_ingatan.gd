@@ -26,7 +26,7 @@ const TEKS_SISTEM := "SINKRONISASI TERDETEKSI — AKSES AWAL..."
 @export_file("*.tscn") var scene_bab3 := "res://Scene/city_ruins_level.tscn"
 @export_file("*.tscn") var scene_balairung := ""        # titik sambung Balairung Lima Nadi (kosong = langsung ke Bab 3)
 @export_file("*.tscn") var scene_awal_bab2 := "res://Bab2_RimbaNiskala/bab2_hulu.tscn"
-@export_file("*.tscn") var scene_menu := "res://Scene/menu.tscn"
+@export_file("*.tscn") var scene_menu := "res://Scene/opening.tscn"
 
 var mulai := false
 var selesai := false

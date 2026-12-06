@@ -32,7 +32,7 @@ const BUNYI_NADA := [
 @export var lama_energi := 35.0                                           # detik
 @export var tujuan_simpul := "Alirkan Resonansi ke empat simpul (%d/4)"   # BUKAN dari naskah (teks HUD)
 @export_file("*.tscn") var scene_awal_bab1 := "res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn"
-@export_file("*.tscn") var scene_menu := "res://Scene/menu.tscn"
+@export_file("*.tscn") var scene_menu := "res://Scene/opening.tscn"
 @export_file("*.tscn") var scene_bab2 := "res://Bab2_RimbaNiskala/bab2_hulu.tscn"
 
 @onready var rimba: Node2D = get_node("../Rimba")
