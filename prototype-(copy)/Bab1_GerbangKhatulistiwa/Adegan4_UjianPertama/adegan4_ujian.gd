@@ -94,10 +94,7 @@ func _masuk(b: Node) -> void:
 	])
 	if _alya:
 		_alya.jaga_di(titik_alya.global_position)       # Alya berjaga di langkan dekat pintu
-	var a3_saber := get_node_or_null("../Adegan3")
-	var saber = a3_saber.get("saber") if a3_saber else null     # Sword Saber sudah dihapus dari Adegan 3 (commit combat)
-	if saber:
-		saber.nyalakan()
+	
 	# naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge" -> Perfect Dodge ditiadakan (keputusan tim)
 	_petunjuk("Ketik [HINDAR] sebelum serangan musuh mengenai Aksa\nuntuk menghindar", false)   # disesuaikan untuk Fight Mode
 	var p = _p_aktif
@@ -117,7 +114,7 @@ func _masuk(b: Node) -> void:
 		await g.jalan_ke(_kaki_x() + 70.0, 90.0)
 		await fight.mulai(_pemain, g, {
 			"kata_bertahan": "HINDAR", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3, "hp_pemain": 3,
-			"durasi": 3.0, "saber": saber, "label_bertahan": "Hindari", "gerak_hindar": true})
+			"durasi": 2.0, "label_bertahan": "Hindari", "gerak_hindar": true})
 		g.padam()
 		kalah += 1
 		await _tunggu(1.0)
@@ -126,14 +123,7 @@ func _masuk(b: Node) -> void:
 	var hud = get_tree().get_first_node_in_group("tujuan_hud")
 	if hud:
 		hud.selesai()
-	# energi dari pedang mereda perlahan; lampu merah padam
-	if _akar.has_method("musik_tegang"):
-		_akar.musik_tegang(false)
-	if saber:
-		saber.redupkan(0.15, 2.5)
-	for l in merah:
-		create_tween().tween_property(l, "energy", 0.0, 2.5)
-	await _tunggu(2.2)
+	
 	_pemain.terkunci = true
 	await Percakapan.putar(self, ["AKSA|Selesai."])                 # (mengatur napas)
 	await Percakapan.putar(self, [

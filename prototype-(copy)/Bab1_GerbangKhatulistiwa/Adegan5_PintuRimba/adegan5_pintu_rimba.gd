@@ -29,7 +29,7 @@ const BUNYI_NADA := [
 	preload("res://SFX/Resonansi/resonance_note_3.wav"), preload("res://SFX/Resonansi/resonance_note_4.wav"),
 ]
 
-@export var lama_energi := 35.0                                           # detik
+@export var lama_energi := 5.0                                           # detik
 @export var tujuan_simpul := "Alirkan Resonansi ke empat simpul (%d/4)"   # BUKAN dari naskah (teks HUD)
 @export_file("*.tscn") var scene_awal_bab1 := "res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn"
 @export_file("*.tscn") var scene_menu := "res://Scene/opening.tscn"
@@ -103,7 +103,7 @@ func _process(delta: float) -> void:
 	if _isi_bar:
 		var k := clampf(energi / lama_energi, 0.0, 1.0)
 		_isi_bar.size.x = 140.0 * k
-		var rendah := energi < 8.0
+		var rendah := energi < lama_energi * 0.3
 		_isi_bar.color = Color(1.0, 0.45, 0.35) if (rendah and fmod(_t, 0.4) < 0.2) else Color(0.45, 1.0, 0.85)
 	# denyut energi merambat dari simpul terakhir ke simpul berikutnya (menunjukkan arah)
 	if berikut < 4:

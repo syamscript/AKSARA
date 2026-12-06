@@ -167,6 +167,7 @@ func _masuk(b: Node) -> void:
 		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 		pintu_terbuka = true
 		_pemain.terkunci = false
+		_pemain.boleh_menghindar = true
 		return
 	# berhasil menghindar (Shift ditekan): efek selesai, sisa jatuhnya dijatuhkan cepat
 	time_stop_selesai()
@@ -258,6 +259,7 @@ func _masuk(b: Node) -> void:
 		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 		pintu_terbuka = true
 		_pemain.terkunci = false
+		_pemain.boleh_menghindar = true
 		return
 	# berhasil menghindar (Shift ditekan): efek selesai, waktu kembali normal
 	time_stop_selesai()
