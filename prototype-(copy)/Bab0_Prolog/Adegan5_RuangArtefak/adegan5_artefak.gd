@@ -245,6 +245,7 @@ func _buat_bar() -> void:
 func _selesai() -> void:
 	selesai = true
 	puzzle = false
+	_tutup_petunjuk()                                          # prompt [R] Petunjuk tidak terbawa ke Dek Tambat-9
 	ruang.get_node("ObjekSel").atur_aktif(false)
 	_bunyi(BUNYI_SELESAI, -4.0)
 	await _tunggu(0.8)

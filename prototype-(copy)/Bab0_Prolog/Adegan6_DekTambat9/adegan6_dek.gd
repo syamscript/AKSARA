@@ -134,7 +134,7 @@ func _konfrontasi(b: Node) -> void:
 	# gelang komunikasi berukir lima nama
 	await Percakapan.putar(self, ["ARON|Pakai ini."], sumber)
 	_bunyi(BUNYI_GELANG, -6.0)
-	PetunjukLayar.spanduk(self, "RATRI · WULAN · BIMO · SEKAR · DIRGA", 2.4)     # naskah: lima nama di gelang
+	# spanduk lima nama di gelang dihapus (keputusan tim 7 Des 2026)
 	await _tunggu(2.6)
 	await Percakapan.putar(self, [
 		"ARON|Perangkat komunikasi tim ekspedisi. Aku mengukir lima nama itu sendiri. Mereka yang menemukanmu. Biar mereka ikut turun bersamamu.",
@@ -198,13 +198,18 @@ func _tutup_lift() -> void:
 	_guncang(2.0)
 	# pintu pengaman menutup perlahan; Aksa menempel di kaca
 	var pintu := lift.get_node("PintuLift") as Sprite2D
+	# pintu turun seperti rana dari atas bukaan (ukuran tetap 2x, dulu skalanya membesar dari garis tipis)
+	var tinggi := pintu.texture.get_height()
+	var lebar := pintu.texture.get_width()
+	pintu.centered = false
+	pintu.position = Vector2(-72.0 - lebar, -48.0 - tinggi)         # sudut kiri atas bukaan (pusat lama -72,-48)
+	pintu.region_enabled = true
+	pintu.region_rect = Rect2(0, tinggi, lebar, 0)
+	pintu.modulate.a = 1.0
 	pintu.visible = true
-	pintu.modulate.a = 0.85
-	pintu.scale = Vector2(2, 0.1)
-	pintu.position.y = -94.0
 	var tw := create_tween()
-	tw.tween_property(pintu, "scale:y", 2.0, 2.6)
-	tw.parallel().tween_property(pintu, "position:y", -48.0, 2.6)
+	tw.tween_method(func(k: float) -> void:
+		pintu.region_rect = Rect2(0, tinggi - k, lebar, k), 0.0, float(tinggi), 2.6)
 	# Aron berbalik menghadapi mutan; Sagara berlari ke tepi, tatapan bertemu
 	aron.jalan_ke(6150.0, 140.0)
 	sagara.jalan_ke(6060.0, 170.0)
@@ -219,5 +224,5 @@ func _tutup_lift() -> void:
 	_bunyi(BUNYI_TUAS, -4.0)
 	tahap = 3
 	await Percakapan.putar(self, ["AKSA|ARON!"])
-	await _tunggu(0.6)
-	await get_node("../Adegan7").mainkan()                                    # Adegan 7: Turun
+	await _tunggu(0.4)
+	await get_node("../Adegan7").mainkan()                                    # Adegan 7: lift mulai turun, layar gelap, judul, Bab 1

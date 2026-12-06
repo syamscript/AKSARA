@@ -49,3 +49,9 @@ Sagara, penjaga, Aron: siluet Echo (Warped City 2). Mutan: The Guard + akar diga
   |---|---|
   | ARON: "Itu kristal dari Inti. Wulan menyerahkannya padaku. …" | ARON: "Itu cahaya dari Inti. Wulan menyerahkannya padaku. …" |
   | ARON: "Pasang kristalnya di gelang itu. Dia yang akan memandumu." | ARON: "Satukan cahayanya dengan gelang itu. Dia yang akan memandumu." |
+
+## Revisi (7 Des 2026, keputusan tim)
+- Spanduk "RATRI · WULAN · BIMO · SEKAR · DIRGA" (lima nama di gelang) dihapus. Lima nama tetap disebut dalam dialog.
+- Pintu lift turun seperti rana dari atas bukaan dengan ukuran tetap (2x), bukan membesar dari garis tipis.
+- Sesudah "ARON!" Prolog berakhir di lift: lift tersentak dan mulai turun, layar menggelap, judul AKSARA, lalu Bab 1 (`adegan7_turun.gd` → `turun_penuh = false`). Perjalanan turun 16 dt yang lama masih bisa dinyalakan dengan `turun_penuh = true`.
+- Prompt "[R] Petunjuk" dari puzzle Ruang Artefak ditutup saat tiga simpul menyala (dulu terbawa sampai Dek).
