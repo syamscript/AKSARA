@@ -58,6 +58,9 @@
 [ext_resource type="Texture2D" uid="uid://dklwngl18dft5" path="res://Bab3_KotaAnanta/CityRuins/Tilesets/terrain_city.png" id="terrain"]
 [ext_resource type="TileSet" uid="uid://b1ntqbvfyq5qs" path="res://Bab3_KotaAnanta/CityRuins/city_ruins_tileset.tres" id="tiles"]
 [ext_resource type="Script" uid="uid://dv1jet28eu2fj" path="res://Bab1_GerbangKhatulistiwa/Umum_Bab1/tutorial_kontrol.gd" id="tutorial"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_4.png" id="fragmen_ikon_4"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_5.png" id="fragmen_ikon_5"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_7.png" id="fragmen_ikon_7"]
 
 [sub_resource type="Gradient" id="GradLangit"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -1322,6 +1325,7 @@ end_cap_mode = 2
 [node name="Fragmen1" parent="Koridor" unique_id=1317854680 instance=ExtResource("fragmen")]
 position = Vector2(2880, 544)
 id = "bab1_jadwal_sif"
+ikon = ExtResource("fragmen_ikon_4")
 judul = "FRAGMEN ARSIP: Jadwal Sif Sektor Bawah"
 isi = "Sif malam - Sektor Bawah. Pasien K-17 menolak makan lagi. Lapisan kristal di lengan kirinya bertambah dua sentimeter. Jangan matikan lampu ruang dekontaminasi, mereka gelisah dalam gelap."
 bab = "bab1"
@@ -1450,6 +1454,14 @@ texture = ExtResource("daun")
 position = Vector2(0, -48)
 shape = SubResource("RectPintu")
 
+[node name="Fragmen3" parent="Dekontaminasi" instance=ExtResource("fragmen")]
+position = Vector2(4280, 640)
+id = "bab1_log_dekontaminasi"
+ikon = ExtResource("fragmen_ikon_7")
+judul = "FRAGMEN ARSIP: Log Ruang Dekontaminasi"
+isi = "Siklus semprot ke-41 gagal. Kristal di kulit pasien tidak luntur, malah menyala lebih terang. Ada yang bergerak di saluran ventilasi. Petugas jaga minta kisi-kisinya dilas."
+bab = "bab1"
+
 [node name="Aula" type="Node2D" parent="." unique_id=402946917]
 
 [node name="Merah0" type="PointLight2D" parent="Aula" unique_id=207283753]
@@ -1519,6 +1531,7 @@ shape = SubResource("RectPemicu")
 [node name="Fragmen2" parent="Aula" unique_id=112139043 instance=ExtResource("fragmen")]
 position = Vector2(4520, 576)
 id = "bab1_papan_aula"
+ikon = ExtResource("fragmen_ikon_5")
 judul = "FRAGMEN ARSIP: Papan Prosedur Aula"
 isi = "Prosedur darurat: bila kristal di tubuh pasien menyala terang, JANGAN berdiri di jalurnya. Hindari serangannya, lalu serang dari sisi butanya. Mereka mengikuti suara langkah dan dengung energi."
 bab = "bab1"

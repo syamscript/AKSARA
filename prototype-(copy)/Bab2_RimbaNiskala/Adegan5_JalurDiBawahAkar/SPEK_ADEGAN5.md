@@ -67,3 +67,6 @@ Skema yang disetujui: `Dokumen/skema_a5.png`.
   gelembung ditahan di tepi layar dan panah kecil berwarna nama tokoh menunjuk ke arahnya.
 - **Kamera mundur ke zoom 1,2** dari masuk lorong pemeliharaan sampai kedua mutan dijerat (panel, katup & jembatan terlihat utuh).
 - Dua mutan = serigala kristal & Gelombang Resonansi (lihat `SPEK_ADEGAN3.md`).
+
+## Fragmen arsip (tambahan, BUKAN dari naskah)
+- `FragmenPemeliharaan` x 2860, y 860 (awal jalur bawah, sebelum katup 1): "FRAGMEN ARSIP: Log Pemeliharaan Jalur Bawah", ikon lampu orb (`fragmen_3.png`), `bab = "bab2"`. Isinya sekaligus petunjuk pola katup.

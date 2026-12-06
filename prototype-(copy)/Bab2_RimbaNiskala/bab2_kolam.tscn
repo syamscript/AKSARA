@@ -55,6 +55,8 @@
 [ext_resource type="PackedScene" path="res://Scene/pause.tscn" id="e53"]
 [ext_resource type="SpriteFrames" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_adaptif_frames.tres" id="mutan_serigala"]
 [ext_resource type="SpriteFrames" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/kristal_kolam_frames.tres" id="kristal_kolam"]
+[ext_resource type="PackedScene" path="res://Umum/Arsip/fragmen_arsip.tscn" id="fragmen_arsip"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_3.png" id="fragmen_ikon_3"]
 
 [sub_resource type="CanvasItemMaterial" id="TerangSendiri"]
 light_mode = 1
@@ -2952,6 +2954,14 @@ position = Vector2(1960, 640)
 
 [node name="K2" type="Marker2D" parent="TitikKembali"]
 position = Vector2(2360, 640)
+
+[node name="FragmenPemeliharaan" parent="." instance=ExtResource("fragmen_arsip")]
+position = Vector2(2860, 860)
+id = "bab2_jalur_bawah"
+ikon = ExtResource("fragmen_ikon_3")
+judul = "FRAGMEN ARSIP: Log Pemeliharaan Jalur Bawah"
+isi = "Katup uap diatur menyala bergantian supaya akar tidak menyumbat saluran. Kalau lampu katup padam, tunggu satu hitungan, lalu lewat."
+bab = "bab2"
 
 [node name="Adegan4" type="Node2D" parent="."]
 script = ExtResource("e47")

@@ -47,7 +47,7 @@ Semua 13 gelembung dialog dicek otomatis: persis teks naskah.
 - HUD: "Periksa terminal yang masih menyala" (muncul saat mendekati ceruk), "Menuju ruang dekontaminasi".
 - Nara saat Aksa jatuh ke lubang: "Lubangnya terlalu lebar. Coba lompat dua kali, Aksa." (`bab1_fasilitas.gd`).
 - Petunjuk Nara bila Aksa diam lama dekat terminal: "Terminal itu masih menyala samar." / "Dekati terminal lalu tekan E." (meta `petunjuk` node `Koridor/Terminal`).
-- Fragmen arsip opsional "FRAGMEN ARSIP: Jadwal Sif Sektor Bawah" (judul & isi). Penghitung Bab 1: 2 fragmen (yang kedua untuk Adegan 4).
+- Fragmen arsip opsional "FRAGMEN ARSIP: Jadwal Sif Sektor Bawah" (judul & isi). Penghitung Bab 1: 3 fragmen (kedua di ruang dekontaminasi Adegan 3, ketiga di Adegan 4).
 
 ## Mekanik bersama yang ditambahkan
 - `Script/player.gd`: **Shift ketuk = menghindar** (360 px/dt selama 0,22 dt, jeda 0,45 dt, sprite transparan, bunyi `dash`), **Shift tahan = lari** (mulai setelah 0,18 dt). `dorong_mundur(dari_x)` untuk rintangan/mutan: terdorong + kilat, tanpa HP. Sinyal `menghindar_dimulai` dan flag `menghindar` (dipakai Adegan 4 untuk Perfect Dodge).

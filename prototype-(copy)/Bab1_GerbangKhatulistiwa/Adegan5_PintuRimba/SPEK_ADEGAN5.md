@@ -62,7 +62,7 @@ Puzzle: **Opsi 2 "Jalur Akar"** (dipilih pengguna dari `denah_adegan5.png`).
 - Petunjuk layar: "Ikuti aliran di akar: sentuh simpul 1-4 dengan [E] sebelum energi habis".
 - Nara saat gagal: "Resonansinya terputus. Kembali ke panel dan coba lagi, Aksa." / "Naik lewat akar-akar itu. Lompat dua kali, lalu sentuh simpulnya berurutan."
 - Petunjuk Nara di panel (saat Aksa diam lama): "Panel itu butuh lonjakan daya dari Resonansimu." / "Dekati panel lalu tekan E."
-- Kartu penutup: "BAB 1 SELESAI", "GATE OF EQUATOR", "Fragmen Arsip: n / 2", tombol "Ulangi Bab 1" / "Kembali ke Menu" (mengikuti penutup Bab 3).
+- Kartu penutup: "BAB 1 SELESAI", "GATE OF EQUATOR", "Fragmen Arsip: n / 3", tombol "Ulangi Bab 1" / "Kembali ke Menu" (mengikuti penutup Bab 3).
 
 ## Kredit & pengolahan gambar (tanpa AI)
 Dibuat ulang dengan `alat_bantu/buat_gambar_adegan5.py`.

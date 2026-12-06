@@ -1,5 +1,6 @@
-# Fragmen arsip opsional: kristal data kecil yang melayang. Dekati lalu tekan R untuk membaca.
-# Sesudah dibaca: kristal meredup, muncul catatan "FRAGMEN ARSIP n/5" di pojok kanan atas.
+# Fragmen arsip opsional: benda arsip kecil yang melayang. Dekati lalu tekan R untuk membaca.
+# Gambar: `ikon` = ikon fragmen buatan tim (Umum/Arsip/Gambar/Fragmen/fragmen_1..9.png, 32x32); kosong = kristal lama.
+# Sesudah dibaca: kristal meredup, muncul catatan "FRAGMEN ARSIP n/3" (per bab) di pojok kanan atas.
 # Origin node = titik di lantai; kristal melayang di atasnya.
 extends Node2D
 
@@ -13,6 +14,7 @@ const BUNYI := preload("res://SFX/Interaction/archive_pickup.wav")
 @export var judul := "FRAGMEN ARSIP"
 @export_multiline var isi := ""
 @export var bab := "bab3"          # penghitung per bab ("bab1", "bab3")
+@export var ikon: Texture2D        # ikon fragmen tim (kosong = kristal bawaan)
 
 var _dekat := false
 var _gelembung
@@ -26,6 +28,8 @@ func _ready() -> void:
 	set_meta("titik_nara", Vector2(-30, -70))
 	set_meta("petunjuk", ["Ada fragmen arsip di dekat sini. Dekati dan tekan R untuk membacanya."])
 	Aksi.pastikan()
+	if ikon:
+		kristal.texture = ikon
 	$Area.body_entered.connect(func(b: Node) -> void: if Aksi.pemain(b): _atur_dekat(true))
 	$Area.body_exited.connect(func(b: Node) -> void: if Aksi.pemain(b): _atur_dekat(false))
 	if Arsip.sudah(id):

@@ -29,7 +29,7 @@ Lonceng rendah: `gong_ageng.wav` diperlambat (0,62×) tiap 6,5 dt dari arah Lemb
    Tanpa batas waktu (berbeda dengan Bab 1 A5). HUD: "Alirkan Resonansi ke dua simpul (n/2)".
 4. AKSA / NARA / ALYA / AKSA → Alya menoleh ke Aksa, berjalan mendekat → ALYA. Tujuan kembali "Capai Menara Pemeliharaan".
 5. **Terminal** (prompt **"[E] Arsip"**): Resonansi menghidupkan layar (terminal mati → aktif), log catatan 018 diketik.
-   Tercatat sebagai **FRAGMEN ARSIP bab2 1/1** (jurnal J). NARA / AKSA / NARA / ALYA → Nara berkedip (diam lebih lama),
+   Tercatat sebagai **FRAGMEN ARSIP bab2 n/3** (jurnal J). NARA / AKSA / NARA / ALYA → Nara berkedip (diam lebih lama),
    baris rusak **"AKTIVITAS PENJAGA — STATUS: TIDAK STABIL"** berkedip merah, layar padam → AKSA / NARA.
 6. Tujuan **"Temukan sumber aktivitas di Lembah Spora"**; turun lewat platform akar & celah batu.
 
@@ -64,7 +64,7 @@ Lonceng rendah: `gong_ageng.wav` diperlambat (0,62×) tiap 6,5 dt dari arah Lemb
 - Petunjuk Nara bila Aksa diam lama di dekat panel/terminal: "Simpul di pangkal akar itu." / "Dekati panel akar lalu tekan E." /
   "Ada terminal tua di bawah lumut itu." / "Dekati terminal lalu tekan E."
 - Judul fragmen jurnal "ARSIP PEMELIHARAAN: Catatan 018" dan baris "ARSIP PEMELIHARAAN · CATATAN 018" di layar terminal
-  (isi catatannya persis naskah). Catatan "FRAGMEN ARSIP 1/1 [J] Jurnal".
+  (isi catatannya persis naskah). Catatan "FRAGMEN ARSIP n/3 [J] Jurnal" (Bab 2 punya 3 fragmen: Catatan 018 + 2 fragmen ikon, lihat `Umum/Arsip/SPEK_FRAGMEN_PER_BAB.md`).
 
 ## Kredit & pengolahan gambar (tanpa AI)
 - Terminal: `Bab3_.../GedungHunian/terminal_mati.png` / `terminal_aktif.png` (Tech Base Modules, Reactorcore, CC0) + lumut & sulur.
