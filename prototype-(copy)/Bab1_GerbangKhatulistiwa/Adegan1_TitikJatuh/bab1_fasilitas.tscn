@@ -31,7 +31,6 @@
 [ext_resource type="Texture2D" uid="uid://crccc4yofn87w" path="res://Bab1_GerbangKhatulistiwa/Gambar/kulit_akar.png" id="kulit"]
 [ext_resource type="Texture2D" uid="uid://on7yndu0wlhj" path="res://Bab3_KotaAnanta/GedungHunian/pintu_kusen_mati.png" id="kusen"]
 [ext_resource type="Texture2D" uid="uid://crvdpaa82htcw" path="res://Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/Gambar/lumut.png" id="lumut"]
-[ext_resource type="Texture2D" uid="uid://bgkvrm42lycck" path="res://Bab1_GerbangKhatulistiwa/Adegan3_RuangDekontaminasi/Gambar/mayat_penjaga.png" id="mayat"]
 [ext_resource type="PackedScene" path="res://Umum/Nara/nara.tscn" id="nara"]
 [ext_resource type="Script" uid="uid://cejeftdcdkssi" path="res://Bab1_GerbangKhatulistiwa/Adegan2_ReruntuhanKarantina/neon_kedip.gd" id="neon"]
 [ext_resource type="Texture2D" uid="uid://dfn7w6sualttk" path="res://Bab3_KotaAnanta/GedungHunian/lampu_neon_plafon.png" id="neon_tex"]
@@ -1410,12 +1409,6 @@ scale = Vector2(1, 0.5)
 texture = ExtResource("balok")
 region_enabled = true
 region_rect = Rect2(18, 0, 60, 24)
-
-[node name="Mayat" type="Sprite2D" parent="Dekontaminasi" unique_id=1195725142]
-z_index = -1
-position = Vector2(3840, 616)
-scale = Vector2(3, 3)
-texture = ExtResource("mayat")
 
 [node name="Gagang" type="Line2D" parent="Dekontaminasi" unique_id=1555698354]
 z_index = -1

@@ -368,8 +368,8 @@ shape = SubResource("CapsuleShape2D_jqtso")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=188101892]
 texture_filter = 1
-position = Vector2(118.33333, 76.666664)
-zoom = Vector2(1.6, 1.6)
+position = Vector2(118.33333, 116.666664)
+zoom = Vector2(1.35, 1.35)
 process_callback = 0
 limit_enabled = false
 limit_left = -9999998

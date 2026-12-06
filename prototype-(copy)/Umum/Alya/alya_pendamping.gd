@@ -1,8 +1,8 @@
 # ALYA sebagai pendamping: mengikuti Aksa (berjalan, melompat naik, turun dari tepian), bisa berkomentar lewat gelembung.
 # Sprite memakai Umum/Alya/Gambar/alya_final_lari_diam.png buatan tim (lari 8 frame, diam 4 frame, sel 128x128;
 # arah kiri = flip; skala 0.61 agar setinggi lama). alya_final.png (satu pose) tetap disimpan.
-# Alya tidak bertabrakan dengan Aksa. Ia tetap di sisi tempatnya berdiri selama Aksa masih dekat (zona tenang),
-# jadi saat Aksa bolak-balik, Alya tidak melompati Aksa.
+# Alya tidak bertabrakan dengan Aksa. Posisinya selalu di belakang Aksa (berlawanan arah hadap).
+# Adegan yang mengatur Alya (jaga_di / pergi_ke) tetap menang atas perilaku mengikuti ini.
 # KAMERA ROMBONGAN: kalau Alya terpisah lantai/jauh dari Aksa, kamera Aksa sedikit menjauh (zoom out) dan bergeser
 # ke tengah keduanya supaya Alya tetap terlihat. Kembali normal saat mereka berdekatan.
 # SLOT TIM: kalau SpriteFrames Alya punya animasi "lompat", animasi itu dipakai saat di udara.
@@ -17,7 +17,6 @@ const Gelembung = preload("res://Umum/Dialog/gelembung.gd")
 @export var lompatan := -560.0           # sama kuat dengan lompatan Aksa
 @export var jarak_teleport := 420.0      # tertinggal sejauh ini -> menyusul (memudar lalu muncul)
 @export var batas_tersangkut := 1.4      # detik tidak bisa mendekat -> menyusul
-@export var zona_tenang := 95.0          # selama Aksa sedekat ini, Alya tidak berpindah sisi
 @export var kamera_rombongan := true
 @export var zoom_terjauh := 0.6         # batas zoom out (relatif terhadap zoom asli kamera Aksa)
 
@@ -33,7 +32,6 @@ var _kamera: Camera2D
 var titik_jaga = null
 # arahan adegan (mis. Bab 1 "melihat-lihat brankar kosong")
 var _macet := 0.0
-var _naik := false                        # Aksa di lantai lebih tinggi
 var tujuan_paksa = null                   # float x dunia; selama tidak null Alya berjalan ke sana & tidak menyusul
 var hadap_paksa := 0.0                    # -1 kiri, 1 kanan, 0 = otomatis (menghadap Aksa)
 var gravitasi: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -83,18 +81,9 @@ func _physics_process(delta: float) -> void:
 		_animasi()
 		_atur_kamera(delta, global_position.distance_to(kaki))
 		return
-	# tetap di sisi Alya sendiri; hanya menyusul kalau Aksa sudah menjauh dari zona tenang
-	var dx := global_position.x - kaki.x
-	var sisi := signf(dx) if absf(dx) > 2.0 else -_arah_pemain
-	var target_x := global_position.x
-	if absf(dx) > zona_tenang or absf(dx) < 20.0:
-		target_x = kaki.x + sisi * jarak_ikut
-	# Aksa di lantai yang lebih tinggi (mis. naik reruntuhan) -> zona tenang tidak berlaku
-	# (penanda _naik hanya diperbarui saat Alya menapak, supaya tidak padam di puncak lompatan)
-	if is_on_floor():
-		_naik = kaki.y < global_position.y + _tinggi_kaki() - 40.0
-	if _naik and absf(dx) < zona_tenang:
-		target_x = kaki.x + sisi * jarak_ikut
+	# selalu di belakang Aksa; adegan yang mengarahkan Alya (tujuan_paksa) tetap menang
+	var sisi := -_arah_pemain
+	var target_x := kaki.x + sisi * jarak_ikut
 	if tujuan_paksa != null:
 		target_x = float(tujuan_paksa)
 	var selisih := target_x - global_position.x
@@ -178,12 +167,14 @@ func _atur_kamera(delta: float, jarak: float) -> void:
 	var geser := Vector2.ZERO
 	if titik_jaga == null and jarak < jarak_teleport and modulate.a > 0.9:
 		var layar := get_viewport_rect().size / dasar           # luas dunia yang terlihat pada zoom dasar
-		var beda := (global_position - _pemain.global_position).abs()
+		var kaki_aksa := _kaki_pemain()
+		var kaki_alya := global_position + Vector2(0, _tinggi_kaki())
+		var beda := (kaki_alya - kaki_aksa).abs()              # bandingkan kaki, bukan origin (origin Alya & Aksa beda tinggi)
 		var perlu := Vector2(beda.x + 200.0, beda.y + 150.0)
 		faktor = clampf(minf(layar.x / perlu.x, layar.y / perlu.y), zoom_terjauh, 1.0)
 		if faktor < 0.999:
 			var k := clampf((1.0 - faktor) / 0.08, 0.0, 1.0)
-			geser = (global_position - _pemain.global_position) * 0.5 * k
+			geser = (kaki_alya - kaki_aksa) * 0.5 * k
 	var t := clampf(delta * 2.2, 0.0, 1.0)
 	_kamera.zoom = _kamera.zoom.lerp(dasar * faktor, t)
 	_kamera.offset = _kamera.offset.lerp(geser, t)
