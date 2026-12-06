@@ -57,6 +57,7 @@ func masuk_ceruk() -> void:
 	_pemain.terkunci = true
 	_pemain.velocity = Vector2.ZERO
 	var aksa := _pemain.get_node("Aksa") as CanvasItem
+	aksa.z_index = -1                       # di relung (dinding belakang): mutan koridor harus lewat di depannya
 	var tw := create_tween()
 	tw.tween_property(_pemain, "global_position:x", global_position.x - 70.0, 0.15)
 	tw.parallel().tween_property(aksa, "modulate", Color(0.35, 0.35, 0.42), 0.15)
@@ -70,6 +71,7 @@ func keluar_ceruk() -> void:
 	tersembunyi = false
 	_pemain.terkunci = false
 	var aksa := _pemain.get_node("Aksa") as CanvasItem
+	aksa.z_index = 0
 	create_tween().tween_property(aksa, "modulate", Color.WHITE, 0.15)
 	_bunyi()
 	_perbarui()

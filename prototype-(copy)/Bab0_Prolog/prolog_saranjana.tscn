@@ -52,8 +52,8 @@
 [ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_sagara.tres" id="tokoh_sagara"]
 [ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_aron.tres" id="tokoh_aron"]
 [ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_penjaga.tres" id="tokoh_penjaga"]
-[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_bot_toska.tres" id="mutan_bot_toska"]
-[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_bot_karat.tres" id="mutan_bot_karat"]
+[ext_resource type="SpriteFrames" path="res://Assets/Enemy/Wayang/robot_wayang.tres" id="mutan_bot_toska"]
+[ext_resource type="SpriteFrames" path="res://Assets/Enemy/Wayang/robot_wayang.tres" id="mutan_bot_karat"]
 
 [sub_resource type="RectangleShape2D" id="RectObjek"]
 size = Vector2(80, 90)
