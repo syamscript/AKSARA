@@ -1,0 +1,245 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_diam.png" id="1"]
+[ext_resource type="Texture2D" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_jalan.png" id="2"]
+[ext_resource type="Texture2D" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_serang.png" id="3"]
+[ext_resource type="Texture2D" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_kena.png" id="4"]
+[ext_resource type="Texture2D" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_tumbang.png" id="5"]
+
+[sub_resource type="AtlasTexture" id="diam_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="diam_1"]
+atlas = ExtResource("1")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="diam_2"]
+atlas = ExtResource("1")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="diam_3"]
+atlas = ExtResource("1")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="diam_4"]
+atlas = ExtResource("1")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="diam_5"]
+atlas = ExtResource("1")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_1"]
+atlas = ExtResource("2")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_2"]
+atlas = ExtResource("2")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_3"]
+atlas = ExtResource("2")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_4"]
+atlas = ExtResource("2")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_5"]
+atlas = ExtResource("2")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_6"]
+atlas = ExtResource("2")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_7"]
+atlas = ExtResource("2")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_8"]
+atlas = ExtResource("2")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="jalan_9"]
+atlas = ExtResource("2")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="serang_0"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="serang_1"]
+atlas = ExtResource("3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="serang_2"]
+atlas = ExtResource("3")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="serang_3"]
+atlas = ExtResource("3")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="serang_4"]
+atlas = ExtResource("3")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="kena_0"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="kena_1"]
+atlas = ExtResource("4")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="kena_2"]
+atlas = ExtResource("4")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="kena_3"]
+atlas = ExtResource("4")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="tumbang_0"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="tumbang_1"]
+atlas = ExtResource("5")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="tumbang_2"]
+atlas = ExtResource("5")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="tumbang_3"]
+atlas = ExtResource("5")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="tumbang_4"]
+atlas = ExtResource("5")
+region = Rect2(512, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("diam_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("diam_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("diam_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("diam_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("diam_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("diam_5")
+}],
+"loop": true,
+"name": &"diam",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("jalan_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("jalan_9")
+}],
+"loop": true,
+"name": &"jalan",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("serang_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("serang_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("serang_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("serang_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("serang_4")
+}],
+"loop": false,
+"name": &"serang",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kena_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("kena_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("kena_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("kena_3")
+}],
+"loop": false,
+"name": &"kena",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("tumbang_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("tumbang_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("tumbang_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("tumbang_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("tumbang_4")
+}],
+"loop": false,
+"name": &"tumbang",
+"speed": 8.0
+}]

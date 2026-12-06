@@ -12,7 +12,7 @@ Scene: `Bab0_Prolog/prolog_saranjana.tscn` (x 5440–6400), script `adegan6_dek.
 4. Raungan: mutan memanjat naik ke dek dari tepi; penjaga panik & menembak; dek berguncang. SAGARA "Mundur ke pintu!…" /
    ARON "Sekarang, Aksa, Alya! Naik!" — Aksa & Alya didorong ke lift. AKSA / ALYA.
 5. Gelang komunikasi: ARON "Pakai ini." → spanduk lima nama **RATRI · WULAN · BIMO · SEKAR · DIRGA** → ARON ×3 / ALYA
-   (menangis) / NARA / ARON. Kristal dipasang ke gelang: kilat gelang + Nara menyala, spanduk **"Perangkat Komunikasi diperoleh."**
+   (menangis) / NARA / ARON. Nara menyatu dengan gelang: kilat gelang + Nara menyala, spanduk **"Perangkat Komunikasi diperoleh."**
    AKSA / ARON ×6 (persis naskah).
 6. Aron menarik tuas; pintu pengaman lift menutup perlahan. Aron berbalik menghadapi mutan, Sagara berlari ke tepi,
    tembakan & kilatan cahaya, pintu lift tertutup rapat. AKSA "ARON!"
@@ -27,7 +27,7 @@ Scene: `Bab0_Prolog/prolog_saranjana.tscn` (x 5440–6400), script `adegan6_dek.
 | ✅ | SAGARA / AKSA; Aron & Alya dari lorong samping; dialog | persis naskah |
 | ➖ | Aron berdarah di bahu, jas lab Sagara compang-camping | menunggu sprite tim |
 | ✅ | Mutan memanjat ke dek, penjaga panik, tembakan, dek berguncang | ✅ (tanpa HP) |
-| ✅ | Gelang berukir lima nama, kristal di gelang, Nara di atas pergelangan, notifikasi | ✅ (Nara = bola cahaya) |
+| ✅↻ | Gelang berukir lima nama, kristal di gelang, Nara di atas pergelangan, notifikasi | Nara menyatu dengan gelang; 2 kalimat Aron diubah (lihat bawah) |
 | ✅ | Tuas, pintu lift menutup, Aron menghadapi mutan, Sagara di tepi (tanpa suara), tembakan, kilatan, AKSA "ARON!" | ✅ |
 
 ## Teks BUKAN dari naskah
@@ -37,3 +37,15 @@ Scene: `Bab0_Prolog/prolog_saranjana.tscn` (x 5440–6400), script `adegan6_dek.
 ## Gambar
 Langit fajar (GradientTexture2D), awan (CraftPix Clouds), tiang tambat & lift (Bab 1 Adegan 1), pelat dek (Tech Base).
 Sagara, penjaga, Aron: siluet Echo (Warped City 2). Mutan: The Guard + akar digambar script. Alya: sprite tim.
+
+## Keputusan tim 6 Des 2026
+- **Lift kargo disamakan dengan lift Bab 1** (kontinuitas Adegan 7 → Bab 1 Adegan 1): kabin `lift_kabin.png` diperbesar 2× (192 px,
+  sama dengan `bab1_fasilitas.tscn`), dicermin supaya bukaan menghadap dek; pintu pengaman `lift_pintu.png` 2× menutup bukaan penuh.
+  Lift digeser ke x 6304 (ruang dalam x 6208–6352), tuas ke x 6186 di luar kabin. Aksa berdiri di x 6256, Alya di x 6292.
+- **Tali/kabel lift dihapus**; lift berjalan di **poros** seperti Bab 1: panel poros, rel kiri & kanan, kisi tiang
+  (`panel_poros.png`, `rel_poros.png`, `kisi_tiang.png` Bab 1), node `Dek/Poros`, mulai sedikit di atas kabin (y 480) ke bawah sampai dasar turunan Adegan 7 (tidak menjulang ke langit).
+- Karena kristal di Adegan 5 diganti Nara yang tertidur, dua kalimat Aron diubah sedikit (sisanya persis naskah):
+  | Naskah | Di game |
+  |---|---|
+  | ARON: "Itu kristal dari Inti. Wulan menyerahkannya padaku. …" | ARON: "Itu cahaya dari Inti. Wulan menyerahkannya padaku. …" |
+  | ARON: "Pasang kristalnya di gelang itu. Dia yang akan memandumu." | ARON: "Satukan cahayanya dengan gelang itu. Dia yang akan memandumu." |
