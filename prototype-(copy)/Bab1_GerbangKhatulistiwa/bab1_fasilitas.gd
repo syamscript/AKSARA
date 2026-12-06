@@ -12,6 +12,9 @@ const AMB_DENGUNG := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 @export var putar_sinematik := true
 @export var batas_kamera := Rect2i(0, -2600, 8448, 3304)    # kiri, atas, lebar, tinggi (bawah = 704)
 @export var awal_koridor_x := 1150.0                        # sesudah ini: angin mengecil, dengung membesar
+@export var titik_lift: Node2D          # kaki Aksa sesudah keluar lift (akhir Adegan 1)
+@export var titik_jurnal: Node2D        # kaki Aksa di platform fragmen arsip
+
 
 var lagu: AudioStreamPlayer
 var _angin: AudioStreamPlayer
@@ -75,10 +78,26 @@ func musik_tegang(ya: bool, lama := 1.5) -> void:
 		create_tween().tween_property(lagu, "volume_db", _db_lagu, lama * 2.0)
 
 # ------------------------------------------------------------------ jurang (Adegan 2 rintangan 2)
+var _sedang_tumbang := false
+
 func _jatuh(b: Node) -> void:
 	var titik: Vector2 = $Koridor/TitikKembali.global_position
 	if b == _pemain:
-		_kembalikan_pemain(titik)
+		if _sedang_tumbang:
+			return
+		_sedang_tumbang = true
+		_pemain.terkunci = true
+		_pemain.velocity = Vector2.ZERO
+		if _pemain.has_method("tumbang"):
+			_pemain.tumbang()
+		await (Engine.get_main_loop() as SceneTree).create_timer(0.6).timeout
+		if not is_instance_valid(_pemain):
+			_sedang_tumbang = false
+			return
+		
+		await kembali_ke_lift()
+		_pemain.terkunci = false
+		_sedang_tumbang = false
 	elif b.is_in_group("alya"):
 		b.global_position = titik + Vector2(-50, -30)
 		b.velocity = Vector2.ZERO
@@ -93,16 +112,19 @@ func _kembalikan_pemain(titik: Vector2) -> void:
 	lapis.add_child(r)
 	add_child(lapis)
 	var tw := r.create_tween()
-	tw.tween_property(r, "color:a", 1.0, 0.2)
+	tw.tween_property(r, "color:a", 1.0, 0.5)
 	await tw.finished
 	if not is_instance_valid(_pemain):
 		return
+	
 	# origin Aksa +-142 px di atas kaki
 	_pemain.global_position = titik + Vector2(-70, -142)
 	_pemain.velocity = Vector2.ZERO
 	var cam := _pemain.get_node_or_null("Camera2D") as Camera2D
 	if cam:
 		cam.reset_smoothing()
+	if _pemain.has_method("bangkit"):
+		_pemain.bangkit()
 	await (Engine.get_main_loop() as SceneTree).create_timer(0.15).timeout
 	if is_instance_valid(r):
 		var tw2 := r.create_tween()
@@ -111,3 +133,20 @@ func _kembalikan_pemain(titik: Vector2) -> void:
 	var nara = get_tree().get_first_node_in_group("nara")
 	if nara and not nara.sibuk():
 		nara.bicara("Lubangnya terlalu lebar. Coba lompat dua kali, Aksa.", 2.4)   # BUKAN dari naskah
+
+# ------------------------------------------------------------------ checkpoint tumbang
+func kembali_ke_lift() -> void:
+	await _ke_checkpoint(titik_lift)
+
+func kembali_ke_jurnal() -> void:
+	await _ke_checkpoint(titik_jurnal)
+
+func _ke_checkpoint(titik: Node2D) -> void:
+	if titik == null:
+		await _kembalikan_pemain($Koridor/TitikKembali.global_position)
+		return
+	var alya = get_tree().get_first_node_in_group("alya")
+	if alya:
+		alya.global_position = titik.global_position + Vector2(-50, -30)
+		alya.velocity = Vector2.ZERO
+	await _kembalikan_pemain(titik.global_position)

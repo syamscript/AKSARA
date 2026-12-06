@@ -264,6 +264,15 @@ func tumbang() -> void:
 func bangkit() -> void:
 	player_ui.rotation = 0.0
 	player_ui.modulate = Color.WHITE
+	_shift_t = -1.0
+	_hindar_sisa = 0.0
+	_hindar_jeda = 0.0
+	_dorong_sisa = 0.0
+	menghindar = false
+	is_running = false
+	last_tap_time = 0.0
+	last_tap_direction = 0.0
+	velocity = Vector2.ZERO
 	player_ui.play("fight" if mode_fight else "idle")
 
 # --- menghindar & terdorong (tanpa HP) ---
@@ -272,6 +281,8 @@ func bangkit() -> void:
 func _proses_hindar_dorong(delta: float) -> bool:
 	_hindar_jeda = maxf(_hindar_jeda - delta, 0.0)
 	if Input.is_action_just_pressed("lari"):
+		_shift_t = 0.0
+	elif Input.is_action_pressed("lari") and _shift_t < 0.0:
 		_shift_t = 0.0
 	elif Input.is_action_pressed("lari") and _shift_t >= 0.0:
 		_shift_t += delta

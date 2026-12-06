@@ -18,8 +18,6 @@ const WARNA_BENAR := Color(0.45, 1.0, 0.55)
 const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const JARAK_HINDAR := 56.0             # px mundur saat HINDAR berhasil (opsi gerak_hindar)
 const KAMERA_TURUN := 40.0
-const SCENE_MENU := "res://Scene/opening.tscn"
-const FONT_JUDUL := preload("res://Umum/Font/pixelify_judul.tres")   # font judul AKSARA di menu
 
 var manager: CombatManager
 var aktif := false
