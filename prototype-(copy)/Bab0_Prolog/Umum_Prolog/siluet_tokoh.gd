@@ -1,6 +1,6 @@
-# Tokoh Prolog yang BELUM punya sprite (Aron, Dr. Sagara, anggota ekspedisi, penjaga) - tampil sebagai SILUET SEMENTARA.
-# Gambar sementara: warga "Echo" dari Warped City 2 (ansimuz, CC0), digelapkan. Sprite tim tinggal mengisi `frames_tim`
-# (animasi "diam" & "jalan") - kode adegan tidak perlu diubah.
+# Tokoh Prolog (Aron, Dr. Sagara, penjaga bot). Sprite tim: `frames_tim` (animasi "diam" & "jalan", sel 64x64, kaki di dasar
+# sel, menghadap kanan) dari lembar NPC buatan tim (Umum_Prolog/Gambar/Tokoh/npc_tim.png, alat_bantu/buat_tokoh_prolog.py).
+# Tanpa frames_tim: SILUET SEMENTARA warga "Echo" Warped City 2 (ansimuz, CC0), digelapkan.
 # Dipakai Percakapan.putar sebagai `sumber` (meta "kepala", "warna", "gaya" diisi di scene).
 extends Node2D
 
@@ -23,7 +23,7 @@ var arah := -1.0
 func _ready() -> void:
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = frames_tim if frames_tim else _buat_frames()
-	sprite.offset = Vector2(0, -40)
+	sprite.offset = Vector2(0, -40) if frames_tim == null else Vector2(0, -32)
 	sprite.modulate = warna if frames_tim == null else Color.WHITE
 	sprite.play("diam")
 	add_child(sprite)
@@ -35,7 +35,7 @@ func _ready() -> void:
 	tepi.color = Color(1.0, 0.75, 0.55)
 	tepi.position = Vector2(0, -36)
 	add_child(tepi)
-	if senjata:
+	if senjata and frames_tim == null:         # sprite tim sudah menggambar senjatanya
 		_laras = Line2D.new()
 		_laras.points = PackedVector2Array([Vector2(0, 0), Vector2(16, -1)])
 		_laras.width = 3.0

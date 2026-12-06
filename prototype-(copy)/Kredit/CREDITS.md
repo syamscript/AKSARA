@@ -26,6 +26,7 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Animasi pukulan Aksa (`Umum/Aksa/Gambar/aksa_pukul.png`, 7 frame 64×64) | Fight Mode Bab 1 (`Umum_Bab1/fight_mode.gd`, animasi "serang") |
 | Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
 | Bingkai Jurnal Arsip dengan Aksa mengintip (`Umum/Arsip/Gambar/bingkai_jurnal.png`, 98×81, dibuat anggota tim) | panel Jurnal Arsip [J] (`Umum/Arsip/jurnal_hud.gd`), diperbesar 3× |
+| Lembar NPC Prolog (`Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/npc_tim.png`, sel 64×64, dibuat anggota tim): Dr. Sagara, Aron (diam & lari), penjaga bot; juga 3 NPC lain yang belum dipakai | tokoh Prolog Adegan 4 & 6 (`Umum_Prolog/siluet_tokoh.gd`, slot `frames_tim`); bot yang sama diwarnai ulang toska/karat = mutan bot terinfeksi Prolog (`Umum_Prolog/Gambar/Mutan/`) |
 
 ## 1a. Aset pihak luar berlisensi khusus (bukan CC0)
 Teks/ketentuan lisensi tiap baris ada di folder `Kredit/Lisensi/`.
@@ -345,7 +346,7 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 | Prolog: aksara emas di lengan (Resonansi), akar & serat cahaya mutan, kerucut pandang, goresan hitungan hari, kaca observasi, kamera pengawas, interkom, panel pintu, tembakan energi Aron, ceruk dinding, pintu pembatas, kotak kaca & kain, sel cadangan, jalur energi, bar arus, pagar & penyangga dek, tuas lift, langit fajar (GradientTexture2D), judul AKSARA | `Bab0_Prolog/Umum_Prolog/*.gd`, `Bab0_Prolog/Adegan3_*`, `Adegan4_*`, `prolog_saranjana.tscn` | Line2D / ColorRect / Polygon2D / PointLight2D. **Slot tim** (sprite tokoh: `frames_tim`) |
 
 ## 6. Perlu dikonfirmasi tim
-- **Repo GitHub harus dijadikan privat** (keputusan tim 6 Des 2026): file asli CraftPix Clouds dan Golems Pack (MonoPixelArt) tidak boleh disebarkan ulang sebagai aset lepas. Memakainya di game rilis (itch.io) boleh. Anggota tim & dosen diundang sebagai collaborator.
+- **Repo GitHub harus dijadikan privat** (keputusan tim 6 Des 2026): file asli CraftPix Clouds, Golems Pack (MonoPixelArt) tidak boleh disebarkan ulang sebagai aset lepas. Memakainya di game rilis (itch.io) boleh. Anggota tim & dosen diundang sebagai collaborator.
 - Aset praktikum (bagian 1b): asal pastinya ditanyakan ke dosen/asisten.
 - **Evil Tree (Jose Moyano)**: halaman itch.io tidak mencantumkan lisensi. Sebelum rilis, kirim pesan ke pembuat (komentar di halaman aset) untuk meminta izin dipakai & dipotong di AKSARA; simpan jawabannya di `Kredit/Lisensi/JoseMoyano_Evil-Tree.txt`. Bila tidak diizinkan, `sang_penjaga.gd` kembali ke susunan potongan lama cukup dengan mengosongkan `frames_tim` di `bab2_sanctum.tscn`.
 - Selesai 6 Des 2026: font demo diganti Pixelify Sans + Silkscreen (OFL); Prolog Adegan 1–2 jadi layar teks. Golem tetap Golems Pack (MonoPixelArt), dipakai apa adanya (tidak boleh diubah) — sama di Adegan 3 dan 4.

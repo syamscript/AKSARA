@@ -19,8 +19,8 @@ melewati kontrol dasar yang sudah diajarkan Prolog. Adegan 1–2 kini dibaca pem
 ## Keputusan tim (5 Des 2026)
 | Hal | Keputusan |
 |---|---|
-| Tokoh tanpa sprite (Aron, Dr. Sagara, penjaga di Adegan 4 & 6) | Adegan 1–2 jadi layar teks (tanpa tokoh). Adegan 3–7: **siluet sementara** dari aset CC0 (`Umum_Prolog/siluet_tokoh.gd`); sprite tim tinggal mengisi `frames_tim` |
-| Mutan manusia-akar | `Umum_Prolog/mutan_akar.gd` (siluet The Guard + akar & serat cahaya digambar script); sprite tim: `frames_tim` |
+| Tokoh Aron, Dr. Sagara, penjaga (Adegan 4 & 6) | Adegan 1–2 jadi layar teks (tanpa tokoh). Adegan 3–7: **sprite tim** (lembar NPC `Umum_Prolog/Gambar/Tokoh/npc_tim.png`, 6 Des 2026) lewat `frames_tim` di `Umum_Prolog/siluet_tokoh.gd`: Aron (diam & lari), Sagara (diam; jalan memakai diam), penjaga bot. Sagara/Aron "terluka" dari naskah belum digambar |
+| Mutan | **Bot terinfeksi** (keputusan tim 6 Des 2026, menggantikan "tubuh manusia yang ditumbuhi akar"): bot dari lembar NPC tim diwarnai ulang toska/karat (`Umum_Prolog/Gambar/Mutan/`) lewat `frames_tim` di `Umum_Prolog/mutan_akar.gd`; cahaya serat toska & mata merah, tanpa garis akar. Mekanik (patroli, ceruk, menerjang, ditembak Aron) tidak berubah |
 | [S] Jongkok & [W] Panjat (belum ada di `Script/player.gd`) | **diganti di Prolog**: bersembunyi di ceruk dengan [E]; ventilasi dicapai dengan lompat ganda. `player.gd` tidak diubah |
 | Adegan 7 (naskah belum punya dialog) | sinematik tanpa dialog: lift turun menembus awan, judul AKSARA, lanjut ke Bab 1 |
 | Tombol [Mulai] | diarahkan ke Prolog; tutorial kontrol dasar pindah ke Prolog (Bab 1 tetap mengajarkan lari, baca fragmen, jurnal) |
@@ -43,3 +43,8 @@ Gravitasi proyek 2300: satu lompatan ±66 px, lompat ganda ±130 px (pijakan 3 t
 | 6304–6400 | Lift kargo (x 6352), tiang tambat x 6400+ |
 
 Uji: `alat_bantu/uji_prolog_tahap1.gd` (Adegan 3–6; headless atau xvfb untuk foto).
+
+## Keputusan tim 6 Des 2026: efek Resonansi
+Garis zigzag kuning di lengan Aksa (Adegan 3 panel pintu, Adegan 5 kotak kaca & membawa arus) diganti `Umum_Prolog/efek_resonansi.gd`:
+cincin cahaya emas di telapak, empat titik aksara mengorbit, guratan aksara berdenyut ke arah siku, serbuk cahaya naik.
+Efek mengikuti arah hadap Aksa saat membawa arus.
