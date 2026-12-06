@@ -73,6 +73,9 @@ Skema yang disetujui: `Dokumen/skema_a6.png`, `Dokumen/skema_sang_penjaga.png` (
 - **Tubuh Sang Penjaga = pohon jahat "Evil Tree"** (Jose Moyano, `Gambar/penjaga_*.png`, `penjaga_frames.tres`), skala 4,5 (±216 px).
   Dipasang lewat slot `frames_tim` di `sang_penjaga.gd`; potongan lama (kaki, rangka, badan, lapisan, lengan, kepala) disembunyikan.
   **Mekanik tidak berubah**: 3 simpul tubuh tetap tampil, gelombang/duri/jeda/kumpul energi sama.
+  Simpul tubuh = kristal getah kecil (Hexagonal Gemstones, binarystep, CC0) yang tertanam di kulit pohon: mahkota kiri, dahi kanan,
+  batang kiri (ikut tercermin saat pohon menghadap kiri). Tiap frame sprite rata dasar supaya akar selalu menapak tanah;
+  hentakan = tubuh memendek lalu kembali (tidak melompat), berlutut = merunduk tanpa masuk ke tanah.
   | Aksi | Animasi |
   |---|---|
   | diam / berlutut (pelan) | diam |

@@ -22,6 +22,9 @@ const BUNYI_GERAM := preload("res://SFX/Environment/metal_debris_02.wav")
 const BUNYI_GOYAH := preload("res://SFX/Environment/rubble_fall_02.wav")
 const TEX_CAHAYA := preload("res://Umum/Cahaya/cahaya_radial.tres")
 const KULIT := preload("res://Bab1_GerbangKhatulistiwa/Gambar/kulit_akar.png")
+const TEX_SIMPUL_POHON := preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/Gambar/kristal_mutan.png")
+# simpul tubuh di atas sprite pohon: tertanam di kulit kayu (mahkota kiri, dahi kanan, batang kiri), koordinat Tubuh
+const SIMPUL_POHON := [Vector2(-22, -120), Vector2(28, -96), Vector2(-20, -48)]
 
 @export var lantai_y := 640.0
 @export var x_kiri := 640.0              # dinding arena
@@ -75,6 +78,13 @@ func _pasang_pohon() -> void:
 	_pohon.offset = Vector2(0, -frames_tim.get_frame_texture("diam", 0).get_height() / 2.0)
 	tubuh.add_child(_pohon)
 	tubuh.move_child(_pohon, 0)                  # di belakang simpul & cahaya
+	# simpul: kristal getah kecil yang tertanam di kulit pohon (bukan panel logam)
+	for i in simpul_tubuh.size():
+		var sp := simpul_tubuh[i] as Sprite2D
+		sp.texture = TEX_SIMPUL_POHON
+		sp.scale = Vector2(0.55, 0.55)
+		sp.position = SIMPUL_POHON[i]
+		sp.rotation = 0.35 if i % 2 == 0 else -0.3
 	_pohon.animation_finished.connect(func(): if not _tenang: _anim("diam"))
 	_anim("diam")
 
@@ -84,6 +94,9 @@ func _anim(nama: String, arah := 0.0) -> void:
 		return
 	if arah != 0.0:
 		_pohon.flip_h = arah < 0.0             # efek tebasan di lembar asli mengarah ke kanan
+		for i in simpul_tubuh.size():          # simpul ikut cermin bersama sprite
+			var p: Vector2 = SIMPUL_POHON[i]
+			(simpul_tubuh[i] as Node2D).position = Vector2(-p.x if _pohon.flip_h else p.x, p.y)
 	_pohon.play(nama)
 
 func _cari_pemain() -> void:
@@ -173,8 +186,13 @@ func berlutut() -> void:
 			g.queue_free()
 	_gelombang.clear()
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	tw.tween_property(tubuh, "position:y", 46.0, 1.4)
-	tw.tween_property(tubuh, "rotation", 0.06, 1.4)
+	if _pohon:
+		# sprite pohon: tetap menapak, merunduk (memendek & condong) tanpa masuk ke tanah
+		tw.tween_property(tubuh, "scale", Vector2(1.04, 0.88), 1.4)
+		tw.tween_property(tubuh, "rotation", 0.05, 1.4)
+	else:
+		tw.tween_property(tubuh, "position:y", 46.0, 1.4)
+		tw.tween_property(tubuh, "rotation", 0.06, 1.4)
 	tw.tween_property(kepala, "position", _kepala_dasar + Vector2(10, 26), 1.4)
 	for s in simpul_tubuh:
 		tw.tween_property(s, "modulate", Color(0.6, 1.5, 1.4), 1.6)
@@ -248,8 +266,13 @@ func _hentakan() -> void:
 	_bunyi(BUNYI_HENTAK, -2.0)
 	_anim("raung")
 	var tw := create_tween()
-	tw.tween_property(tubuh, "position:y", -14.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(tubuh, "position:y", 0.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if _pohon:
+		# sprite pohon: akar tetap menapak tanah; hentakan = tubuh memendek lalu kembali (titik pangkal di kaki)
+		tw.tween_property(tubuh, "scale", Vector2(1.05, 0.92), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(tubuh, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	else:
+		tw.tween_property(tubuh, "position:y", -14.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(tubuh, "position:y", 0.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
 	_buat_gelombang(-1.0, laju_hentakan, 50.0, true)
 	_buat_gelombang(1.0, laju_hentakan, 50.0, true)
