@@ -24,11 +24,9 @@ const BUNYI_KILAT := preload("res://SFX/Resonansi/resonance_activate.wav")
 @export var tujuan_lawan := "Kalahkan mutan"            # BUKAN dari naskah (teks HUD)
 @export var tujuan_akhir := "Masuki aula utama"                            # BUKAN dari naskah (teks HUD)
 @export var x_berhenti := 3730.0        # kaki Aksa saat mutan jatuh
-@export var x_mayat := 3862.0           # kaki Aksa setelah berguling ke mayat penjaga
-
+@export var posisi_ulang := Vector2(0.0, 0.0)   # <- isi dengan Position Player di awal Adegan 2 dari Inspector
 @onready var pintu_masuk: Node2D = get_node("../Koridor/PintuDekontaminasi")
 @onready var ventilasi: Node2D = get_node("../Dekontaminasi/Ventilasi")
-
 @onready var pintu_aula: Node2D = get_node("../Dekontaminasi/PintuAula")
 
 var _akar: Node2D
@@ -163,7 +161,7 @@ func _masuk(b: Node) -> void:
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		_pemain.velocity = Vector2.ZERO
-		_pemain.global_position = Vector2(pintu_masuk.global_position.x - 90.0, 612.0)
+		_pemain.global_position = get_node("../Koridor/TitikKembali").global_position + Vector2(-70, -142)
 		PintuGeser.buka(pintu_masuk.get_node("Daun"), 1.0)
 		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 		pintu_terbuka = true
@@ -201,7 +199,8 @@ func _masuk(b: Node) -> void:
 	_pemain.terkunci = true
 	_pemain.boleh_menghindar = false
 	_pemain.velocity = Vector2.ZERO
-	mutan.serang_visual(18.0)
+	var x_sasaran := _kaki().x
+	mutan.terjang_ke(x_sasaran)
 	await _tunggu(0.08)        # ancang-ancang: pukulan belum diluncurkan
 	# time stop dimulai tepat saat mutan hendak meluncurkan pukulan; sisa terjangan melambat
 	time_stop_mulai()
@@ -209,7 +208,17 @@ func _masuk(b: Node) -> void:
 	# fase lambat pertama: belum boleh menghindar, Shift ditekan sekarang menghanguskan kesempatan (anti-spam)
 
 	var waktu := 0.0
-	while waktu < 0.25 and not _pemain.menghindar:
+	while waktu < 0.40:
+		if Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT):
+			kesempatan_hangus = true
+		await _tunggu(0.05)
+		waktu += 0.05
+	# jendela perfect dodge: Shift hanya sah 0,60 detik terakhir sebelum pukulan mengenai Aksa
+	if not kesempatan_hangus:
+		_pemain.terkunci = false
+		_pemain.boleh_menghindar = true
+
+	while waktu < 0.60 and not _pemain.menghindar:
 		await _tunggu(0.05)
 		waktu += 0.05
 	_tutup_petunjuk()
@@ -242,7 +251,7 @@ func _masuk(b: Node) -> void:
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		_pemain.velocity = Vector2.ZERO
-		_pemain.global_position = Vector2(pintu_masuk.global_position.x - 90.0, 612.0)
+		_pemain.global_position = get_node("../Koridor/TitikKembali").global_position + Vector2(-70, -142)
 		PintuGeser.buka(pintu_masuk.get_node("Daun"), 1.0)
 		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 		pintu_terbuka = true

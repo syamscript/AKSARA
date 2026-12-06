@@ -225,7 +225,7 @@ func _jalan_keluar() -> void:
 	_berjalan = true
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	aksa.flip_h = false
-	aksa.play("walk_R")
+	aksa.play("walk")
 	var tujuan := x_keluar - _kaki_off().x
 	var lama := maxf(absf(tujuan - _pemain.global_position.x) / 120.0, 0.3)
 	var tw := create_tween()
@@ -318,6 +318,11 @@ func _kunci(kunci: bool) -> void:
 	if aksa and kunci:
 		aksa.flip_h = false
 		aksa.play("idle")
+	if _alya and kunci:
+		var s_alya := _alya.get_node_or_null("Sprite") as AnimatedSprite2D
+		if s_alya and s_alya.sprite_frames.has_animation("diam"):
+			s_alya.play("diam")
+		
 
 func _kaki_off() -> Vector2:
 	var s := _pemain.get_node("CollisionShape2D") as CollisionShape2D

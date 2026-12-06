@@ -120,6 +120,14 @@ func jalan_ke(x: float, kecepatan := 70.0) -> void:
 	await tw.finished
 	_sprite.play("idle")
 
+## Menerjang ke x tujuan lalu tinggal di sana (tidak kembali seperti serang_visual).
+func terjang_ke(x_tujuan: float, lama := 0.33) -> void:
+	hadap(x_tujuan - global_position.x)
+	_sprite.play("attack")
+	var tw := create_tween()
+	tw.tween_property(self, "global_position:x", x_tujuan, lama)
+	await tw.finished
+	_sprite.play("idle")
 
 ## Setelah tumbang: memudar lalu hilang.
 func padam(lama := 0.8) -> void:

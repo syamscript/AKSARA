@@ -17,12 +17,15 @@ const WARNA_TOMBOL := Color(0.45, 0.92, 0.88)
 const WARNA_BENAR := Color(0.45, 1.0, 0.55)
 const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const JARAK_HINDAR := 56.0             # px mundur saat HINDAR berhasil (opsi gerak_hindar)
+const KAMERA_TURUN := 40.0
 
 var manager: CombatManager
 var aktif := false
 var gagal_pertama := true
 var _pemain: CharacterBody2D
 var _monster: Node2D
+var _kam: Camera2D
+var _kam_y := 0.0
 var _opsi := {}
 var _kotak: PanelContainer
 var _chip: Label
@@ -81,7 +84,10 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		_pemain.bangkit()
 	_pemain.velocity = Vector2.ZERO
 	_hadapkan()
-	
+	_kam = _pemain.get_node_or_null("Camera2D") as Camera2D
+	if _kam:
+		_kam_y = _kam.position.y
+		create_tween().tween_property(_kam, "position:y", _kam_y + KAMERA_TURUN, 0.35)
 	visible = true
 	aktif = true
 	
@@ -101,6 +107,8 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		aktif = true
 	aktif = false
 	visible = false
+	if is_instance_valid(_kam):
+		create_tween().tween_property(_kam, "position:y", _kam_y, 0.35)
 	if is_instance_valid(_monster) and _monster.has_method("tumbang"):
 		if is_instance_valid(_pemain):
 			_pemain.set("mode_fight", false)
@@ -116,6 +124,8 @@ func _pasang_pukulan() -> void:
 
 func hentikan() -> void:
 	aktif = false
+	if is_instance_valid(_kam):
+		_kam.position.y = _kam_y
 	manager.hentikan()
 	visible = false
 
@@ -210,6 +220,7 @@ func _hadapkan() -> void:
 		aksa.flip_h = not kanan
 	if _monster.has_method("hadap"):
 		_monster.hadap(-1.0 if kanan else 1.0)
+
 
 # ------------------------------------------------------------------ tampilan
 func _bangun_ui() -> void:
