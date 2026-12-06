@@ -1,10 +1,11 @@
 # PROLOG - ADEGAN 5: RUANG ARTEFAK  (gameplay, Sayap Artefak, Saranjana 3187)
 # Naskah: Prolog Adegan 5 - puzzle aliran energi dengan Resonansi, petunjuk [R]; Nara bergabung. Urutan:
-#   1. Rak pecah, benda kuno berserakan, setengah lampu menyala. Kotak kaca berisi kristal terbungkus kain; panel padam
+#   1. Rak pecah, benda kuno berserakan, setengah lampu menyala. Kotak kaca berisi NARA yang tertidur (bola Nara redup melayang;
+#      keputusan tim: menggantikan kristal & kain); panel padam
 #      karena dua simpul mati. [E]: AKSA -> Resonansi: arus berpindah, simpul 1 lalu 2 menyala.
 #   2. Ruangan bergetar, kristal berdenyut seirama detak jantung, kaca retak. AKSA. Cahaya memadat menjadi NARA
 #      (bola cahaya Nara yang dipakai di semua bab). NARA / AKSA (persis naskah).
-#   3. Aksa mengambil kristal: "Kristal Inti diperoleh." Pintu Dek Tambat-9 terkunci (tiga simpul mati). Prompt [R] Petunjuk.
+#   3. Nara keluar dari kotak kaca: "Nara bergabung." (naskah: "Kristal Inti diperoleh.", diganti keputusan tim) Pintu Dek Tambat-9 terkunci (tiga simpul mati). Prompt [R] Petunjuk.
 #      NARA / AKSA / NARA (persis naskah).
 #   4. Puzzle tiga simpul: ambil arus dari SEL CADANGAN (kiri) dengan [E], bawa ke simpul (lantai, konduit bawah, konduit atas)
 #      lalu [E] - satu per satu, sebelum arus memudar. [R] menyorot jalur energi yang masih hidup. Tanpa HP.
@@ -30,6 +31,8 @@ const BUNYI_PINTU := preload("res://SFX/Interaction/door_open_02.wav")
 
 @onready var ruang: Node2D = get_node("../Artefak")
 
+var _tidur_berdenyut := true      # Nara tertidur di kotak kaca (sebelum dibangunkan)
+var _t_tidur := 0.0
 var nara: Node2D
 var mulai := false
 var puzzle := false
@@ -83,13 +86,15 @@ func _kotak() -> void:
 		await _tunggu(0.6)
 	# ruangan bergetar halus; kristal berdenyut seirama detak jantung Aksa; kaca retak
 	_guncang(2.0)
-	var kristal := ruang.get_node("KotakKaca/Kristal") as Sprite2D
+	var kristal := ruang.get_node("KotakKaca/Kristal") as Sprite2D     # Nara yang tertidur (keputusan tim)
 	var cahaya := ruang.get_node("KotakKaca/Cahaya") as PointLight2D
+	_tidur_berdenyut = false
+	create_tween().tween_property(kristal, "modulate", Color(1, 1, 1, 1), 1.4)   # Nara mulai terjaga
 	var tw := create_tween().set_loops(4)
 	tw.tween_property(cahaya, "energy", 1.6, 0.18)
-	tw.parallel().tween_property(kristal, "scale", Vector2(1.3, 1.3), 0.18)
+	tw.parallel().tween_property(kristal, "scale", Vector2(1.2, 1.2), 0.18)
 	tw.tween_property(cahaya, "energy", 0.6, 0.32)
-	tw.parallel().tween_property(kristal, "scale", Vector2(1.1, 1.1), 0.32)
+	tw.parallel().tween_property(kristal, "scale", Vector2(1.0, 1.0), 0.32)
 	await _tunggu(1.4)
 	_bunyi(BUNYI_KACA, -4.0)
 	(ruang.get_node("KotakKaca/Retak") as CanvasItem).visible = true
@@ -99,7 +104,8 @@ func _kotak() -> void:
 	_bunyi(BUNYI_KRISTAL, -4.0)
 	nara = NARA.instantiate()
 	_akar.add_child(nara)
-	nara.global_position = kristal.global_position + Vector2(0, -20)
+	nara.global_position = kristal.global_position                 # bola yang tertidur itulah Nara: kini terbangun & terangkat
+	kristal.visible = false
 	nara.pindah_ke(ruang.get_node("TitikNara").global_position + Vector2(0, -40))
 	nara.menyala_penuh(3.0)
 	_kilat_layar(Color(0.5, 1.0, 0.95, 0.5))
@@ -116,12 +122,10 @@ func _kotak() -> void:
 		"NARA|Karena kaulah yang membangunkanku. Dan karena kurasa aku tidak ditinggalkan di sini tanpa alasan.",
 	])
 	efek.queue_free()
-	# Aksa mengambil kristal
-	kristal.visible = false
-	(ruang.get_node("KotakKaca/Kain") as CanvasItem).visible = false
+	# Nara keluar dari kotak kaca dan ikut Aksa
 	cahaya.energy = 0.0
 	_bunyi(BUNYI_KRISTAL, -6.0)
-	PetunjukLayar.spanduk(self, "Kristal Inti diperoleh.", 2.0)       # naskah: notifikasi
+	PetunjukLayar.spanduk(self, "Nara bergabung.", 2.0)       # naskah: "Kristal Inti diperoleh." (diganti keputusan tim, lihat SPEK)
 	nara.pindah_ke(null)
 	await _tunggu(1.6)
 	# pintu ke Dek Tambat-9 terkunci: tiga simpul energinya mati. Prompt [R] Petunjuk
@@ -157,6 +161,11 @@ func _sorot_jalur() -> void:
 	_sorot = 4.0
 
 func _process(delta: float) -> void:
+	_t_tidur += delta
+	if _tidur_berdenyut:
+		var k := ruang.get_node("KotakKaca/Kristal") as Sprite2D
+		k.position.y = -30.0 + sin(_t_tidur * 1.2) * 2.0
+		k.modulate.a = 0.75 + 0.15 * sin(_t_tidur * 0.9)
 	if _sorot > 0.0:
 		_sorot -= delta
 		var jalur := ruang.get_node("Jalur") as CanvasItem

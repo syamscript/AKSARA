@@ -1,11 +1,11 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dwvs5pppaxdf1"]
 
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_diam.png" id="1"]
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_jalan.png" id="2"]
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_serang.png" id="3"]
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_raung.png" id="4"]
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_kena.png" id="5"]
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_tumbang.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://c66w2kgxog48f" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_diam.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://5to3gvebl5xh" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_jalan.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://42c7q3q7trwj" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_serang.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://btokjgtf7h6j1" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_raung.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://byhjw07puwamh" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_kena.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://c78vgsf5l8536" path="res://Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/penjaga_tumbang.png" id="6"]
 
 [sub_resource type="AtlasTexture" id="diam_0"]
 atlas = ExtResource("1")
@@ -47,25 +47,17 @@ region = Rect2(256, 0, 64, 48)
 atlas = ExtResource("2")
 region = Rect2(320, 0, 64, 48)
 
-[sub_resource type="AtlasTexture" id="serang_0"]
-atlas = ExtResource("3")
+[sub_resource type="AtlasTexture" id="kena_0"]
+atlas = ExtResource("5")
 region = Rect2(0, 0, 64, 48)
 
-[sub_resource type="AtlasTexture" id="serang_1"]
-atlas = ExtResource("3")
+[sub_resource type="AtlasTexture" id="kena_1"]
+atlas = ExtResource("5")
 region = Rect2(64, 0, 64, 48)
 
-[sub_resource type="AtlasTexture" id="serang_2"]
-atlas = ExtResource("3")
+[sub_resource type="AtlasTexture" id="kena_2"]
+atlas = ExtResource("5")
 region = Rect2(128, 0, 64, 48)
-
-[sub_resource type="AtlasTexture" id="serang_3"]
-atlas = ExtResource("3")
-region = Rect2(192, 0, 64, 48)
-
-[sub_resource type="AtlasTexture" id="serang_4"]
-atlas = ExtResource("3")
-region = Rect2(256, 0, 64, 48)
 
 [sub_resource type="AtlasTexture" id="raung_0"]
 atlas = ExtResource("4")
@@ -131,17 +123,25 @@ region = Rect2(896, 0, 64, 48)
 atlas = ExtResource("4")
 region = Rect2(960, 0, 64, 48)
 
-[sub_resource type="AtlasTexture" id="kena_0"]
-atlas = ExtResource("5")
+[sub_resource type="AtlasTexture" id="serang_0"]
+atlas = ExtResource("3")
 region = Rect2(0, 0, 64, 48)
 
-[sub_resource type="AtlasTexture" id="kena_1"]
-atlas = ExtResource("5")
+[sub_resource type="AtlasTexture" id="serang_1"]
+atlas = ExtResource("3")
 region = Rect2(64, 0, 64, 48)
 
-[sub_resource type="AtlasTexture" id="kena_2"]
-atlas = ExtResource("5")
+[sub_resource type="AtlasTexture" id="serang_2"]
+atlas = ExtResource("3")
 region = Rect2(128, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="serang_3"]
+atlas = ExtResource("3")
+region = Rect2(192, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="serang_4"]
+atlas = ExtResource("3")
+region = Rect2(256, 0, 64, 48)
 
 [sub_resource type="AtlasTexture" id="tumbang_0"]
 atlas = ExtResource("6")
@@ -178,7 +178,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("diam_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"diam",
 "speed": 6.0
 }, {
@@ -201,29 +201,23 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("jalan_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jalan",
 "speed": 9.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("serang_0")
+"texture": SubResource("kena_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("serang_1")
+"texture": SubResource("kena_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("serang_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("serang_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("serang_4")
+"texture": SubResource("kena_2")
 }],
-"loop": false,
-"name": &"serang",
-"speed": 12.0
+"loop": 0,
+"name": &"kena",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -274,23 +268,29 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("raung_15")
 }],
-"loop": false,
+"loop": 0,
 "name": &"raung",
 "speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("kena_0")
+"texture": SubResource("serang_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("kena_1")
+"texture": SubResource("serang_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("kena_2")
+"texture": SubResource("serang_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("serang_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("serang_4")
 }],
-"loop": false,
-"name": &"kena",
-"speed": 8.0
+"loop": 0,
+"name": &"serang",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -308,7 +308,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("tumbang_4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"tumbang",
 "speed": 7.0
 }]

@@ -7,7 +7,7 @@
 | `Bab0_Prolog/Adegan2_Pulang/` | Prolog (Adegan 2) | Sinematik dermaga Saranjana, nama "Aksa", montase 17 tahun. Lihat `SPEK_ADEGAN2.md` |
 | `Bab0_Prolog/Adegan3_KapsulObservasi/` | Prolog (Adegan 3) | Bangun di kapsul observasi, interkom Dr. Sagara, kaca observasi & terminal (opsional), Resonansi pertama membuka pintu, bisikan "Subjek 07". Lihat `SPEK_ADEGAN3.md` |
 | `Bab0_Prolog/Adegan4_KoridorSektor07/` | Prolog (Adegan 4) | Koridor rusak, bersembunyi di ceruk dari mutan berpatroli, ventilasi (lompat ganda), [Shift] menghindar, Aron & kisah ekspedisi, pintu pembatas. Lihat `SPEK_ADEGAN4.md` |
-| `Bab0_Prolog/Adegan5_RuangArtefak/` | Prolog (Adegan 5) | Kotak kaca & Kristal Inti, Nara bangun, puzzle tiga simpul (bawa arus dari sel cadangan, [R] sorot jalur). Lihat `SPEK_ADEGAN5.md` |
+| `Bab0_Prolog/Adegan5_RuangArtefak/` | Prolog (Adegan 5) | Kotak kaca berisi Nara yang tertidur, Nara bangun, puzzle tiga simpul (bawa arus dari sel cadangan, [R] sorot jalur). Lihat `SPEK_ADEGAN5.md` |
 | `Bab0_Prolog/Adegan6_DekTambat9/` | Prolog (Adegan 6) | Langit fajar, konfrontasi Dr. Sagara, Aron & Alya, mutan naik ke dek, gelang lima nama, pintu lift menutup. Lihat `SPEK_ADEGAN6.md` |
 | `Bab0_Prolog/Adegan7_Turun/` | Prolog (Adegan 7) | Lift turun menembus awan, judul AKSARA, lanjut ke Bab 1. Lihat `SPEK_ADEGAN7.md` |
 | `Bab0_Prolog/Umum_Prolog/` | Prolog | Pembantu adegan, siluet tokoh sementara, mutan akar, ceruk, tutorial kontrol Prolog |

@@ -6,7 +6,7 @@
 #      sementara) muncul dari pintu dek. SAGARA / AKSA (persis naskah).
 #   3. Aron & Alya muncul dari lorong samping, senapan Aron terarah pada penjaga. ARON / SAGARA / ALYA / SAGARA / ARON.
 #   4. Mutan memanjat naik ke dek; penjaga panik, tembakan, dek berguncang. SAGARA / ARON / AKSA / ALYA.
-#   5. Aron memasangkan gelang komunikasi berukir lima nama ke lengan Aksa; kristal dipasang ke gelang, Nara muncul
+#   5. Aron memasangkan gelang komunikasi berukir lima nama ke lengan Aksa; Nara menyatu dengan gelang, muncul
 #      di atas pergelangan: "Perangkat Komunikasi diperoleh." Dialog perpisahan (persis naskah).
 #   6. Aron menarik tuas; pintu lift menutup. Aron berbalik menghadapi mutan; Sagara berlari ke tepi, tatapan bertemu,
 #      Sagara mengucapkan sesuatu tanpa suara; tembakan, kilatan; pintu lift tertutup rapat. AKSA "ARON!"
@@ -126,7 +126,7 @@ func _konfrontasi(b: Node) -> void:
 	# Aron mendorong Aksa & Alya ke arah lift
 	await Percakapan.putar(self, ["ARON|Sekarang, Aksa, Alya! Naik!"], sumber)
 	alya.jaga_di(Vector2(6300.0, 612.0))
-	aron.jalan_ke(6230.0, 160.0)
+	aron.jalan_ke(6160.0, 160.0)
 	await _jalan_ke(6262.0, 150.0)
 	_hadapkan(false)
 	aron.hadap(1.0)
@@ -138,13 +138,13 @@ func _konfrontasi(b: Node) -> void:
 	await _tunggu(2.6)
 	await Percakapan.putar(self, [
 		"ARON|Perangkat komunikasi tim ekspedisi. Aku mengukir lima nama itu sendiri. Mereka yang menemukanmu. Biar mereka ikut turun bersamamu.",
-		"ARON|Itu kristal dari Inti. Wulan menyerahkannya padaku. Aku tidak pernah berani menyentuhnya lagi.",   # (melihat kristal, terdiam)
+		"ARON|Itu cahaya dari Inti. Wulan menyerahkannya padaku. Aku tidak pernah berani menyentuhnya lagi.",   # (melihat Nara, terdiam) naskah: "Itu kristal dari Inti." (diganti keputusan tim, lihat SPEK)
 		"ARON|Alya… jaga dirimu baik-baik, ayah sangat menyayangimu. Aksa aku titipkan Alya padamu.",
 		"ALYA|...",                                                           # (Menangis)
-		"NARA|Lima nama... akan kujaga.",                                     # (dari kristal, pelan)
-		"ARON|Pasang kristalnya di gelang itu. Dia yang akan memandumu.",     # (mengangguk)
+		"NARA|Lima nama... akan kujaga.",                                     # (pelan)
+		"ARON|Satukan cahayanya dengan gelang itu. Dia yang akan memandumu.",     # (mengangguk) naskah: "Pasang kristalnya di gelang itu." (diganti keputusan tim)
 	], sumber)
-	# kristal disisipkan ke gelang: Nara muncul di atas pergelangan
+	# Nara menyatu dengan gelang: muncul di atas pergelangan
 	var nara = get_tree().get_first_node_in_group("nara")
 	if nara:
 		nara.kilat_gelang(4.0)
@@ -186,11 +186,11 @@ func _tembak_penjaga() -> void:
 func _tutup_lift() -> void:
 	var lift := dek.get_node("Lift")
 	# Aksa & Alya masuk lift
-	alya.jaga_di(Vector2(6372.0, 612.0))
-	await _jalan_ke(6340.0, 120.0)
+	alya.jaga_di(Vector2(6322.0, 612.0))       # kabin lift seukuran Bab 1 (192 px); pintu x 6208-6256, ruang berdiri x 6256-6352
+	await _jalan_ke(6276.0, 120.0)
 	_hadapkan(false)
 	# Aron menarik tuas
-	await aron.jalan_ke(6280.0, 120.0)
+	await aron.jalan_ke(6176.0, 120.0)
 	var tuas := dek.get_node("Tuas") as Line2D
 	_bunyi(BUNYI_TUAS, -2.0)
 	tuas.points = PackedVector2Array([Vector2(0, 0), Vector2(0, -30), Vector2(-8, -38)])
@@ -199,11 +199,11 @@ func _tutup_lift() -> void:
 	# pintu pengaman menutup perlahan; Aksa menempel di kaca
 	var pintu := lift.get_node("PintuLift") as Sprite2D
 	pintu.visible = true
-	pintu.modulate.a = 0.55
+	pintu.modulate.a = 0.85
 	pintu.scale = Vector2(2, 0.1)
 	pintu.position.y = -94.0
 	var tw := create_tween()
-	tw.tween_property(pintu, "scale:y", 1.0, 2.6)
+	tw.tween_property(pintu, "scale:y", 2.0, 2.6)
 	tw.parallel().tween_property(pintu, "position:y", -48.0, 2.6)
 	# Aron berbalik menghadapi mutan; Sagara berlari ke tepi, tatapan bertemu
 	aron.jalan_ke(6150.0, 140.0)
@@ -215,7 +215,7 @@ func _tutup_lift() -> void:
 	_kilat_layar()
 	aron.tembak(Vector2(5860.0, 610.0))
 	await tw.finished
-	pintu.modulate.a = 0.9
+	pintu.modulate.a = 1.0
 	_bunyi(BUNYI_TUAS, -4.0)
 	tahap = 3
 	await Percakapan.putar(self, ["AKSA|ARON!"])
