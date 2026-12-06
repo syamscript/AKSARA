@@ -107,9 +107,10 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		if pilihan == "menu":
 			_pemain.set("mode_fight", false)
 			Engine.time_scale = 1.0
-			get_tree().change_scene_to_file(SCENE_MENU)
+			var tree := get_tree()                        # simpan: node ini keluar dari tree saat scene diganti
+			tree.change_scene_to_file(SCENE_MENU)
 			while true:                                   # adegan ini akan dibuang bersama scene lama
-				await get_tree().process_frame
+				await tree.process_frame
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		aktif = true
@@ -122,7 +123,6 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 			_pemain.set("mode_fight", false)
 		_monster.tumbang()
 	return true
-
 
 ## Kalah: panel "AKSA TUMBANG" dengan pilihan Coba Lagi / Kembali ke Menu (teks BUKAN dari naskah).
 func _pilihan_kalah() -> String:
@@ -173,7 +173,14 @@ func _pilihan_kalah() -> String:
 	add_child(tengah)
 	tengah.modulate.a = 0.0
 	create_tween().tween_property(tengah, "modulate:a", 1.0, 0.4)
-	btn_coba.grab_focus()
+	# Fokus di panel, bukan tombol: Spasi/Enter (kebiasaan memajukan dialog / lompat) dulu langsung
+	# memicu "Coba Lagi" sehingga panel hilang sebelum pemain sempat memilih. Panah = pindah fokus.
+	latar.focus_mode = Control.FOCUS_ALL
+	latar.focus_neighbor_left = latar.get_path_to(btn_coba)
+	latar.focus_neighbor_top = latar.get_path_to(btn_coba)
+	latar.focus_neighbor_right = latar.get_path_to(btn_menu)
+	latar.focus_neighbor_bottom = latar.get_path_to(btn_menu)
+	latar.grab_focus()
 	while hasil[0] == "":
 		await get_tree().process_frame
 	tengah.queue_free()
