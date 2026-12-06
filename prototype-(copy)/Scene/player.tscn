@@ -368,7 +368,7 @@ script = ExtResource("1_nohji")
 
 [node name="Aksa" type="AnimatedSprite2D" parent="." unique_id=390679368]
 texture_filter = 1
-position = Vector2(1.3333359, 77.999985)
+position = Vector2(116.666664, 190.4)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6sywf")
 animation = &"idle"
@@ -384,11 +384,12 @@ animation = &"jump"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814921988]
-position = Vector2(1.3333206, 76.49997)
+position = Vector2(116.66666, 188.9)
 shape = SubResource("CapsuleShape2D_jqtso")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=188101892]
 texture_filter = 1
+position = Vector2(118.33333, 76.666664)
 zoom = Vector2(1.6, 1.6)
 process_callback = 0
 limit_enabled = false
