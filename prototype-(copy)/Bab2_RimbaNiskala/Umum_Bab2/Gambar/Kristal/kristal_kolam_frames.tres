@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dix0uaewsju0y"]
 
-[ext_resource type="Texture2D" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/kristal_kolam.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://c5cqvxtjs68j6" path="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/kristal_kolam.png" id="1"]
 
 [sub_resource type="AtlasTexture" id="k0"]
 atlas = ExtResource("1")
@@ -89,7 +89,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("k11")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
