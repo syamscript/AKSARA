@@ -508,7 +508,7 @@ func _bab_selesai() -> void:
 	sub.add_theme_font_size_override("font_size", 9)
 	sub.add_theme_color_override("font_color", Color(0.55, 0.92, 0.86))
 	var ringkasan := Label.new()
-	ringkasan.text = "Fragmen Arsip: %d / %d" % [Arsip.ditemukan.size(), Arsip.total_bab3]
+	ringkasan.text = "Fragmen Arsip: %d / %d" % [Arsip.jumlah_bab("bab3"), Arsip.total_bab("bab3")]
 	ringkasan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ringkasan.add_theme_font_size_override("font_size", 9)
 	ringkasan.add_theme_color_override("font_color", Color(0.75, 0.95, 0.82))

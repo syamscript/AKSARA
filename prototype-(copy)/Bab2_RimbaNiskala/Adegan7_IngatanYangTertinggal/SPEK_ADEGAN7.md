@@ -38,7 +38,7 @@ tombol "Lanjut ke Bab 3" membuka Balairung dulu. Kosong (sekarang) → langsung 
 **19/19 baris dialog Adegan 7 cocok persis dengan naskah.** Batas pengungkapan lore dijaga: tidak ada teks tambahan tentang Subjek Awal/AKSARA/Nara.
 
 ## Teks BUKAN dari naskah
-- Kartu akhir: "BAB 2 SELESAI", "Rimba Niskala", "Fragmen Arsip: n / 1", tombol "Lanjut ke Bab 3", "Ulangi Bab 2", "Kembali ke Menu".
+- Kartu akhir: "BAB 2 SELESAI", "Rimba Niskala", "Fragmen Arsip: n / 3", tombol "Lanjut ke Bab 3", "Ulangi Bab 2", "Kembali ke Menu".
 - (Petunjuk lewati memakai sistem `Sinematik` bersama dari Bab 1, tidak ada teks baru.)
 
 ## Kredit & pengolahan gambar (tanpa AI)

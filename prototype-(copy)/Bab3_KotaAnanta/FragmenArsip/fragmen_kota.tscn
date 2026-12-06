@@ -7,42 +7,20 @@
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_peringatan.png" id="5_warn"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/panel_evakuasi_kanan.png" id="6_evak"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/sulur_gantung.png" id="7_sulur"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_8.png" id="fragmen_ikon_8"]
 
 [sub_resource type="RectangleShape2D" id="RectInspeksi"]
 size = Vector2(96, 100)
 
 [node name="FragmenArsipKota" type="Node2D"]
-metadata/catatan = "5 fragmen arsip opsional Bab 3 (lorong kanal, ruang gerbang, ruang bawah jalan, atap gedung hunian, teras alun-alun). Teks BUKAN dari naskah."
+metadata/catatan = "Fragmen arsip opsional Bab 3 di kota: lorong kanal (1 dari 3; dua lainnya di menara distribusi & pusat arsip). Teks BUKAN dari naskah."
 
 [node name="Fragmen1_kanal" parent="." instance=ExtResource("1_fa")]
 position = Vector2(1000, 1216)
 id = "bab3_kanal"
+ikon = ExtResource("fragmen_ikon_8")
 judul = "LOG PERAWATAN KANAL"
 isi = "Debit air distrik timur turun lagi. Jaringan kota mengalihkan aliran ke pusat tanpa perintah operator. Menunggu teknisi."
-
-[node name="Fragmen2_gerbang" parent="." instance=ExtResource("1_fa")]
-position = Vector2(128, 1216)
-id = "bab3_gerbang"
-judul = "CATATAN PENJAGA GERBANG"
-isi = "Terowongan akar makin dekat ke gerbang kota. Petugas taman bilang akar itu tumbuh mengikuti jalur energi, bukan mencari air."
-
-[node name="Fragmen3_ruang_bawah" parent="." instance=ExtResource("1_fa")]
-position = Vector2(3264, 1216)
-id = "bab3_ruang_bawah"
-judul = "GAMBAR ANAK-ANAK"
-isi = "Di dinding ruang bawah ini ada gambar tangan kecil dan lingkaran emas. Di bawahnya tertulis: lampu kota menjawab kalau dipanggil."
-
-[node name="Fragmen4_atap_hunian" parent="." instance=ExtResource("1_fa")]
-position = Vector2(5936, 480)
-id = "bab3_atap_hunian"
-judul = "PENGUMUMAN DISTRIK HUNIAN"
-isi = "Uji sinkronisasi jaringan malam ini. Warga diminta tidak menyentuh panel rumah saat lampu berkedip."
-
-[node name="Fragmen5_teras_alun" parent="." instance=ExtResource("1_fa")]
-position = Vector2(8160, 576)
-id = "bab3_teras_alun"
-judul = "CATATAN PENGAMAT ALUN-ALUN"
-isi = "Dari atas sini, ketiga jalur lantai terlihat seperti tangan yang menggenggam kristal. Kata petugas arsip, bentuk itu bukan kebetulan."
 
 [node name="InspeksiKanal" type="Node2D" parent="."]
 position = Vector2(800, 960)

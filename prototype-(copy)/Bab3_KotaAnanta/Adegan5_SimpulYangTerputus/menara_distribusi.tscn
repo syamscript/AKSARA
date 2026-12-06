@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/lampu_neon_plafon.png" id="lampu_neon"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/server.png" id="server"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Backgrounds/dust_particle.png" id="dust"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_2.png" id="fragmen_ikon_2"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vibiq"]
 light_mode = 1
@@ -1524,6 +1525,7 @@ texture = ExtResource("promptE")
 [node name="FragmenMenara" parent="." instance=ExtResource("fragmen")]
 position = Vector2(140, 448)
 id = "bab3_menara_daya"
+ikon = ExtResource("fragmen_ikon_2")
 judul = "LOG SHIFT MENARA DISTRIBUSI"
 isi = "Beban puncak naik tiga kali lipat tanpa permintaan dari distrik hunian. Semua aliran tersedot ke satu ruang di bawah pusat arsip. Kami diperintahkan mengunci tuas cadangan."
 

@@ -63,9 +63,10 @@ func _periksa_unit() -> void:
 		_diperiksa = true
 		_suara.stream = BUNYI_ARSIP
 		_suara.play()
-		if not Arsip.sudah(id_fragmen):
-			var n: int = Arsip.catat(id_fragmen, judul_fragmen, isi_fragmen)
-			_toast("FRAGMEN ARSIP  %d/%d   [J] Jurnal" % [n, Arsip.total_bab3])
+		if not Arsip.catatan.has(id_fragmen):
+			# jadi CATATAN jurnal, bukan fragmen (Bab 3 dibatasi 3 fragmen)
+			Arsip.catat_catatan(id_fragmen, judul_fragmen, isi_fragmen)
+			_toast("CATATAN TERSIMPAN   [J] Jurnal")
 		_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -86), judul_fragmen, isi_fragmen, Percakapan.hitung_durasi(isi_fragmen))
 		while is_instance_valid(_gelembung):
 			await (Engine.get_main_loop() as SceneTree).process_frame

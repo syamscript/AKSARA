@@ -55,3 +55,6 @@ Bentuk digambar script: gagang & bilah Sword Saber (`tekstur_gagang` = slot tim)
 - Sprite gagang Sword Saber (`sword_saber.gd` → `tekstur_gagang`), animasi Aksa menebas & berguling.
 - Animasi Aksa menangkis/menghindar & menebas untuk Fight Mode (`player.gd` → `mainkan_aksi()` memakai animasi bernama `block`/`serang` bila ada).
 - Sprite mayat penjaga yang lebih besar/khas Saranjana.
+
+## Fragmen arsip (tambahan, BUKAN dari naskah)
+- `Dekontaminasi/Fragmen3` x 4280, y 640 (sisi kanan ruangan, sebelum pintu aula): "FRAGMEN ARSIP: Log Ruang Dekontaminasi", ikon alarm (`fragmen_7.png`). Bisa dibaca [R] setelah mutan tumbang.

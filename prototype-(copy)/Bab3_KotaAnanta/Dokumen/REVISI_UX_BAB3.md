@@ -39,3 +39,5 @@ Hanya `Umum/Arsip/Gambar/fragmen.png` (Hexagonal Gemstones, binarystep, CC0). La
 Teks baru BUKAN dari naskah (tahap 2): kalimat Nara tentang titian/lampu/peti, petunjuk kotak sekring, tujuan "Turun dan periksa terminal evakuasi" (lihat `SPEK_ADEGAN4.md`).
 
 Aset gambar baru (tahap 2): `Adegan5_SimpulYangTerputus/Gambar/kota_jauh.png`, `kota_tengah.png`, `kota_dekat.png` (Quantiset, CC0, dipotong & diperkecil script). Lainnya memakai aset CC0 yang sudah ada di proyek.
+
+**Revisi fragmen (3 per bab):** fragmen ruang gerbang, ruang bawah jalan ("GAMBAR ANAK-ANAK"), atap gedung hunian, dan teras alun-alun dihapus; catatan pintu unit 07 menjadi CATATAN jurnal (tidak dihitung). Fragmen Bab 3 sekarang: lorong kanal, menara distribusi, pusat arsip. Lihat `Umum/Arsip/SPEK_FRAGMEN_PER_BAB.md`.

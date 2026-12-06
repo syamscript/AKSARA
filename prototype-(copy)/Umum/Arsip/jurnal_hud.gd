@@ -168,7 +168,7 @@ func _muat_isi() -> void:
 		c.queue_free()
 	_tombol.clear()
 	_entri = Arsip.semua_entri()
-	_hitungan.text = "Fragmen %d/%d" % [Arsip.ditemukan.size(), Arsip.total_bab3]
+	_hitungan.text = "Fragmen %d/%d" % [Arsip.ditemukan.size(), Arsip.total_semua()]
 	if _entri.is_empty():
 		_kategori.text = "KOSONG"
 		_judul.text = "BELUM ADA CATATAN"

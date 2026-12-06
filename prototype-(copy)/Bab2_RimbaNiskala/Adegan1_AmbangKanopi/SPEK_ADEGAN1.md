@@ -73,3 +73,6 @@ Bunyi dibuat script: tetesan air (`Umum_Bab2/bunyi_tetesan.gd`).
 - Animasi Alya: mengangkat tangan menyentuh daun, tersenyum, menangis mereda. SFX isak tangis samar.
 - Sprite daun bercahaya yang menutup (sekarang sprite koral dipendekkan), sprite akar/pilar khusus Rimba Niskala.
 - SFX tetesan air rekaman (pengganti bunyi buatan script).
+
+## Fragmen arsip (tambahan, BUKAN dari naskah)
+- `FragmenHulu` x 1250, y 640 (lantai hutan, antara pilar 2 dan 3): "FRAGMEN ARSIP: Catatan Petugas Taman", ikon tanaman kristal (`fragmen_6.png`), `bab = "bab2"`.

@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/GedungHunian/server.png" id="server"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Tilesets/building_city.png" id="building_tex"]
 [ext_resource type="Texture2D" path="res://Bab3_KotaAnanta/CityRuins/Backgrounds/dust_particle.png" id="dust"]
+[ext_resource type="Texture2D" path="res://Umum/Arsip/Gambar/Fragmen/fragmen_9.png" id="fragmen_ikon_9"]
 
 [sub_resource type="RectangleShape2D" id="RectLingkaran"]
 size = Vector2(110, 60)
@@ -1069,6 +1070,7 @@ metadata/gaya = "mengambang"
 [node name="FragmenArsipPusat" parent="." instance=ExtResource("fragmen")]
 position = Vector2(210, 384)
 id = "bab3_arsip_segel"
+ikon = ExtResource("fragmen_ikon_9")
 judul = "MEMO PENYEGELAN ARSIP"
 isi = "Akses manual dialihkan ke kunci Resonansi. Jika ada yang membuka ruang ini di masa depan, pastikan ia melihat seluruh catatan—bukan hanya peringatan sistem."
 

@@ -24,6 +24,7 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Sprite Alya (`alya-right.png`, `alya-left.png`; lama) | `Scene/alya.tscn` |
 | Sprite Alya final (`Umum/Alya/Gambar/alya_final_lari_diam.png`: lari 8 frame + diam 4 frame; `alya_final.png` satu pose lama) | `Umum/Alya/alya_pendamping.tscn` (semua bab & Prolog) |
 | Animasi pukulan Aksa (`Umum/Aksa/Gambar/aksa_pukul.png`, 7 frame 64×64) | Fight Mode Bab 1 (`Umum_Bab1/fight_mode.gd`, animasi "serang") |
+| Ikon Fragmen Arsip (`Umum/Arsip/Gambar/Fragmen/fragmen_1..9.png`, 9 ikon 32×32, dibuat anggota tim) | `Umum/Arsip/fragmen_arsip.gd` (`ikon`): 3 fragmen per bab, lihat `Umum/Arsip/SPEK_FRAGMEN_PER_BAB.md` |
 | Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
 | Bingkai Jurnal Arsip dengan Aksa mengintip (`Umum/Arsip/Gambar/bingkai_jurnal.png`, 98×81, dibuat anggota tim) | panel Jurnal Arsip [J] (`Umum/Arsip/jurnal_hud.gd`), diperbesar 3× |
 | Lembar NPC Prolog (`Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/npc_tim.png`, sel 64×64, dibuat anggota tim): Dr. Sagara, Aron (diam & lari), penjaga bot; juga 3 NPC lain yang belum dipakai | tokoh Prolog Adegan 4 & 6 (`Umum_Prolog/siluet_tokoh.gd`, slot `frames_tim`); bot yang sama diwarnai ulang toska/karat = mutan bot terinfeksi Prolog (`Umum_Prolog/Gambar/Mutan/`) |
