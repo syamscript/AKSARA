@@ -1,14 +1,67 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://Umum/Alya/Gambar/alya_final.png" id="1_t"]
 [ext_resource type="Script" path="res://Umum/Alya/alya_pendamping.gd" id="2_t"]
+[ext_resource type="Texture2D" path="res://Umum/Alya/Gambar/alya_final_lari_diam.png" id="3_t"]
+
+[sub_resource type="AtlasTexture" id="alya_0_0"]
+atlas = ExtResource("3_t")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_1"]
+atlas = ExtResource("3_t")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_2"]
+atlas = ExtResource("3_t")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_3"]
+atlas = ExtResource("3_t")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_4"]
+atlas = ExtResource("3_t")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_5"]
+atlas = ExtResource("3_t")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_6"]
+atlas = ExtResource("3_t")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_0_7"]
+atlas = ExtResource("3_t")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_1_0"]
+atlas = ExtResource("3_t")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_1_1"]
+atlas = ExtResource("3_t")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_1_2"]
+atlas = ExtResource("3_t")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="alya_1_3"]
+atlas = ExtResource("3_t")
+region = Rect2(384, 128, 128, 128)
 
 [sub_resource type="SpriteFrames" id="FramesAlya"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("1_t")}],
+"frames": [{"duration": 1.0, "texture": SubResource("alya_0_0")}, {"duration": 1.0, "texture": SubResource("alya_0_1")}, {"duration": 1.0, "texture": SubResource("alya_0_2")}, {"duration": 1.0, "texture": SubResource("alya_0_3")}, {"duration": 1.0, "texture": SubResource("alya_0_4")}, {"duration": 1.0, "texture": SubResource("alya_0_5")}, {"duration": 1.0, "texture": SubResource("alya_0_6")}, {"duration": 1.0, "texture": SubResource("alya_0_7")}],
 "loop": true,
 "name": &"jalan",
 "speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("alya_1_0")}, {"duration": 1.0, "texture": SubResource("alya_1_1")}, {"duration": 1.0, "texture": SubResource("alya_1_2")}, {"duration": 1.0, "texture": SubResource("alya_1_3")}],
+"loop": true,
+"name": &"diam",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="KapsulAlya"]
