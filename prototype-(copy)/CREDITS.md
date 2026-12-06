@@ -13,7 +13,9 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Aset | Dipakai di |
 |---|---|
 | Sprite Aksa (`Desain 1 Aksa*.png`, `left.png`, `right.png`) | `Scene/player.tscn` |
-| Sprite Alya (`alya-right.png`, `alya-left.png`) | `Umum/Alya/` |
+| Sprite Alya (`alya-right.png`, `alya-left.png`; lama) | `Scene/alya.tscn` |
+| Sprite Alya baru (`Umum/Alya/Gambar/alya_final.png`, satu pose) | `Umum/Alya/alya_pendamping.tscn` (semua bab & Prolog) |
+| Animasi pukulan Aksa (`Umum/Aksa/Gambar/aksa_pukul.png`, 7 frame 64×64) | Fight Mode Bab 1 (`Umum_Bab1/fight_mode.gd`, animasi "serang") |
 | Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
 | Font `Digital Glitch Demo.ttf`, `OriginTech personal use.ttf` | menu & UI (cek lisensi font demo/personal use sebelum rilis) |
 | Legacy-Fantasy High Forest 2.0 (Anokolisa, itch.io) — folder `Tileset/` | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5; tanah berumput, jamur/lavender/koral bercahaya, batu berlumut, stalaktit, cabang akar, batang pohon Bab 2 (dipotong `alat_bantu/buat_gambar_bab2.py`) |
@@ -50,6 +52,13 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Blue Ball | Pixel Archer | https://opengameart.org/content/blue-ball | badan NARA |
 | Simple Keyboard Input Prompts | Pixel 3D X | https://opengameart.org/content/simple-keyboard-input-prompts | ikon tombol E/R/Q |
 
+**Prolog (Bab 0) memakai ulang aset di atas, tanpa aset baru:** ubin City Ruins (Stone Platformer / Kutejnikov), panel dinding &
+pintu (Tech Base Modules), kapsul (Warped Sci-Fi Lab), monitor & lampu neon (Indoor Office Appliances), brankar & kabel memercik
+(Bab 1), **siluet sementara** Aron / Dr. Sagara / anggota ekspedisi dari warga Echo (Warped City 2, digelapkan), **mutan akar** dari
+The Guard (knekko, siluet Mutan Kota Bab 3), awan & langit (CraftPix Clouds), simpul energi (Bab 1 Adegan 5), rak (lemari kaca Bab 3),
+lift & tiang tambat (Bab 1 Adegan 1), kristal (fragmen arsip), Alya (sprite tim), Nara (Blue Ball), siluet kota & reruntuhan
+(City Ruins backgrounds). The Architect = siluet The Guard diperbesar. Musik `BGM/bab0_prolog_saranjana.ogg` dan `BGM/boss_architect.ogg`.
+
 ## 3. Musik
 Semua CC0 1.0 dari OpenGameArt — daftar lengkap: `AKSARA_Musik/AKSARA_Musik/CREDITS.md`.
 Bab 1 memakai `BGM/bab1_permukaan_karantina.ogg` = "Lone Scavenger" oleh vitalezzz (https://opengameart.org/content/lone-scavenger).
@@ -73,6 +82,7 @@ OpenGameArt (CC0), dan paket Kenney (CC0).
 | Bunyi tetesan air | `Bab2_RimbaNiskala/Umum_Bab2/bunyi_tetesan.gd` | **bunyi** dibuat script (gelombang sinus pendek yang meluruh), bukan rekaman & bukan AI. **Slot SFX tim** |
 | Cahaya | `Umum/Cahaya/cahaya_radial.tres` | GradientTexture2D bawaan Godot |
 | Lainnya (Bab 3) | lihat SPEK tiap adegan | kerucut pandang mutan, bukaan pintu, panel peta arsip, pita aksara pilar |
+| Prolog: aksara emas di lengan (Resonansi), akar & serat cahaya mutan, kerucut pandang, goresan hitungan hari, kaca observasi, kamera pengawas, interkom, panel pintu, tembakan energi Aron, ceruk dinding, pintu pembatas, kotak kaca & kain, sel cadangan, jalur energi, bar arus, pagar & penyangga dek, tuas lift, langit fajar (GradientTexture2D), akar & aksara Ruang Inti, pilar cahaya, The Architect (mata, simpul, akar, lengan), bayi, senter, panel montase, judul AKSARA | `Bab0_Prolog/Umum_Prolog/*.gd`, `Bab0_Prolog/Adegan3_*`, `Adegan4_*`, `prolog_saranjana.tscn` | Line2D / ColorRect / Polygon2D / PointLight2D. **Slot tim** (sprite tokoh: `frames_tim`) |
 
 ## 6. Perlu dikonfirmasi tim
 - `Bab2_RimbaNiskala/Balairung/Gambar/lorong_ananta.png` (96×144): tampak disusun dari ubin batu City Ruins yang di-tint biru (bagian 2: Stone Platformer / Kutejnikov), tetapi asal pastinya tidak tercatat di SPEK. Mohon konfirmasi.

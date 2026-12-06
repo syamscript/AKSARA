@@ -2,9 +2,9 @@
 # Tampilan mengikuti gaya prompt Bab 1 (kotak gelap, chip, teks krem): kata di tengah atas, nyawa Aksa (3 hati) di kanan atas; nyawa musuh tidak ditampilkan (mati di serangan ke-3).
 # Dipakai Adegan 3 (latihan) & Adegan 4.
 #   var hasil = await FightMode.buat(self).mulai(pemain, golem, {opsi})   -> true bila monster kalah
-# Opsi: kata_bertahan ("TANGKIS"), kata_serang (["TEBAS", "SAYAT"]), hp_monster (3), hp_pemain (3), durasi (3.0),
+# Opsi: kata_bertahan ("TANGKIS"), kata_serang (["PUKUL", "HANTAM"]), hp_monster (3), hp_pemain (3), durasi (3.0),
 #       tanpa_kalah (false = kalah -> ulangi monster yang sama),
-#       saber (Sword Saber untuk animasi tebasan), label_bertahan ("Tangkis"),
+#       saber (Sword Saber: disembunyikan selama bertarung, serangan = pukulan), label_bertahan ("Tangkis"),
 #       gerak_hindar (true = saat kata bertahan berhasil Aksa mundur sesaat lalu maju lagi; dipakai untuk HINDAR).
 # Selama Fight Mode, huruf A-Z hanya dipakai untuk mengetik (tidak memicu tombol lain).
 extends CanvasLayer
@@ -16,6 +16,8 @@ const BUNYI_SALAH := preload("res://SFX/UI/error_02.wav")
 const WARNA_TEKS := Color(0.96, 0.91, 0.68)
 const WARNA_TOMBOL := Color(0.45, 0.92, 0.88)
 const WARNA_BENAR := Color(0.45, 1.0, 0.55)
+const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
+const PUKULAN := preload("res://Umum/Aksa/Gambar/aksa_pukul.png")
 const JARAK_HINDAR := 56.0             # px mundur saat HINDAR berhasil (opsi gerak_hindar)
 
 var manager: CombatManager
@@ -65,7 +67,7 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	_opsi = opsi
 	manager.kata_bertahan = opsi.get("kata_bertahan", "TANGKIS")
 	var serang: Array[String] = []
-	for k in opsi.get("kata_serang", ["TEBAS", "SAYAT"]):
+	for k in opsi.get("kata_serang", ["PUKUL", "HANTAM"]):
 		serang.append(str(k))
 	manager.kata_serang = serang
 	manager.hp_monster_maks = opsi.get("hp_monster", 3)
@@ -73,6 +75,10 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	manager.phase_duration = opsi.get("durasi", 3.0)
 	manager.tanpa_kalah = opsi.get("tanpa_kalah", false)
 	_pemain.set("terkunci", true)              # huruf A/D dll. tidak boleh menggerakkan Aksa
+	_pasang_pukulan()
+	var saber = opsi.get("saber")
+	if saber and is_instance_valid(saber):
+		saber.visible = false                  # bertarung dengan tangan kosong (pukulan); saber kembali sesudahnya
 	_pemain.velocity = Vector2.ZERO
 	_hadapkan()
 	visible = true
@@ -93,9 +99,28 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		aktif = true
 	aktif = false
 	visible = false
+	if saber and is_instance_valid(saber):
+		saber.visible = true
 	if is_instance_valid(_monster) and _monster.has_method("tumbang"):
 		_monster.tumbang()
 	return true
+
+## Tambahkan animasi "serang" = pukulan (7 frame 64x64, aset tim) ke SpriteFrames Aksa. SpriteFrames diduplikasi
+## supaya Scene/player.tscn tidak berubah. mainkan_aksi("serang") di player.gd otomatis memakai animasi ini.
+func _pasang_pukulan() -> void:
+	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D
+	if aksa == null or aksa.sprite_frames.has_animation("serang"):
+		return
+	var sf := aksa.sprite_frames.duplicate() as SpriteFrames
+	sf.add_animation("serang")
+	sf.set_animation_loop("serang", false)
+	sf.set_animation_speed("serang", 20.0)
+	for i in 7:
+		var at := AtlasTexture.new()
+		at.atlas = PUKULAN
+		at.region = Rect2(i * 64, 0, 64, 64)
+		sf.add_frame("serang", at)
+	aksa.sprite_frames = sf
 
 func hentikan() -> void:
 	aktif = false
@@ -137,10 +162,7 @@ func _selesai_kata(berhasil: bool, fase: int, _kata_: String) -> void:
 			_serang_monster()
 			_kena_pemain()
 	elif berhasil:
-		var saber = _opsi.get("saber")
-		if saber and is_instance_valid(saber):
-			saber.ayun()
-		_aksi_pemain("serang", 0.3, true)
+		_aksi_pemain("serang", 0.36, true)                     # animasi pukulan (Umum/Aksa/Gambar/aksa_pukul.png)
 		if is_instance_valid(_monster) and _monster.has_method("kena"):
 			_monster.kena()
 	else:
@@ -162,8 +184,9 @@ func _hindar_mundur() -> void:
 	if arah == 0.0:
 		arah = -1.0
 	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D   # bayangan transparan seperti dash [Shift]
+	var dx := GerakAman.dx_aman(_pemain, JARAK_HINDAR * arah)      # jangan menembus dinding
 	var tw := _pemain.create_tween()
-	tw.tween_property(_pemain, "global_position:x", x0 + JARAK_HINDAR * arah, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_pemain, "global_position:x", x0 + dx, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if aksa:
 		tw.parallel().tween_property(aksa, "modulate:a", 0.45, 0.08)
 	tw.tween_interval(0.16)

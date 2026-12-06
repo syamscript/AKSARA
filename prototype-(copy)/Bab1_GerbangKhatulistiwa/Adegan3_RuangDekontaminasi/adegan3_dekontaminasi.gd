@@ -5,11 +5,12 @@
 #      ALYA (mundur) "Aksa, di belakangmu!" -> waktu melambat + prompt [Shift]: AKSA (menghindar) "Gerakannya lebih lambat..."
 #   2. Mutan menerjang; Aksa berguling ke mayat penjaga & mengambil gagang. Prompt "[Klik Kiri] untuk Serang": bilah energi
 #      biru menyala (kilat menyilaukan mutan) -> "SWORD SABER DIPEROLEH". NARA / AKSA.
-#   3. Tutorial serangan 3 hit = FIGHT MODE latihan (Umum_Bab1/fight_mode.gd): ketik TANGKIS saat diserang, TEBAS / SAYAT
+#   3. Tutorial serangan 3 hit = FIGHT MODE latihan (Umum_Bab1/fight_mode.gd): ketik TANGKIS saat diserang, PUKUL / HANTAM
 #      untuk menyerang; HP mutan 3 (= 3 hit); salah ketik tidak mengurangi HP Aksa. Mutan tumbang lalu memudar.
 #   4. ALYA / AKSA / NARA ("Simpan senjatamu"). Bilah dipadamkan. Pintu ke aula terbuka.
 extends Node2D
 
+const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PintuGeser = preload("res://Umum/Pintu/pintu_geser.gd")
@@ -147,10 +148,10 @@ func _masuk(b: Node) -> void:
 		_alya.jaga_di(Vector2(pintu_masuk.global_position.x + 120.0, 612.0))   # Alya tetap mundur di dekat pintu
 	await mutan.jalan_ke(_kaki().x - 64.0, 80.0)
 	_atur_tujuan(tujuan_lawan)
-	_petunjuk("Ketik kata yang muncul: [TANGKIS] saat diserang, [TEBAS] / [SAYAT] untuk menyerang", false, 6.0)   # BUKAN dari naskah
+	_petunjuk("Ketik kata yang muncul: [TANGKIS] saat diserang, [PUKUL] / [HANTAM] untuk menyerang", false, 6.0)   # BUKAN dari naskah
 	fight = FightMode.buat(self)
 	await fight.mulai(_pemain, mutan, {
-		"kata_bertahan": "TANGKIS", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3,
+		"kata_bertahan": "TANGKIS", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3,
 		"durasi": 4.0, "tanpa_kalah": true, "saber": saber, "label_bertahan": "Tangkis"})
 	_sin.bilah(false)
 	await _menang()
@@ -213,7 +214,8 @@ func _jalan_ke(x: float) -> void:
 	aksa.play("walk_R" if arah > 0.0 else "walk_L")
 	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
 	var tw := create_tween()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), maxf(absf(x - dari) / 120.0, 0.2))
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, maxf(absf(dx) / 120.0, 0.2))
 	_pemain.velocity = Vector2(arah * 60.0, 0)
 	await tw.finished
 	_pemain.velocity = Vector2.ZERO
@@ -223,8 +225,9 @@ func _jalan_ke(x: float) -> void:
 func _berguling_ke(x: float) -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	var dari := _kaki().x
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), 0.4).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, 0.4).set_trans(Tween.TRANS_SINE)
 	var putar_awal := aksa.rotation
 	tw.tween_property(aksa, "rotation", putar_awal + TAU * signf(x - dari), 0.4)
 	await tw.finished

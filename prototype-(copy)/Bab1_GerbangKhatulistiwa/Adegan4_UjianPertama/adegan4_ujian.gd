@@ -5,11 +5,12 @@
 #   2. Prompt menghindar (tanpa Perfect Dodge) + NARA (pola serangan).
 #   3. Bertarung melawan satu mutan: satu FIGHT MODE (Umum_Bab1/fight_mode.gd). Bertahan = ketik HINDAR;
 #      berhasil = Aksa mundur menghindar lalu maju lagi. Tidak ada Perfect Dodge (keputusan tim 5 Des 2026).
-#      Serang = TEBAS / SAYAT. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
+#      Serang = PUKUL / HANTAM. mutan tumbang di serangan ke-3 (nyawa tidak ditampilkan), nyawa Aksa 3 hati; kalah = ulangi pertarungan.
 #   4. Setelah mutan tumbang, energi pedang mereda perlahan.
 #      AKSA / ALYA / AKSA / NARA (tersenyum bangga) / AKSA / NARA.
 extends Node2D
 
+const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
@@ -22,6 +23,7 @@ const BUNYI_ALARM := preload("res://SFX/UI/error_02.wav")
 @export var tujuan_akhir := "Cari jalan menuju Rimba Niskala"        # BUKAN dari naskah (teks HUD)
 ## Adegan 5 (Pintu Rimba): true = pintu di ujung aula terbuka setelah ujian selesai (false = tetap terkunci).
 @export var adegan5_siap := true
+@export var x_langkan := Vector2(4512.0, 4608.0)   # langkan Alya (tile 141..143, tinggi 64 px): dilompati, bukan ditembus
 @export var x_tarung := 4800.0          # kaki Aksa saat Fight Mode (tengah aula)
 
 @onready var titik_mutan := [get_node("../Aula/TitikMutan1")]   # satu mutan (TitikMutan2/3 tidak dipakai)
@@ -103,6 +105,9 @@ func _masuk(b: Node) -> void:
 		p.tutup()
 	# 3 - satu Fight Mode; Aksa maju ke tengah aula (menjauh dari langkan Alya)
 	_pemain.terkunci = true
+	if _kaki_x() < x_langkan.y:
+		await _jalan_ke(x_langkan.x - 14.0)
+		await _lompati_langkan()
 	await _jalan_ke(x_tarung)
 	fight = FightMode.buat(self)
 	for i in mutan.size():
@@ -110,7 +115,7 @@ func _masuk(b: Node) -> void:
 		_atur_tujuan(tujuan_lawan)
 		await g.jalan_ke(_kaki_x() + 70.0, 90.0)
 		await fight.mulai(_pemain, g, {
-			"kata_bertahan": "HINDAR", "kata_serang": ["TEBAS", "SAYAT"], "hp_monster": 3, "hp_pemain": 3,
+			"kata_bertahan": "HINDAR", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3, "hp_pemain": 3,
 			"durasi": 3.0, "saber": saber, "label_bertahan": "Hindari", "gerak_hindar": true})
 		g.padam()
 		kalah += 1
@@ -159,10 +164,28 @@ func _jalan_ke(x: float) -> void:
 	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
 	_pemain.velocity = Vector2(arah * 60.0, 0)
 	var tw := create_tween()
-	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + (x - dari), maxf(absf(x - dari) / 120.0, 0.2))
+	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
+	tw.tween_property(_pemain, "global_position:x", _pemain.global_position.x + dx, maxf(absf(dx) / 120.0, 0.2))
 	await tw.finished
 	_pemain.velocity = Vector2.ZERO
 	aksa.play("idle")
+
+## Aksa melompati langkan (lengkung singkat). Dulu Aksa berjalan menembus langkan ini.
+func _lompati_langkan() -> void:
+	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
+	_pemain.set_physics_process(false)
+	_pemain.velocity = Vector2.ZERO
+	aksa.play("jump" if aksa.sprite_frames.has_animation("jump") else "walk_R")
+	_bunyi(preload("res://SFX/Player/jump_01.wav"), -8.0)
+	var p0 := _pemain.global_position
+	var lebar := x_langkan.y - _kaki_x() + 30.0
+	var tw := create_tween()
+	tw.tween_property(_pemain, "global_position", p0 + Vector2(lebar * 0.35, -96.0), 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_pemain, "global_position", p0 + Vector2(lebar, 0.0), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	_pemain.set_physics_process(true)
+	aksa.play("idle")
+	_bunyi(preload("res://SFX/Player/land_01.wav"), -10.0)
 
 func _kaki_x() -> float:
 	var s := _pemain.get_node("CollisionShape2D") as CollisionShape2D

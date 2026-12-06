@@ -2,11 +2,20 @@
 
 | Folder | Bab | Isi |
 |---|---|---|
+| `Bab0_Prolog/` | Prolog (Bab 0) - The Child Beneath the World | Sinematik `prolog_inti.tscn` (Adegan 1–2) + level Saranjana 3187 `prolog_saranjana.tscn` (Adegan 3–7). Dibuka tombol [Mulai]. Generator: `alat_bantu/buat_tscn_prolog.py`, ubin: `alat_bantu/buat_prolog_tile.gd`. Rencana & keputusan: `SPEK_PROLOG.md` |
+| `Bab0_Prolog/Adegan1_IntiAksara/` | Prolog (Adegan 1) | Sinematik `prolog_inti.tscn`: ekspedisi 3170, tujuh kapsul, The Architect, Aron membawa bayi. Lihat `SPEK_ADEGAN1.md` |
+| `Bab0_Prolog/Adegan2_Pulang/` | Prolog (Adegan 2) | Sinematik dermaga Saranjana, nama "Aksa", montase 17 tahun. Lihat `SPEK_ADEGAN2.md` |
+| `Bab0_Prolog/Adegan3_KapsulObservasi/` | Prolog (Adegan 3) | Bangun di kapsul observasi, interkom Dr. Sagara, kaca observasi & terminal (opsional), Resonansi pertama membuka pintu, bisikan "Subjek 07". Lihat `SPEK_ADEGAN3.md` |
+| `Bab0_Prolog/Adegan4_KoridorSektor07/` | Prolog (Adegan 4) | Koridor rusak, bersembunyi di ceruk dari mutan berpatroli, ventilasi (lompat ganda), [Shift] menghindar, Aron & kisah ekspedisi, pintu pembatas. Lihat `SPEK_ADEGAN4.md` |
+| `Bab0_Prolog/Adegan5_RuangArtefak/` | Prolog (Adegan 5) | Kotak kaca & Kristal Inti, Nara bangun, puzzle tiga simpul (bawa arus dari sel cadangan, [R] sorot jalur). Lihat `SPEK_ADEGAN5.md` |
+| `Bab0_Prolog/Adegan6_DekTambat9/` | Prolog (Adegan 6) | Langit fajar, konfrontasi Dr. Sagara, Aron & Alya, mutan naik ke dek, gelang lima nama, pintu lift menutup. Lihat `SPEK_ADEGAN6.md` |
+| `Bab0_Prolog/Adegan7_Turun/` | Prolog (Adegan 7) | Lift turun menembus awan, judul AKSARA, lanjut ke Bab 1. Lihat `SPEK_ADEGAN7.md` |
+| `Bab0_Prolog/Umum_Prolog/` | Prolog | Pembantu adegan, siluet tokoh sementara, mutan akar, ceruk, tutorial kontrol Prolog |
 | `Bab1_GerbangKhatulistiwa/` | Bab 1 - Gate of Equator | Level fasilitas karantina `bab1_fasilitas.tscn` (satu scene untuk Adegan 1-5). Alat ubin: `alat_bantu/buat_bab1_tile.gd`. Peta & audit di `Dokumen/` |
 | `Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/` | Bab 1 (Adegan 1) | Sinematik Lift Tambat-9 turun di kaki tiang tambat, judul bab, Nara muncul dari gelang. Lihat `SPEK_ADEGAN1.md` |
 | `Bab1_GerbangKhatulistiwa/Adegan2_ReruntuhanKarantina/` | Bab 1 (Adegan 2) | Koridor karantina: neon berkedip, brankar, rintangan tanpa HP (lubang, kabel memercik), terminal Log 442 dengan aksara emas, fragmen arsip. Lihat `SPEK_ADEGAN2.md` |
-| `Bab1_GerbangKhatulistiwa/Adegan3_RuangDekontaminasi/` | Bab 1 (Adegan 3) | Ruang bundar: mutan jatuh dari ventilasi, QTE menghindar, Sword Saber dari mayat penjaga, Fight Mode latihan (TANGKIS / TEBAS / SAYAT, tanpa kalah). Lihat `SPEK_ADEGAN3.md` |
-| `Bab1_GerbangKhatulistiwa/Adegan4_UjianPertama/` | Bab 1 (Adegan 4) | Aula merah: 1 mutan, Fight Mode mengetik (HINDAR = mundur lalu maju lagi, TEBAS / SAYAT; mutan tumbang di serangan ke-3). Lihat `SPEK_ADEGAN4.md` |
+| `Bab1_GerbangKhatulistiwa/Adegan3_RuangDekontaminasi/` | Bab 1 (Adegan 3) | Ruang bundar: mutan jatuh dari ventilasi, QTE menghindar, Sword Saber dari mayat penjaga, Fight Mode latihan (TANGKIS / PUKUL / HANTAM, tanpa kalah). Lihat `SPEK_ADEGAN3.md` |
+| `Bab1_GerbangKhatulistiwa/Adegan4_UjianPertama/` | Bab 1 (Adegan 4) | Aula merah: 1 mutan, Fight Mode mengetik (HINDAR = mundur lalu maju lagi, PUKUL / HANTAM; mutan tumbang di serangan ke-3). Lihat `SPEK_ADEGAN4.md` |
 | `Bab1_GerbangKhatulistiwa/Adegan5_PintuRimba/` | Bab 1 (Adegan 5) | Gerbang berlumut & panel 4 simpul: puzzle Resonansi Jalur Akar (lompat ganda, batas waktu), akar mundur, hutan biru-hijau, adegan emosional Alya, penutup bab. Lihat `SPEK_ADEGAN5.md` |
 | `Bab1_GerbangKhatulistiwa/Umum_Bab1/` | Bab 1 | Sistem bersama Adegan 3–5: Sword Saber (alat potong, klik kiri/K), mutan kristal, zona kurung (bilik/lubang), kabel penahan, petunjuk layar |
 | `Bab2_RimbaNiskala/` | Bab 2 - Rimba Niskala | 3 scene (pilihan pengguna): `bab2_hulu.tscn` (Adegan 1–3), `bab2_kolam.tscn` (Adegan 4–5), `bab2_sanctum.tscn` (Adegan 6–7). Generator: `alat_bantu/buat_tscn_bab2_hulu.py`, `buat_tscn_bab2_kolam.py`, `buat_tscn_bab2_sanctum.py` (+ `gen_bab2.py`), gambar: `alat_bantu/buat_gambar_bab2.py`. Dokumen di `Dokumen/` |
