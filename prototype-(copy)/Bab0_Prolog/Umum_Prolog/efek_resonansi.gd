@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	var pemain := get_parent() as Node2D
 	if pemain and "facing" in pemain:
-		arah = 1.0 if pemain.facing == "walk_R" else -1.0
+		arah = 1.0 if pemain.facing == "kanan" else -1.0
 		position = kaki_lokal + Vector2(14 * arah, -28) / pemain.scale.x
 	queue_redraw()
 

@@ -101,7 +101,7 @@ func _process(delta: float) -> void:
 	if absf(_pemain.velocity.x) > 5.0:
 		_arah = signf(_pemain.velocity.x)
 	elif "facing" in _pemain:
-		_arah = -1.0 if _pemain.facing == "walk_L" else 1.0
+		_arah = -1.0 if _pemain.facing == "kiri" else 1.0
 	global_position = tangan()
 	_jeda = maxf(_jeda - delta, 0.0)
 	for g in _gel:

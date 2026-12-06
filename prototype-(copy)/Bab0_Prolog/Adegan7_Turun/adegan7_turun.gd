@@ -11,6 +11,7 @@ const BUNYI_GELANG := preload("res://SFX/Interaction/nara_comm_open.wav")
 
 @export var jarak_turun := 1950.0
 @export var lama_turun := 16.0
+@export var turun_penuh := false     # false (keputusan tim 7 Des 2026): Prolog berakhir di lift. Lift mulai turun, layar langsung gelap, judul, Bab 1
 @export var bab_berikut := "res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/bab1_fasilitas.tscn"
 
 var selesai := false
@@ -50,6 +51,20 @@ func mainkan() -> void:
 	tw.tween_property(_pemain, "global_position:y", _pemain.global_position.y + jarak_turun, lama_turun).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if alya:
 		tw.tween_property(alya, "global_position:y", alya.global_position.y + jarak_turun, lama_turun).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if not turun_penuh:
+		# lift tersentak lalu mulai turun; layar menggelap selagi lift bergerak (tidak ada lift yang diam)
+		await _tunggu(1.4)
+		var sin0 = _sinematik()
+		await sin0.pudar(false, 1.4)
+		tw.kill()
+		await _judul()
+		_akar.lagu_ke(-60.0, 2.0)
+		await _tunggu(1.0)
+		selesai = true
+		Engine.set_meta("prolog_selesai", true)
+		if is_inside_tree() and bab_berikut != "":
+			get_tree().change_scene_to_file(bab_berikut)
+		return
 	# Aksa menatap gelang: Nara menyala di atas pergelangan
 	await _tunggu(lama_turun * 0.4)
 	_hadapkan(true)

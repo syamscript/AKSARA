@@ -141,7 +141,7 @@ func _jalan_aksa(x_kaki: float, lama: float) -> void:
 	var tujuan_x := x_kaki - off.x
 	var kanan := tujuan_x > _pemain.global_position.x
 	_aksa.flip_h = not kanan
-	_aksa.play("walk_R" if kanan else "walk_L")
+	_aksa.play("walk")                                  # flip_h diatur di atas
 	_pemain.velocity = Vector2(40.0 if kanan else -40.0, 0)
 	var tw := create_tween()
 	tw.tween_property(_pemain, "global_position:x", tujuan_x, lama)
@@ -154,7 +154,7 @@ func _hadap_aksa(kanan: bool) -> void:
 		_aksa.flip_h = not kanan
 		_aksa.play("idle")
 	if _pemain and "facing" in _pemain:
-		_pemain.facing = "walk_R" if kanan else "walk_L"
+		_pemain.facing = "kanan" if kanan else "kiri"
 
 ## Alya didekatkan ke Aksa (bila tertinggal jauh: menyusul).
 func _kumpulkan_alya(jarak := 160.0) -> void:
