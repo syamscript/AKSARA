@@ -17,7 +17,7 @@ const Ceruk = preload("res://Bab0_Prolog/Umum_Prolog/ceruk.gd")
 const BUNYI_RAUNG := preload("res://SFX/UI/glitch_01.wav")
 const BUNYI_PINTU_BESI := preload("res://SFX/Environment/blast_door.wav")
 const BUNYI_CLANG := preload("res://SFX/Environment/metal_clang_01.wav")
-const TEX_MUTAN := preload("res://Bab3_KotaAnanta/Adegan4_YangTersisaDariManusia/Gambar/mutan_jalan_1.png")
+const TEX_MUTAN := preload("res://Assets/Enemy/Wayang/Robot-Wayang.png")
 
 @export var tujuan_artefak := "Lari ke Sayap Artefak"              # BUKAN dari naskah (teks HUD)
 @export var x_patroli := Vector2(1790.0, 2250.0)
@@ -128,9 +128,12 @@ func _ketahuan(mp) -> void:
 # ------------------------------------------------------------------ 3. ventilasi: jendela ke tiang tambat
 func _buat_pemanjat() -> void:
 	var wadah := koridor.get_node("JendelaLuar/PemanjatTiang")
+	var at := AtlasTexture.new()                 # lembar 4 frame 64x64: pakai frame pertama
+	at.atlas = TEX_MUTAN
+	at.region = Rect2(0, 0, 64, 64)
 	for i in 7:
 		var s := Sprite2D.new()
-		s.texture = TEX_MUTAN
+		s.texture = at
 		s.scale = Vector2(0.28, 0.28)
 		s.modulate = Color(0.05, 0.06, 0.08)
 		s.position = Vector2(104.0 + (i % 3) * 14.0, 90.0 - i * 16.0)
@@ -200,6 +203,7 @@ func _gelombang_kedua() -> void:
 	await _jalan_ke(ceruk.global_position.x - 10.0, 160.0)
 	_hadapkan(true)
 	var aksa := _pemain.get_node("Aksa") as CanvasItem
+	aksa.z_index = -1                       # di relung: gelombang mutan pas lewat di depan
 	create_tween().tween_property(aksa, "modulate", Color(0.4, 0.4, 0.48), 0.2)
 	create_tween().tween_property(aron, "modulate", Color(0.6, 0.6, 0.7), 0.2)
 	aron.hadap(1.0)
@@ -259,6 +263,7 @@ func _gelombang_kedua() -> void:
 	], {"ARON": aron})
 	# raungan mendekat; Aron berdiri, siaga
 	_bunyi(BUNYI_RAUNG, -6.0)
+	aksa.z_index = 0
 	create_tween().tween_property(aksa, "modulate", Color.WHITE, 0.2)
 	create_tween().tween_property(aron, "modulate", Color.WHITE, 0.2)
 	await aron.jalan_ke(ceruk.global_position.x + 40.0, 120.0)

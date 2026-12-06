@@ -226,8 +226,6 @@ func _process(d: float) -> void:
 	if _menunggu and not _selesai_tutup:
 		if not _harus_tunggu():
 			_mulai_tunggu()          # kendali kembali ke pemain -> hilang otomatis
-		elif is_instance_valid(_petunjuk):
-			_petunjuk.modulate.a = 0.5 + 0.5 * sin(_umur * 6.0)
 	# tahan [E] = lewati seluruh percakapan (sama seperti skip sinematik), selama percakapan mengunci pemain
 	if _umur > 0.25 and not _selesai_tutup and _harus_tunggu():
 		if InputMap.has_action("interaksi") and Input.is_action_pressed("interaksi"):
