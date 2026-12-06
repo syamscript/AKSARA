@@ -345,4 +345,4 @@ func _bunyi(s: AudioStream, db: float) -> void:
 	p.finished.connect(p.queue_free)
 
 func _tunggu(detik: float) -> void:
-	await (Engine.get_main_loop() as SceneTree).create_timer(detik, true, false, true).timeout
+	await (Engine.get_main_loop() as SceneTree).create_timer(detik, false, false, true).timeout
