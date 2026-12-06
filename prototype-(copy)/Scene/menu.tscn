@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bitmnqjkvqyjt"]
 
 [ext_resource type="Texture2D" uid="uid://gno20c33hmvh" path="res://Tileset/Final/Final/Background_0.png" id="1_mae5d"]
-[ext_resource type="FontFile" uid="uid://bbm7g7kihvorj" path="res://OriginTech personal use.ttf" id="2_4hy44"]
-[ext_resource type="FontFile" uid="uid://bvdillf2j5sk3" path="res://Digital Glitch Demo.ttf" id="3_ytr4m"]
+[ext_resource type="FontFile" path="res://Umum/Font/Silkscreen-Regular.ttf" id="2_4hy44"]
+[ext_resource type="FontVariation" path="res://Umum/Font/pixelify_judul.tres" id="3_ytr4m"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_44xos"]
 texture = ExtResource("1_mae5d")

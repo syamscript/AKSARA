@@ -55,7 +55,7 @@ Kalau Aksa memilih gerbang lain, mereka menyebutnya pengkhianat. Pemain boleh me
 - Panel UI masih sederhana dan belum memakai tema UI tim.
 
 ## Sumber gambar (semua CC0)
-Dinding, lantai, dan pilar diambil dari tileset City Ruins (lihat `CREDITS_ASET.md`).
+Dinding, lantai, dan pilar diambil dari tileset City Ruins (lihat `Kredit/CREDITS.md (bagian 2a)`).
 Gerbang, daun gerbang, konsol, dan lempeng dari Tech Base Modules (Reactorcore).
 Hologram dari Warped City 2 (ansimuz). Prompt E dari Simple Keyboard Input Prompts (Pixel 3D X).
 Suara dari `SFX/Interaction` milik tim.

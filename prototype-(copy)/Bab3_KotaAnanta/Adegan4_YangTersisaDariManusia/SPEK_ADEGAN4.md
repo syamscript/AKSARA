@@ -77,9 +77,9 @@ Dialog AKSA dan NARA saat mutan muncul tetap **persis naskah**, termasuk kalimat
 |---|---|---|---|---|
 | mutan_diam, mutan_jalan_1-4 (siluet sementara) | The Guard | knekko | CC0 | https://opengameart.org/content/the-guard |
 | pelat_logam (pipa_besar & pipa_datar tidak dipakai lagi) | MegaBot Areas Pack 1 (Under Pipes Area) | ansimuz | CC0 | https://opengameart.org/content/megabot-areas-pack-1 |
-| peti besar, puing, kotak sekring | `CityRuins/Props/props_urban.png` (Rough Industrial Combat Props, Smooth Physics Obstacle Props) | Reactorcore | CC0 | lihat `CityRuins/CREDITS_ASET.md` |
+| peti besar, puing, kotak sekring | `CityRuins/Props/props_urban.png` (Rough Industrial Combat Props, Smooth Physics Obstacle Props) | Reactorcore | CC0 | lihat `Kredit/CREDITS.md (bagian 2a)` |
 | lampu sorot | `GedungHunian/lampu_plafon_nyala.png` (Lamps, Lights n Torches) | Reactorcore | CC0 | https://opengameart.org/content/lamps-lights-n-torches |
-| titian, tangga girder, reruntuhan | ubin `city_ruins_tileset.tres` (lihat `CityRuins/CREDITS_ASET.md`) | - | CC0 | - |
+| titian, tangga girder, reruntuhan | ubin `city_ruins_tileset.tres` (lihat `Kredit/CREDITS.md (bagian 2a)`) | - | CC0 | - |
 | lencana | potongan `GedungHunian/panel_peringatan.png` (Tech Base Modules) | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
 | kendaraan + pintu_kendaraan | `Adegan2/Gambar/kendaraan_hover.png` (Warped Vehicles) | ansimuz | bebas dipakai | https://opengameart.org/content/warped-vehicles |
 | sisa perangkat | `GedungHunian/server.png` (Indoor Office Appliances) | semtex99 | CC0 | https://opengameart.org/content/indoor-office-appliances |

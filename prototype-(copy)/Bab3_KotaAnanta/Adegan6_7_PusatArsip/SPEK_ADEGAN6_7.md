@@ -73,7 +73,7 @@ Tidak ada gambar baru. Semua memakai aset yang sudah ada di proyek.
 
 | Bagian | Aset | Pembuat | Lisensi | Sumber |
 |---|---|---|---|---|
-| dinding, lantai | `CityRuins/city_ruins_tileset.tres` (lihat CREDITS_ASET) | – | CC0 | – |
+| dinding, lantai | `CityRuins/city_ruins_tileset.tres` (lihat Kredit/CREDITS.md bagian 2a) | – | CC0 | – |
 | pilar hitam | `Adegan4.../Gambar/pipa_besar.png` (MegaBot Areas Pack 1), di-tint hitam | ansimuz | CC0 | https://opengameart.org/content/megabot-areas-pack-1 |
 | kapsul (relief & lorong), pintu | `GedungHunian/kapsul_*.png`, `pintu_kusen_mati.png`, `pintu_daun.png` (Tech Base Modules) | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
 | musik ruang / penutup | `bab3_kota_ananta_kuil.ogg`, `bab4_ruang_arsip.ogg` (lihat `AKSARA_Musik/.../music_map.json`) | – | CC0 | – |

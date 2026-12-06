@@ -6,7 +6,7 @@ Mengikuti ATURAN TETAP di `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md`.
 - Await memakai `(Engine.get_main_loop() as SceneTree)`; tidak ada `await get_tree()...` di script Bab 1.
 - Kamera sinematik Adegan 1 memakai batas yang sama dengan kamera pemain (`batas_kamera`); tidak ada objek yang diperbesar untuk menutupi sesuatu.
 - Scene ditulis generator teks (`alat_bantu/buat_tscn_bab1.py`); ubin diisi `alat_bantu/buat_bab1_tile.gd` yang **hanya menyisipkan baris `tile_map_data`** (tanpa `PackedScene.pack`).
-- Tidak ada gambar buatan AI; pengolahan script & bentuk digambar script disebut di SPEK dan `CREDITS.md`.
+- Tidak ada gambar buatan AI; pengolahan script & bentuk digambar script disebut di SPEK dan `Kredit/CREDITS.md`.
 - Tidak ada serangan/HP. Rintangan hanya mendorong mundur (`dorong_mundur`) atau mengembalikan ke tepi (jurang).
 
 ## Hasil uji (Godot 4.7, xvfb, `--fixed-fps 30`)
