@@ -228,7 +228,7 @@ func _animasi() -> void:
 			sprite.position.y = -absf(sin(Time.get_ticks_msec() / 1000.0 * 10.0 * sprite.speed_scale)) * 2.0
 	else:
 		sprite.position.y = 0.0
-		sprite.flip_h = (_pemain.global_position.x < global_position.x) if _pemain else sprite.flip_h
+		sprite.flip_h = (_kaki_pemain().x < global_position.x) if _pemain else sprite.flip_h
 		if hadap_paksa != 0.0:
 			sprite.flip_h = hadap_paksa < 0.0
 		sprite.speed_scale = 1.0

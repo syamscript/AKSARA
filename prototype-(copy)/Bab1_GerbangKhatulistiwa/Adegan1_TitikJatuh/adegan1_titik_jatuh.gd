@@ -203,6 +203,7 @@ func _jalankan() -> void:
 		_alya.hadap_paksa = 1.0
 		_alya.sprite.flip_h = false
 	await _ucap_alya("Kau benar. Ayah tidak akan kalah semudah itu.")
+	
 	if _dilewati: return
 	# 6 - gelang berpendar biru-hijau; proyeksi Nara muncul dan menatap Aksa lebih lama
 	var gelang: Vector2 = _nara.posisi_gelang() if _nara else _pemain.global_position
@@ -309,6 +310,8 @@ func _akhiri() -> void:
 	if _dilewati:
 		_sin.pudar(true, 0.6)
 	_akar.lagu_ke(-12.0, 3.0)
+	if _alya:
+		_alya.lepas_arahan()
 	_kunci(false)
 	if _nara:
 		_nara.tunda_petunjuk = 20.0
