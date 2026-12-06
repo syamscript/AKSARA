@@ -19,7 +19,7 @@ melewati kontrol dasar yang sudah diajarkan Prolog. Adegan 1–2 kini dibaca pem
 ## Keputusan tim (5 Des 2026)
 | Hal | Keputusan |
 |---|---|
-| Tokoh tanpa sprite (Aron, Dr. Sagara, penjaga di Adegan 4 & 6) | Adegan 1–2 jadi layar teks (tanpa tokoh). Adegan 3–7: **siluet sementara** dari aset CC0 (`Umum_Prolog/siluet_tokoh.gd`); sprite tim tinggal mengisi `frames_tim` |
+| Tokoh Aron, Dr. Sagara, penjaga (Adegan 4 & 6) | Adegan 1–2 jadi layar teks (tanpa tokoh). Adegan 3–7: **sprite tim** (lembar NPC `Umum_Prolog/Gambar/Tokoh/npc_tim.png`, 6 Des 2026) lewat `frames_tim` di `Umum_Prolog/siluet_tokoh.gd`: Aron (diam & lari), Sagara (diam; jalan memakai diam), penjaga bot. Sagara/Aron "terluka" dari naskah belum digambar |
 | Mutan manusia-akar | `Umum_Prolog/mutan_akar.gd` + `frames_tim` = zombie Urban Zombie (CraftPix) diwarnai ulang pucat-kehijauan (`Umum_Prolog/Gambar/Mutan/`), cahaya serat toska & mata merah; garis akar dihapus (keputusan tim 6 Des 2026). Menerjang = animasi serang, ditembak Aron = animasi tumbang |
 | [S] Jongkok & [W] Panjat (belum ada di `Script/player.gd`) | **diganti di Prolog**: bersembunyi di ceruk dengan [E]; ventilasi dicapai dengan lompat ganda. `player.gd` tidak diubah |
 | Adegan 7 (naskah belum punya dialog) | sinematik tanpa dialog: lift turun menembus awan, judul AKSARA, lanjut ke Bab 1 |

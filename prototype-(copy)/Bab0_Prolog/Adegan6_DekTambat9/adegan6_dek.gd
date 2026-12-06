@@ -186,8 +186,8 @@ func _tembak_penjaga() -> void:
 func _tutup_lift() -> void:
 	var lift := dek.get_node("Lift")
 	# Aksa & Alya masuk lift
-	alya.jaga_di(Vector2(6292.0, 612.0))       # kabin lift seukuran Bab 1 (192 px), ruang dalam x 6208-6352
-	await _jalan_ke(6256.0, 120.0)
+	alya.jaga_di(Vector2(6322.0, 612.0))       # kabin lift seukuran Bab 1 (192 px); pintu x 6208-6256, ruang berdiri x 6256-6352
+	await _jalan_ke(6276.0, 120.0)
 	_hadapkan(false)
 	# Aron menarik tuas
 	await aron.jalan_ke(6176.0, 120.0)
@@ -199,7 +199,7 @@ func _tutup_lift() -> void:
 	# pintu pengaman menutup perlahan; Aksa menempel di kaca
 	var pintu := lift.get_node("PintuLift") as Sprite2D
 	pintu.visible = true
-	pintu.modulate.a = 0.55
+	pintu.modulate.a = 0.85
 	pintu.scale = Vector2(2, 0.1)
 	pintu.position.y = -94.0
 	var tw := create_tween()
@@ -215,7 +215,7 @@ func _tutup_lift() -> void:
 	_kilat_layar()
 	aron.tembak(Vector2(5860.0, 610.0))
 	await tw.finished
-	pintu.modulate.a = 0.9
+	pintu.modulate.a = 1.0
 	_bunyi(BUNYI_TUAS, -4.0)
 	tahap = 3
 	await Percakapan.putar(self, ["AKSA|ARON!"])

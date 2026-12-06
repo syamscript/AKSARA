@@ -53,6 +53,9 @@
 [ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/Gambar/panel_poros.png" id="panel_poros"]
 [ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/Gambar/rel_poros.png" id="rel_poros"]
 [ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/Gambar/kisi_tiang.png" id="kisi_tiang"]
+[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_sagara.tres" id="tokoh_sagara"]
+[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_aron.tres" id="tokoh_aron"]
+[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_penjaga.tres" id="tokoh_penjaga"]
 
 [sub_resource type="RectangleShape2D" id="RectObjek"]
 size = Vector2(80, 90)
@@ -1020,6 +1023,7 @@ shape = SubResource("RectPemicu")
 [node name="Aron" type="Node2D" parent="Koridor"]
 position = Vector2(3900, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_aron")
 nomor = 1
 warna = Color(0.16, 0.15, 0.17, 1)
 senjata = true
@@ -2169,6 +2173,7 @@ shape = SubResource("RectPemicu")
 [node name="Sagara" type="Node2D" parent="Dek"]
 position = Vector2(5408, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_sagara")
 nomor = 3
 warna = Color(0.34, 0.33, 0.37, 1)
 visible = false
@@ -2179,6 +2184,7 @@ metadata/gaya = "bubble"
 [node name="Penjaga0" type="Node2D" parent="Dek"]
 position = Vector2(5408, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_penjaga")
 nomor = 2
 warna = Color(0.1, 0.11, 0.13, 1)
 senjata = true
@@ -2187,6 +2193,7 @@ visible = false
 [node name="Penjaga1" type="Node2D" parent="Dek"]
 position = Vector2(5408, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_penjaga")
 nomor = 4
 warna = Color(0.1, 0.11, 0.13, 1)
 senjata = true
@@ -2195,6 +2202,7 @@ visible = false
 [node name="Penjaga2" type="Node2D" parent="Dek"]
 position = Vector2(5408, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_penjaga")
 nomor = 2
 warna = Color(0.1, 0.11, 0.13, 1)
 senjata = true
@@ -2203,6 +2211,7 @@ visible = false
 [node name="Penjaga3" type="Node2D" parent="Dek"]
 position = Vector2(5408, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_penjaga")
 nomor = 4
 warna = Color(0.1, 0.11, 0.13, 1)
 senjata = true
@@ -2211,6 +2220,7 @@ visible = false
 [node name="AronDek" type="Node2D" parent="Dek"]
 position = Vector2(6110, 640)
 script = ExtResource("siluet")
+frames_tim = ExtResource("tokoh_aron")
 nomor = 1
 warna = Color(0.16, 0.15, 0.17, 1)
 senjata = true

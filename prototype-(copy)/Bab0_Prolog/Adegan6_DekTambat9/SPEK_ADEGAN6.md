@@ -41,7 +41,7 @@ Sagara, penjaga, Aron: siluet Echo (Warped City 2). Mutan: The Guard + akar diga
 ## Keputusan tim 6 Des 2026
 - **Lift kargo disamakan dengan lift Bab 1** (kontinuitas Adegan 7 → Bab 1 Adegan 1): kabin `lift_kabin.png` diperbesar 2× (192 px,
   sama dengan `bab1_fasilitas.tscn`), dicermin supaya bukaan menghadap dek; pintu pengaman `lift_pintu.png` 2× menutup bukaan penuh.
-  Lift digeser ke x 6304 (ruang dalam x 6208–6352), tuas ke x 6186 di luar kabin. Aksa berdiri di x 6256, Alya di x 6292.
+  Lift digeser ke x 6304 (ruang dalam x 6208–6352), tuas ke x 6186 di luar kabin. Aksa berdiri di x 6276 (tepat di balik pintu, tidak tertimpa pintu), Alya di x 6322; pintu menutup penuh dan buram.
 - **Tali/kabel lift dihapus**; lift berjalan di **poros** seperti Bab 1: panel poros, rel kiri & kanan, kisi tiang
   (`panel_poros.png`, `rel_poros.png`, `kisi_tiang.png` Bab 1), node `Dek/Poros`, mulai sedikit di atas kabin (y 480) ke bawah sampai dasar turunan Adegan 7 (tidak menjulang ke langit).
 - Karena kristal di Adegan 5 diganti Nara yang tertidur, dua kalimat Aron diubah sedikit (sisanya persis naskah):
