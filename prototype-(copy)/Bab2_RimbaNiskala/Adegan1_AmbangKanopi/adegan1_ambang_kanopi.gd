@@ -314,7 +314,7 @@ func _jalan_aksa(x_kaki: float, lama: float, ikut := false) -> void:
 	var tujuan_x := x_kaki - off.x
 	var kanan := tujuan_x > _pemain.global_position.x
 	_aksa.flip_h = not kanan
-	_aksa.play("walk_R" if kanan else "walk_L")
+	_aksa.play("walk")                                  # flip_h diatur di atas
 	_pemain.velocity = Vector2(60.0 if kanan else -60.0, 0)
 	var tw := create_tween()
 	tw.tween_property(_pemain, "global_position:x", tujuan_x, lama)

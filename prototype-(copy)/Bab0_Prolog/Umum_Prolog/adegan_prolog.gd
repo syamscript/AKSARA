@@ -51,8 +51,9 @@ func _jalan_ke(x: float, kecepatan := 120.0) -> void:
 	if absf(x - dari) < 2.0:
 		return
 	var arah := signf(x - dari)
-	aksa.play("walk_R" if arah > 0.0 else "walk_L")
-	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
+	aksa.play("walk")                                       # sprite Aksa baru: "walk" + flip_h
+	aksa.flip_h = arah < 0.0
+	_pemain.facing = "kanan" if arah > 0.0 else "kiri"
 	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
 	_pemain.set("_aksi_sisa", absf(dx) / kecepatan + 0.1)
 	var tw := create_tween()
@@ -62,7 +63,8 @@ func _jalan_ke(x: float, kecepatan := 120.0) -> void:
 	aksa.play("idle")
 
 func _hadapkan(kanan: bool) -> void:
-	_pemain.facing = "walk_R" if kanan else "walk_L"
+	_pemain.facing = "kanan" if kanan else "kiri"
+	(_pemain.get_node("Aksa") as AnimatedSprite2D).flip_h = not kanan
 
 ## Berguling (menghindar): gerak cepat + sprite berputar sekali.
 func _berguling_ke(x: float) -> void:
@@ -81,7 +83,7 @@ func _berguling_ke(x: float) -> void:
 func _resonansi_lengan(lama := 2.0) -> Node2D:
 	# Resonansi di tangan Aksa: cincin emas, titik aksara mengorbit, guratan berdenyut, serbuk cahaya (efek_resonansi.gd)
 	var kaki_lokal := Vector2(70, 142) / _pemain.scale
-	var arah := 1.0 if _pemain.facing == "walk_R" else -1.0
+	var arah := 1.0 if _pemain.facing == "kanan" else -1.0
 	var efek := EfekResonansi.new()
 	efek.arah = arah
 	efek.kaki_lokal = kaki_lokal

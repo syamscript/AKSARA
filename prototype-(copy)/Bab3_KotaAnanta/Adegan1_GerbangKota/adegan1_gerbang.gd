@@ -275,7 +275,8 @@ func _jalankan() -> void:
 ## Aksa (dan Alya yang mengikuti) berjalan keluar dari terowongan akar
 func _jalan_keluar() -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
-	aksa.play("walk_R")
+	aksa.play("walk")
+	aksa.flip_h = false
 	# kecepatan = kecepatan jalan Aksa (120 px/detik) supaya langkah kaki tidak terlihat terseret
 	var lama := maxf(absf(150.0 - _pemain.global_position.x) / 120.0, 0.3)
 	var tw := create_tween()

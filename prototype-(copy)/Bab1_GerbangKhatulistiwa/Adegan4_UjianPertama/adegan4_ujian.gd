@@ -160,8 +160,9 @@ func _jalan_ke(x: float) -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	var dari := _kaki_x()
 	var arah := signf(x - dari)
-	aksa.play("walk_R" if arah > 0.0 else "walk_L")
-	_pemain.facing = "walk_R" if arah > 0.0 else "walk_L"
+	aksa.play("walk")                                       # sprite Aksa baru: "walk" + flip_h
+	aksa.flip_h = arah < 0.0
+	_pemain.facing = "kanan" if arah > 0.0 else "kiri"
 	_pemain.velocity = Vector2(arah * 60.0, 0)
 	var tw := create_tween()
 	var dx := GerakAman.dx_aman(_pemain, x - dari)          # jangan menembus dinding
@@ -175,7 +176,8 @@ func _lompati_langkan() -> void:
 	var aksa := _pemain.get_node("Aksa") as AnimatedSprite2D
 	_pemain.set_physics_process(false)
 	_pemain.velocity = Vector2.ZERO
-	aksa.play("jump" if aksa.sprite_frames.has_animation("jump") else "walk_R")
+	aksa.play("lompat" if aksa.sprite_frames.has_animation("lompat") else "walk")
+	aksa.flip_h = false
 	_bunyi(preload("res://SFX/Player/jump_01.wav"), -8.0)
 	var p0 := _pemain.global_position
 	var lebar := x_langkan.y - _kaki_x() + 30.0

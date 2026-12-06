@@ -434,7 +434,8 @@ func _masuk_lift() -> void:
 	create_tween().tween_property(pintu_lift_a, "size:y", 2.0, 0.6)
 	await _tunggu(0.4)
 	if aksa:
-		aksa.play("walk_R")
+		aksa.play("walk")
+		aksa.flip_h = false
 	# 120 px/detik = kecepatan jalan Aksa (langkah tidak terseret)
 	var tw_jalan := create_tween()
 	tw_jalan.tween_property(_pemain, "global_position:x", _pemain.global_position.x + 300.0, 2.5)

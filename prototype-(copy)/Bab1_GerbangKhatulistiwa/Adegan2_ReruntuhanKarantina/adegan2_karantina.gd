@@ -176,7 +176,8 @@ func _pemicu_nara(b: Node) -> void:
 # ------------------------------------------------------------------ pembantu
 func _hadap_pemain(x: float) -> void:
 	var kanan: bool = x > _pemain.global_position.x + 70.0
-	_pemain.facing = "walk_R" if kanan else "walk_L"
+	_pemain.facing = "kanan" if kanan else "kiri"
+	(_pemain.get_node("Aksa") as AnimatedSprite2D).flip_h = not kanan
 
 func _bunyi(s: AudioStream, db: float) -> void:
 	var p := AudioStreamPlayer.new()
