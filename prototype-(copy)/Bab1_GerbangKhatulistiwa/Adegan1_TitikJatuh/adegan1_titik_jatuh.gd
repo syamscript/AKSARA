@@ -113,7 +113,13 @@ func _mulai() -> void:
 func _jalankan() -> void:
 	# 1 - lift turun, mesin menderu, lalu berhenti dengan hentakan kasar
 	_off_pemain = _pemain.global_position - kabin.global_position
-	_off_alya = _alya.global_position - kabin.global_position if _alya else Vector2.ZERO
+	if _alya:
+		# Alya berdiri di kiri Aksa di dalam lift (tidak menimpa), kaki sejajar lantai kabin
+		var s_alya := _alya.get_node("CollisionShape2D") as CollisionShape2D
+		var kaki_alya := s_alya.position.y + (s_alya.shape as CapsuleShape2D).height / 2.0
+		_off_alya = _off_pemain + Vector2(14.0, _kaki_off().y - kaki_alya)
+	else:
+		_off_alya = Vector2.ZERO
 	kabin.position.y = KABIN_Y - tinggi_turun
 	_ikut_kabin = true
 	_mesin = AudioStreamPlayer.new()
@@ -314,6 +320,12 @@ func _kunci(kunci: bool) -> void:
 	if _alya:
 		_alya.set_physics_process(not kunci)
 		_alya.velocity = Vector2.ZERO
+		if kunci:                                   # di dalam lift Alya diam, bukan jalan di tempat
+			var alya_spr := _alya.get_node_or_null("Sprite") as AnimatedSprite2D
+			if alya_spr and alya_spr.sprite_frames.has_animation("diam"):
+				alya_spr.position.y = 0.0
+				alya_spr.speed_scale = 1.0
+				alya_spr.play("diam")
 	var aksa := _pemain.get_node_or_null("Aksa") as AnimatedSprite2D
 	if aksa and kunci:
 		aksa.flip_h = false

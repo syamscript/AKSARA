@@ -163,7 +163,7 @@ func _masuk(b: Node) -> void:
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		_pemain.velocity = Vector2.ZERO
-		_pemain.global_position = Vector2(pintu_masuk.global_position.x - 90.0, 612.0)
+		_pemain.global_position.x = pintu_masuk.global_position.x - 90.0
 		PintuGeser.buka(pintu_masuk.get_node("Daun"), 1.0)
 		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 		pintu_terbuka = true
@@ -242,7 +242,7 @@ func _masuk(b: Node) -> void:
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		_pemain.velocity = Vector2.ZERO
-		_pemain.global_position = Vector2(pintu_masuk.global_position.x - 90.0, 612.0)
+		_pemain.global_position.x = pintu_masuk.global_position.x - 90.0
 		PintuGeser.buka(pintu_masuk.get_node("Daun"), 1.0)
 		(pintu_masuk.get_node("Penghalang/Bentuk") as CollisionShape2D).set_deferred("disabled", true)
 		pintu_terbuka = true
