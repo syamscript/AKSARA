@@ -47,7 +47,7 @@ Tujuan di layar:
 | echo_ibu_1-8 | Dancing Girl Sprites (snap) | ansimuz | CC0 | https://opengameart.org/content/dancing-girl-sprites |
 | bingkai_foto | Framed Artwork (24x24) + pola retak dari jendela_broken | GotMop | CC0 | https://opengameart.org/content/framed-artwork |
 | gerbang_pintu, panel_merah, panel_emas | Tech Base Modules | Reactorcore | CC0 | https://opengameart.org/content/tech-base-modules |
-| kusen pintu rumah, lampu dinding, meja | dipakai ulang dari `GedungHunian/` (lihat CREDITS_DEKOR.md) | – | CC0 | – |
+| kusen pintu rumah, lampu dinding, meja | dipakai ulang dari `GedungHunian/` (lihat Kredit/CREDITS.md (bagian 2b)) | – | CC0 | – |
 | jendela_isi_makan, jendela_isi_dapur (isi: meja makan + kursi, kompor, rak panci, botol) | Oldschool FPS decoration sprites (folder Kitchen) | knekko | CC0 | https://opengameart.org/content/oldschool-fps-decoration-sprites |
 | papan holo jalan | papan_holo_1-4 dari Adegan 1 (Warped City 2) | ansimuz | CC0 | https://opengameart.org/content/warped-city-2 |
 

@@ -72,7 +72,7 @@ Lonceng rendah: `gong_ageng.wav` diperlambat (0,62×) tiap 6,5 dt dari arah Lemb
 - Tangga, lintasan, jembatan, penutup terowongan: Line2D bertekstur kulit akar (Nature Props, Reactorcore, CC0), dibentuk script.
 - Bukit terowongan: `batu_lumut_besar.png` (Legacy-Fantasy, aset tim) diperbesar.
 - Bunyi: `wood_creak_01/02`, `resonance_charge_01`, `resonance_note_2/5`, `resonance_puzzle_solved`, `terminal_beep_01`,
-  `glitch_01`, `archive_pickup`, `gong_ageng` (lihat `SFX/CREDITS.md`).
+  `glitch_01`, `archive_pickup`, `gong_ageng` (lihat `Kredit/CREDITS.md (bagian 4)`).
 
 ## Slot tim
 - Sprite akar yang tumbuh/menutup, tangga & jembatan akar khusus (sekarang Line2D).

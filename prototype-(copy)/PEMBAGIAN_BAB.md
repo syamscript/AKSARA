@@ -43,7 +43,7 @@
 | `Umum/Dialog/` | semua bab | Percakapan saat gameplay (`percakapan.gd`), objek interaktif E/Q (`objek_interaktif.gd`), lapisan sinematik (bilah hitam, kartu judul, lewati), gelembung teks, aksi input E/R/Q, prompt tombol, pemicu komentar |
 | `Umum/Cahaya/` | semua bab | `cahaya_radial.tres` (GradientTexture2D bawaan Godot) |
 
-Kredit pusat semua aset: `CREDITS.md` (akar proyek).
+Kredit pusat semua aset: `Kredit/CREDITS.md`.
 
 Catatan: Nara dan Alya saat ini masih dipasang di level Bab 3 (`GedungHunian/dekor_ananta.tscn`) dan di Balairung.
 Saat scene Prolog/Bab 1 dibuat, cukup instance `Umum/Nara/nara.tscn` dan `Umum/Alya/alya_pendamping.tscn` di sana

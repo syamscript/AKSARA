@@ -1,0 +1,12 @@
+CraftPix Clouds
+Pembuat : CraftPix.net
+Lisensi : CraftPix File License (lisensi gratis) - https://craftpix.net/file-licenses/
+Folder  : CraftPix/
+
+Ringkasan (bukan teks resmi; teks lengkap ada di tautan di atas):
+- Boleh dipakai di proyek pribadi maupun komersial, tanpa royalti.
+- Kredit tidak wajib, tetapi dicantumkan di Kredit/CREDITS.md dan layar Kredit.
+- File aset TIDAK boleh dijual ulang atau disebarkan ulang sebagai aset lepas.
+  Memakai aset di dalam game yang dirilis (termasuk di itch.io) diperbolehkan.
+
+Catatan tim: repo GitHub publik berisi file PNG aslinya. Lihat Kredit/RILIS_ITCH.md bagian "Keputusan tertunda".

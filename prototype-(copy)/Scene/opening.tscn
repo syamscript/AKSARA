@@ -208,7 +208,7 @@ horizontal_alignment = 1
 offset_left = 198.0
 offset_top = 136.0
 offset_right = 378.0
-offset_bottom = 296.0
+offset_bottom = 316.0
 theme_override_constants/separation = 4
 
 [node name="BtnMulai" type="Button" parent="UI/Menu" unique_id=1958761910]
@@ -262,6 +262,19 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
 theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "   PENGATURAN"
+
+[node name="BtnKredit" type="Button" parent="UI/Menu" unique_id=551839344]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.30588236, 0.6039216, 0.65882355, 1)
+theme_override_colors/font_focus_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
+theme_override_colors/font_hover_color = Color(0.30980393, 0.9411765, 0.9607843, 1)
+theme_override_fonts/font = ExtResource("6_m5aml")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_kgq37")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
+theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
+text = "   KREDIT"
 
 [node name="BtnKeluar" type="Button" parent="UI/Menu" unique_id=295726467]
 layout_mode = 2
