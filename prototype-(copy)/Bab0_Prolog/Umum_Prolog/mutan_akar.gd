@@ -1,8 +1,8 @@
 # Mutan Prolog: tubuh manusia yang ditumbuhi akar dan serat cahaya (naskah Adegan 4). TANPA pertarungan:
 # mutan hanya berjalan, berpatroli, menerjang (visual), atau terjungkal oleh tembakan Aron.
-# Gambar: `frames_tim` = zombie "Free Urban Zombie" (CraftPix) yang diwarnai ulang pucat-kehijauan
-# (Umum_Prolog/Gambar/Mutan/, alat_bantu/buat_mutan_prolog.py; animasi diam, jalan, serang, kena, tumbang), ditambah
-# cahaya serat & mata (PointLight2D), tanpa garis akar. Tanpa frames_tim: siluet "The Guard" (knekko, CC0) + garis akar.
+# Gambar: `frames_tim` = BOT TERINFEKSI (keputusan tim 6 Des 2026, menggantikan "tubuh manusia"): baris penjaga bot dari
+# lembar NPC tim diwarnai ulang toska/karat (Umum_Prolog/Gambar/Mutan/, alat_bantu/buat_mutan_robot_prolog.py),
+# ditambah cahaya serat & mata merah (PointLight2D), tanpa garis akar. Tanpa frames_tim: siluet "The Guard" (knekko, CC0) + garis akar.
 # Patroli: atur x_kiri/x_kanan lalu `aktif = true`. Kerucut pandang merah tipis menunjukkan arah lihat.
 extends Node2D
 
@@ -23,7 +23,7 @@ const BUNYI_RAUNG := preload("res://SFX/UI/glitch_01.wav")
 @export var jarak_lihat := 110.0
 @export var pincang := false
 @export var frames_tim: SpriteFrames
-@export var skala_tim := 0.85          # sel 128x128, tubuh ±66 px -> setinggi Aksa
+@export var skala_tim := 1.0           # bot tim: sel 64x64, sudah setinggi Aksa
 
 var aktif := false
 var arah := -1.0
@@ -41,13 +41,13 @@ func _ready() -> void:
 	sprite.sprite_frames = frames_tim if frames_tim else _buat_frames()
 	sprite.offset = Vector2(0, -27)
 	if frames_tim:
-		sprite.offset = Vector2(0, -64)                  # kaki di dasar sel 128
+		sprite.offset = Vector2(0, -frames_tim.get_frame_texture("diam", 0).get_height() / 2.0)   # kaki di dasar sel
 		_skala = Vector2(skala_tim, skala_tim)
 	sprite.scale = _skala
 	sprite.modulate = Color(0.55, 0.62, 0.6) if frames_tim == null else Color.WHITE
 	sprite.play("diam")
 	add_child(sprite)
-	for i in (0 if frames_tim else 3):          # sprite zombie: tanpa garis akar (keputusan tim), cukup cahaya serat
+	for i in (0 if frames_tim else 3):          # sprite bot: tanpa garis akar (keputusan tim), cukup cahaya serat
 		var l := Line2D.new()
 		l.width = 2.0 - i * 0.4
 		l.default_color = Color(0.25, 0.85, 0.7, 0.9)

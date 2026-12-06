@@ -26,7 +26,7 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Animasi pukulan Aksa (`Umum/Aksa/Gambar/aksa_pukul.png`, 7 frame 64×64) | Fight Mode Bab 1 (`Umum_Bab1/fight_mode.gd`, animasi "serang") |
 | Gelembung teks (`bubblechat.png`, `yayaya.png`) | `Umum/Dialog/gelembung.gd` |
 | Bingkai Jurnal Arsip dengan Aksa mengintip (`Umum/Arsip/Gambar/bingkai_jurnal.png`, 98×81, dibuat anggota tim) | panel Jurnal Arsip [J] (`Umum/Arsip/jurnal_hud.gd`), diperbesar 3× |
-| Lembar NPC Prolog (`Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/npc_tim.png`, sel 64×64, dibuat anggota tim): Dr. Sagara, Aron (diam & lari), penjaga bot; juga 3 NPC lain yang belum dipakai | tokoh Prolog Adegan 4 & 6 (`Umum_Prolog/siluet_tokoh.gd`, slot `frames_tim`) |
+| Lembar NPC Prolog (`Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/npc_tim.png`, sel 64×64, dibuat anggota tim): Dr. Sagara, Aron (diam & lari), penjaga bot; juga 3 NPC lain yang belum dipakai | tokoh Prolog Adegan 4 & 6 (`Umum_Prolog/siluet_tokoh.gd`, slot `frames_tim`); bot yang sama diwarnai ulang toska/karat = mutan bot terinfeksi Prolog (`Umum_Prolog/Gambar/Mutan/`) |
 
 ## 1a. Aset pihak luar berlisensi khusus (bukan CC0)
 Teks/ketentuan lisensi tiap baris ada di folder `Kredit/Lisensi/`.
@@ -34,7 +34,6 @@ Teks/ketentuan lisensi tiap baris ada di folder `Kredit/Lisensi/`.
 |---|---|---|---|
 | Legacy-Fantasy High Forest 2.0 — folder `Tileset/` (juga `Tileset/Final/`, `Assets/Tileset/`) | Anokolisa — https://anokolisa.itch.io/sidescroller-pixelart-sprites-asset-pack-forest-16x16 | bebas dipakai termasuk komersial, kredit opsional (`Kredit/Lisensi/Anokolisa_Legacy-Fantasy.txt`) | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5; tanah berumput, jamur/lavender/koral bercahaya, batu berlumut, stalaktit, cabang akar, batang pohon Bab 2 (dipotong `alat_bantu/buat_gambar_bab2.py`) |
 | CraftPix Clouds — folder `CraftPix/` | CraftPix.net — https://craftpix.net/file-licenses/ | CraftPix File License: boleh di proyek komersial, **tidak boleh disebarkan ulang sebagai aset lepas** (`Kredit/Lisensi/CraftPix_Free_License.txt`) | menu, kabut Bab 3, awan debu Bab 1, awan Prolog |
-| Free Urban Zombie Sprite Sheet Pixel Art Pack — `Bab0_Prolog/Umum_Prolog/Gambar/Mutan/` | CraftPix.net — https://free-game-assets.itch.io/free-urban-zombie-sprite-sheet-pixel-art-pack (lisensi https://craftpix.net/file-licenses/) | CraftPix File License: boleh di proyek komersial, **tidak boleh disebarkan ulang sebagai aset lepas** (`Kredit/Lisensi/CraftPix_Free_License.txt`) | mutan manusia-akar Prolog Adegan 4–6: 4 zombie diwarnai ulang pucat-kehijauan (`alat_bantu/buat_mutan_prolog.py`) |
 | Golems Pack versi gratis — `Assets/Enemy/Golem/White_Swoosh_VFX/` (PR #10) | MonoPixelArt — https://monopixelart.itch.io/golems-pack | ketentuan pembuat: boleh dipakai di proyek apa pun, **tidak boleh dijual/disebarkan ulang atau diubah** (`Kredit/Lisensi/MonoPixelArt_Golems-Pack.txt`) | mutan kristal (golem) Fight Mode Bab 1 Adegan 3–4 (`Script/Combat/golem.gd`), dipakai apa adanya |
 | FREE Enemy: Winter Canines (Canine Gray) — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/` | Admurin — https://admurin.itch.io/mega-admurins-freebies (paket berdiri sendiri "FREE Enemy: Winter Canines") | ketentuan pembuat: boleh dipakai & **diubah** di proyek komersial maupun tidak, **tidak boleh disebarkan ulang sebagai paket aset** (`Kredit/Lisensi/Admurin_Winter-Canines.txt`) | Mutan Adaptif Bab 2 Adegan 3 & 5 (serigala kristal): dibalik menghadap kanan, diwarnai ulang biru-ungu + 3 serpih kristal merah muda, diperbesar 3× (`alat_bantu/buat_mutan_bab2.py`) |
 | Free Glowing Crystal — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/` | Frakassets — https://frakassets.itch.io/free-glowing-crystal | **CC BY 4.0** — wajib mencantumkan nama pembuat (`Kredit/Lisensi/CC-BY-4.0_Frakassets-Glowing-Crystal.txt`) | kristal memori Kolam Memori Bab 2 Adegan 4: `crystal_5_64x64_12f_20d.png`, diwarnai ulang biru-sian |
@@ -347,7 +346,7 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 | Prolog: aksara emas di lengan (Resonansi), akar & serat cahaya mutan, kerucut pandang, goresan hitungan hari, kaca observasi, kamera pengawas, interkom, panel pintu, tembakan energi Aron, ceruk dinding, pintu pembatas, kotak kaca & kain, sel cadangan, jalur energi, bar arus, pagar & penyangga dek, tuas lift, langit fajar (GradientTexture2D), judul AKSARA | `Bab0_Prolog/Umum_Prolog/*.gd`, `Bab0_Prolog/Adegan3_*`, `Adegan4_*`, `prolog_saranjana.tscn` | Line2D / ColorRect / Polygon2D / PointLight2D. **Slot tim** (sprite tokoh: `frames_tim`) |
 
 ## 6. Perlu dikonfirmasi tim
-- **Repo GitHub harus dijadikan privat** (keputusan tim 6 Des 2026): file CraftPix (Clouds, Urban Zombie), Golems Pack (MonoPixelArt) tidak boleh disebarkan ulang sebagai aset lepas. Memakainya di game rilis (itch.io) boleh. Anggota tim & dosen diundang sebagai collaborator.
+- **Repo GitHub harus dijadikan privat** (keputusan tim 6 Des 2026): file asli CraftPix Clouds, Golems Pack (MonoPixelArt) tidak boleh disebarkan ulang sebagai aset lepas. Memakainya di game rilis (itch.io) boleh. Anggota tim & dosen diundang sebagai collaborator.
 - Aset praktikum (bagian 1b): asal pastinya ditanyakan ke dosen/asisten.
 - **Evil Tree (Jose Moyano)**: halaman itch.io tidak mencantumkan lisensi. Sebelum rilis, kirim pesan ke pembuat (komentar di halaman aset) untuk meminta izin dipakai & dipotong di AKSARA; simpan jawabannya di `Kredit/Lisensi/JoseMoyano_Evil-Tree.txt`. Bila tidak diizinkan, `sang_penjaga.gd` kembali ke susunan potongan lama cukup dengan mengosongkan `frames_tim` di `bab2_sanctum.tscn`.
 - Selesai 6 Des 2026: font demo diganti Pixelify Sans + Silkscreen (OFL); Prolog Adegan 1–2 jadi layar teks. Golem tetap Golems Pack (MonoPixelArt), dipakai apa adanya (tidak boleh diubah) — sama di Adegan 3 dan 4.
@@ -361,7 +360,7 @@ Ikut tersebar bersama game lewat filter ekspor (`Kredit/RILIS_ITCH.md`).
 | `Kredit/Lisensi/CC0-1.0.txt` | semua aset CC0: gambar OpenGameArt, musik (`AKSARA_Musik/`), SFX OpenGameArt & Kenney |
 | `Kredit/Lisensi/Artistic-License-2.0_Gamelan-CDM.txt` | rekaman gamelan CDM di `SFX/` (wajib ikut bila game disebarkan) |
 | `Kredit/Lisensi/Anokolisa_Legacy-Fantasy.txt` | ubin & dekor Legacy-Fantasy (Anokolisa) |
-| `Kredit/Lisensi/CraftPix_Free_License.txt` | CraftPix Clouds, Urban Zombie (mutan Prolog) |
+| `Kredit/Lisensi/CraftPix_Free_License.txt` | CraftPix Clouds |
 | `Kredit/Lisensi/MonoPixelArt_Golems-Pack.txt` | golem Fight Mode Bab 1 |
 | `Kredit/Lisensi/Admurin_Winter-Canines.txt` | serigala kristal (Mutan Adaptif) Bab 2 |
 | `Kredit/Lisensi/CC-BY-4.0_Frakassets-Glowing-Crystal.txt` | kristal Kolam Memori Bab 2 |

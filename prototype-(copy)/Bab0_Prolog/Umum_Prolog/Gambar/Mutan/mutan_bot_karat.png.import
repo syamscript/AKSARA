@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byipdxf5br1up"
-path="res://.godot/imported/mutan_prolog_1_serang.png-7873d759bf1c1ed4182116eff71d1256.ctex"
+uid="uid://biroru455l6s3"
+path="res://.godot/imported/mutan_bot_karat.png-e33da3bdd981d3329747faede84798b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_serang.png"
-dest_files=["res://.godot/imported/mutan_prolog_1_serang.png-7873d759bf1c1ed4182116eff71d1256.ctex"]
+source_file="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_bot_karat.png"
+dest_files=["res://.godot/imported/mutan_bot_karat.png-e33da3bdd981d3329747faede84798b6.ctex"]
 
 [params]
 

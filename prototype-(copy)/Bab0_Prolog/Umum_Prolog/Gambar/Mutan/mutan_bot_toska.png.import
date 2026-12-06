@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjoaxc2wso1hy"
-path="res://.godot/imported/mutan_prolog_1_kena.png-a8a7ec9bc56056e668c5da39a8fafdaa.ctex"
+uid="uid://crgs75o5318bp"
+path="res://.godot/imported/mutan_bot_toska.png-6b765765458949047d59bca3e12db3ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1_kena.png"
-dest_files=["res://.godot/imported/mutan_prolog_1_kena.png-a8a7ec9bc56056e668c5da39a8fafdaa.ctex"]
+source_file="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_bot_toska.png"
+dest_files=["res://.godot/imported/mutan_bot_toska.png-6b765765458949047d59bca3e12db3ee.ctex"]
 
 [params]
 

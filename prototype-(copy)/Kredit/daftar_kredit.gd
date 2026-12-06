@@ -29,7 +29,7 @@ const BAGIAN := [
 	]],
 	["GAMBAR (lisensi pembuat)", [
 		"Legacy-Fantasy High Forest — Anokolisa (anokolisa.itch.io)",
-		"Clouds, Urban Zombie — CraftPix.net (CraftPix File License)",
+		"Clouds — CraftPix.net (CraftPix File License)",
 		"Golems Pack — MonoPixelArt (monopixelart.itch.io)",
 		"Winter Canines — Admurin (admurin.itch.io)",
 		"Free Glowing Crystal — Frakassets (frakassets.itch.io), CC BY 4.0",

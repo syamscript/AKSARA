@@ -2,6 +2,7 @@
 # Script adegan: extends "res://Bab0_Prolog/Umum_Prolog/adegan_prolog.gd"
 extends Node2D
 
+const EfekResonansi = preload("res://Bab0_Prolog/Umum_Prolog/efek_resonansi.gd")
 const GerakAman = preload("res://Umum/Gerak/gerak_aman.gd")
 const Percakapan = preload("res://Umum/Dialog/percakapan.gd")
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
@@ -78,28 +79,25 @@ func _berguling_ke(x: float) -> void:
 ## Resonansi: pola aksara emas menjalar dari telapak ke lengan Aksa (BENTUK SEDERHANA digambar script, sementara
 ## sampai ada efek dari tim). Mengembalikan node efek; panggil .queue_free() atau biarkan memudar sendiri (lama > 0).
 func _resonansi_lengan(lama := 2.0) -> Node2D:
-	var efek := Node2D.new()
-	efek.z_index = 6
-	_pemain.add_child(efek)
+	# Resonansi di tangan Aksa: cincin emas, titik aksara mengorbit, guratan berdenyut, serbuk cahaya (efek_resonansi.gd)
 	var kaki_lokal := Vector2(70, 142) / _pemain.scale
 	var arah := 1.0 if _pemain.facing == "walk_R" else -1.0
+	var efek := EfekResonansi.new()
+	efek.arah = arah
+	efek.kaki_lokal = kaki_lokal
+	efek.z_index = 6
+	efek.scale = Vector2.ONE / _pemain.scale             # digambar dalam piksel dunia
+	efek.position = kaki_lokal + Vector2(14 * arah, -28) / _pemain.scale.x
+	_pemain.add_child(efek)
 	var cahaya := PointLight2D.new()
 	cahaya.texture = preload("res://Umum/Cahaya/cahaya_radial.tres")
 	cahaya.color = Color(1.0, 0.8, 0.3)
 	cahaya.energy = 0.0
-	cahaya.texture_scale = 1.2
-	cahaya.position = kaki_lokal + Vector2(14 * arah, -28) / _pemain.scale.x
+	cahaya.texture_scale = 1.0
 	efek.add_child(cahaya)
 	var tw := create_tween()
-	tw.tween_property(cahaya, "energy", 1.8, 0.4)
-	for i in 7:
-		var g := Line2D.new()
-		var pusat := kaki_lokal + Vector2((15.0 - i * 2.2) * arah, -27.0 - i * 1.6) / _pemain.scale.x   # telapak -> lengan
-		g.points = PackedVector2Array([pusat + Vector2(-3, 2), pusat + Vector2(0, -3), pusat + Vector2(3, 2), pusat + Vector2(5, -1)])
-		g.width = 1.6
-		g.default_color = Color(1.0, 0.82, 0.3, 0.0)
-		efek.add_child(g)
-		tw.parallel().tween_property(g, "default_color:a", 1.0, 0.15).set_delay(0.08 * i)
+	tw.tween_property(cahaya, "energy", 1.6, 0.4)
+	tw.parallel().tween_property(efek, "kuat", 1.0, 0.4)
 	if lama > 0.0:
 		tw.tween_interval(lama)
 		tw.tween_property(efek, "modulate:a", 0.0, 0.6)

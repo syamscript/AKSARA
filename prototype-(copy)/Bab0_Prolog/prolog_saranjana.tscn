@@ -45,10 +45,6 @@
 [ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/Gambar/lift_pintu.png" id="pintu_lift"]
 [ext_resource type="Texture2D" path="res://Umum/Cahaya/cahaya_radial.tres" id="cahaya"]
 [ext_resource type="Texture2D" path="res://Umum/Dialog/prompt_E.png" id="promptE"]
-[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_1.tres" id="mutan_prolog_1"]
-[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_2.tres" id="mutan_prolog_2"]
-[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_3.tres" id="mutan_prolog_3"]
-[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_prolog_4.tres" id="mutan_prolog_4"]
 [ext_resource type="Texture2D" path="res://Umum/Nara/Gambar/nara_bola.png" id="nara_tidur"]
 [ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/Gambar/panel_poros.png" id="panel_poros"]
 [ext_resource type="Texture2D" path="res://Bab1_GerbangKhatulistiwa/Adegan1_TitikJatuh/Gambar/rel_poros.png" id="rel_poros"]
@@ -56,6 +52,8 @@
 [ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_sagara.tres" id="tokoh_sagara"]
 [ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_aron.tres" id="tokoh_aron"]
 [ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Tokoh/tokoh_penjaga.tres" id="tokoh_penjaga"]
+[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_bot_toska.tres" id="mutan_bot_toska"]
+[ext_resource type="SpriteFrames" path="res://Bab0_Prolog/Umum_Prolog/Gambar/Mutan/mutan_bot_karat.tres" id="mutan_bot_karat"]
 
 [sub_resource type="RectangleShape2D" id="RectObjek"]
 size = Vector2(80, 90)
@@ -789,7 +787,7 @@ color = Color(0.5, 0.55, 0.6, 1)
 [node name="MutanKaca" type="Node2D" parent="Koridor"]
 position = Vector2(1690, 560)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_1")
+frames_tim = ExtResource("mutan_bot_toska")
 z_index = -2
 modulate = Color(0.55, 0.6, 0.62, 1)
 
@@ -884,7 +882,7 @@ visible = false
 [node name="MutanPatroli" type="Node2D" parent="Koridor"]
 position = Vector2(2240, 640)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_1")
+frames_tim = ExtResource("mutan_bot_toska")
 
 [node name="PemicuPatroli" type="Area2D" parent="Koridor"]
 position = Vector2(1760, 500)
@@ -1011,7 +1009,7 @@ z_index = 2
 [node name="MutanTerjang" type="Node2D" parent="Koridor"]
 position = Vector2(3220, 640)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_2")
+frames_tim = ExtResource("mutan_bot_karat")
 
 [node name="PemicuTerjang" type="Area2D" parent="Koridor"]
 position = Vector2(3020, 500)
@@ -1076,19 +1074,19 @@ visible = false
 [node name="M0" type="Node2D" parent="Koridor/Gelombang"]
 position = Vector2(4060, 640)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_3")
+frames_tim = ExtResource("mutan_bot_toska")
 visible = false
 
 [node name="M1" type="Node2D" parent="Koridor/Gelombang"]
 position = Vector2(4130, 640)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_4")
+frames_tim = ExtResource("mutan_bot_karat")
 visible = false
 
 [node name="M2" type="Node2D" parent="Koridor/Gelombang"]
 position = Vector2(4200, 640)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_1")
+frames_tim = ExtResource("mutan_bot_toska")
 visible = false
 
 [node name="PintuPembatas" type="Node2D" parent="Koridor"]
@@ -2234,31 +2232,31 @@ metadata/gaya = "bubble"
 [node name="M0" type="Node2D" parent="Dek/MutanDek"]
 position = Vector2(5590, 770)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_3")
+frames_tim = ExtResource("mutan_bot_toska")
 visible = false
 
 [node name="M1" type="Node2D" parent="Dek/MutanDek"]
 position = Vector2(5620, 770)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_4")
+frames_tim = ExtResource("mutan_bot_karat")
 visible = false
 
 [node name="M2" type="Node2D" parent="Dek/MutanDek"]
 position = Vector2(5650, 770)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_1")
+frames_tim = ExtResource("mutan_bot_toska")
 visible = false
 
 [node name="M3" type="Node2D" parent="Dek/MutanDek"]
 position = Vector2(5680, 770)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_3")
+frames_tim = ExtResource("mutan_bot_toska")
 visible = false
 
 [node name="M4" type="Node2D" parent="Dek/MutanDek"]
 position = Vector2(5710, 770)
 script = ExtResource("mutan")
-frames_tim = ExtResource("mutan_prolog_4")
+frames_tim = ExtResource("mutan_bot_karat")
 visible = false
 
 [node name="Adegan3" type="Node2D" parent="."]
