@@ -1,5 +1,5 @@
 # Menu Jeda (Esc), gaya menu utama (keputusan tim 7 Des 2026, preview C): gradasi gelap di sisi kiri, judul JEDA,
-# nama bab, daftar Lanjutkan / Jurnal / Kontrol / Kembali ke Menu (dengan konfirmasi).
+# nama bab, daftar Lanjutkan / Jurnal / Pengaturan / Kontrol / Kembali ke Menu (dengan konfirmasi).
 # Dipasang sebagai autoload "MenuJeda" (Scene/pause.tscn); salinan pause.tscn di scene Bab 3 otomatis menyingkir.
 # Teks menu BUKAN dari naskah.
 extends CanvasLayer
@@ -11,6 +11,7 @@ const SFX_CONFIRM := preload("res://SFX/UI/confirm_01.wav")
 const FONT_JUDUL := preload("res://Umum/Font/pixelify_judul.tres")
 const FONT_MENU := preload("res://Umum/Font/Silkscreen-Regular.ttf")
 const SCENE_MENU := "res://Scene/opening.tscn"
+const LayarPengaturan = preload("res://Umum/Pengaturan/layar_pengaturan.gd")
 
 const WARNA_JUDUL := Color(0.87, 0.96, 1.0)
 const WARNA_REDUP := Color(0.31, 0.6, 0.66)
@@ -60,9 +61,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible:
 		get_viewport().set_input_as_handled()
 		if _kontrol.visible:
-			_tampilkan_daftar(2)
-		elif _konfirmasi.visible:
 			_tampilkan_daftar(3)
+		elif _konfirmasi.visible:
+			_tampilkan_daftar(4)
 		else:
 			tutup()
 	elif _boleh_dibuka():
@@ -113,13 +114,22 @@ func _pilih(i: int) -> void:
 		1:
 			_buka_jurnal()
 		2:
+			_buka_pengaturan()
+		3:
 			_daftar.visible = false
 			_kontrol.visible = true
 			_konfirmasi.visible = false
-		3:
+		4:
 			_daftar.visible = false
 			_konfirmasi.visible = true
 			_tombol_konfirmasi[1].grab_focus()
+
+func _buka_pengaturan() -> void:
+	_akar.visible = false
+	var l = LayarPengaturan.buka(self)
+	await l.ditutup
+	_akar.visible = true
+	_tampilkan_daftar(2)
 
 func _buka_jurnal() -> void:
 	var jurnal: Node = null
@@ -186,7 +196,7 @@ func _bangun_ui() -> void:
 	_daftar = VBoxContainer.new()
 	_daftar.add_theme_constant_override("separation", 4)
 	kolom.add_child(_daftar)
-	var nama := ["LANJUTKAN", "JURNAL", "KONTROL", "KEMBALI KE MENU"]
+	var nama := ["LANJUTKAN", "JURNAL", "PENGATURAN", "KONTROL", "KEMBALI KE MENU"]
 	for i in nama.size():
 		var b := _tombol_menu(nama[i])
 		b.pressed.connect(_pilih.bind(i))
@@ -205,7 +215,7 @@ func _bangun_ui() -> void:
 	var batal := _tombol_menu("BATAL")
 	batal.pressed.connect(func() -> void:
 		_bunyi(SFX_CONFIRM)
-		_tampilkan_daftar(3))
+		_tampilkan_daftar(4))
 	_konfirmasi.add_child(ya)
 	_konfirmasi.add_child(batal)
 	_tombol_konfirmasi = [ya, batal]

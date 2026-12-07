@@ -378,7 +378,7 @@ func _guncang() -> void:
 		return
 	var tw := create_tween()
 	for i in 6:
-		tw.tween_property(cam, "offset", Vector2(randf_range(-4, 4), randf_range(-4, 4)), 0.04)
+		tw.tween_property(cam, "offset", Vector2(randf_range(-4, 4), randf_range(-4, 4)) * float(Engine.get_meta("getaran", 1.0)), 0.04)
 	tw.tween_property(cam, "offset", Vector2.ZERO, 0.05)
 
 func _kilat_layar() -> void:

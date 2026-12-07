@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 	_kamera_arena(delta)
 	if _kamera and _guncang > 0.0:
 		_guncang = maxf(_guncang - delta, 0.0)
-		_kamera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 5.0 * minf(_guncang * 2.0, 1.0)
+		_kamera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 5.0 * minf(_guncang * 2.0, 1.0) * float(Engine.get_meta("getaran", 1.0))
 	if fase_akhir and _isi_bar and penjaga.aktif:
 		_sisa_kumpul = maxf(_sisa_kumpul - delta, 0.0)
 		_isi_bar.size.x = 140.0 * _sisa_kumpul / lama_kumpul

@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 	if _kamera:
 		if _guncang > 0.0:
 			_guncang = maxf(_guncang - delta, 0.0)
-			_kamera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 7.0 * minf(_guncang * 3.0, 1.0)
+			_kamera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * 7.0 * minf(_guncang * 3.0, 1.0) * float(Engine.get_meta("getaran", 1.0))
 		else:
 			_kamera.offset = Vector2.ZERO
 

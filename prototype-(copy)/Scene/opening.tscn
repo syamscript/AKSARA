@@ -302,16 +302,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mcu8m")
 theme_override_styles/focus = SubResource("StyleBoxFlat_mcu8m")
 text = "   KELUAR"
 
-[node name="VersionLabel" type="Label" parent="UI" unique_id=125087169]
-offset_left = 12.0
-offset_top = 304.0
-offset_right = 160.0
-offset_bottom = 320.0
-theme_override_colors/font_color = Color(0.31, 0.6, 0.66, 0.7)
-theme_override_fonts/font = ExtResource("6_m5aml")
-theme_override_font_sizes/font_size = 7
-text = "v0.1.0"
-
 [node name="ModalPopup" type="Control" parent="UI" unique_id=1634386848]
 layout_mode = 3
 anchors_preset = 15

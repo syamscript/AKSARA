@@ -25,6 +25,7 @@ const SFX_HOVER := preload("res://SFX/UI/hover_01.wav")
 const SFX_CONFIRM := preload("res://SFX/UI/confirm_01.wav")
 const SFX_BACK := preload("res://SFX/UI/back_01.wav")
 const LayarKredit := preload("res://Kredit/layar_kredit.gd")
+const LayarPengaturan = preload("res://Umum/Pengaturan/layar_pengaturan.gd")
 
 var state: State = State.SPLASH
 var tween: Tween
@@ -156,6 +157,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		else:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		var p := get_node_or_null("/root/Pengaturan")      # samakan dengan pilihan "Layar penuh" di Pengaturan
+		if p:
+			p.layar_penuh = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+			p.simpan()
 
 
 # ==========================================
@@ -379,12 +384,15 @@ func _on_btn_jurnal_pressed() -> void:
 
 
 func _on_btn_pengaturan_pressed() -> void:
+	if state != State.MENU:
+		return
 	_play_click(SFX_CONFIRM)
 	last_focused_btn = btn_pengaturan
-	_show_modal(
-		"PENGATURAN",
-		"Resolusi Dasar: 576 x 324 (16:9 Pixel Art)\nFilter Tekstur: Nearest Sharp Pixel\nMode Layar Penuh: Tekan F11"
-	)
+	state = State.MODAL
+	var layar = LayarPengaturan.buka(self)          # volume, kecerahan, layar penuh, getaran, kecepatan teks
+	await layar.ditutup
+	state = State.MENU
+	_focus_silently(btn_pengaturan)
 
 
 func _on_btn_kredit_pressed() -> void:

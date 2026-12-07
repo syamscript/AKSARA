@@ -478,7 +478,7 @@ func _getar(lama: float, kuat: float) -> void:
 	var n := int(lama / 0.04)
 	for i in n:
 		if kam:
-			kam.offset = Vector2(randf_range(-kuat, kuat), randf_range(-kuat, kuat))
+			kam.offset = Vector2(randf_range(-kuat, kuat), randf_range(-kuat, kuat)) * float(Engine.get_meta("getaran", 1.0))
 		await _tunggu(0.04)
 	if kam:
 		kam.offset = Vector2.ZERO
