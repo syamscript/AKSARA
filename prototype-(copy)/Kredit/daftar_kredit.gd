@@ -7,6 +7,11 @@ extends RefCounted
 const ANGGOTA_TIM: Array[String] = []
 
 const BAGIAN := [
+	["ASET TIM (Chill Chamber Studio)", [
+		"Sprite Aksa (jalan, lari, pukul, hit, tendang) dan Alya",
+		"Robot-Wayang (monster Prolog), NPC Prolog (Dr. Sagara, Aron, penjaga bot)",
+		"Ikon Fragmen Arsip, bingkai Jurnal Arsip, gelembung teks",
+	]],
 	["GAMBAR (CC0 — OpenGameArt.org)", [
 		"Stone Platformer Tileset — ArlanTR",
 		"Dark Ground, Ground, Wall, Buildings — Kutejnikov",
@@ -50,7 +55,8 @@ const BAGIAN := [
 		"CDM Gamelan Sample Library — © 2014 Digitopia – Casa da Música (Artistic License 2.0)",
 		"Metal Footsteps on Concrete, Park Ambiences — Thimras (CC0)",
 		"Fridge Loop 1 — Kresiek The Furry (CC0)",
-		"Impact Sounds, Sci-Fi Sounds, RPG Audio, Digital Audio — Kenney (kenney.nl, CC0)",
+		"Impact Sounds, Sci-Fi Sounds, RPG Audio, Digital Audio,",
+		"Interface Sounds, UI Audio — Kenney (kenney.nl, CC0)",
 	]],
 	["FONT (SIL Open Font License 1.1)", [
 		"Pixelify Sans — The Pixelify Sans Project Authors",

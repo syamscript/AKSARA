@@ -21,6 +21,8 @@ Lisensi CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ (kredit tida
 | Aset | Dipakai di |
 |---|---|
 | Sprite Aksa (`Desain 1 Aksa*.png`, `left.png`, `right.png`) | `Scene/player.tscn` |
+| Sprite Aksa baru (`Aksa_final.png` jalan/lari, `Aksa_hit.png` animasi hit, `Aksa_kick.png` tendang; dibuat anggota tim) | `Scene/player.tscn` |
+| Robot-Wayang (`Assets/Enemy/Wayang/Robot-Wayang.png`, `robot_wayang.tres`; dibuat anggota tim, PR #27) | monster Prolog Adegan 4 (`Bab0_Prolog/Adegan4_KoridorSektor07/adegan4_koridor.gd`) |
 | Sprite Alya (`alya-right.png`, `alya-left.png`; lama) | `Scene/alya.tscn` |
 | Sprite Alya final (`Umum/Alya/Gambar/alya_final_lari_diam.png`: lari 8 frame + diam 4 frame; `alya_final.png` satu pose lama) | `Umum/Alya/alya_pendamping.tscn` (semua bab & Prolog) |
 | Animasi pukulan Aksa (`Umum/Aksa/Gambar/aksa_pukul.png`, 7 frame 64×64) | Fight Mode Bab 1 (`Umum_Bab1/fight_mode.gd`, animasi "serang") |
