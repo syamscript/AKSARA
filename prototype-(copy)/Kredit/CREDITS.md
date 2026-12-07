@@ -38,7 +38,7 @@ Teks/ketentuan lisensi tiap baris ada di folder `Kredit/Lisensi/`.
 | Legacy-Fantasy High Forest 2.0 — folder `Tileset/` (juga `Tileset/Final/`, `Assets/Tileset/`) | Anokolisa — https://anokolisa.itch.io/sidescroller-pixelart-sprites-asset-pack-forest-16x16 | bebas dipakai termasuk komersial, kredit opsional (`Kredit/Lisensi/Anokolisa_Legacy-Fantasy.txt`) | terowongan akar & kanal Bab 3 Adegan 1; hutan Rimba Niskala, pohon, semak & lumut gerbang Bab 1 Adegan 5; tanah berumput, jamur/lavender/koral bercahaya, batu berlumut, stalaktit, cabang akar, batang pohon Bab 2 (dipotong `alat_bantu/buat_gambar_bab2.py`) |
 | CraftPix Clouds — folder `CraftPix/` | CraftPix.net — https://craftpix.net/file-licenses/ | CraftPix File License: boleh di proyek komersial, **tidak boleh disebarkan ulang sebagai aset lepas** (`Kredit/Lisensi/CraftPix_Free_License.txt`) | menu, kabut Bab 3, awan debu Bab 1, awan Prolog |
 | Golems Pack versi gratis — `Assets/Enemy/Golem/White_Swoosh_VFX/` (PR #10) | MonoPixelArt — https://monopixelart.itch.io/golems-pack | ketentuan pembuat: boleh dipakai di proyek apa pun, **tidak boleh dijual/disebarkan ulang atau diubah** (`Kredit/Lisensi/MonoPixelArt_Golems-Pack.txt`) | mutan kristal (golem) Fight Mode Bab 1 Adegan 3–4 (`Script/Combat/golem.gd`), dipakai apa adanya |
-| FREE Enemy: Winter Canines (Canine Gray) — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/` | Admurin — https://admurin.itch.io/mega-admurins-freebies (paket berdiri sendiri "FREE Enemy: Winter Canines") | ketentuan pembuat: boleh dipakai & **diubah** di proyek komersial maupun tidak, **tidak boleh disebarkan ulang sebagai paket aset** (`Kredit/Lisensi/Admurin_Winter-Canines.txt`) | Mutan Adaptif Bab 2 Adegan 3 & 5 (serigala kristal): dibalik menghadap kanan, diwarnai ulang biru-ungu + 3 serpih kristal merah muda, diperbesar 3× (`alat_bantu/buat_mutan_bab2.py`) |
+| Floating Demon Animation Pixel Art — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/peludah_*.png`, `spora_*.png` | locotegames — https://locotegames.itch.io/free-floating-demon-animation-pixel-art | gratis ("name your own price"); pembuat menulis **boleh dipakai sesukanya** dan meminta dikabari bila dipakai; halaman bertanda "No generative AI was used" (`Kredit/Lisensi/locotegames_Floating-Demon.txt`) | Mutan Peludah Terbang Bab 2 Adegan 3 & 5 + bola spora: bingkai disusun jadi strip, tidak diubah (`alat_bantu/buat_mutan_reflect.py`) |
 | Free Glowing Crystal — `Bab2_RimbaNiskala/Umum_Bab2/Gambar/Kristal/` | Frakassets — https://frakassets.itch.io/free-glowing-crystal | **CC BY 4.0** — wajib mencantumkan nama pembuat (`Kredit/Lisensi/CC-BY-4.0_Frakassets-Glowing-Crystal.txt`) | kristal memori Kolam Memori Bab 2 Adegan 4: `crystal_5_64x64_12f_20d.png`, diwarnai ulang biru-sian |
 | Evil Tree Pixel Art Animated — `Bab2_RimbaNiskala/Adegan6_SangPenjagaRimba/Gambar/` | Jose Moyano — https://jose-moyano.itch.io/evil-tree-pixel-art | gratis ("name your own price"); **halaman tidak mencantumkan lisensi** — lihat bagian 6 (`Kredit/Lisensi/JoseMoyano_Evil-Tree.txt`) | tubuh Sang Penjaga Rimba Bab 2 Adegan 6 (diam, jalan, serang, raung, kena), dipotong ke sel 64×48 (`alat_bantu/buat_penjaga_bab2.py`), warna asli |
 | Mossy Cavern — `Bab2_RimbaNiskala/Adegan7_IngatanYangTertinggal/Gambar/` | Maaot — https://maaot.itch.io/mossy-cavern | ketentuan pembuat: boleh dipakai di proyek gratis & komersial, **boleh diubah**, kredit tidak wajib; **tidak boleh dikemas ulang / disebarkan ulang / dijual ulang** walau sudah diubah (`Kredit/Lisensi/Maaot_Mossy-Cavern.txt`) | bunga raksasa Ruang Inti Bab 2 Adegan 7: sulur, daun melengkung, tunas bercahaya, rumput & cawan daun disusun, digeser ke hijau-toska dan diperkecil (`alat_bantu/buat_bunga_inti.py`) |
@@ -56,6 +56,7 @@ Aset bawaan materi praktikum kuliah. Tetap disimpan; asal pastinya ditanyakan ke
 ## 2. Gambar CC0 (OpenGameArt)
 | Aset | Pembuat | Sumber | Dipakai di |
 |---|---|---|---|
+| Monsters Creatures Fantasy (Mushroom) | Luiz Melo | https://luizmelo.itch.io/monsters-creatures-fantasy (CC0) | Mutan Penerjang Bab 2 Adegan 5: bingkai dipotong 80×52 & disusun jadi strip, tidak diubah (`Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/penerjang_*.png`) |
 | Stone Platformer Tileset | ArlanTR | https://opengameart.org/content/stone-platformer-tileset | ubin City Ruins (semua bab), pilar |
 | Dark Ground, Ground, Wall, Buildings | Kutejnikov | https://opengameart.org/content/dark-ground , /ground-4 , /wall-3 , /buildings-4 | ubin & latar City Ruins, siluet kota Bab 1 |
 | Underground sidescroller background | Emcee Flesher | https://opengameart.org/content/underground-sidescroller-background | latar gua Bab 3 |
@@ -355,6 +356,8 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 - Aset praktikum (bagian 1b): asal pastinya ditanyakan ke dosen/asisten.
 - **Evil Tree (Jose Moyano)**: halaman itch.io tidak mencantumkan lisensi. Sebelum rilis, kirim pesan ke pembuat (komentar di halaman aset) untuk meminta izin dipakai & dipotong di AKSARA; simpan jawabannya di `Kredit/Lisensi/JoseMoyano_Evil-Tree.txt`. Bila tidak diizinkan, `sang_penjaga.gd` kembali ke susunan potongan lama cukup dengan mengosongkan `frames_tim` di `bab2_sanctum.tscn`.
 - Selesai 6 Des 2026: font demo diganti Pixelify Sans + Silkscreen (OFL); Prolog Adegan 1–2 jadi layar teks. Golem tetap Golems Pack (MonoPixelArt), dipakai apa adanya (tidak boleh diubah) — sama di Adegan 3 dan 4.
+- **Floating Demon (locotegames)**: halaman hanya menulis "use them however you like" dan meminta dikabari bila dipakai di game. Sebelum rilis, tinggalkan komentar di halaman aset bahwa AKSARA memakainya.
+- Selesai 7 Des 2026: serigala kristal Winter Canines (Admurin) & jerat akar tidak dipakai lagi; file serigala dan teks lisensinya dihapus.
 - `Bab3_KotaAnanta/CityRuins/Lights/light_cyan.png` (diduga buatan AI) **sudah dihapus** (1 Des 2026); alat lama `build_city_ruins.gd` kini memakai `cahaya_radial.tres`.
 
 ## 7. Teks lisensi (folder `Kredit/Lisensi/`)
@@ -367,7 +370,7 @@ Ikut tersebar bersama game lewat filter ekspor (`Kredit/RILIS_ITCH.md`).
 | `Kredit/Lisensi/Anokolisa_Legacy-Fantasy.txt` | ubin & dekor Legacy-Fantasy (Anokolisa) |
 | `Kredit/Lisensi/CraftPix_Free_License.txt` | CraftPix Clouds |
 | `Kredit/Lisensi/MonoPixelArt_Golems-Pack.txt` | golem Fight Mode Bab 1 |
-| `Kredit/Lisensi/Admurin_Winter-Canines.txt` | serigala kristal (Mutan Adaptif) Bab 2 |
+| `Kredit/Lisensi/locotegames_Floating-Demon.txt` | Mutan Peludah Terbang & bola spora Bab 2 |
 | `Kredit/Lisensi/CC-BY-4.0_Frakassets-Glowing-Crystal.txt` | kristal Kolam Memori Bab 2 |
 | `Kredit/Lisensi/Maaot_Mossy-Cavern.txt` | bunga raksasa Ruang Inti Bab 2 Adegan 7 |
 | `Kredit/Lisensi/JoseMoyano_Evil-Tree.txt` | Sang Penjaga Rimba Bab 2 (lisensi belum ada, lihat bagian 6) |

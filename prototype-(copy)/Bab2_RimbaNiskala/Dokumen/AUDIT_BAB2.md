@@ -70,6 +70,6 @@ Tiga scene lama (`bab2_hulu`, `bab2_kolam`, `bab2_sanctum`) digabung menjadi **`
 - **Hulu** (Adegan 1–3) tetap di x 0–5400.
 - **WilayahKolam** (Adegan 4–5) digeser **x +5400**. Lantai lembah (y 736) naik ke lantai kolam (y 640) lewat satu undakan (`Sambungan/Tangga`, atas y 688). Kolam hiasan & `PemicuKolam` di ujung lembah dihapus; kamera Adegan 3 kini menyorot Kolam Memori yang sebenarnya.
 - **WilayahSanctum** (Adegan 6–7) digeser **(+10170, +1000)**: tepat di bawah lubang akar kolam (x 10200–10300). Setelah Adegan 5, Aksa **jatuh lewat lubang** ke Sanctum (lantai y 1640); Alya menyusul. `Sambungan/DindingLubang` = dinding kiri lorong jatuh.
-- Angka koordinat di script Adegan 4–7, `sang_penjaga.gd` (arena) dan `mutan_adaptif.gd` (batas gerak) tetap ditulis dalam koordinat wilayah; script menambahkan geser wilayah (`_o()` di `bantu_adegan.gd`).
+- Angka koordinat di script Adegan 4–7, `sang_penjaga.gd` (arena) dan `mutan_reflect.gd` (batas gerak) tetap ditulis dalam koordinat wilayah; script menambahkan geser wilayah (`_o()` di `bantu_adegan.gd`).
 - `bab2_level.gd`: `peta_bersambung`, titik aman jurang dicari dari semua `TitikKembali` di ketinggian wilayah yang sama.
 - Bab 1 → Bab 2 dan "Ulangi Bab 2" membuka `bab2_rimba.tscn`.

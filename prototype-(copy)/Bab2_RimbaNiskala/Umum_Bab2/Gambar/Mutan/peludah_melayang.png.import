@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by12mq6ppa7h6"
-path="res://.godot/imported/mutan_terjang.png-7ff10d8a19e4038d7e8d646cee92c473.ctex"
+uid="uid://bqnvabkkwblxs"
+path="res://.godot/imported/peludah_melayang.png-0a00d1bbd830f0c858e791c9d2460f41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_terjang.png"
-dest_files=["res://.godot/imported/mutan_terjang.png-7ff10d8a19e4038d7e8d646cee92c473.ctex"]
+source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/peludah_melayang.png"
+dest_files=["res://.godot/imported/peludah_melayang.png-0a00d1bbd830f0c858e791c9d2460f41.ctex"]
 
 [params]
 
