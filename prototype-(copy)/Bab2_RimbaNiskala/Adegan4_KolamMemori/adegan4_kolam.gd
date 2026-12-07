@@ -54,6 +54,8 @@ func _ready() -> void:
 func _siapkan() -> void:
 	_siapkan_tokoh()
 	_atur_gerbang(true)
+	if _akar.peta_bersambung:
+		return                                   # peta bersambung: Aksa datang berjalan dari lembah; tujuan sudah dari Adegan 3
 	if _akar.putar_sinematik:
 		_sin = Sinematik.new()
 		add_child(_sin)

@@ -21,7 +21,10 @@ var _getar := 0.0
 var _t_bantu := 0.0
 
 func _siapkan_tokoh() -> void:
+	# akar = node level Bab 2 (bab2_level.gd); adegan 4-7 ada di dalam WilayahKolam / WilayahSanctum
 	_akar = get_parent()
+	while _akar and not _akar.has_method("atur_batas"):
+		_akar = _akar.get_parent()
 	_pemain = _akar.find_child("Player", true, false) as CharacterBody2D
 	_aksa = _pemain.get_node("Aksa") as AnimatedSprite2D if _pemain else null
 	_alya = get_tree().get_first_node_in_group("alya")
@@ -119,6 +122,11 @@ func _zoom_area(lebar: bool, lama := 0.8) -> void:
 	var tw := kam.create_tween()
 	tw.tween_property(kam, "zoom", ke, lama).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	kam.set_meta("tween_zoom", tw)
+
+## Geser wilayah adegan ini di peta bersambung (0,0 untuk Hulu). Angka koordinat di script adegan = koordinat wilayah.
+func _o() -> Vector2:
+	var p := get_parent() as Node2D
+	return p.global_position if p and p != _akar else Vector2.ZERO
 
 # ------------------------------------------------------------------ Aksa
 func _kaki() -> Vector2:

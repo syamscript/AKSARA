@@ -46,6 +46,14 @@ var sedang_goyah := false
 var sudah_lenyap := false
 
 func _ready() -> void:
+	# lantai_y / x_min / x_max ditulis dalam koordinat wilayah: tambahkan geser WilayahKolam (peta bersambung)
+	var w := get_parent() as Node2D
+	while w and not w.name.begins_with("Wilayah") and w.get_parent() is Node2D:
+		w = w.get_parent() as Node2D
+	if w and w.name.begins_with("Wilayah"):
+		lantai_y += w.global_position.y
+		x_min += w.global_position.x
+		x_max += w.global_position.x
 	super._ready()
 	add_to_group("bisa_ditebas")
 	add_to_group("mutan_adaptif")

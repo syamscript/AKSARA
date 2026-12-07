@@ -57,6 +57,14 @@ var _pohon: AnimatedSprite2D
 @onready var mata := [$Tubuh/Kepala/MataKiri, $Tubuh/Kepala/MataKanan]
 
 func _ready() -> void:
+	# lantai_y / x_kiri / x_kanan ditulis dalam koordinat wilayah: tambahkan geser WilayahSanctum (peta bersambung)
+	var w := get_parent() as Node2D
+	while w and not w.name.begins_with("Wilayah") and w.get_parent() is Node2D:
+		w = w.get_parent() as Node2D
+	if w and w.name.begins_with("Wilayah"):
+		lantai_y += w.global_position.y
+		x_kiri += w.global_position.x
+		x_kanan += w.global_position.x
 	_kepala_dasar = kepala.position
 	if frames_tim:
 		_pasang_pohon()
