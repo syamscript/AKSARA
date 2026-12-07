@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by12mq6ppa7h6"
-path="res://.godot/imported/mutan_terjang.png-7ff10d8a19e4038d7e8d646cee92c473.ctex"
+uid="uid://dludm1ts85gc7"
+path="res://.godot/imported/penerjang_diam.png-02c8ea88ccc637e8813c77954db614f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_terjang.png"
-dest_files=["res://.godot/imported/mutan_terjang.png-7ff10d8a19e4038d7e8d646cee92c473.ctex"]
+source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/penerjang_diam.png"
+dest_files=["res://.godot/imported/penerjang_diam.png-02c8ea88ccc637e8813c77954db614f1.ctex"]
 
 [params]
 

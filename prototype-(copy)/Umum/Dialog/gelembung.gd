@@ -4,7 +4,7 @@
 # Teks muncul huruf demi huruf dengan bunyi "blip" (SFX/UI/dialog_blip_*.wav).
 # Bila gelembung menjauh dari kamera (pembicara pergi), gelembung langsung hilang - tidak ditempel di tepi layar.
 # PERCAKAPAN (Aksa terkunci): gelembung TIDAK hilang sendiri - pemain menekan [Spasi] / [Enter] / klik untuk lanjut
-# (tekan saat teks masih diketik = tampilkan penuh). Tahan [E] = lewati seluruh percakapan. Saat Aksa bebas bergerak (puzzle/jelajah) gelembung tetap
+# (tekan saat teks masih diketik = tampilkan penuh). Tahan [E] = lewati seluruh percakapan (tanpa petunjuk teks di gelembung). Saat Aksa bebas bergerak (puzzle/jelajah) gelembung tetap
 # hilang otomatis setelah `durasi`, supaya [E] tetap dipakai untuk interaksi. Engine.meta "dialog_otomatis" = selalu otomatis (uji).
 extends Node2D
 
@@ -34,7 +34,6 @@ var _jumlah := 0
 var _durasi := 3.0
 var _menunggu := false
 var _tahan := 0.0
-var _petunjuk: Label
 
 static func tampil(induk: Node, posisi: Vector2, nama: String, teks: String, durasi := 3.0,
 		warna_nama := Color(0.95, 0.78, 0.42), gaya := "mengambang", ikon: Texture2D = null) -> Node2D:
@@ -170,12 +169,8 @@ func _mulai_tunggu() -> void:
 		_tw.kill()
 	if _harus_tunggu():
 		_menunggu = true
-		if is_instance_valid(_petunjuk):
-			_petunjuk.visible = true
 		return
 	_menunggu = false
-	if is_instance_valid(_petunjuk):
-		_petunjuk.visible = false
 	_tw = create_tween()
 	_tw.tween_interval(_durasi)
 	_tw.tween_property(self, "modulate:a", 0.0, 0.25)
@@ -232,9 +227,6 @@ func _process(d: float) -> void:
 	if _umur > 0.25 and not _selesai_tutup and _harus_tunggu():
 		if InputMap.has_action("interaksi") and Input.is_action_pressed("interaksi"):
 			_tahan += d
-			if is_instance_valid(_petunjuk):
-				_petunjuk.visible = true
-				_petunjuk.text = "Melewati" + ".".repeat(int(_tahan * 6.0) % 4)
 			if _tahan >= 0.8:
 				_tahan = 0.0
 				minta_lewati()

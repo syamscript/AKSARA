@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf7k2f28or11p"
-path="res://.godot/imported/mutan_jalan.png-1ab6196c3e4331ae47f978dac2fe76b8.ctex"
+uid="uid://djourwvexvrs4"
+path="res://.godot/imported/spora_terbang.png-a33c88a5d4ce7a5674e9aa258c215124.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_jalan.png"
-dest_files=["res://.godot/imported/mutan_jalan.png-1ab6196c3e4331ae47f978dac2fe76b8.ctex"]
+source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/spora_terbang.png"
+dest_files=["res://.godot/imported/spora_terbang.png-a33c88a5d4ce7a5674e9aa258c215124.ctex"]
 
 [params]
 

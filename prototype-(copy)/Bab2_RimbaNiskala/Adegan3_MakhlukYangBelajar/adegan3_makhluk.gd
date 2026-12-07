@@ -1,11 +1,15 @@
 # BAB 2 - ADEGAN 3: MAKHLUK YANG BELAJAR  (gameplay, Lembah Spora) - pertemuan pertama Mutan Adaptif
-# Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 3. Pengganti pertarungan (revisi dosen): "A · Silau Saber & Pola" (saber diganti Gelombang Resonansi, keputusan tim)
-# (Dokumen/skema_a3.png). Alur:
+# Naskah: STORYLINE_BAB2_RIMBA_NISKALA.md Adegan 3. Keputusan tim 7 Des 2026: Mutan Adaptif (serigala kristal) + jerat akar
+# diganti MUTAN PELUDAH TERBANG (adaptif) dengan PERFECT REFLECT (Umum_Bab2/arena_reflect.gd); pengenalan sebelum Adegan 5.
+# (Dokumen/skema_a3.png untuk tata letak). Alur:
 #   1. Melewati akar patah -> suara hutan menghilang. ALYA / NARA.
 #   2. Mutan keluar dari balik akar, mengamati Aksa. AKSA / NARA / ALYA. Akar menutup arena.
-#   3. Mutan menerjang; prompt Gelombang Resonansi & [Shift] Menghindar. Silau depan membuat mutan mundur.
-#   4. Silau berulang dari sisi sama -> mengeras -> tertahan. AKSA / NARA / ALYA (mutan berhenti selama dialog).
-#   5. Punggung menyala -> silau punggung -> goyah -> dorong ke jerat akar -> tebas 3 simpul -> debu energi terserap akar.
+#   3. Mutan meludahkan bola spora; prompt Gelombang Resonansi & [Shift] Menghindar. Perfect reflect (zona kuning bar ritme)
+#      menahan bola di telapak, lalu dilepas ke mutan ([W]/[↑]/[K]).
+#   4. Pantulan pertama mengenai (3 -> 2 HP), lalu lapisan kristal tumbuh di DEPAN tubuhnya; pantulan berikutnya tertahan.
+#      AKSA / NARA / ALYA (giliran serangan berhenti selama dialog).
+#   5. Tiap bola tertahan di telapak, mutan berbalik & pindah posisi: punggung menyala = celah. Lepas saat itu (2x) ->
+#      HP habis -> jatuh, cahaya meredup, menjadi debu energi yang terserap akar.
 #   6. AKSA / NARA / ALYA / AKSA / ALYA / AKSA / NARA; Alya tertawa pendek (*).
 #   7. [Q] pindai sisa kristal -> pola energi identik dengan akar. NARA / AKSA / NARA.
 #   8. Kolam bercahaya di depan. Tujuan "Selidiki Kolam Memori". Jalan terus ke WilayahKolam (peta bersambung).
@@ -14,6 +18,7 @@ extends "res://Bab2_RimbaNiskala/Umum_Bab2/bantu_adegan.gd"
 const BUNYI_AKAR := preload("res://SFX/Environment/wood_creak_02.wav")
 const BUNYI_PATAH := preload("res://SFX/Environment/wood_creak_01.wav")
 const BUNYI_PINDAI := preload("res://SFX/Interaction/scanner_sweep.wav")
+const ArenaReflect := preload("res://Bab2_RimbaNiskala/Umum_Bab2/arena_reflect.gd")
 
 @export var tujuan_kolam := "Selidiki Kolam Memori"                 # dari naskah
 @export_file("*.tscn") var scene_berikut := ""     # dulu bab2_kolam.tscn; kini satu peta (bab2_rimba.tscn)
@@ -26,9 +31,9 @@ var selesai := false
 var _mengamati := false
 var _petunjuk_goyah := 0
 var _pindah := false
+var arena: Node2D
 
-@onready var mutan = get_node("../Lembah/Mutan")
-@onready var jerat = get_node("../Lembah/Jerat")
+@onready var mutan = get_node("../Lembah/Mutan")                  # mutan_peludah.gd (adaptif)
 @onready var kristal_sisa = get_node("../Lembah/KristalSisa")
 @onready var dinding := [get_node("../Lembah/DindingKiri"), get_node("../Lembah/DindingKanan")]
 
@@ -38,8 +43,11 @@ func _ready() -> void:
 	if pk:
 		pk.body_entered.connect(_ke_kolam)
 	mutan.tertahan.connect(_saat_tertahan)
-	mutan.goyah.connect(_saat_goyah)
-	jerat.dijerat.connect(_saat_dijerat)
+	mutan.lenyap_selesai.connect(_saat_dijerat.bind(mutan))
+	arena = ArenaReflect.new()
+	arena.name = "ArenaReflect"
+	add_child(arena)
+	arena.perfect.connect(_saat_perfect)
 	kristal_sisa.dipakai.connect(_pindai_kristal)
 	kristal_sisa.atur_aktif(false)
 	kristal_sisa.visible = false
@@ -51,7 +59,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	# kepala mutan bergerak mengikuti gerakan Aksa (mengamati)
 	if _mengamati and _pemain:
-		mutan._arah = signf(_kaki().x - mutan.global_position.x)
+		mutan.hadap = signf(_kaki().x - mutan.global_position.x)
 
 # ------------------------------------------------------------------ 1-2. SUNYI & MUTAN MUNCUL
 func _masuk(b: Node) -> void:
@@ -107,7 +115,7 @@ func _masuk(b: Node) -> void:
 	_sinematik_selesai()
 	_mengamati = false
 	_akar.lagu_ke(-12.0, 1.5)
-	# mutan menerjang: pertarungan dimulai (tanpa HP)
+	# mutan menyerang: giliran ludah dimulai (Aksa tanpa HP; mutan 3 HP)
 	bertarung = true
 	mutan.kejar(true)
 	mutan.terjang_ke(_kaki().x - 60.0)
@@ -115,33 +123,35 @@ func _masuk(b: Node) -> void:
 	_atur_tujuan("Hadapi organisme yang beradaptasi")          # BUKAN dari naskah (teks HUD)
 
 # ------------------------------------------------------------------ 4. ADAPTASI
-func _saat_tertahan(_sisi: int) -> void:
+func _saat_tertahan(_sisi := 0) -> void:
 	if dialog_adaptasi or not bertarung:
 		return
 	dialog_adaptasi = true
-	mutan.diam()
+	arena.ditahan = true
+	await _tunggu(0.6)
 	await _ucap([
 		"AKSA|Gelombangku tidak lagi menembus lapisannya!",          # naskah: "Pedangku ..." (diganti keputusan tim, lihat SPEK)
 		"NARA|Organisme itu sedang beradaptasi terhadap pola seranganmu. Jangan ulangi gerakan yang sama. Amati bagian tubuh yang belum terlindungi.",
 		"ALYA|Bagian punggungnya menyala setiap kali ia mengubah posisi! Mungkin itu titik yang belum sempat dilindungi!",
 	])
 	mutan.punggung_aktif = true
-	if not mutan.sudah_lenyap:
-		mutan.kejar(true)
+	arena.ditahan = false
+	_petunjuk("Bola tertahan di telapak: lepas [W]/[↑]/[K] saat punggungnya menyala", false, 7.0)   # BUKAN dari naskah
 
-func _saat_goyah() -> void:
+## Petunjuk pertama kali bola tertahan di telapak (BUKAN dari naskah).
+func _saat_perfect() -> void:
 	_petunjuk_goyah += 1
-	if _nara and _petunjuk_goyah <= 2:
-		_nara.bicara("Ia kehilangan keseimbangan. Dorong ke jerat akar, lalu putus simpul penahannya!", 3.4)   # BUKAN dari naskah
+	if _petunjuk_goyah == 1 and _nara:
+		_nara.bicara("Bola sporanya tertahan. Arahkan kembali kepadanya!", 2.6)   # BUKAN dari naskah
 
-# ------------------------------------------------------------------ 5-6. DIJERAT
+# ------------------------------------------------------------------ 5-6. MUTAN TUMBANG (nama lama "dijerat" dipertahankan)
 func _saat_dijerat(_m) -> void:
 	if dijerat:
 		return
 	dijerat = true
 	bertarung = false
+	arena.berhenti()
 	_tutup_petunjuk()
-	await mutan.lenyap_selesai
 	_tujuan_selesai()
 	for d in dinding:
 		_atur_dinding(d, false)

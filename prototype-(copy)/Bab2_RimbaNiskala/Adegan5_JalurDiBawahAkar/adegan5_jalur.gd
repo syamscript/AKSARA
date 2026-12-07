@@ -3,8 +3,9 @@
 #   1. Lorong pemeliharaan (dinding logam ditembus batang, indikator habitat). ALYA / NARA / AKSA / NARA.
 #   2. Celah, akar penyapu bergerak, celah lompat ganda. Panel Resonansi 1 (Aksa) + panel manual (Alya, area aman).
 #      ALYA / AKSA / ALYA / NARA. Jalur bawah: dua katup akar putih (lewati saat padam). Panel Resonansi 2 -> jembatan turun.
-#   3. Kepompong dinding terbuka: dua Mutan Adaptif di ruang sempit. ALYA / AKSA / NARA. Pilar akar memisahkan gerakan;
-#      tiap mutan dijerat (pengganti pertarungan, "A · Silau Saber & Pola"; saber diganti Gelombang Resonansi).
+#   3. Kepompong dinding terbuka: dua mutan di ruang sempit. ALYA / AKSA / NARA. Keputusan tim 7 Des 2026: serigala
+#      kristal & jerat akar diganti MUTAN PELUDAH TERBANG (jalur udara, bola spora) + MUTAN PENERJANG (jalur tanah),
+#      diselesaikan dengan PERFECT REFLECT + pilihan arah pantulan (Umum_Bab2/arena_reflect.gd). Masing-masing 3 HP.
 #   4. Panel utama: Alya membaca diagram, Nara menerjemahkan. 7 baris. Tujuan "Buka Akses Menuju Sanctum Akar".
 #   5. Lubang akar menurun -> jatuh ke WilayahSanctum (peta bersambung).
 extends "res://Bab2_RimbaNiskala/Umum_Bab2/bantu_adegan.gd"
@@ -15,6 +16,7 @@ const BUNYI_JEMBATAN := preload("res://SFX/Environment/metal_clang_02.wav")
 const BUNYI_ENGSEL := preload("res://SFX/Environment/wood_creak_02.wav")
 const BUNYI_KEPOMPONG := preload("res://SFX/Environment/glass_break_02.wav")
 const BUNYI_AKAR := preload("res://SFX/Environment/wood_creak_01.wav")
+const ArenaReflect := preload("res://Bab2_RimbaNiskala/Umum_Bab2/arena_reflect.gd")
 
 @export var tujuan_sanctum := "Buka Akses Menuju Sanctum Akar"              # dari naskah
 @export_file("*.tscn") var scene_berikut := ""     # dulu bab2_sanctum.tscn; kini satu peta (bab2_rimba.tscn)
@@ -27,12 +29,13 @@ var dijerat := 0
 var panel_utama := false
 var selesai := false
 var _pindah := false
+var arena: Node2D
 
 @onready var a5: Node2D = get_node("../Pemeliharaan")
 @onready var p1 = get_node("../Pemeliharaan/Panel1")
 @onready var p2 = get_node("../Pemeliharaan/Panel2")
 @onready var jembatan: Node2D = get_node("../Pemeliharaan/Jembatan")
-@onready var mutan := [get_node("../Pemeliharaan/Mutan1"), get_node("../Pemeliharaan/Mutan2")]
+@onready var mutan := [get_node("../Pemeliharaan/Mutan1"), get_node("../Pemeliharaan/Mutan2")]   # Peludah, Penerjang
 @onready var penutup_lubang: Node2D = get_node("../Pemeliharaan/PenutupLubang")
 
 func _ready() -> void:
@@ -43,9 +46,15 @@ func _ready() -> void:
 	p2.dipakai.connect(_panel_dua)
 	p1.atur_aktif(false)
 	p2.atur_aktif(false)
-	for m in mutan:
-		m.punggung_aktif = true           # pola sudah dipelajari di Adegan 3
-		m.lenyap_selesai.connect(_satu_dijerat)
+	arena = ArenaReflect.new()
+	arena.name = "ArenaReflect"
+	add_child(arena)
+	arena.mutan_tumbang.connect(func(_m): _satu_dijerat())
+	# pilar akar tetap sebagai hiasan; tidak lagi menghalangi (terjangan & pantulan butuh ruang terbuka)
+	for pil in get_tree().get_nodes_in_group("pilar_akar"):
+		var b := pil.get_node_or_null("Badan/Bentuk") as CollisionShape2D
+		if b:
+			b.set_deferred("disabled", true)
 	for k in a5.get_node("Indikator").get_children():
 		if k is Line2D:
 			k.set_meta("dasar", (k as Node2D).scale)
@@ -143,7 +152,7 @@ func _panel_dua() -> void:
 			_alya.velocity = Vector2.ZERO
 		_alya.lepas_arahan()
 		_alya.jaga_di(_alya.global_position)
-	# kepompong di dinding terbuka: dua Mutan Adaptif
+	# kepompong di dinding terbuka: dua mutan (Peludah Terbang & Penerjang)
 	_bunyi(BUNYI_KEPOMPONG, -4.0)
 	for k in a5.get_node("Kepompong").get_children():
 		var tw2 := create_tween().set_parallel()
@@ -163,17 +172,20 @@ func _panel_dua() -> void:
 		_alya.jaga_di(a5.get_node("TitikAlyaAman").global_position)
 	if _akar.saber:
 		_akar.saber.nyalakan(0.4)
-	for m in mutan:
-		m.kejar(true)
+	arena.siapkan(_pemain, mutan[0], mutan[1])
+	arena.mulai()
+	_petunjuk("[Klik Kiri/K] tepat di zona kuning: pantulkan spora    [Shift] Menghindar", false, 7.0)   # BUKAN dari naskah
 	_atur_tujuan("Hadapi kedua organisme (0/2)")                   # BUKAN dari naskah (teks HUD)
 
 # ------------------------------------------------------------------ 3. DUA MUTAN
+## Satu mutan tumbang (HP habis -> debu energi). Nama fungsi dipertahankan dari versi jerat akar.
 func _satu_dijerat() -> void:
 	dijerat += 1
 	_atur_tujuan("Hadapi kedua organisme (%d/2)" % dijerat)
 	if dijerat < 2:
 		return
 	_tujuan_selesai()
+	_tutup_petunjuk()
 	if _akar.saber:
 		_akar.saber.redupkan(0.0, 1.5)
 	await _tunggu(0.8)
