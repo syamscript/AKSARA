@@ -31,6 +31,8 @@ const BAGIAN := [
 		"Shrine or Gravestone — simranzenov",
 		"Blue Ball — Pixel Archer",
 		"Simple Keyboard Input Prompts — Pixel 3D X",
+		"Sci-Fi Labs Tileset — Foozle / aimen23b (itch.io)",
+		"16x16 Pipe Tileset — ARoachIFoundOnMyPillow",
 	]],
 	["GAMBAR (lisensi pembuat)", [
 		"Legacy-Fantasy High Forest — Anokolisa (anokolisa.itch.io)",

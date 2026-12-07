@@ -164,7 +164,7 @@ func _process(delta: float) -> void:
 	_t_tidur += delta
 	if _tidur_berdenyut:
 		var k := ruang.get_node("KotakKaca/Kristal") as Sprite2D
-		k.position.y = -30.0 + sin(_t_tidur * 1.2) * 2.0
+		k.position.y = -14.0 + sin(_t_tidur * 1.2) * 2.0
 		k.modulate.a = 0.75 + 0.15 * sin(_t_tidur * 0.9)
 	if _sorot > 0.0:
 		_sorot -= delta
@@ -205,6 +205,10 @@ func _isi_simpul(nama: String) -> void:
 	(s.get_node("Mati") as CanvasItem).visible = false
 	(s.get_node("Nyala") as CanvasItem).visible = true
 	create_tween().tween_property(s.get_node("Cahaya"), "energy", 0.9, 0.4)
+	var cabang := nama.replace("Simpul", "Ke")
+	var pipa := ruang.get_node_or_null("KonduitDinding/" + cabang) as CanvasItem
+	if pipa:
+		create_tween().tween_property(pipa, "modulate", Color(0.95, 1.35, 1.3, 1.0), 0.4)
 	ruang.get_node("Objek" + nama).atur_aktif(false)
 	_bunyi(BUNYI_NADA[menyala.size() - 1], -4.0)
 	_atur_tujuan(tujuan_simpul % menyala.size())
