@@ -80,14 +80,26 @@ func _process(delta: float) -> void:
 		var dx := tujuan - aron.global_position.x
 		if absf(dx) > 6.0:
 			aron.hadap(signf(dx))
-			aron.global_position.x += signf(dx) * minf(absf(dx), 210.0 * delta)
-			_aron_jalan_t = 0.12
+			var langkah := _langkah_aron(signf(dx) * minf(absf(dx), 210.0 * delta))
+			aron.global_position.x += langkah
+			_aron_jalan_t = 0.12 if langkah != 0.0 else maxf(_aron_jalan_t - delta, 0.0)
 		else:
 			_aron_jalan_t = maxf(_aron_jalan_t - delta, 0.0)
 		# ganti animasi hanya saat status berubah (play tiap frame = animasi jalan selalu ter-reset)
 		var anim := "jalan" if _aron_jalan_t > 0.0 else "diam"
 		if aron.sprite.animation != anim:
 			aron.sprite.play(anim)
+
+## Aron tidak bisa melompat: langkahnya dipotong bila badan akan menabrak dinding.
+func _langkah_aron(langkah: float) -> float:
+	var bentuk := RectangleShape2D.new()
+	bentuk.size = Vector2(24.0, 56.0)                  # badan Aron (sel sprite 64 px), kaki di dasar
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = bentuk
+	q.transform = Transform2D(0.0, aron.global_position + Vector2(langkah, -32.0))
+	q.collision_mask = 1
+	q.exclude = [_pemain.get_rid()]
+	return 0.0 if not get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty() else langkah
 
 # ------------------------------------------------------------------ 1. mutan pincang di balik kaca retak
 func _kaca(b: Node) -> void:

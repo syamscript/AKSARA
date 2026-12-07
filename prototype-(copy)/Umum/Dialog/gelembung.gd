@@ -2,8 +2,7 @@
 #   "mengambang" : latar transparan tanpa ekor - untuk suara tanpa wujud (NARA, catatan arsip)
 #   "bubble"     : bingkai bubblechat.png + ekor yayaya.png milik tim - untuk tokoh yang terlihat (Alya, Echo warga)
 # Teks muncul huruf demi huruf dengan bunyi "blip" (SFX/UI/dialog_blip_*.wav).
-# Bila pembicara di luar layar, gelembung ditahan di tepi layar agar tetap terbaca, dan PANAH kecil di sisi gelembung
-# menunjuk ke arah pembicara (supaya jelas siapa yang bicara walau tokohnya tidak terlihat).
+# Bila gelembung menjauh dari kamera (pembicara pergi), gelembung langsung hilang - tidak ditempel di tepi layar.
 # PERCAKAPAN (Aksa terkunci): gelembung TIDAK hilang sendiri - pemain menekan [Spasi] / [Enter] / klik untuk lanjut
 # (tekan saat teks masih diketik = tampilkan penuh). Tahan [E] = lewati seluruh percakapan. Saat Aksa bebas bergerak (puzzle/jelajah) gelembung tetap
 # hilang otomatis setelah `durasi`, supaya [E] tetap dipakai untuk interaksi. Engine.meta "dialog_otomatis" = selalu otomatis (uji).
@@ -36,7 +35,6 @@ var _durasi := 3.0
 var _menunggu := false
 var _tahan := 0.0
 var _petunjuk: Label
-var _panah: Polygon2D
 
 static func tampil(induk: Node, posisi: Vector2, nama: String, teks: String, durasi := 3.0,
 		warna_nama := Color(0.95, 0.78, 0.42), gaya := "mengambang", ikon: Texture2D = null) -> Node2D:
@@ -111,17 +109,12 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 	label_teks.text = teks
 	label_teks.add_theme_font_size_override("font_size", 6)
 	label_teks.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label_teks.custom_minimum_size = Vector2(LEBAR_TEKS, 0)
+	label_teks.custom_minimum_size = Vector2(_lebar_teks(teks), 0)
 	label_teks.visible_characters = 0
 	kotak.add_child(baris_nama)
 	kotak.add_child(label_teks)
 	panel.add_child(kotak)
 	add_child(panel)
-	_panah = Polygon2D.new()
-	_panah.polygon = PackedVector2Array([Vector2(4, 0), Vector2(-3, -4), Vector2(-3, 4)])
-	_panah.color = Color(warna_nama.r, warna_nama.g, warna_nama.b, 0.95)
-	_panah.visible = false
-	add_child(_panah)
 
 	var suara := AudioStreamPlayer.new()
 	suara.volume_db = -14.0
@@ -149,6 +142,12 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 			suara.play()
 	_tw.tween_method(ketik, 0.0, float(_jumlah), maxf(_jumlah / (KECEPATAN_KETIK * float(Engine.get_meta("kecepatan_teks", 1.0))), 0.01))
 	_tw.tween_callback(_selesai_ketik)
+
+## Teks panjang melebarkan gelembung ke samping (maks ~60% layar) supaya tidak menjulang ke atas layar.
+func _lebar_teks(teks: String) -> float:
+	var layar := get_viewport_rect().size.x / maxf(get_canvas_transform().get_scale().x, 0.001)
+	var maks := clampf(layar * 0.6, LEBAR_TEKS, 320.0)
+	return clampf(LEBAR_TEKS + maxf(float(teks.length()) - 40.0, 0.0) * 0.8, LEBAR_TEKS, maks)
 
 func _selesai_ketik() -> void:
 	_mengetik = false
@@ -246,32 +245,21 @@ func _process(d: float) -> void:
 	var sz := panel.get_combined_minimum_size()
 	panel.size = sz
 	var angkat := 10.0 if ekor else 2.0
+	# Batas pandang dalam koordinat dunia: ikut kamera, zoom, offset, dan skala jendela.
+	var kanvas := get_canvas_transform().affine_inverse()
+	var kiri_atas: Vector2 = kanvas * Vector2(4.0, 14.0)
+	var kanan_bawah: Vector2 = kanvas * (get_viewport_rect().size - Vector2(4.0, 4.0))
+	var luas := kanan_bawah - kiri_atas
 	var pos := titik + Vector2(-sz.x / 2.0, -sz.y - angkat)
-	# tahan di dalam layar (pembicara boleh di luar layar, gelembungnya tidak)
-	var cam := get_viewport().get_camera_2d()
-	var di_luar := false
-	if cam:
-		var ukuran := get_viewport_rect().size / cam.zoom
-		var tengah := cam.get_screen_center_position()
-		di_luar = not Rect2(tengah - ukuran / 2.0, ukuran).grow(-6.0).has_point(titik)
-		var kiri_atas := tengah - ukuran / 2.0 + Vector2(4, 14)
-		var kanan_bawah := tengah + ukuran / 2.0 - Vector2(4, 4) - sz
-		pos = pos.clamp(kiri_atas, kanan_bawah)
+	# tidak cukup ruang di atas kepala -> bubble pindah ke bawah pembicara (ekor membalik)
+	if pos.y < kiri_atas.y and titik.y + angkat + sz.y <= kanan_bawah.y:
+		pos.y = titik.y + angkat
 	global_position = pos
 	panel.position = Vector2.ZERO
+	# gelembung menjauh dari kamera -> langsung hilang; tidak ditempel/ditarik mengikuti tepi layar
+	visible = Rect2(kiri_atas, luas).encloses(Rect2(pos, sz))
 	if ekor:
 		var lokal := titik - global_position
-		ekor.visible = lokal.y > sz.y and lokal.x > 4 and lokal.x < sz.x - 4
-		ekor.position = Vector2(clampf(lokal.x, 8, sz.x - 8), sz.y + 3)
-	# panah arah pembicara di luar layar
-	_panah.visible = di_luar
-	if di_luar:
-		var arah := (titik - (global_position + sz / 2.0)).normalized()
-		if absf(arah.x) * sz.y >= absf(arah.y) * sz.x:
-			_panah.position = Vector2(sz.x + 5.0 if arah.x > 0.0 else -5.0, sz.y / 2.0)
-		else:
-			_panah.position = Vector2(sz.x / 2.0, sz.y + 5.0 if arah.y > 0.0 else -5.0)
-		_panah.rotation = arah.angle()
-		_panah.modulate.a = 0.6 + 0.4 * sin(_umur * 8.0)
-		if ekor:
-			ekor.visible = false
+		ekor.flip_v = lokal.y < 0.0
+		ekor.visible = (lokal.y < 0.0 or lokal.y > sz.y) and lokal.x > 4.0 and lokal.x < sz.x - 4.0
+		ekor.position = Vector2(clampf(lokal.x, 8.0, sz.x - 8.0), -3.0 if lokal.y < 0.0 else sz.y + 3.0)
