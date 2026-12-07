@@ -1,0 +1,13 @@
+FREE Floating Demon Animation Pixel Art
+Pembuat : locotegames
+Sumber  : https://locotegames.itch.io/free-floating-demon-animation-pixel-art
+Harga   : gratis ("name your own price")
+
+Ketentuan pada halaman aset (diringkas, dicek 7 Des 2026):
+- Pembuat menulis bahwa aset boleh dipakai sesukanya ("use them however you like") dan meminta dikabari
+  bila aset dipakai di sebuah game.
+- Halaman bertanda "No generative AI was used".
+
+Dipakai di AKSARA: Mutan Peludah Terbang (Bab 2 Adegan 3 & 5) dan bola sporanya.
+Bingkai hanya disusun menjadi strip (tidak digambar ulang): Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/peludah_*.png, spora_*.png
+Sebelum rilis: kabari pembuat lewat komentar di halaman aset (lihat Kredit/CREDITS.md bagian 6).

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dunc6ido8pjsm"
-path="res://.godot/imported/mutan_diam.png-7939d69dbb604eff4bfa30ec7bc3987f.ctex"
+uid="uid://uy82q84rygwt"
+path="res://.godot/imported/peludah_meludah.png-fc5075f0a6558c1582cd4929b6c0280c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/mutan_diam.png"
-dest_files=["res://.godot/imported/mutan_diam.png-7939d69dbb604eff4bfa30ec7bc3987f.ctex"]
+source_file="res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/peludah_meludah.png"
+dest_files=["res://.godot/imported/peludah_meludah.png-fc5075f0a6558c1582cd4929b6c0280c.ctex"]
 
 [params]
 

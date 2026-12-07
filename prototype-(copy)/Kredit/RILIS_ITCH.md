@@ -7,7 +7,7 @@ Daftar kerja sebelum dan saat mengunggah game. Centang `[x]` bila selesai.
 - [x] **Golem**: tetap Golems Pack (MonoPixelArt), dipakai apa adanya — karena itu repo harus privat (di bawah).
 - [x] **Prolog visual teks**: Adegan 1–2 jadi layar teks gaya 1 (layar hitam); Adegan 3–7 tetap gameplay.
 - [ ] **Jadikan repo GitHub privat** (keputusan tim): ketentuan CraftPix Clouds, Golems Pack (MonoPixelArt),
-      Winter Canines (Admurin) dan Mossy Cavern (Maaot) melarang file aslinya
+      dan Mossy Cavern (Maaot) melarang file aslinya
       disebarkan ulang sebagai aset lepas; memakainya di game rilis boleh. Pemilik repo: Settings → General → Danger Zone →
       Change visibility → Private. Lalu Settings → Collaborators → undang anggota tim & dosen.
 - [ ] **Aset praktikum** (`Assets/Character/Player/`, `Assets/Collection/`, `lorong_ananta.png`): tanyakan asalnya ke dosen/asisten,
@@ -44,7 +44,8 @@ Dibuat dengan Godot Engine (MIT).
 Gambar (CC0, OpenGameArt.org): ArlanTR, Kutejnikov, Emcee Flesher, FabinhoSC, Quantiset, Septh, Reactorcore,
 ansimuz, semtex99, matepore, Blind Harpy Gamedev, GotMop, knekko, binarystep, simranzenov, Pixel Archer, Pixel 3D X.
 Gambar (lisensi pembuat): Legacy-Fantasy High Forest — Anokolisa; Clouds — CraftPix.net;
-Golems Pack — MonoPixelArt; Winter Canines — Admurin; Evil Tree Pixel Art — Jose Moyano; Mossy Cavern — Maaot.
+Golems Pack — MonoPixelArt; Floating Demon — locotegames; Evil Tree Pixel Art — Jose Moyano; Mossy Cavern — Maaot.
+Gambar (CC0): Monsters Creatures Fantasy — Luiz Melo (Mutan Penerjang).
 "Free Glowing Crystal" oleh Frakassets, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), diwarnai ulang.
 Font (SIL OFL 1.1): Pixelify Sans, Silkscreen.
 
