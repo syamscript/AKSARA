@@ -1,12 +1,17 @@
 extends CanvasLayer
-## Layar Kredit menu utama: daftar bergulir otomatis (atas/bawah = gulir manual).
+## Layar Kredit menu utama: daftar bergulir otomatis. Gulir manual: tahan atas/bawah,
+## roda mouse, seret teks dengan mouse, PageUp/PageDown, Home/End. Setelah 3 detik
+## tanpa gulir manual, gulir otomatis lanjut lagi dari posisi itu.
 ## [Esc] / [Enter] / tombol TUTUP = kembali ke menu. Isi: daftar_kredit.gd.
 ## Pakai: var k = LayarKredit.buka(self, font); await k.ditutup
 
 signal ditutup
 
 const DaftarKredit := preload("res://Kredit/daftar_kredit.gd")
-const KECEPATAN := 14.0   # piksel per detik
+const KECEPATAN := 14.0   # piksel per detik (otomatis)
+const KECEPATAN_MANUAL := 160.0   # piksel per detik saat atas/bawah ditahan
+const JEDA_LANJUT := 3.0   # detik tanpa gulir manual sebelum otomatis lagi
+const LANGKAH_RODA := 24.0
 
 var font: Font
 var _teks: RichTextLabel
@@ -14,6 +19,9 @@ var _tombol: Button
 var _otomatis := true
 var _gulir := 0.0
 var _selesai := false
+var _diam := 0.0
+var _seret := false
+var _seret_y := 0.0
 
 
 static func buka(induk: Node, font_menu: Font = null) -> CanvasLayer:
@@ -55,7 +63,18 @@ func _ready() -> void:
 	_teks.add_theme_font_size_override("normal_font_size", 8)
 	_teks.add_theme_color_override("default_color", Color(0.86, 0.94, 0.96))
 	_teks.text = DaftarKredit.bbcode()
+	_teks.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	akar.add_child(_teks)
+
+	var petunjuk := Label.new()
+	petunjuk.text = "↑↓ / MOUSE: GULIR"
+	petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	petunjuk.add_theme_font_size_override("font_size", 7)
+	petunjuk.add_theme_color_override("font_color", Color(0.31, 0.6, 0.66, 0.8))
+	if font:
+		petunjuk.add_theme_font_override("font", font)
+	akar.add_child(petunjuk)
+	petunjuk.position = Vector2(568.0 - petunjuk.get_minimum_size().x, 300)
 
 	_tombol = Button.new()
 	_tombol.text = "TUTUP"
@@ -82,28 +101,65 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not _otomatis or _selesai:
+	if _selesai:
 		return
 	var bar := _teks.get_v_scroll_bar()
+	var arah := Input.get_axis("ui_up", "ui_down")
+	if absf(arah) > 0.1:
+		_manual(arah * KECEPATAN_MANUAL * delta)
+		return
+	if not _otomatis:
+		_diam += delta
+		if _diam >= JEDA_LANJUT and not _seret and bar.value < bar.max_value - bar.page - 1.0:
+			_otomatis = true
+			_gulir = bar.value
+		return
 	_gulir += KECEPATAN * delta
 	bar.value = _gulir
 	if bar.value >= bar.max_value - bar.page - 1.0 and _gulir > 1.0:
 		_otomatis = false
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _manual(geser: float) -> void:
+	var bar := _teks.get_v_scroll_bar()
+	bar.value = clampf(bar.value + geser, 0.0, bar.max_value)
+	_gulir = bar.value
+	_otomatis = false
+	_diam = 0.0
+
+
+func _input(event: InputEvent) -> void:
+	# Dipakai _input agar atas/bawah tidak dimakan navigasi fokus tombol TUTUP.
 	if _selesai:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		tutup()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down"):
-		_otomatis = false
+	elif event.is_action("ui_up") or event.is_action("ui_down"):
+		get_viewport().set_input_as_handled()   # gulirnya di _process (bisa ditahan)
+	elif event is InputEventKey and event.pressed:
 		var bar := _teks.get_v_scroll_bar()
-		bar.value += (-24.0 if event.is_action_pressed("ui_up") else 24.0)
+		match event.keycode:
+			KEY_PAGEUP: _manual(-bar.page * 0.9)
+			KEY_PAGEDOWN: _manual(bar.page * 0.9)
+			KEY_HOME: _manual(-bar.max_value)
+			KEY_END: _manual(bar.max_value)
+			_: return
 		get_viewport().set_input_as_handled()
-	elif event is InputEventMouseButton and event.pressed:
-		_otomatis = false
+	elif event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+			_manual(-LANGKAH_RODA)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+			_manual(LANGKAH_RODA)
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			var di_teks := _teks.get_global_rect().has_point(event.position)
+			_seret = event.pressed and di_teks
+			_seret_y = event.position.y
+			if _seret:
+				_manual(0.0)
+	elif event is InputEventMouseMotion and _seret:
+		_manual(_seret_y - event.position.y)
+		_seret_y = event.position.y
 
 
 func tutup() -> void:
