@@ -121,7 +121,7 @@ func _patroli(b: Node) -> void:
 	var mp = koridor.get_node("MutanPatroli")
 	mp.aktif = true
 	# naskah: "[S] Jongkok" -> disesuaikan: bersembunyi di ceruk
-	_petunjuk("Dekati ceruk lalu tekan [E] untuk bersembunyi saat mutan mendekat", false)
+	_petunjuk("Dekati ceruk lalu tekan %s untuk bersembunyi saat mutan mendekat" % PengaturanInput.teks("interaksi"), false)
 
 func _ketahuan(mp) -> void:
 	_tertangkap = true
@@ -180,7 +180,7 @@ func _terjang(b: Node) -> void:
 	# prompt [Shift] Menghindar (naskah) - waktu melambat sampai pemain menekan Shift
 	Engine.time_scale = 0.25
 	mt.terjang(110.0, 0.8)
-	_petunjuk("[Shift] Menghindar")
+	_petunjuk("%s Menghindar" % PengaturanInput.teks("dash"))
 	_pemain.terkunci = false
 	_pemain.boleh_menghindar = true
 	await _pemain.menghindar_dimulai

@@ -120,14 +120,14 @@ func _masuk(b: Node) -> void:
 	# anti-spam: Shift ditekan/ditahan sebelum jendelanya = kesempatan hangus
 	var kesempatan_hangus := false
 	while tw_tunggu.is_running():
-		if Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT):
+		if Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT) or (PengaturanInput.apakah_controller() and Input.is_action_pressed("dash")):
 			kesempatan_hangus = true
 		await _frame()
 	# jendela perfect dodge dibuka hanya kalau Shift belum pernah ditekan
 	if not kesempatan_hangus:
 		_pemain.terkunci = false
 		_pemain.boleh_menghindar = true
-		_petunjuk("[Shift] Menghindar")
+		_petunjuk("%s Menghindar" % PengaturanInput.teks("dash"))
 	var tw_lambat := create_tween()
 	tw_lambat.set_ignore_time_scale(true)           # jangan dilambatkan time_scale lagi
 	tw_lambat.tween_property(mutan, "global_position:y", y_rambut, 0.35).set_trans(Tween.TRANS_LINEAR)
@@ -211,7 +211,7 @@ func _masuk(b: Node) -> void:
 
 	var waktu := 0.0
 	while waktu < 0.40:
-		if Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT):
+		if Input.is_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_SHIFT) or (PengaturanInput.apakah_controller() and Input.is_action_pressed("dash")):
 			kesempatan_hangus = true
 		await _tunggu(0.05)
 		waktu += 0.05
@@ -219,7 +219,7 @@ func _masuk(b: Node) -> void:
 	if not kesempatan_hangus:
 		_pemain.terkunci = false
 		_pemain.boleh_menghindar = true
-		_petunjuk("[Shift] Menghindar")
+		_petunjuk("%s Menghindar" % PengaturanInput.teks("dash"))
 
 	while waktu < 0.60 and not _pemain.menghindar:
 		await _tunggu(0.05)
@@ -272,7 +272,8 @@ func _masuk(b: Node) -> void:
 		_alya.jaga_di(Vector2(pintu_masuk.global_position.x + 120.0, 612.0))   # Alya tetap mundur di dekat pintu
 	await mutan.jalan_ke(_kaki().x - 64.0, 80.0)
 	_atur_tujuan(tujuan_lawan)
-	_petunjuk("Ketik kata yang muncul: [TANGKIS] saat diserang, [PUKUL] / [HANTAM] untuk menyerang", false, 6.0)   # BUKAN dari naskah
+	var cara := "D-Pad kiri/kanan: tekan panah sesuai urutan" if PengaturanInput.apakah_controller() else "Ketik kata yang muncul"
+	_petunjuk("%s: [TANGKIS] saat diserang, [PUKUL] / [HANTAM] untuk menyerang" % cara, false, 6.0)   # BUKAN dari naskah
 	fight = FightMode.buat(self)
 	await fight.mulai(_pemain, mutan, {
 		"kata_bertahan": "TANGKIS", "kata_serang": ["PUKUL", "HANTAM"], "hp_monster": 3,

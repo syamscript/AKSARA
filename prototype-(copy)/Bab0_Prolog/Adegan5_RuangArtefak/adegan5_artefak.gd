@@ -66,7 +66,7 @@ func _masuk(b: Node) -> void:
 	mulai = true
 	ruang.get_node("ObjekKotak").atur_aktif(true)
 	_atur_tujuan(tujuan_kotak)
-	_petunjuk("[E] Interaksi", false, 3.0)                        # naskah: Prompt [E] Interaksi
+	_petunjuk(PengaturanInput.prompt("interaksi", "Interaksi"), false, 3.0)                        # naskah: Prompt [E] Interaksi
 
 # ------------------------------------------------------------------ 1-3. kotak kaca, kristal, Nara
 func _kotak() -> void:
@@ -129,9 +129,9 @@ func _kotak() -> void:
 	nara.pindah_ke(null)
 	await _tunggu(1.6)
 	# pintu ke Dek Tambat-9 terkunci: tiga simpul energinya mati. Prompt [R] Petunjuk
-	_petunjuk("[R] Petunjuk", false)
+	_petunjuk(PengaturanInput.prompt("baca", "Petunjuk"), false)
 	await Percakapan.putar(self, [
-		"NARA|Tekan R. Kusorot jalur energi yang masih hidup.",
+		"NARA|Tekan %s. Kusorot jalur energi yang masih hidup." % PengaturanInput.teks("baca"),
 		"AKSA|Seperti pemindai?",
 		"NARA|Anggap saja begitu. Sel cadangan di kiri, konduit di atas. Pindahkan arusnya satu per satu.",
 	])

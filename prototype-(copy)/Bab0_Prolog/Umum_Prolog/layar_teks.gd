@@ -73,7 +73,7 @@ func _ready() -> void:
 	_halaman.add_theme_constant_override("separation", 7)
 	add_child(_halaman)
 	_petunjuk = Label.new()
-	_petunjuk.text = "[E] lanjut"
+	_petunjuk.text = "%s lanjut" % PengaturanInput.teks("lanjut")
 	_petunjuk.position = Vector2(440, 296)
 	_petunjuk.size = Vector2(120, 10)
 	_petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

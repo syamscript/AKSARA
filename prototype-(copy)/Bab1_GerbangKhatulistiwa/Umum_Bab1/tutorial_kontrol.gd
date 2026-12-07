@@ -140,13 +140,13 @@ func _pilih(kx: float, delta: float) -> String:
 
 func _teks(id: String) -> String:
 	match id:
-		"gerak": return "[A] [D] Bergerak"
-		"lompat": return "[Space] Melompat"
-		"ganda": return "[Space] lagi di udara: Lompat Ganda"
-		"interaksi": return "[E] Interaksi"
-		"lari": return "Tahan [Shift] Berlari"
-		"baca": return "[R] Baca fragmen arsip"
-		"jurnal": return "[J] Buka Jurnal"
+		"gerak": return "%s Bergerak" % PengaturanInput.teks("gerak")
+		"lompat": return PengaturanInput.prompt("lompat", "Melompat")
+		"ganda": return "%s lagi di udara: Lompat Ganda" % PengaturanInput.teks("lompat")
+		"interaksi": return PengaturanInput.prompt("interaksi", "Interaksi")
+		"lari": return "Tahan %s Berlari" % PengaturanInput.teks("lari")
+		"baca": return PengaturanInput.prompt("baca", "Baca fragmen arsip")
+		"jurnal": return PengaturanInput.prompt("jurnal", "Buka Jurnal")
 	return ""
 
 func _tutup() -> void:

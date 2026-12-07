@@ -96,7 +96,8 @@ func _masuk(b: Node) -> void:
 		_alya.jaga_di(titik_alya.global_position)       # Alya berjaga di langkan dekat pintu
 	
 	# naskah: "[Shift] Menghindar tepat sebelum serangan musuh untuk melakukan Perfect Dodge" -> Perfect Dodge ditiadakan (keputusan tim)
-	_petunjuk("Ketik [HINDAR] sebelum serangan musuh mengenai Aksa\nuntuk menghindar", false)   # disesuaikan untuk Fight Mode
+	var cara := "D-Pad kiri/kanan: tekan panah sesuai urutan." if PengaturanInput.apakah_controller() else "Ketik"
+	_petunjuk("%s [HINDAR] sebelum serangan musuh mengenai Aksa\nuntuk menghindar" % cara, false)   # disesuaikan untuk Fight Mode
 	var p = _p_aktif
 	await Percakapan.putar(self, ["NARA|Aksa, perhatikan pola serangannya. Hindari saat kristal di tubuhnya menyala terang, lalu serang dari titik butanya!"])   # disesuaikan: naskah "mereka"
 	if is_instance_valid(p):

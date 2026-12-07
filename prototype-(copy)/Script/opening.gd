@@ -36,6 +36,7 @@ var last_focused_btn: Button
 var sfx_hover: AudioStreamPlayer
 var sfx_click: AudioStreamPlayer
 var mute_hover := false
+var _lbl_kontrol: Label
 
 # Node References
 @onready var cam: Camera2D = $Camera2D
@@ -99,6 +100,7 @@ func _ready() -> void:
 
 	# Setup tombol menu
 	_setup_buttons()
+	_buat_indikator_kontrol()
 
 	# Musik menu
 	_bgm_fade_in(3.0)
@@ -279,6 +281,29 @@ func _setup_buttons() -> void:
 		btn_kredit.pressed.connect(_on_btn_kredit_pressed)
 	btn_keluar.pressed.connect(_on_btn_keluar_pressed)
 	btn_modal_tutup.pressed.connect(_on_modal_tutup_pressed)
+
+
+# Indikator kecil mode kontrol (bukan menu pilih): menyesuaikan otomatis saat stik dicolok.
+func _buat_indikator_kontrol() -> void:
+	_lbl_kontrol = Label.new()
+	_lbl_kontrol.name = "IndikatorKontrol"
+	_lbl_kontrol.add_theme_font_size_override("font_size", 7)
+	_lbl_kontrol.add_theme_color_override("font_color", COLOR_TEXT_DIM)
+	_lbl_kontrol.anchor_top = 1.0
+	_lbl_kontrol.anchor_bottom = 1.0
+	_lbl_kontrol.offset_left = 12.0
+	_lbl_kontrol.offset_top = -22.0
+	_lbl_kontrol.offset_right = 360.0
+	_lbl_kontrol.offset_bottom = -8.0
+	_lbl_kontrol.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$UI.add_child(_lbl_kontrol)
+	_perbarui_indikator_kontrol()
+	PengaturanInput.mode_berubah.connect(func(_m: String) -> void: _perbarui_indikator_kontrol())
+
+
+func _perbarui_indikator_kontrol() -> void:
+	if _lbl_kontrol != null:
+		_lbl_kontrol.text = "Kontrol: %s" % PengaturanInput.nama_mode()
 
 
 func _clean_btn_title(text: String) -> String:

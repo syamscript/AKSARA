@@ -98,7 +98,7 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 	label_nama.add_theme_color_override("font_color", warna_nama)
 	baris_nama.add_child(label_nama)
 	_petunjuk = Label.new()
-	_petunjuk.text = "[Spasi] lanjut · tahan [E] = lewati"
+	_petunjuk.text = "%s lanjut · tahan %s = lewati" % [PengaturanInput.teks("lanjut"), PengaturanInput.teks("interaksi")]
 	_petunjuk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_petunjuk.add_theme_font_size_override("font_size", 6)
@@ -216,6 +216,9 @@ func _unhandled_input(e: InputEvent) -> void:
 		if e is InputEventKey and e.pressed and not e.echo and (
 				e.physical_keycode == KEY_SPACE or e.physical_keycode == KEY_ENTER or e.physical_keycode == KEY_KP_ENTER):
 			tombol_lanjut = true
+		# controller: A (ui_accept)
+		elif e.is_action_pressed("ui_accept") and not e.is_echo():
+			tombol_lanjut = true
 	if klik or tombol_lanjut:
 		percepat()
 		get_viewport().set_input_as_handled()
@@ -239,7 +242,7 @@ func _process(d: float) -> void:
 			_tahan = 0.0
 			if is_instance_valid(_petunjuk):
 				_petunjuk.visible = _menunggu
-				_petunjuk.text = "[Spasi] lanjut · tahan [E] = lewati"
+				_petunjuk.text = "%s lanjut · tahan %s = lewati" % [PengaturanInput.teks("lanjut"), PengaturanInput.teks("interaksi")]
 	if panel == null:
 		return
 	var sz := panel.get_combined_minimum_size()

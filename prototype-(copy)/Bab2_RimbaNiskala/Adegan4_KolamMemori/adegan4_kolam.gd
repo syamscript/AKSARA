@@ -99,7 +99,7 @@ func _tepi_kolam(b: Node) -> void:
 	relief.atur_aktif(true)
 	for s in simpul:
 		s.atur(false, true)
-	_petunjuk("[R] Petunjuk    [E] Interaksi", false, 7.0)          # prompt dari naskah
+	_petunjuk("%s Petunjuk    %s Interaksi" % [PengaturanInput.teks("baca"), PengaturanInput.teks("interaksi")], false, 7.0)          # prompt dari naskah
 	_atur_tujuan("Aktifkan tiga simpul energi (0/3)")               # BUKAN dari naskah (teks HUD)
 
 # ------------------------------------------------------------------ 2. RELIEF & SIMPUL
@@ -163,7 +163,7 @@ func _buka_kristal() -> void:
 	create_tween().tween_property(kristal.get_node("Cahaya"), "energy", 1.4, 1.2)
 	await _tunggu(1.6)
 	kristal.atur_aktif(true)
-	_petunjuk("[E] Interaksi", true, 5.0)
+	_petunjuk(PengaturanInput.prompt("interaksi", "Interaksi"), true, 5.0)
 
 # ------------------------------------------------------------------ 3. FRAGMEN MEMORI I
 func _sentuh_kristal() -> void:

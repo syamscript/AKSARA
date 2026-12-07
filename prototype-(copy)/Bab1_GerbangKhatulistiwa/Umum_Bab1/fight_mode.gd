@@ -1,15 +1,17 @@
 # FIGHT MODE Bab 1: pertarungan mengetik memakai CombatManager (Script/Combat/combat_manager.gd).
+# Keyboard: ketik huruf A-Z. Controller: tekan urutan arah panah D-Pad (gaya Ayo Dance).
 # Tampilan mengikuti gaya prompt Bab 1 (kotak gelap, chip, teks krem): kata di tengah atas, nyawa Aksa (3 hati) di kanan atas; nyawa musuh tidak ditampilkan (mati di serangan ke-3).
 # Dipakai Adegan 3 (latihan) & Adegan 4.
 #   var hasil = await FightMode.buat(self).mulai(pemain, golem, {opsi})   -> true bila monster kalah
 # Opsi: kata_bertahan ("TANGKIS"), kata_serang (["PUKUL", "HANTAM"]), hp_monster (3), hp_pemain (3), durasi (3.0),
 #       tanpa_kalah (false = kalah -> ulangi monster yang sama),
 #       gerak_hindar (true = saat kata bertahan berhasil Aksa mundur sesaat lalu maju lagi; dipakai untuk HINDAR).
-# Selama Fight Mode, huruf A-Z hanya dipakai untuk mengetik (tidak memicu tombol lain).
+# Selama Fight Mode, input mengetik tidak memicu tombol lain.
 extends CanvasLayer
 
 
 const PetunjukLayar = preload("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/petunjuk_layar.gd")
+const PapanArah = preload("res://Script/Combat/papan_arah.gd")
 const BUNYI_BENAR := preload("res://SFX/UI/dialog_blip_01.wav")
 const BUNYI_SALAH := preload("res://SFX/UI/error_02.wav")
 const WARNA_TEKS := Color(0.96, 0.91, 0.68)
@@ -38,6 +40,9 @@ var _baris_aksa: Control
 var _salah_t := 0.0
 var _hasil_terakhir := true
 var _menghindar := false
+var _papan_arah
+var _info_papan_arah: Label
+var _sumbu_netral := true
 
 static func buat(induk: Node) -> CanvasLayer:
 	var f = load("res://Bab1_GerbangKhatulistiwa/Umum_Bab1/fight_mode.gd").new()
@@ -50,17 +55,22 @@ func _ready() -> void:
 	manager = CombatManager.new()
 	manager.baca_keyboard = false
 	add_child(manager)
-	manager.turn_started.connect(func(_t, _p, _w) -> void: _gambar_kata())
+	manager.turn_started.connect(func(_t, _p, _w) -> void:
+		_sumbu_netral = true
+		_gambar_kata())
 	manager.typed_changed.connect(func(_i) -> void:
 		_gambar_kata())
 	manager.input_error.connect(func(_a, _b) -> void:
 		_salah_t = 0.25
 		_bunyi(BUNYI_SALAH, -16.0)
+		if _papan_arah != null:
+			_papan_arah.salah()
 		_gambar_kata())
 	manager.hp_changed.connect(func(_p, _m) -> void: _gambar_hp())
 	manager.word_resolved.connect(func(ok, _f, _w) -> void: _hasil_terakhir = ok)
 	manager.word_resolved.connect(_selesai_kata)
 	_bangun_ui()
+	PengaturanInput.mode_berubah.connect(func(_m: String) -> void: _tampilkan_papan_arah(aktif))
 	visible = false
 
 ## Mulai pertarungan; selesai (await) saat monster kalah. Kalah = ulangi otomatis (kecuali tanpa_kalah).
@@ -92,6 +102,7 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 	visible = true
 	await _pemberitahuan()                     # peringatan dulu, input ketik baru aktif setelahnya
 	aktif = true
+	_tampilkan_papan_arah(true)
 
 	while true:
 		manager.start_combat()
@@ -114,6 +125,7 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		if _pemain.has_method("bangkit"):
 			_pemain.bangkit()
 		aktif = true
+		_tampilkan_papan_arah(true)
 	aktif = false
 	visible = false
 	if is_instance_valid(_kam):
@@ -122,10 +134,12 @@ func mulai(pemain: CharacterBody2D, monster: Node2D, opsi := {}) -> bool:
 		if is_instance_valid(_pemain):
 			_pemain.set("mode_fight", false)
 		_monster.tumbang()
+	_tampilkan_papan_arah(false)
 	return true
 
 ## Kalah: panel "AKSA TUMBANG" dengan pilihan Coba Lagi / Kembali ke Menu (teks BUKAN dari naskah).
 func _pilihan_kalah() -> String:
+	_tampilkan_papan_arah(false)
 	if Engine.has_meta("dialog_otomatis"):
 		await get_tree().create_timer(0.5).timeout       # uji otomatis: langsung coba lagi
 		return "coba"
@@ -234,7 +248,7 @@ func _pemberitahuan() -> void:
 	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	judul.add_theme_font_override("font", FONT_JUDUL)
 	v.add_child(judul)
-	var sub := _label("Bersiaplah mengetik, Aksa", 8, WARNA_TEKS)
+	var sub := _label("Bersiaplah menekan panah, Aksa" if PengaturanInput.apakah_controller() else "Bersiaplah mengetik, Aksa", 8, WARNA_TEKS)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
 	panel.add_child(v)
@@ -254,6 +268,7 @@ func _pasang_pukulan() -> void:
 
 func hentikan() -> void:
 	aktif = false
+	_tampilkan_papan_arah(false)
 	if is_instance_valid(_kam):
 		_kam.position.y = _kam_y
 	manager.hentikan()
@@ -272,6 +287,28 @@ func _process(delta: float) -> void:
 func _input(e: InputEvent) -> void:
 	if not aktif:
 		return
+	# Mode controller: D-Pad / stik kiri mengetik urutan arah panah (bukan huruf).
+	if PengaturanInput.apakah_controller():
+		var arah := ""
+		if e is InputEventJoypadButton and e.pressed:
+			match e.button_index:
+				JOY_BUTTON_DPAD_UP:
+					arah = "atas"
+				JOY_BUTTON_DPAD_DOWN:
+					arah = "bawah"
+				JOY_BUTTON_DPAD_LEFT:
+					arah = "kiri"
+				JOY_BUTTON_DPAD_RIGHT:
+					arah = "kanan"
+		elif e is InputEventJoypadMotion:
+			arah = _arah_sumbu(e)
+		if arah != "":
+			get_viewport().set_input_as_handled()
+			var sebelum := manager.typed_index
+			manager.type_arah(arah)
+			if manager.typed_index > sebelum:
+				_bunyi(BUNYI_BENAR, -20.0)
+		return
 	if e is InputEventKey and e.pressed and not e.echo and e.unicode > 0:
 		var c := String.chr(e.unicode).to_upper()
 		if c >= "A" and c <= "Z":
@@ -280,6 +317,21 @@ func _input(e: InputEvent) -> void:
 			manager.type_character(c)
 			if manager.typed_index > sebelum:
 				_bunyi(BUNYI_BENAR, -20.0)
+
+## Ubah gerakan stik kiri menjadi satu arah per dorongan (butuh netral dulu
+## sebelum arah berikutnya, agar tidak mengetik berulang saat stik ditahan).
+func _arah_sumbu(e: InputEventJoypadMotion) -> String:
+	if e.axis != JOY_AXIS_LEFT_X and e.axis != JOY_AXIS_LEFT_Y:
+		return ""
+	if absf(e.axis_value) < 0.35:
+		_sumbu_netral = true
+		return ""
+	if not _sumbu_netral:
+		return ""
+	_sumbu_netral = false
+	if e.axis == JOY_AXIS_LEFT_X:
+		return "kanan" if e.axis_value > 0.0 else "kiri"
+	return "bawah" if e.axis_value > 0.0 else "atas"
 
 # ------------------------------------------------------------------ hasil tiap kata
 func _selesai_kata(berhasil: bool, fase: int, kata: String) -> void:
@@ -305,7 +357,8 @@ func _selesai_kata(berhasil: bool, fase: int, kata: String) -> void:
 		gagal_pertama = false
 		var nara = get_tree().get_first_node_in_group("nara")
 		if nara:
-			nara.bicara("Ketik hurufnya berurutan sebelum garis waktunya habis, Aksa.", 3.2)   # BUKAN dari naskah
+			var pesan := "Tekan panahnya berurutan sebelum garis waktunya habis, Aksa." if PengaturanInput.apakah_controller() else "Ketik hurufnya berurutan sebelum garis waktunya habis, Aksa."
+			nara.bicara(pesan, 3.2)   # BUKAN dari naskah
 
 ## HINDAR berhasil: Aksa melompat mundur menjauhi musuh (tetap menghadap musuh), sesaat, lalu maju lagi ke tempat semula.
 func _hindar_mundur() -> void:
@@ -414,6 +467,7 @@ func _bangun_ui() -> void:
 	_waktu.color = WARNA_TOMBOL
 	_waktu.size = Vector2(150, 3)
 	bar.add_child(_waktu)
+	_bangun_papan_arah(akar)
 
 func _baris_hp(nama: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
@@ -467,6 +521,7 @@ class Hati extends Control:
 			draw_rect(Rect2(2, 1, 1, 1), Color(1, 0.85, 0.85))   # kilau kecil
 
 func _gambar_kata() -> void:
+	_perbarui_arah()
 	if manager.phase == CombatManager.Phase.FINISHED or manager.target_word == "":
 		_kata.text = ""
 		return
@@ -479,8 +534,41 @@ func _gambar_kata() -> void:
 	if _salah_t > 0.0:
 		_kata.text = "[center][color=#ff5a50]%s[/color][/center]" % w
 		return
+	var i := manager.indeks_tampilan()
 	_kata.text = "[center][color=#%s]%s[/color][color=#%s]%s[/color][/center]" % [
-		WARNA_BENAR.to_html(false), w.substr(0, manager.typed_index), WARNA_TEKS.to_html(false), w.substr(manager.typed_index)]
+		WARNA_BENAR.to_html(false), w.substr(0, i), WARNA_TEKS.to_html(false), w.substr(i)]
+
+func _bangun_papan_arah(akar: Control) -> void:
+	_info_papan_arah = _label("D-Pad kiri/kanan: tekan panah", 6, Color(0.7, 0.8, 0.85))
+	_info_papan_arah.position = Vector2(168, 222)
+	_info_papan_arah.size = Vector2(240, 10)
+	_info_papan_arah.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_info_papan_arah.visible = false
+	akar.add_child(_info_papan_arah)
+
+	_papan_arah = PapanArah.new()
+	_papan_arah.position = Vector2(168, 234)
+	_papan_arah.size = Vector2(240, 26)
+	_papan_arah.visible = false
+	akar.add_child(_papan_arah)
+
+func _perbarui_arah() -> void:
+	if _papan_arah == null or manager == null:
+		return
+	if manager.phase == CombatManager.Phase.FINISHED or manager.target_word.is_empty():
+		_papan_arah.atur([])
+		return
+	_papan_arah.atur(manager.daftar_arah(), manager.typed_index)
+
+func _tampilkan_papan_arah(tampil: bool) -> void:
+	if _papan_arah == null:
+		return
+	var controller := PengaturanInput.apakah_controller()
+	_papan_arah.visible = tampil and controller
+	if _info_papan_arah != null:
+		_info_papan_arah.visible = tampil and controller
+	if _papan_arah.visible:
+		_perbarui_arah()
 
 func _label(t: String, ukuran: int, warna: Color) -> Label:
 	var l := Label.new()

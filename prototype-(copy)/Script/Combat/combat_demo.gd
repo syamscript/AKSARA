@@ -51,8 +51,9 @@ func _render_word() -> void:
 	if _show_error:
 		_word_label.text = "[center][color=#ff4040]%s[/color][/center]" % word
 		return
+	var i := manager.indeks_tampilan()
 	_word_label.text = "[center][color=#4ade80]%s[/color][color=#ffffff]%s[/color][/center]" % [
-		word.substr(0, manager.typed_index), word.substr(manager.typed_index)
+		word.substr(0, i), word.substr(i)
 	]
 
 

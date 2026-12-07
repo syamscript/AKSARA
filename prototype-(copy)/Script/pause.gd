@@ -35,6 +35,8 @@ var _akar: Control
 var _bab: Label
 var _daftar: VBoxContainer
 var _kontrol: PanelContainer
+var _grid_kontrol: GridContainer
+var _label_fight_mode: Label
 var _konfirmasi: VBoxContainer
 var _tombol: Array[Button] = []
 var _tombol_konfirmasi: Array[Button] = []
@@ -56,7 +58,11 @@ func _ready() -> void:
 	hide()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause") or event.is_echo():
+	if event.is_echo():
+		return
+	var jeda := event.is_action_pressed("pause")
+	var batal := event.is_action_pressed("ui_cancel")
+	if not jeda and not batal:
 		return
 	if visible:
 		get_viewport().set_input_as_handled()
@@ -66,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_tampilkan_daftar(4)
 		else:
 			tutup()
-	elif _boleh_dibuka():
+	elif jeda and _boleh_dibuka():
 		get_viewport().set_input_as_handled()
 		buka()
 
@@ -82,6 +88,7 @@ func _boleh_dibuka() -> bool:
 
 func buka() -> void:
 	_bab.text = _nama_bab()
+	_isi_daftar_kontrol()
 	_tampilkan_daftar(0)
 	show()
 	get_tree().paused = true
@@ -239,15 +246,29 @@ func _bangun_ui() -> void:
 	isi.add_theme_constant_override("separation", 3)
 	_kontrol.add_child(isi)
 	isi.add_child(_label("KONTROL", 12, WARNA_JUDUL, FONT_MENU))
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 3)
-	isi.add_child(grid)
-	for k in KONTROL:
-		grid.add_child(_label(k[0], 8, WARNA_FOKUS, FONT_MENU))
-		grid.add_child(_label(k[1], 8, Color(0.85, 0.92, 0.95), FONT_MENU))
-	isi.add_child(_label("Fight Mode: ketik kata yang muncul.   [Esc] Kembali", 8, WARNA_REDUP, FONT_MENU))
+	_grid_kontrol = GridContainer.new()
+	_grid_kontrol.columns = 2
+	_grid_kontrol.add_theme_constant_override("h_separation", 12)
+	_grid_kontrol.add_theme_constant_override("v_separation", 3)
+	isi.add_child(_grid_kontrol)
+	_label_fight_mode = _label("", 8, WARNA_REDUP, FONT_MENU)
+	isi.add_child(_label_fight_mode)
+	_isi_daftar_kontrol()
+
+func _isi_daftar_kontrol() -> void:
+	if _grid_kontrol == null:
+		return
+	for c in _grid_kontrol.get_children():
+		_grid_kontrol.remove_child(c)
+		c.queue_free()
+	for k in PengaturanInput.daftar_kontrol():
+		_grid_kontrol.add_child(_label(k[0], 8, WARNA_FOKUS, FONT_MENU))
+		_grid_kontrol.add_child(_label(k[1], 8, Color(0.85, 0.92, 0.95), FONT_MENU))
+	if _label_fight_mode != null:
+		if PengaturanInput.apakah_controller():
+			_label_fight_mode.text = "Fight Mode: tekan panah kiri/kanan sesuai urutan.   %s Kembali" % PengaturanInput.teks("batal")
+		else:
+			_label_fight_mode.text = "Fight Mode: ketik kata yang muncul.   %s Kembali" % PengaturanInput.teks("batal")
 
 func _tombol_menu(teks: String) -> Button:
 	var b := Button.new()

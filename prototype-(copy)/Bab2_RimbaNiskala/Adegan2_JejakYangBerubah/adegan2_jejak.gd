@@ -126,7 +126,7 @@ func _masuk_simpang(b: Node) -> void:
 		_alya.jaga_di(get_node("../Simpang/TitikAlyaPanel").global_position)
 	panel.atur_aktif(true)
 	_atur_tujuan(tujuan_simpul % 0)
-	_petunjuk("[E] Interaksi")                                  # prompt dari naskah
+	_petunjuk(PengaturanInput.prompt("interaksi", "Interaksi"))                                  # prompt dari naskah
 
 # ------------------------------------------------------------------ 3. PUZZLE RESONANSI (panel -> 2 simpul)
 func _mulai_puzzle() -> void:
@@ -146,7 +146,7 @@ func _mulai_puzzle() -> void:
 	simpul[0].atur(false, true)
 	if _alya:
 		_alya.jaga_di(null)
-	_petunjuk("Ikuti jalur bercahaya: sentuh simpul dengan [E]", false, 5.0)   # BUKAN dari naskah
+	_petunjuk("Ikuti jalur bercahaya: sentuh simpul dengan %s" % PengaturanInput.teks("interaksi"), false, 5.0)   # BUKAN dari naskah
 
 func _simpul_disentuh(s) -> void:
 	if not puzzle_aktif:
@@ -276,7 +276,7 @@ func _catat_arsip() -> void:
 	akar_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lapis.add_child(akar_ui)
 	var l := Label.new()
-	l.text = "FRAGMEN ARSIP  %d/%d   [J] Jurnal" % [Arsip.jumlah_bab("bab2"), Arsip.total_bab("bab2")]
+	l.text = "FRAGMEN ARSIP  %d/%d   %s Jurnal" % [Arsip.jumlah_bab("bab2"), Arsip.total_bab("bab2"), PengaturanInput.teks("jurnal")]
 	l.add_theme_font_size_override("font_size", 10)
 	l.add_theme_color_override("font_color", Color(0.6, 1.0, 0.75))
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))

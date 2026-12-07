@@ -15,7 +15,7 @@ var _gelembung
 func _ready() -> void:
 	add_to_group("interaktif")
 	set_meta("titik_nara", Vector2(0, -84))   # titik tempat Nara melayang saat "menemukan" objek ini
-	set_meta("petunjuk", ["Papan itu mungkin menyimpan petunjuk. Dekati dan tekan R."])
+	set_meta("petunjuk", ["Papan itu mungkin menyimpan petunjuk. Dekati dan tekan %s." % PengaturanInput.teks("baca")])
 	Aksi.pastikan()
 	$AreaInteraksi.body_entered.connect(_masuk)
 	$AreaInteraksi.body_exited.connect(_keluar)

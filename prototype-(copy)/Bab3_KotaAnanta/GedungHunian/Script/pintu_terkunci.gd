@@ -66,7 +66,7 @@ func _periksa_unit() -> void:
 		if not Arsip.catatan.has(id_fragmen):
 			# jadi CATATAN jurnal, bukan fragmen (Bab 3 dibatasi 3 fragmen)
 			Arsip.catat_catatan(id_fragmen, judul_fragmen, isi_fragmen)
-			_toast("CATATAN TERSIMPAN   [J] Jurnal")
+			_toast("CATATAN TERSIMPAN   %s Jurnal" % PengaturanInput.teks("jurnal"))
 		_gelembung = Gelembung.tampil(get_parent(), global_position + Vector2(0, -86), judul_fragmen, isi_fragmen, Percakapan.hitung_durasi(isi_fragmen))
 		while is_instance_valid(_gelembung):
 			await (Engine.get_main_loop() as SceneTree).process_frame

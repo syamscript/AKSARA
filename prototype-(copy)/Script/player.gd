@@ -130,7 +130,8 @@ func _physics_process(delta: float) -> void:
 	
 	# Shift baru dihitung "lari" setelah ditahan melewati batas ketuk,
 	# supaya ketukan singkat (menghindar) tidak sempat membuat Aksa berlari.
-	var shift_running := Input.is_action_pressed("lari") and direction != 0 and _shift_t >= BATAS_KETUK
+	# Di controller, RT langsung dianggap lari (dash ada di tombol B).
+	var shift_running := Input.is_action_pressed("lari") and direction != 0 and (_pakai_controller() or _shift_t >= BATAS_KETUK)
 	
 	var current_speed := RUN_SPEED if is_running or shift_running else SPEED
 	
@@ -276,10 +277,19 @@ func bangkit() -> void:
 	player_ui.play("fight" if mode_fight else "idle")
 
 # --- menghindar & terdorong (tanpa HP) ---
+
+## True bila mode aktif adalah controller (dipakai untuk membedakan dash B vs ketukan Shift).
+func _pakai_controller() -> bool:
+	var pengaturan := get_node_or_null("/root/PengaturanInput")
+	return pengaturan != null and pengaturan.apakah_controller()
+
 ## Mengurus Shift (ketuk/tahan), gerak menghindar, dan dorongan rintangan.
 ## Mengembalikan true bila frame ini sudah ditangani (gerak normal dilewati).
 func _proses_hindar_dorong(delta: float) -> bool:
 	_hindar_jeda = maxf(_hindar_jeda - delta, 0.0)
+	# Dash khusus controller (tombol B). Keyboard tetap memakai ketukan Shift.
+	if Input.is_action_just_pressed("dash") and not terkunci:
+		mulai_menghindar()
 	if Input.is_action_just_pressed("lari"):
 		_shift_t = 0.0
 	elif Input.is_action_pressed("lari") and _shift_t < 0.0:
@@ -287,7 +297,8 @@ func _proses_hindar_dorong(delta: float) -> bool:
 	elif Input.is_action_pressed("lari") and _shift_t >= 0.0:
 		_shift_t += delta
 	if Input.is_action_just_released("lari"):
-		if _shift_t >= 0.0 and _shift_t < BATAS_KETUK and not terkunci:
+		# Di mode controller, RT = lari saja; dash hanya lewat B.
+		if not _pakai_controller() and _shift_t >= 0.0 and _shift_t < BATAS_KETUK and not terkunci:
 			mulai_menghindar()
 		_shift_t = -1.0
 	if _dorong_sisa > 0.0:

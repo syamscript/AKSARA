@@ -53,18 +53,34 @@ func _perbarui() -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if _selesai:
 		return
+
+	var ditangani := false
+	var naik := e.is_action_pressed("ui_up")
+	var turun := e.is_action_pressed("ui_down")
+
 	if e is InputEventKey and e.pressed and not e.echo:
 		var k: int = e.physical_keycode
 		if k >= KEY_1 and k < KEY_1 + _opsi.size():
 			_pilih(k - KEY_1)
+			ditangani = true
 		elif k == KEY_W or k == KEY_UP:
-			_sorot = posmod(_sorot - 1, _opsi.size())
-			_perbarui()
+			naik = true
 		elif k == KEY_S or k == KEY_DOWN:
-			_sorot = posmod(_sorot + 1, _opsi.size())
-			_perbarui()
-		elif e.is_action_pressed("interaksi"):
-			_pilih(_sorot)
+			turun = true
+
+	if not ditangani and naik:
+		_sorot = posmod(_sorot - 1, _opsi.size())
+		_perbarui()
+		ditangani = true
+	elif not ditangani and turun:
+		_sorot = posmod(_sorot + 1, _opsi.size())
+		_perbarui()
+		ditangani = true
+	elif not ditangani and (e.is_action_pressed("ui_accept") or e.is_action_pressed("interaksi")):
+		_pilih(_sorot)
+		ditangani = true
+
+	if ditangani:
 		get_viewport().set_input_as_handled()
 
 func _pilih(i: int) -> void:

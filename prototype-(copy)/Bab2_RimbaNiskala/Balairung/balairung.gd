@@ -382,7 +382,7 @@ func _pembukaan() -> void:
 	if cam_p:
 		cam_p.make_current()
 	cam_sin.queue_free()
-	await _ucap_nara("Aku mencatat semua kesaksian. Tekan R untuk melihat tabelnya.", 2.8)
+	await _ucap_nara("Aku mencatat semua kesaksian. Tekan %s untuk melihat tabelnya." % PengaturanInput.teks("baca"), 2.8)
 	await _ucap_nara("Aku bisa mencatat, tapi aku tidak bisa menilai mereka untukmu.", 2.8)     # E18
 	await _ucap_alya("Jagat tidak mengatakan apa pun... Apa itu juga bagian dari permainannya?", 2.8)
 	_sibuk = false

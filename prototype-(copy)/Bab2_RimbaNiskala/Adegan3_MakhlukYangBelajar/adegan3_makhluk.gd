@@ -111,7 +111,7 @@ func _masuk(b: Node) -> void:
 	bertarung = true
 	mutan.kejar(true)
 	mutan.terjang_ke(_kaki().x - 60.0)
-	_petunjuk("[Klik Kiri/K] Gelombang Resonansi    [Shift] Menghindar", false, 7.0)   # naskah: "Sword Saber" (diganti keputusan tim, lihat SPEK)
+	_petunjuk("%s    %s Menghindar" % [PengaturanInput.prompt("resonansi", "Gelombang Resonansi"), PengaturanInput.teks("dash")], false, 7.0)   # naskah: "Sword Saber" (diganti keputusan tim, lihat SPEK)
 	_atur_tujuan("Hadapi organisme yang beradaptasi")          # BUKAN dari naskah (teks HUD)
 
 # ------------------------------------------------------------------ 4. ADAPTASI

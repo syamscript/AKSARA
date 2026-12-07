@@ -38,7 +38,7 @@ func _masuk(b: Node) -> void:
 	$PromptE.visible = not aktif
 	if not aktif and not _sudah_disapa:
 		_sudah_disapa = true
-		_nara("Terminal ini terkunci. Coba gunakan Resonansimu, Aksa.  [E]")
+		_nara("Terminal ini terkunci. Coba gunakan Resonansimu, Aksa.  %s" % PengaturanInput.teks("interaksi"))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Aksi.terkunci(self):

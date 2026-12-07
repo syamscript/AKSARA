@@ -95,10 +95,10 @@ func _pilih(kx: float) -> String:
 
 func _teks(id: String) -> String:
 	match id:
-		"gerak": return "[A] [D] Bergerak"
-		"interaksi": return "[E] Interaksi"
-		"lompat": return "[Space] Melompat"
-		"ganda": return "[Space] lagi di udara: Lompat Ganda"
+		"gerak": return "%s Bergerak" % PengaturanInput.teks("gerak")
+		"interaksi": return PengaturanInput.prompt("interaksi", "Interaksi")
+		"lompat": return PengaturanInput.prompt("lompat", "Melompat")
+		"ganda": return "%s lagi di udara: Lompat Ganda" % PengaturanInput.teks("lompat")
 	return ""
 
 func _tutup() -> void:

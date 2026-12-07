@@ -1,8 +1,11 @@
 class_name CombatManager
 extends Node
 
+const PapanArah = preload("res://Script/Combat/papan_arah.gd")
+
 ## State machine typing combat. Tidak menyentuh node lain / animasi.
-## Input keyboard dibaca langsung oleh node ini (huruf A-Z, case-insensitive).
+## Keyboard: mengetik huruf A-Z. Controller: menekan urutan arah D-Pad
+## (papan panah gaya Ayo Dance) lewat type_arah().
 ## Aturan: fase ganjil = BERTAHAN (DEFENSE), fase genap = SERANG (PUNCH/KICK bergantian).
 ## Tiap fase punya batas waktu; habis waktu = OnWordFailed().
 
@@ -19,6 +22,7 @@ const PLAYER_MAX_HP := 3
 const MONSTER_MAX_HP := 5
 const DEFENSE_WORD := "DEFENSE"
 const ATTACK_WORDS := ["PUNCH", "KICK"]
+const DAFTAR_ARAH := ["kiri", "kanan"]
 
 @export var phase_duration := 3.0  # batas waktu mengetik per fase (detik)
 ## Pengaturan per pertemuan (default = perilaku awal: DEFENSE / PUNCH-KICK, HP 3 lawan 5).
@@ -30,6 +34,15 @@ const ATTACK_WORDS := ["PUNCH", "KICK"]
 @export var tanpa_kalah := false
 ## false = huruf dibaca oleh node lain (mis. pengendali Fight Mode) lewat type_character().
 @export var baca_keyboard := true
+## Bila true, mode controller aktif, dan baca_keyboard juga true, CombatManager
+## membuat papan panah sendiri supaya pertarungan bisa dimainkan tanpa keyboard.
+## Fight Mode Bab 1 memakai papan buatannya sendiri (baca_keyboard = false), jadi
+## papan ini tidak muncul dobel.
+@export var papan_controller := true
+## Jumlah panah per kata di mode controller. Nilai ini TETAP: 5 panah untuk
+## setiap kata, tidak peduli panjang katanya (DEFENSE 7 huruf pun 5 panah).
+## Isi 0 = ikut panjang kata.
+@export var maks_panah := 5
 @export var transition_delay := 1.0  # jeda sebelum fase berikutnya (detik)
 
 var player_hp := PLAYER_MAX_HP
@@ -41,10 +54,142 @@ var typed_index := 0
 
 var _attack_count := 0
 var _timer: Timer
+var _lapisan_papan: CanvasLayer
+var _papan_arah
+var _info_papan: Label
+var _arah_target: Array[String] = []
+var _sumbu_netral := true
 
 
 func _ready() -> void:
 	set_process_unhandled_input(baca_keyboard)
+	_siapkan_papan_controller()
+
+
+## Papan panah untuk controller. Dibuat bila CombatManager sendiri yang membaca
+## input (baca_keyboard = true); hanya ditampilkan saat mode controller aktif.
+## Fight Mode Bab 1 memakai baca_keyboard = false + papan sendiri, jadi tidak dobel.
+func _siapkan_papan_controller() -> void:
+	if not baca_keyboard or not papan_controller:
+		return
+
+	_lapisan_papan = CanvasLayer.new()
+	_lapisan_papan.layer = 40
+	add_child(_lapisan_papan)
+
+	var akar := Control.new()
+	akar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	akar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lapisan_papan.add_child(akar)
+
+	var info := Label.new()
+	info.text = "D-Pad kiri/kanan: tekan panah"
+	info.add_theme_font_size_override("font_size", 6)
+	info.add_theme_color_override("font_color", Color(0.7, 0.8, 0.85))
+	info.position = Vector2(168, 222)
+	info.size = Vector2(240, 10)
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	akar.add_child(info)
+
+	_papan_arah = PapanArah.new()
+	_papan_arah.position = Vector2(168, 234)
+	_papan_arah.size = Vector2(240, 26)
+	_papan_arah.visible = false
+	akar.add_child(_papan_arah)
+	info.visible = false
+	_info_papan = info
+
+	turn_started.connect(func(_t, _p, _w) -> void:
+		_papan_arah.atur(_arah_target, 0)
+		_tampilkan_papan(true))
+	typed_changed.connect(func(i) -> void: _papan_arah.set_indeks(i))
+	input_error.connect(func(_l, _e) -> void: _papan_arah.salah())
+	word_resolved.connect(func(_s, _f, _w) -> void: _tampilkan_papan(false))
+	combat_ended.connect(func(_w) -> void: _tampilkan_papan(false))
+
+	var pengaturan := get_node_or_null("/root/PengaturanInput")
+	if pengaturan != null:
+		pengaturan.mode_berubah.connect(func(_m: String) -> void:
+			_tampilkan_papan(phase == Phase.DEFEND or phase == Phase.ATTACK))
+
+
+func _tampilkan_papan(tampil: bool) -> void:
+	if _papan_arah == null:
+		return
+	var pengaturan := get_node_or_null("/root/PengaturanInput")
+	var controller: bool = pengaturan != null and pengaturan.apakah_controller()
+	_papan_arah.visible = tampil and controller
+	if _info_papan != null:
+		_info_papan.visible = tampil and controller
+
+
+## Urutan arah panah giliran aktif (untuk ditampilkan papan panah).
+func daftar_arah() -> Array[String]:
+	return _arah_target
+
+
+## Jumlah panah untuk tiap kata. Selalu tetap maks_panah (default 5), tidak
+## mengikuti panjang kata; kata 4 huruf pun tetap 5 panah. Isi 0 = ikut panjang kata.
+func jumlah_panah() -> int:
+	if maks_panah > 0:
+		return maks_panah
+	return target_word.length()
+
+
+## Indeks huruf yang sudah "selesai" untuk tampilan kata.
+## Di mode controller, jumlah panah bisa lebih sedikit dari jumlah huruf,
+## jadi kemajuan dipetakan proporsional supaya sorotan tetap sampai ujung kata.
+func indeks_tampilan() -> int:
+	var panjang := target_word.length()
+	if panjang == 0 or typed_index <= 0:
+		return 0
+	if typed_index >= target_word.length():
+		return panjang
+	var pengaturan := get_node_or_null("/root/PengaturanInput")
+	var controller: bool = pengaturan != null and pengaturan.apakah_controller()
+	if not controller or _arah_target.is_empty():
+		return typed_index
+	if typed_index >= _arah_target.size():
+		return panjang
+	return int(round(float(typed_index) / float(_arah_target.size()) * float(panjang)))
+
+
+func _acak_arah(jumlah: int) -> Array[String]:
+	var hasil: Array[String] = []
+	for i in jumlah:
+		hasil.append(DAFTAR_ARAH[randi() % DAFTAR_ARAH.size()])
+	return hasil
+
+
+## Input controller: pemain menekan arah panah yang ditampilkan berurutan.
+func type_arah(arah: String) -> void:
+	if phase != Phase.DEFEND and phase != Phase.ATTACK:
+		return
+	if target_word.is_empty() or typed_index >= _arah_target.size():
+		return
+	if arah == _arah_target[typed_index]:
+		typed_index += 1
+		typed_changed.emit(typed_index)
+		_print_progress()
+		if typed_index == _arah_target.size():
+			on_word_success()
+	else:
+		input_error.emit(arah, _arah_target[typed_index])
+		print("[ARAH] Salah: '%s', seharusnya '%s' (target %s)" % [arah, _arah_target[typed_index], target_word])
+		on_word_failed()
+
+
+func _arah_tombol(tombol: int) -> String:
+	match tombol:
+		JOY_BUTTON_DPAD_UP:
+			return "atas"
+		JOY_BUTTON_DPAD_DOWN:
+			return "bawah"
+		JOY_BUTTON_DPAD_LEFT:
+			return "kiri"
+		JOY_BUTTON_DPAD_RIGHT:
+			return "kanan"
+	return ""
 
 
 func start_combat() -> void:
@@ -66,8 +211,36 @@ func get_time_ratio() -> float:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Mode controller: papan panah aktif -> hanya D-Pad / stik yang mengetik.
+	var pengaturan := get_node_or_null("/root/PengaturanInput")
+	if _papan_arah != null and pengaturan != null and pengaturan.apakah_controller():
+		var arah := ""
+		if event is InputEventJoypadButton and event.pressed:
+			arah = _arah_tombol(event.button_index)
+		elif event is InputEventJoypadMotion:
+			arah = _arah_sumbu(event)
+		if arah != "":
+			get_viewport().set_input_as_handled()
+			type_arah(arah)
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.unicode > 0:
 		type_character(String.chr(event.unicode))
+
+
+## Ubah gerakan stik kiri menjadi satu arah per dorongan (butuh netral dulu
+## sebelum arah berikutnya, agar tidak mengetik berulang saat stik ditahan).
+func _arah_sumbu(event: InputEventJoypadMotion) -> String:
+	if event.axis != JOY_AXIS_LEFT_X and event.axis != JOY_AXIS_LEFT_Y:
+		return ""
+	if absf(event.axis_value) < 0.35:
+		_sumbu_netral = true
+		return ""
+	if not _sumbu_netral:
+		return ""
+	_sumbu_netral = false
+	if event.axis == JOY_AXIS_LEFT_X:
+		return "kanan" if event.axis_value > 0.0 else "kiri"
+	return "bawah" if event.axis_value > 0.0 else "atas"
 
 
 func type_character(ch: String) -> void:
@@ -102,10 +275,11 @@ func on_word_failed() -> void:
 
 
 func _print_progress() -> void:
-	var done := target_word.substr(0, typed_index)
-	var rest := target_word.substr(typed_index)
+	var i := indeks_tampilan()
+	var done := target_word.substr(0, i)
+	var rest := target_word.substr(i)
 	print("[KETIK] %s [%s|%s] %d/%d" % [
-		target_word, done, rest, typed_index, target_word.length()
+		target_word, done, rest, i, target_word.length()
 	])
 
 
@@ -119,6 +293,8 @@ func _next_turn() -> void:
 		target_word = kata_serang[_attack_count % kata_serang.size()]
 		_attack_count += 1
 	typed_index = 0
+	_arah_target = _acak_arah(jumlah_panah())
+	_sumbu_netral = true
 	typed_changed.emit(typed_index)
 	_start_timer(phase_duration)
 	turn_started.emit(turn, phase, target_word)

@@ -26,7 +26,7 @@ var _t := 0.0
 func _ready() -> void:
 	add_to_group("interaktif")
 	set_meta("titik_nara", Vector2(-30, -70))
-	set_meta("petunjuk", ["Ada fragmen arsip di dekat sini. Dekati dan tekan R untuk membacanya."])
+	set_meta("petunjuk", ["Ada fragmen arsip di dekat sini. Dekati dan tekan %s untuk membacanya." % PengaturanInput.teks("baca")])
 	Aksi.pastikan()
 	if ikon:
 		kristal.texture = ikon
@@ -60,7 +60,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		add_child(s)
 		s.play()
 		_redup()
-		_toast("FRAGMEN ARSIP  %d/%d   [J] Jurnal" % [n, Arsip.total_bab(bab)])
+		_toast("FRAGMEN ARSIP  %d/%d   %s Jurnal" % [n, Arsip.total_bab(bab), PengaturanInput.teks("jurnal")])
 
 func sudah_selesai() -> bool:
 	return Arsip.sudah(id)

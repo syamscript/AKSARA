@@ -38,7 +38,7 @@ func _ready() -> void:
 	_lewati.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_lewati.size = Vector2(170, 10)
 	_lewati.position = Vector2(ukuran.x - 176, ukuran.y - 14)
-	_lewati.text = "Tahan [E] untuk melewati"
+	_lewati.text = "Tahan %s untuk melewati" % PengaturanInput.teks("interaksi")
 	_lewati.visible = false
 	add_child(_lewati)
 
@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 			minta_lewati.emit()
 	else:
 		_tahan = 0.0
-		_lewati.text = "Tahan [E] untuk melewati"
+		_lewati.text = "Tahan %s untuk melewati" % PengaturanInput.teks("interaksi")
 
 ## Bilah hitam atas/bawah masuk (true) atau keluar (false).
 func bilah(masuk: bool, lama := 0.6) -> void:

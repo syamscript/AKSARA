@@ -149,7 +149,7 @@ func _masuk(b: Node) -> void:
 	_pemain.terkunci = false
 	panel.atur_aktif(true)
 	_atur_tujuan(tujuan_simpul % 0)
-	_petunjuk("[E] Interaksi")
+	_petunjuk(PengaturanInput.prompt("interaksi", "Interaksi"))
 
 # ------------------------------------------------------------------ 2. PUZZLE RESONANSI
 func _mulai_puzzle() -> void:
@@ -169,7 +169,7 @@ func _mulai_puzzle() -> void:
 	_tampil_bar(true)
 	_atur_tujuan(tujuan_simpul % 0)
 	if gagal == 0:
-		_petunjuk("Ikuti aliran di akar: sentuh simpul 1-4 dengan [E] sebelum energi habis", false, 6.0)   # BUKAN dari naskah
+		_petunjuk("Ikuti aliran di akar: sentuh simpul 1-4 dengan %s sebelum energi habis" % PengaturanInput.teks("interaksi"), false, 6.0)   # BUKAN dari naskah
 
 func _simpul_disentuh(s) -> void:
 	if not puzzle_aktif:

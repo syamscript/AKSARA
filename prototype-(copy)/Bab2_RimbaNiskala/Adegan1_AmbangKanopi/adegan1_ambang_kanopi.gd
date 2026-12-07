@@ -216,7 +216,7 @@ func _akhiri() -> void:
 	_atur_tujuan(tujuan)
 	selesai = true
 	# [Prompt [A/D] Bergerak dan [Space] Melompat ditampilkan kembali secara singkat]
-	var p = PetunjukLayar.tampil(self, "[A/D] Bergerak    [Space] Melompat", false)
+	var p = PetunjukLayar.tampil(self, "%s Bergerak    %s Melompat" % [PengaturanInput.teks("gerak"), PengaturanInput.teks("lompat")], false)
 	await _tunggu_nyata(4.0)
 	if is_instance_valid(p):
 		p.tutup()
