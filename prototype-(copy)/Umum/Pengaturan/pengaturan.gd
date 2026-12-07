@@ -2,7 +2,8 @@
 # Disimpan di user://pengaturan.cfg. Keputusan tim 7 Des 2026 (preview gaya menu utama).
 # - Musik & efek: bus audio "Musik" dan "Efek" dibuat saat game mulai. Setiap AudioStreamPlayer yang masuk ke pohon scene
 #   diarahkan otomatis: lagu dari folder AKSARA_Musik -> "Musik", selain itu -> "Efek". Script lain tidak perlu diubah.
-# - Kecerahan: lapisan paling atas (layer 127) mengalikan warna layar (50%-150%).
+# - Kecerahan: lapisan paling atas (layer 127) mengangkat/menurunkan warna layar (50%-150%) dengan kurva gamma,
+#   jadi putih tetap putih dan sprite terang tidak menjadi putih polos saat kecerahan maksimal.
 # - Getaran layar & kecepatan teks dibaca script lain lewat Engine meta "getaran" (0/1) dan "kecepatan_teks" (faktor),
 #   supaya script tetap jalan walau autoload tidak ada (mis. uji otomatis).
 extends Node
@@ -125,7 +126,9 @@ uniform sampler2D layar : hint_screen_texture, filter_nearest;
 uniform float terang = 1.0;
 void fragment() {
 	vec3 w = textureLod(layar, SCREEN_UV, 0.0).rgb;
-	COLOR = vec4(clamp(w * terang, 0.0, 1.0), 1.0);
+	// gamma: terang > 1 mengangkat warna gelap & tengah, putih tetap putih -> sprite terang tidak menjadi putih polos.
+	w = pow(w, vec3(1.0 / terang));
+	COLOR = vec4(w, 1.0);
 }
 """
 	var m := ShaderMaterial.new()
