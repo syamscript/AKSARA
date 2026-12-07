@@ -38,7 +38,11 @@ Mekanik (naskah): puzzle aliran energi dengan Resonansi, petunjuk [R]; Nara berg
 
 ## Gambar
 Rak (lemari kaca Bab 3), props City Ruins, simpul (Bab 1 Adegan 5), Nara tertidur (`Umum/Nara/Gambar/nara_bola.png`), pipa (Bab 3).
-Digambar script: kotak kaca & retak, sel cadangan, jalur energi, bar arus, aksara emas di lengan.
+Aset CC0 Ruang Artefak (`Bab0_Prolog/Adegan5_RuangArtefak/Gambar/`):
+- `sel_cadangan.png`, `sel_cadangan_energi.png` (Foozle Sci-Fi Labs `barrier_idle`, diwarnai amber),
+- `kotak_kaca_tabung.png` (Foozle Sci-Fi Labs `full decor tiles`, cairan dibersihkan jadi kaca transparan + `kotak_kaca_retak.png`),
+- `pipa_h.png`, `pipa_v.png`, `pipa_siku.png` (16x16 Pipe Tileset oleh ARoachIFoundOnMyPillow) untuk konduit dinding (`KonduitDinding`) dan sorot jalur `[R]` (`Jalur`).
+Digambar script: bar arus, aksara emas di lengan.
 
 ## Keputusan tim 6 Des 2026 (mengubah naskah)
 - Kristal di kotak kaca diganti **Nara yang tertidur**: bola Nara redup melayang, naik-turun pelan (kain pembungkus dihapus). Saat simpul menyala ia berdenyut,

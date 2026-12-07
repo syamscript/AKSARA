@@ -82,13 +82,15 @@ Aset bawaan materi praktikum kuliah. Tetap disimpan; asal pastinya ditanyakan ke
 | Shrine or Gravestone | simranzenov | https://opengameart.org/content/shrine-or-gravestone | alas monumen, patung sementara |
 | Blue Ball | Pixel Archer | https://opengameart.org/content/blue-ball | badan NARA |
 | Simple Keyboard Input Prompts | Pixel 3D X | https://opengameart.org/content/simple-keyboard-input-prompts | ikon tombol E/R/Q |
+| Sci-Fi Labs Tileset (Decor & Barrier) | Foozle (aimen23b) | https://foozlecc.itch.io/sci-fi-lab-tileset-decor-traps | kotak kaca & sel cadangan Prolog Adegan 5 Ruang Artefak |
+| 16x16 Pipe Tileset | ARoachIFoundOnMyPillow | https://opengameart.org/content/16x16-pipe-tileset | konduit pipa dinding & jalur energi Prolog Adegan 5 Ruang Artefak |
 
-**Prolog (Bab 0) memakai ulang aset di atas, tanpa aset baru:** ubin City Ruins (Stone Platformer / Kutejnikov), panel dinding &
+**Prolog (Bab 0) memakai ulang aset di atas:** ubin City Ruins (Stone Platformer / Kutejnikov), panel dinding &
 pintu (Tech Base Modules), kapsul (Warped Sci-Fi Lab), monitor & lampu neon (Indoor Office Appliances), brankar & kabel memercik
 (Bab 1), **siluet sementara** Aron / Dr. Sagara / anggota ekspedisi dari warga Echo (Warped City 2, digelapkan), **mutan akar** dari
 The Guard (knekko, siluet Mutan Kota Bab 3), awan & langit (CraftPix Clouds), simpul energi (Bab 1 Adegan 5), rak (lemari kaca Bab 3),
 lift & tiang tambat (Bab 1 Adegan 1), kristal (fragmen arsip), Alya (sprite tim), Nara (Blue Ball), siluet kota & reruntuhan
-(City Ruins backgrounds). Adegan 1–2 kini layar teks (tanpa gambar tokoh). Musik `BGM/bab0_prolog_saranjana.ogg` dan `BGM/boss_architect.ogg`.
+(City Ruins backgrounds), serta **Sci-Fi Labs Tileset** (Foozle) + **16x16 Pipe Tileset** (ARoachIFoundOnMyPillow) di Adegan 5 Ruang Artefak. Adegan 1–2 kini layar teks (tanpa gambar tokoh). Musik `BGM/bab0_prolog_saranjana.ogg` dan `BGM/boss_architect.ogg`.
 
 ## 2a. Rincian City Ruins (Bab 3, folder `Bab3_KotaAnanta/CityRuins/`)
 Semua gambar di `Tilesets/`, `Props/`, dan `Backgrounds/` disusun dari aset **gratis buatan manusia**.
@@ -346,7 +348,7 @@ Paket Impact Sounds, Sci-Fi Sounds, Digital Audio, RPG Audio, Interface Sounds, 
 | Bunyi tetesan air | `Bab2_RimbaNiskala/Umum_Bab2/bunyi_tetesan.gd` | **bunyi** dibuat script (gelombang sinus pendek yang meluruh), bukan rekaman & bukan AI. **Slot SFX tim** |
 | Cahaya | `Umum/Cahaya/cahaya_radial.tres` | GradientTexture2D bawaan Godot |
 | Lainnya (Bab 3) | lihat SPEK tiap adegan | kerucut pandang mutan, bukaan pintu, panel peta arsip, pita aksara pilar |
-| Prolog: aksara emas di lengan (Resonansi), akar & serat cahaya mutan, kerucut pandang, goresan hitungan hari, kaca observasi, kamera pengawas, interkom, panel pintu, tembakan energi Aron, ceruk dinding, pintu pembatas, kotak kaca & kain, sel cadangan, jalur energi, bar arus, pagar & penyangga dek, tuas lift, langit fajar (GradientTexture2D), judul AKSARA | `Bab0_Prolog/Umum_Prolog/*.gd`, `Bab0_Prolog/Adegan3_*`, `Adegan4_*`, `prolog_saranjana.tscn` | Line2D / ColorRect / Polygon2D / PointLight2D. **Slot tim** (sprite tokoh: `frames_tim`) |
+| Prolog: aksara emas di lengan (Resonansi), akar & serat cahaya mutan, kerucut pandang, goresan hitungan hari, kaca observasi, kamera pengawas, interkom, panel pintu, tembakan energi Aron, ceruk dinding, pintu pembatas, bar arus, pagar & penyangga dek, tuas lift, langit fajar (GradientTexture2D), judul AKSARA; overlay retak `kotak_kaca_retak.png` | `Bab0_Prolog/Umum_Prolog/*.gd`, `Bab0_Prolog/Adegan3_*`, `Adegan4_*`, `Adegan5_RuangArtefak/Gambar/`, `prolog_saranjana.tscn` | Line2D / ColorRect / Polygon2D / PointLight2D / PNG olahan. **Slot tim** (sprite tokoh: `frames_tim`) |
 
 ## 6. Perlu dikonfirmasi tim
 - **Repo GitHub harus dijadikan privat** (keputusan tim 6 Des 2026): file asli CraftPix Clouds, Golems Pack (MonoPixelArt) tidak boleh disebarkan ulang sebagai aset lepas. Memakainya di game rilis (itch.io) boleh. Anggota tim & dosen diundang sebagai collaborator.
