@@ -257,7 +257,7 @@ func _baris(nama: String, teks: String, catatan: String, narasi: bool) -> void:
 	var tampil := 0
 	_lanjut = false
 	while tampil < total and not _lanjut:
-		t += get_process_delta_time() * (KECEPATAN * (1.6 if narasi else 1.0))
+		t += get_process_delta_time() * (KECEPATAN * (1.6 if narasi else 1.0) * float(Engine.get_meta("kecepatan_teks", 1.0)))
 		var baru := mini(total, int(t))
 		if not narasi and baru / 3 != tampil / 3:
 			_bunyi(BLIP[randi() % 2], -22.0)

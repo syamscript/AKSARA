@@ -147,7 +147,7 @@ func _bangun(nama: String, teks: String, durasi: float, warna_nama: Color, gaya:
 			suara.stream = BLIP[randi() % 2]
 			suara.pitch_scale = nada * randf_range(0.92, 1.08)
 			suara.play()
-	_tw.tween_method(ketik, 0.0, float(_jumlah), maxf(_jumlah / KECEPATAN_KETIK, 0.01))
+	_tw.tween_method(ketik, 0.0, float(_jumlah), maxf(_jumlah / (KECEPATAN_KETIK * float(Engine.get_meta("kecepatan_teks", 1.0))), 0.01))
 	_tw.tween_callback(_selesai_ketik)
 
 func _selesai_ketik() -> void:

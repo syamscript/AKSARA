@@ -84,7 +84,7 @@ func ledakan_jauh(db := -10.0, kuat := 3.0) -> void:
 		return
 	var tw := create_tween()
 	for i in 5:
-		tw.tween_property(cam, "offset", Vector2(randf_range(-kuat, kuat), randf_range(-kuat, kuat)), 0.05)
+		tw.tween_property(cam, "offset", Vector2(randf_range(-kuat, kuat), randf_range(-kuat, kuat)) * float(Engine.get_meta("getaran", 1.0)), 0.05)
 	tw.tween_property(cam, "offset", Vector2.ZERO, 0.06)
 
 ## Kembalikan Aksa ke titik (kaki) dengan layar hitam singkat. Tanpa HP.

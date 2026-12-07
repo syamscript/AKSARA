@@ -564,7 +564,7 @@ func _buat_tombol_penutup(teks: String, warna_tepi: Color) -> Button:
 # ------------------------------------------------------------------ pembantu
 func _getar_terus() -> void:
 	while _lift_jalan and is_instance_valid(_kamera):
-		_kamera.offset = Vector2(randf_range(-0.8, 0.8), randf_range(-0.8, 0.8))
+		_kamera.offset = Vector2(randf_range(-0.8, 0.8), randf_range(-0.8, 0.8)) * float(Engine.get_meta("getaran", 1.0))
 		await _tunggu(0.05)
 	if is_instance_valid(_kamera):
 		_kamera.offset = Vector2.ZERO

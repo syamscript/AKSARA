@@ -499,7 +499,7 @@ func _dengung_menara() -> void:
 	var kam := get_viewport().get_camera_2d()
 	if kam:
 		for k in 14:
-			kam.offset = Vector2(randf_range(-2, 2), randf_range(-2, 2))
+			kam.offset = Vector2(randf_range(-2, 2), randf_range(-2, 2)) * float(Engine.get_meta("getaran", 1.0))
 			await _tunggu(0.05)
 		kam.offset = Vector2.ZERO
 	# [Peta holografis menunjukkan jalur menuju pusat distribusi energi.]
