@@ -1,6 +1,6 @@
 # SPEK Bab 2 Adegan 2: Jejak yang Berubah (gameplay, Jalur Bioluminesen)
 
-Scene: `Bab2_RimbaNiskala/bab2_hulu.tscn` (x 1150–3880), script `adegan2_jejak.gd` pada node `Adegan2`.
+Scene: `Bab2_RimbaNiskala/bab2_rimba.tscn` (Hulu) (x 1150–3880), script `adegan2_jejak.gd` pada node `Adegan2`.
 Node level: `Simpang` (terowongan, tangga, panel, simpul, lintasan, jembatan, aliran, terminal, pemicu), `Tanah` (G1–G3, U1–U3).
 Naskah: `STORYLINE_BAB2_RIMBA_NISKALA.md` Adegan 2. Denah: `Dokumen/denah_1_hulu.png` (disetujui pengguna).
 

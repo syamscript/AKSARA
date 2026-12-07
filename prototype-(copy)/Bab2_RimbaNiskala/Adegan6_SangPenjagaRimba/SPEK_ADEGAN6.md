@@ -1,6 +1,6 @@
 # SPEK Bab 2 Adegan 6: Sang Penjaga Rimba (bos ↻, Sanctum Akar)
 
-Scene: `Bab2_RimbaNiskala/bab2_sanctum.tscn` (x 0–1960). Script `adegan6_penjaga.gd` pada node `Adegan6`.
+Scene: `Bab2_RimbaNiskala/bab2_rimba.tscn` (WilayahSanctum, geser +10170, +1000) (x 0–1960). Script `adegan6_penjaga.gd` pada node `Adegan6`.
 Bos: `sang_penjaga.gd`. Simpul arena: `simpul_tahan.gd` (tahan [E] 1 dt).
 Skema yang disetujui: `Dokumen/skema_a6.png`, `Dokumen/skema_sang_penjaga.png` (pilihan **A · Simpul pada Jeda**).
 

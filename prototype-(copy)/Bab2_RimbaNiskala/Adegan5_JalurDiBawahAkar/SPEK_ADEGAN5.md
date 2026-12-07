@@ -1,6 +1,6 @@
 # SPEK Bab 2 Adegan 5: Jalur di Bawah Akar (gameplay ↻, Kawasan Pemeliharaan)
 
-Scene: `Bab2_RimbaNiskala/bab2_kolam.tscn` (x 1800–4900). Script `adegan5_jalur.gd` pada node `Adegan5`.
+Scene: `Bab2_RimbaNiskala/bab2_rimba.tscn` (WilayahKolam, geser x +5400) (x 1800–4900). Script `adegan5_jalur.gd` pada node `Adegan5`.
 Rintangan: `katup_akar.gd` (semburan uap berpola), `akar_penyapu.gd` (akar berayun). Musuh: `Umum_Bab2/mutan_adaptif.gd` ×2 + `jerat_akar.gd` ×2.
 Skema yang disetujui: `Dokumen/skema_a5.png`.
 
@@ -18,7 +18,7 @@ Skema yang disetujui: `Dokumen/skema_a5.png`.
 | 3380 | **Panel Resonansi 2** |
 | 3420–4380 | **ruang sempit**: kepompong di dinding (x 3590, 4230), jerat (x 3500, 4160), pilar akar (x 3735, 4075), mutan (x 3600, 4240) |
 | 4520 | **panel utama** (arsip pemeliharaan) |
-| 4800 | **lubang akses** ke Sanctum Akar → `bab2_sanctum.tscn` |
+| 4800 | **lubang akses** ke Sanctum Akar → `bab2_rimba.tscn` (WilayahSanctum) |
 
 ## Alur
 1. Masuk lorong (setelah Adegan 4 selesai): 4 baris naskah.

@@ -58,6 +58,8 @@ func _ready() -> void:
 
 func _siapkan() -> void:
 	_siapkan_tokoh()
+	if _akar.peta_bersambung:
+		return                                   # tujuan dipasang saat Aksa tiba lewat lubang akar (tiba())
 	if _akar.putar_sinematik:
 		_sin = Sinematik.new()
 		add_child(_sin)
@@ -65,8 +67,12 @@ func _siapkan() -> void:
 		_pemain.terkunci = true
 		await _tunggu(0.4)
 		_sin.pudar(true, 1.2)
-		await _jalan_aksa(140.0, 1.2)
+		await _jalan_aksa(_o().x + 140.0, 1.2)
 		_pemain.terkunci = false
+	_atur_tujuan("Buka Akses Menuju Sanctum Akar")                    # lanjutan tujuan naskah Adegan 5
+
+## Peta bersambung: Aksa jatuh dari lubang akar kolam ke Sanctum.
+func tiba() -> void:
 	_atur_tujuan("Buka Akses Menuju Sanctum Akar")                    # lanjutan tujuan naskah Adegan 5
 
 func _process(delta: float) -> void:
@@ -128,13 +134,13 @@ func _masuk_arena(b: Node) -> void:
 		_koridor(b)
 	bertarung = true
 	_sinematik_mulai()
-	_kamera_mulai(Rect2(600, -100, 1360, 1004))
-	await _gerak_kamera(Vector2(1180, 560), 1.0, 1.2)
+	_kamera_mulai(Rect2(_o().x + 600, _o().y - 100, 1360, 1004))
+	await _gerak_kamera(_o() + Vector2(1180, 560), 1.0, 1.2)
 	# tanah bergetar; Penjaga muncul dari balik batang pohon
 	_bunyi(BUNYI_GEMPA, -2.0)
 	_guncang = 1.6
 	penjaga.visible = true
-	await penjaga.muncul(1275.0, 2.0)
+	await penjaga.muncul(_o().x + 1275.0, 2.0)
 	await _ucap([
 		"ALYA|Itu... penjaganya?",
 		"NARA|Sang Penjaga Rimba. Sistem mengidentifikasi kita sebagai akses yang belum diverifikasi.",
@@ -216,7 +222,7 @@ func _mulai_fase_akhir() -> void:
 	fase_akhir = true
 	penjaga.hentikan()
 	_akar.lagu.pitch_scale = 1.15
-	await penjaga.jaga_ke(1275.0, 1.0)
+	await penjaga.jaga_ke(_o().x + 1275.0, 1.0)
 	s_kiri.atur(SimpulTahan.Keadaan.TERTUTUP)
 	s_kanan.atur(SimpulTahan.Keadaan.TERTUTUP)
 	s_pusat.atur(SimpulTahan.Keadaan.SIAP)

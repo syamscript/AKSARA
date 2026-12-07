@@ -25,7 +25,7 @@ const TEKS_SISTEM := "SINKRONISASI TERDETEKSI — AKSES AWAL..."
 
 @export_file("*.tscn") var scene_bab3 := "res://Scene/city_ruins_level.tscn"
 @export_file("*.tscn") var scene_balairung := ""        # titik sambung Balairung Lima Nadi (kosong = langsung ke Bab 3)
-@export_file("*.tscn") var scene_awal_bab2 := "res://Bab2_RimbaNiskala/bab2_hulu.tscn"
+@export_file("*.tscn") var scene_awal_bab2 := "res://Bab2_RimbaNiskala/bab2_rimba.tscn"
 @export_file("*.tscn") var scene_menu := "res://Scene/opening.tscn"
 
 var mulai := false
@@ -69,7 +69,7 @@ func _masuk(b: Node) -> void:
 	_sinematik_mulai()
 	_sin.boleh_lewati = true
 	_sin.minta_lewati.connect(_lewati)
-	_kamera_mulai(Rect2(1950, -100, 1450, 1004))
+	_kamera_mulai(Rect2(_o().x + 1950, _o().y - 100, 1450, 1004))
 	await _jalankan()
 	await _akhiri()
 
@@ -77,9 +77,9 @@ func _jalankan() -> void:
 	# 1 - ruang inti sunyi; kristal menyala dan membuka peta tiga dimensi
 	if _alya:
 		_alya.jaga_di(null)
-		_alya.pergi_ke(2380.0, 3.0)
-	_jalan_aksa(2420.0, 1.8)
-	await _gerak_kamera(Vector2(2520, 520), 1.3, 2.0)
+		_alya.pergi_ke(_o().x + 2380.0, 3.0)
+	_jalan_aksa(_o().x + 2420.0, 1.8)
+	await _gerak_kamera(_o() + Vector2(2520, 520), 1.3, 2.0)
 	if _dilewati: return
 	_bunyi(BUNYI_KRISTAL, -4.0)
 	create_tween().tween_property(kristal.get_node("Cahaya"), "energy", 1.4, 0.8)
@@ -88,7 +88,7 @@ func _jalankan() -> void:
 	peta.visible = true
 	peta.scale = Vector2(1, 0.05)
 	create_tween().tween_property(peta, "scale", Vector2.ONE, 0.8).set_trans(Tween.TRANS_BACK)
-	await _gerak_kamera(Vector2(2620, 460), 1.1, 1.2)
+	await _gerak_kamera(_o() + Vector2(2620, 460), 1.1, 1.2)
 	if _dilewati: return
 	if await _ucap_l([
 		"NARA|Data koordinat ditemukan. Peta ini menunjukkan sebuah kota purba di bawah wilayah yang dahulu dikenal sebagai Jakarta.",
@@ -98,7 +98,7 @@ func _jalankan() -> void:
 		"NARA|Jaringan akar ini bermuara ke sana. Jika kita ingin memahami asal gangguan energi, kota itu adalah tempat berikutnya.",
 	]): return
 	# 2 - Aksa menyentuh fragmen kristal: memori terakhir
-	await _jalan_aksa(2476.0, 0.6)
+	await _jalan_aksa(_o().x + 2476.0, 0.6)
 	if _aksa:
 		_condong(_aksa, 0.08, 0.3, 0.6)
 	_bunyi(BUNYI_KRISTAL, -2.0)
@@ -128,9 +128,9 @@ func _jalankan() -> void:
 	if _dilewati: return
 	await _layar_putih(1.0, 0.6)
 	memori.visible = false
-	_kamera.limit_left = 1950
-	_kamera.limit_right = 3400
-	_kamera.global_position = Vector2(2500, 520)
+	_kamera.limit_left = int(_o().x) + 1950
+	_kamera.limit_right = int(_o().x) + 3400
+	_kamera.global_position = _o() + Vector2(2500, 520)
 	_kamera.zoom = Vector2(1.4, 1.4)
 	_akar.suasana_ke(0.4, 1.0)
 	# Nara membeku; proyeksinya berkedip, tangannya terangkat seolah hendak menyentuh sesuatu (*)
@@ -149,7 +149,7 @@ func _jalankan() -> void:
 	]): return
 	# 3 - Aksa menatap peta; cahaya emas di lengannya berdenyut mengikuti satu titik di pusat peta
 	_hadap_aksa(true)
-	await _gerak_kamera(Vector2(2600, 470), 1.2, 1.0)
+	await _gerak_kamera(_o() + Vector2(2600, 470), 1.2, 1.0)
 	var emas := PointLight2D.new()
 	emas.texture = load("res://Umum/Cahaya/cahaya_radial.tres")
 	emas.color = Color(1.0, 0.8, 0.35)
@@ -207,7 +207,7 @@ func _jalankan() -> void:
 		var p := l.get_node_or_null("Pendar") as CanvasItem
 		if p:
 			create_tween().tween_property(p, "modulate", Color(1.6, 1.6, 1.6, 1.0), 1.5)
-	_gerak_kamera(Vector2(2860, 420), 0.62, 3.0)
+	_gerak_kamera(_o() + Vector2(2860, 420), 0.62, 3.0)
 	await _tunggu(1.2)
 	for l in inti.get_node("JalurKereta").get_children():
 		if _dilewati: return

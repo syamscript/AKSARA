@@ -13,7 +13,7 @@ Aturan tetap: lihat `Bab3_KotaAnanta/Dokumen/AUDIT_BAB3.md` (bagian ATURAN TETAP
 Skema & denah yang disetujui: `skema_*.png`, `denah_1_hulu.png`, `denah_2_kolam.png`, `denah_3_sanctum.png` di folder ini.
 Peta keseluruhan hasil jadi (render dari game + anotasi): `peta_bab2_keseluruhan.png` (`alat_bantu/render_peta_bab2.gd` + `anotasi_peta_bab2.py`).
 
-## Batch 1: Adegan 1–2 (`bab2_hulu.tscn`)
+## Batch 1: Adegan 1–2 (`bab2_rimba.tscn` (Hulu))
 | Pemeriksaan | Hasil |
 |---|---|
 | Dialog persis naskah (`alat_bantu/cek_dialog_bab2.py`) | A1 16/16, A2 18/18 cocok; 0 baris script di luar naskah |
@@ -31,7 +31,7 @@ Peta keseluruhan hasil jadi (render dari game + anotasi): `peta_bab2_keseluruhan
 Catatan uji: proyek memakai 200 tick fisika/detik; uji memakai waktu game. Di uji headless, `last_tap_time` pemain di-reset
 sebelum menekan arah agar "ketuk dua kali = lari" (diukur jam dinding) tidak terpicu karena waktu uji dipercepat.
 
-## Batch 2: Adegan 3–7 (`bab2_hulu.tscn` lembah, `bab2_kolam.tscn`, `bab2_sanctum.tscn`)
+## Batch 2: Adegan 3–7 (`bab2_rimba.tscn` (Hulu) lembah, `bab2_rimba.tscn` (WilayahKolam, geser x +5400), `bab2_rimba.tscn` (WilayahSanctum))
 Pilihan tambahan pengguna: gaya Fragmen Memori **A · Ruang Memori di dunia**; skema `skema_a3.png` … `skema_a7.png` disetujui ("Setuju, bangun semua").
 
 | Pemeriksaan | Hasil |
@@ -64,3 +64,12 @@ sehingga dinding menutup dengan Aksa & Alya tertinggal di luar arena (mentok). K
 - Lompatan biasa: puncak ±66 px → pijakan bertingkat **52 px** (64 px terlalu pas, gagal saat diuji).
 - Celah 64 px: lompat sambil berlari (±96 px) atau lompat ganda; berjalan + lompat biasa (±58 px) tidak cukup.
 - Lintasan bergerak 268 px: lompat ganda + lari + hindar maksimal ±200 px → tidak bisa dilewati sebelum simpul 1.
+
+## Revisi: satu peta bersambung (keputusan tim 7 Des 2026)
+Tiga scene lama (`bab2_hulu`, `bab2_kolam`, `bab2_sanctum`) digabung menjadi **`bab2_rimba.tscn`** (alat `alat_bantu/gabung_bab2.py`), tanpa layar gelap / pindah scene:
+- **Hulu** (Adegan 1–3) tetap di x 0–5400.
+- **WilayahKolam** (Adegan 4–5) digeser **x +5400**. Lantai lembah (y 736) naik ke lantai kolam (y 640) lewat satu undakan (`Sambungan/Tangga`, atas y 688). Kolam hiasan & `PemicuKolam` di ujung lembah dihapus; kamera Adegan 3 kini menyorot Kolam Memori yang sebenarnya.
+- **WilayahSanctum** (Adegan 6–7) digeser **(+10170, +1000)**: tepat di bawah lubang akar kolam (x 10200–10300). Setelah Adegan 5, Aksa **jatuh lewat lubang** ke Sanctum (lantai y 1640); Alya menyusul. `Sambungan/DindingLubang` = dinding kiri lorong jatuh.
+- Angka koordinat di script Adegan 4–7, `sang_penjaga.gd` (arena) dan `mutan_adaptif.gd` (batas gerak) tetap ditulis dalam koordinat wilayah; script menambahkan geser wilayah (`_o()` di `bantu_adegan.gd`).
+- `bab2_level.gd`: `peta_bersambung`, titik aman jurang dicari dari semua `TitikKembali` di ketinggian wilayah yang sama.
+- Bab 1 → Bab 2 dan "Ulangi Bab 2" membuka `bab2_rimba.tscn`.

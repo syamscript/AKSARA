@@ -1,4 +1,4 @@
-# BAB 2: RIMBA NISKALA - script level bersama (dipakai bab2_hulu, bab2_kolam, bab2_sanctum).
+# BAB 2: RIMBA NISKALA - script level bab2_rimba.tscn (satu peta bersambung: Hulu, WilayahKolam, WilayahSanctum).
 # Mengurus hal bersama: batas kamera, musik bab, suasana (dedaunan, dengung mesin jauh, tetesan air, lonceng opsional),
 # Gelombang Resonansi di gelang Aksa (pengganti Sword Saber, keputusan tim), dan jurang (jatuh = kembali ke titik aman terdekat, tanpa HP).
 # Naskah bagian 3: "Suara dedaunan, dengung mesin jauh, dan gema tetesan air membentuk kesan bahwa hutan sedang bernapas."
@@ -21,6 +21,7 @@ const LONCENG := preload("res://SFX/Resonansi/gong_ageng.wav")
 @export var lonceng: NodePath                               # AudioStreamPlayer2D lonceng rendah (opsional)
 @export var jeda_lonceng := 6.5
 @export var suasana_awal := false                           # true = suasana langsung terdengar (scene lanjutan)
+@export var peta_bersambung := false                        # true = Adegan 4-7 ada di peta yang sama (tanpa pindah scene)
 
 var lagu: AudioStreamPlayer
 var _hutan: AudioStreamPlayer
@@ -131,15 +132,22 @@ func _jatuh(b: Node) -> void:
 		b.global_position = titik + Vector2(-40, -28)
 		b.velocity = Vector2.ZERO
 
-## Titik aman = penanda terdekat di sebelah kiri tempat jatuh.
-func titik_aman(x: float, _y := 0.0) -> Vector2:
-	var tk := get_node_or_null("TitikKembali")
-	if tk == null or tk.get_child_count() == 0:
+## Titik aman = penanda terdekat di sebelah kiri tempat jatuh, di ketinggian wilayah yang sama.
+## Penanda = anak setiap node "TitikKembali" (hulu, WilayahKolam, WilayahSanctum).
+func titik_aman(x: float, y := 0.0) -> Vector2:
+	var semua: Array[Vector2] = []
+	for tk in find_children("TitikKembali", "", true, false):
+		for m in tk.get_children():
+			if m is Node2D:
+				semua.append((m as Node2D).global_position)
+	if semua.is_empty():
 		return Vector2(x, 0)
-	var terbaik: Vector2 = (tk.get_child(0) as Node2D).global_position
-	for m in tk.get_children():
-		var p: Vector2 = (m as Node2D).global_position
-		if p.x <= x + 40.0 and p.x > terbaik.x:
+	var calon := semua.filter(func(p: Vector2) -> bool: return absf(p.y - y) < 500.0)
+	if calon.is_empty():
+		calon = semua
+	var terbaik: Vector2 = calon[0]
+	for p in calon:
+		if (p.x <= x + 40.0 and (terbaik.x > x + 40.0 or p.x > terbaik.x)) or (terbaik.x > x + 40.0 and p.x < terbaik.x):
 			terbaik = p
 	return terbaik
 

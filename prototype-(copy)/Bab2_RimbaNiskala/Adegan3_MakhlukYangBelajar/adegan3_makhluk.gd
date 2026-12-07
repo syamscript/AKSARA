@@ -8,7 +8,7 @@
 #   5. Punggung menyala -> silau punggung -> goyah -> dorong ke jerat akar -> tebas 3 simpul -> debu energi terserap akar.
 #   6. AKSA / NARA / ALYA / AKSA / ALYA / AKSA / NARA; Alya tertawa pendek (*).
 #   7. [Q] pindai sisa kristal -> pola energi identik dengan akar. NARA / AKSA / NARA.
-#   8. Kolam bercahaya di depan. Tujuan "Selidiki Kolam Memori". Masuk kolam -> bab2_kolam.tscn.
+#   8. Kolam bercahaya di depan. Tujuan "Selidiki Kolam Memori". Jalan terus ke WilayahKolam (peta bersambung).
 extends "res://Bab2_RimbaNiskala/Umum_Bab2/bantu_adegan.gd"
 
 const BUNYI_AKAR := preload("res://SFX/Environment/wood_creak_02.wav")
@@ -16,7 +16,7 @@ const BUNYI_PATAH := preload("res://SFX/Environment/wood_creak_01.wav")
 const BUNYI_PINDAI := preload("res://SFX/Interaction/scanner_sweep.wav")
 
 @export var tujuan_kolam := "Selidiki Kolam Memori"                 # dari naskah
-@export_file("*.tscn") var scene_berikut := "res://Bab2_RimbaNiskala/bab2_kolam.tscn"
+@export_file("*.tscn") var scene_berikut := ""     # dulu bab2_kolam.tscn; kini satu peta (bab2_rimba.tscn)
 
 var mulai := false
 var bertarung := false
@@ -34,7 +34,9 @@ var _pindah := false
 
 func _ready() -> void:
 	get_node("../Lembah/PemicuSunyi").body_entered.connect(_masuk)
-	get_node("../Lembah/PemicuKolam").body_entered.connect(_ke_kolam)
+	var pk := get_node_or_null("../Lembah/PemicuKolam")          # peta bersambung: tidak ada (kolam langsung di sebelah)
+	if pk:
+		pk.body_entered.connect(_ke_kolam)
 	mutan.tertahan.connect(_saat_tertahan)
 	mutan.goyah.connect(_saat_goyah)
 	jerat.dijerat.connect(_saat_dijerat)
@@ -197,8 +199,14 @@ func _pindai_kristal() -> void:
 	create_tween().tween_property(pola, "modulate:a", 0.0, 0.6)
 	# [Jauh di depan, sebuah kolam bercahaya memantulkan bayangan bangunan yang tidak ada di lokasi tersebut.]
 	_sinematik_mulai()
-	_kamera_mulai(Rect2(3830, -260, 1500, 1060))
-	await _gerak_kamera(Vector2(5150, 640), 1.2, 2.2)
+	var kolam := get_node_or_null("../WilayahKolam/Kolam") as Node2D
+	if kolam:
+		# peta bersambung: kamera menyorot Kolam Memori yang sebenarnya, tepat setelah lembah
+		_kamera_mulai(Rect2(3830, -260, kolam.global_position.x + 1100.0 - 3830.0, 1060))
+		await _gerak_kamera(Vector2(kolam.global_position.x + 560.0, 600), 1.0, 2.6)
+	else:
+		_kamera_mulai(Rect2(3830, -260, 1500, 1060))
+		await _gerak_kamera(Vector2(5150, 640), 1.2, 2.2)
 	await _tunggu(1.6)
 	await _kamera_selesai(1.2)
 	_sinematik_selesai()

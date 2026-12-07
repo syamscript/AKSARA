@@ -6,7 +6,7 @@
 #   3. Kepompong dinding terbuka: dua Mutan Adaptif di ruang sempit. ALYA / AKSA / NARA. Pilar akar memisahkan gerakan;
 #      tiap mutan dijerat (pengganti pertarungan, "A · Silau Saber & Pola"; saber diganti Gelombang Resonansi).
 #   4. Panel utama: Alya membaca diagram, Nara menerjemahkan. 7 baris. Tujuan "Buka Akses Menuju Sanctum Akar".
-#   5. Lubang akar menurun -> bab2_sanctum.tscn.
+#   5. Lubang akar menurun -> jatuh ke WilayahSanctum (peta bersambung).
 extends "res://Bab2_RimbaNiskala/Umum_Bab2/bantu_adegan.gd"
 
 const BUNYI_PANEL := preload("res://SFX/Interaction/resonance_charge_02.wav")
@@ -17,7 +17,7 @@ const BUNYI_KEPOMPONG := preload("res://SFX/Environment/glass_break_02.wav")
 const BUNYI_AKAR := preload("res://SFX/Environment/wood_creak_01.wav")
 
 @export var tujuan_sanctum := "Buka Akses Menuju Sanctum Akar"              # dari naskah
-@export_file("*.tscn") var scene_berikut := "res://Bab2_RimbaNiskala/bab2_sanctum.tscn"
+@export_file("*.tscn") var scene_berikut := ""     # dulu bab2_sanctum.tscn; kini satu peta (bab2_rimba.tscn)
 
 var masuk := false
 var panel1 := false
@@ -233,5 +233,16 @@ func _ke_sanctum(b: Node) -> void:
 	if b != _pemain or not selesai or _pindah:
 		return
 	_pindah = true
+	if _akar.peta_bersambung:
+		# peta bersambung: Aksa jatuh lewat lubang akar ke WilayahSanctum di bawahnya
+		if _alya:
+			_alya.jaga_di(null)                  # Alya menyusul ke Sanctum (muncul di belakang Aksa)
+			_alya.lepas_arahan()
+		_akar.volume_hutan = -24.0
+		_akar.suasana_ke(1.0, 2.0)
+		var a6 = _akar.find_child("Adegan6", true, false)
+		if a6 and a6.has_method("tiba"):
+			a6.tiba()
+		return
 	_pemain.terkunci = true
 	await _pindah_scene(scene_berikut, 0.9)

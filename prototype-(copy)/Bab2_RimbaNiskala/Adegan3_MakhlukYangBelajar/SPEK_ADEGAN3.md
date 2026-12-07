@@ -1,6 +1,6 @@
 # SPEK Bab 2 Adegan 3: Makhluk yang Belajar (gameplay ↻, Lembah Spora)
 
-Scene: `Bab2_RimbaNiskala/bab2_hulu.tscn` (Lembah, x 3830–5400, lantai y 736). Script `adegan3_makhluk.gd` pada node `Adegan3`.
+Scene: `Bab2_RimbaNiskala/bab2_rimba.tscn` (Hulu) (Lembah, x 3830–5400, lantai y 736). Script `adegan3_makhluk.gd` pada node `Adegan3`.
 Sistem: `Umum_Bab2/mutan_adaptif.gd` (turunan `mutan_kristal.gd` Bab 1), `Umum_Bab2/jerat_akar.gd`, Gelombang Resonansi (`Umum_Bab2/gelombang_resonansi.gd`, pengganti Sword Saber — keputusan tim 6 Des 2026).
 Skema yang disetujui: `Dokumen/skema_a3.png`, `Dokumen/skema_mutan_adaptif.png` (pilihan **A · Silau Saber & Pola**).
 
@@ -15,7 +15,7 @@ Terjangan mutan hanya mendorong Aksa mundur (`dorong_mundur`). Mutan tidak "mati
 | 3858–4962 | **arena**: dinding akar kiri (x 3858) & kanan (x 4962) tumbuh menutup saat mutan menerjang; akar besar tempat mutan bersembunyi (x 4430) |
 | 4580 | **jerat akar** (sangkar + 3 simpul penahan) |
 | 4640 | **sisa kristal** (pindai, muncul setelah mutan lenyap) |
-| 5130–5400 | **kolam** di kejauhan; PemicuKolam x 5230 → `bab2_kolam.tscn` |
+| 5130–5400 | **kolam** di kejauhan; PemicuKolam x 5230 → `bab2_rimba.tscn` (WilayahKolam, geser x +5400) |
 
 ## Alur
 1. Aksa melewati akar patah: hutan sunyi, lonceng berhenti. ALYA / NARA.
@@ -26,7 +26,7 @@ Terjangan mutan hanya mendorong Aksa mundur (`dorong_mundur`). Mutan tidak "mati
 5. Setelah terjangan, punggung mutan terbuka ±1,8 dt (berkilau). 2 tebasan punggung → **goyah/pusing** 7 dt.
 6. Mutan yang goyah didorong saber ke **jerat akar**; 3 simpul penahan diputus → sangkar akar menutup, cahaya meredup, mutan menjadi debu energi.
 7. 7 baris naskah; Alya tertawa pendek (lompatan kecil). Sisa kristal bisa dipindai (**[Q]**): pola gelombang kristal = pola akar. 3 baris naskah.
-8. Kamera ke kolam di kejauhan (pantulan bangunan). Tujuan naskah **"Selidiki Kolam Memori"** → pindah ke `bab2_kolam.tscn`.
+8. Kamera ke kolam di kejauhan (pantulan bangunan). Tujuan naskah **"Selidiki Kolam Memori"** → pindah ke `bab2_rimba.tscn` (WilayahKolam, geser x +5400).
 
 ## Checklist naskah
 | | Arahan / dialog | Implementasi |

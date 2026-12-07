@@ -1,6 +1,6 @@
 # SPEK Bab 2 Adegan 4: Kolam Memori (puzzle + sinematik, Fragmen Memori I)
 
-Scene: `Bab2_RimbaNiskala/bab2_kolam.tscn` (x 0–1800). Script `adegan4_kolam.gd` pada node `Adegan4`; pola aksara `simbol_aksara.gd` (@tool).
+Scene: `Bab2_RimbaNiskala/bab2_rimba.tscn` (WilayahKolam, geser x +5400) (x 0–1800). Script `adegan4_kolam.gd` pada node `Adegan4`; pola aksara `simbol_aksara.gd` (@tool).
 Skema yang disetujui: `Dokumen/skema_a4.png`. Gaya fragmen memori: **A · Ruang Memori di dunia** (ruang memori dibangun di scene, x 6000).
 
 ## Tata letak
@@ -59,7 +59,7 @@ Skema yang disetujui: `Dokumen/skema_a4.png`. Gaya fragmen memori: **A · Ruang 
 - Ilustrasi laboratorium purba khusus.
 
 ## Keputusan tim 6 Des 2026
-- **Air kolam dihapus** (`Kolam/Air` & `Kolam/Permukaan` di `bab2_kolam.tscn`) karena tidak kontras dengan latar. Dialog naskah tetap persis.
+- **Air kolam dihapus** (`Kolam/Air` & `Kolam/Permukaan` di `bab2_rimba.tscn` (WilayahKolam, geser x +5400)) karena tidak kontras dengan latar. Dialog naskah tetap persis.
 - **Kristal memori baru**: Free Glowing Crystal (Frakassets, CC BY 4.0) diwarnai ulang biru-sian, 12 frame berpendar,
   berdiri di tanah (`Kolam/Kristal/Gambar`, AnimatedSprite2D). Saat simpul selesai kristal menyala lebih terang (tidak turun lagi).
 - **Kamera mundur ke zoom 1,2** selama puzzle simbol (setelah dialog tepi kolam sampai kristal disentuh) supaya panel relief terlihat utuh.
