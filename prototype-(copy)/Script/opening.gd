@@ -5,7 +5,8 @@ extends Node2D
 
 enum State { SPLASH, INTRO, TITLE, MENU, MODAL, LEAVING }
 
-const NEXT_SCENE := "res://Bab0_Prolog/prolog_inti.tscn"   # [Mulai] -> Prolog (Adegan 1); Prolog berakhir di Bab 1
+const NEXT_SCENE := "res://Bab0_Prolog/prolog_saranjana.tscn"   # [Mulai] -> Prolog Adegan 3 (kapsul); Prolog berakhir di Bab 1
+const PROLOG_TEKS_SCENE := "res://Bab0_Prolog/prolog_inti.tscn"  # [Prolog] -> layar teks Adegan 1-2, lalu kembali ke menu (keputusan tim 7 Des 2026)
 const FALLBACK_SCENE := "res://Scene/aksara.tscn"
 
 
@@ -55,6 +56,7 @@ var mute_hover := false
 
 @onready var menu: VBoxContainer = $UI/Menu
 @onready var btn_mulai: Button = $UI/Menu/BtnMulai
+@onready var btn_prolog: Button = get_node_or_null("UI/Menu/BtnProlog")
 @onready var btn_lanjutkan: Button = $UI/Menu/BtnLanjutkan
 @onready var btn_jurnal: Button = $UI/Menu/BtnJurnal
 @onready var btn_pengaturan: Button = $UI/Menu/BtnPengaturan
@@ -236,6 +238,7 @@ func _skip_to_menu() -> void:
 func _setup_buttons() -> void:
 	var buttons: Array[Button] = [
 		btn_mulai,
+		btn_prolog,
 		btn_lanjutkan,
 		btn_jurnal,
 		btn_pengaturan,
@@ -262,6 +265,8 @@ func _setup_buttons() -> void:
 
 	# Koneksi event klik
 	btn_mulai.pressed.connect(_on_btn_mulai_pressed)
+	if btn_prolog:
+		btn_prolog.pressed.connect(_on_btn_prolog_pressed)
 	btn_lanjutkan.pressed.connect(_on_btn_lanjutkan_pressed)
 	btn_jurnal.pressed.connect(_on_btn_jurnal_pressed)
 	btn_pengaturan.pressed.connect(_on_btn_pengaturan_pressed)
@@ -327,7 +332,25 @@ func _on_btn_mulai_pressed() -> void:
 	tween.chain().tween_callback(_pindah_ke_gameplay)
 
 
+## [Prolog]: layar teks pembuka (Adegan 1 Inti Aksara + Adegan 2 Pulang), sesudahnya kembali ke menu.
+func _on_btn_prolog_pressed() -> void:
+	if is_transitioning:
+		return
+	_play_click(SFX_CONFIRM)
+	is_transitioning = true
+	state = State.LEAVING
+	Engine.set_meta("prolog_teks_ke_menu", true)
+	tween = create_tween().set_parallel(true)
+	tween.tween_property(fade, "modulate:a", 1.0, 1.0).set_trans(Tween.TRANS_SINE)
+	if bgm_tween:
+		bgm_tween.kill()
+	tween.tween_property(bgm, "volume_db", -60.0, 1.0)
+	tween.chain().tween_callback(func() -> void: get_tree().change_scene_to_file(PROLOG_TEKS_SCENE))
+
+
 func _pindah_ke_gameplay() -> void:
+	if Engine.has_meta("prolog_teks_ke_menu"):
+		Engine.remove_meta("prolog_teks_ke_menu")
 	if ResourceLoader.exists(NEXT_SCENE):
 		get_tree().change_scene_to_file(NEXT_SCENE)
 	elif ResourceLoader.exists(FALLBACK_SCENE):

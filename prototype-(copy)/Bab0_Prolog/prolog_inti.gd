@@ -1,7 +1,8 @@
 # PROLOG (Bab 0) - pembuka versi LAYAR TEKS (gaya 1, keputusan tim 6 Des 2026):
 # Adegan 1 (Inti Aksara, 3170) lalu Adegan 2 (Pulang, Dermaga Saranjana) sebagai teks di layar hitam.
 # Isi: Adegan1_IntiAksara/adegan1_teks.gd, Adegan2_Pulang/adegan2_teks.gd. Mesin: Umum_Prolog/layar_teks.gd.
-# [E] lanjut, tahan [E] = lewati -> Adegan 3 (prolog_saranjana.tscn). Tombol [Mulai] di menu membuka scene ini.
+# [E] lanjut, tahan [E] = lewati. Dibuka dari tombol [Prolog] di menu (meta "prolog_teks_ke_menu") -> kembali ke menu.
+# Tombol [Mulai] langsung ke Adegan 3 (prolog_saranjana.tscn), tanpa layar teks (keputusan tim 7 Des 2026).
 extends Node2D
 
 const Sinematik = preload("res://Umum/Dialog/sinematik.gd")
@@ -12,6 +13,7 @@ const Adegan2 = preload("res://Bab0_Prolog/Adegan2_Pulang/adegan2_teks.gd")
 const AMB := preload("res://SFX/Ambience/amb_underground_hum_loop.wav")
 
 @export var scene_berikut := "res://Bab0_Prolog/prolog_saranjana.tscn"
+@export var scene_menu := "res://Scene/opening.tscn"
 
 var sin
 var layar
@@ -51,4 +53,7 @@ func _lanjut() -> void:
 	create_tween().tween_property(layar.musik, "volume_db", -60.0, 0.8)
 	await sin.pudar(false, 0.8)
 	if is_inside_tree():
-		get_tree().change_scene_to_file(scene_berikut)
+		var ke_menu := Engine.has_meta("prolog_teks_ke_menu")
+		if ke_menu:
+			Engine.remove_meta("prolog_teks_ke_menu")
+		get_tree().change_scene_to_file(scene_menu if ke_menu else scene_berikut)
