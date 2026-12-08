@@ -15,6 +15,7 @@ const BUNYI := preload("res://SFX/Interaction/archive_pickup.wav")
 @export_multiline var isi := ""
 @export var bab := "bab3"          # penghitung per bab ("bab1", "bab3")
 @export var ikon: Texture2D        # ikon fragmen tim (kosong = kristal bawaan)
+var tombol := "baca"               # tombol petunjuk interaksi (dibaca PetunjukInteraksi)
 
 var _dekat := false
 var _gelembung

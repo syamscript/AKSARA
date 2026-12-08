@@ -40,6 +40,9 @@ func _keluar(b: Node) -> void:
 		_dekat = false
 		$PromptE.visible = false
 
+func sedang_dekat() -> bool:
+	return _dekat and terbuka and not _sibuk
+
 func buka() -> void:
 	if terbuka:
 		return

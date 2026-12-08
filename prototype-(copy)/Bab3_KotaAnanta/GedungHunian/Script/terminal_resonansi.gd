@@ -40,6 +40,9 @@ func _masuk(b: Node) -> void:
 		_sudah_disapa = true
 		_nara("Terminal ini terkunci. Coba gunakan Resonansimu, Aksa.  %s" % PengaturanInput.teks("interaksi"))
 
+func sedang_dekat() -> bool:
+	return _dekat and not aktif
+
 func _unhandled_input(event: InputEvent) -> void:
 	if Aksi.terkunci(self):
 		return
