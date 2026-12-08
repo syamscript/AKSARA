@@ -29,6 +29,7 @@ var dijerat := 0
 var panel_utama := false
 var selesai := false
 var _pindah := false
+var _kembali := false      # sedang dikembalikan dari jalur bawah (cegah panggil ganda)
 var arena: Node2D
 
 @onready var a5: Node2D = get_node("../Pemeliharaan")
@@ -50,6 +51,9 @@ func _ready() -> void:
 	arena.name = "ArenaReflect"
 	add_child(arena)
 	arena.mutan_tumbang.connect(func(_m): _satu_dijerat())
+	arena.ulang.connect(func():
+		dijerat = 0
+		_atur_tujuan("Hadapi kedua organisme (0/2)"))
 	# pilar akar tetap sebagai hiasan; tidak lagi menghalangi (terjangan & pantulan butuh ruang terbuka)
 	for pil in get_tree().get_nodes_in_group("pilar_akar"):
 		var b := pil.get_node_or_null("Badan/Bentuk") as CollisionShape2D
@@ -69,6 +73,16 @@ func _process(delta: float) -> void:
 		var b := k as Node2D
 		var d: Vector2 = b.get_meta("dasar", Vector2.ONE)
 		b.scale.y = d.y * (0.3 + 0.7 * absf(sin(_t_bantu * (3.0 + b.get_index() * 1.7))))
+	# Jalur bawah (lantai y 856, x 2800-3300) hanya boleh dituruni setelah Panel 1.
+	# Dinding Lantai3 di x 2800 setinggi 220 px tidak bisa dipanjat kembali, jadi pemain
+	# yang jatuh ke sana lebih awal dikembalikan ke titik aman seperti jatuh ke jurang.
+	if panel1 or _kembali or _pemain == null or _akar == null:
+		return
+	var kaki := _kaki()
+	if kaki.x > _o().x + 2810.0 and kaki.x < _o().x + 3300.0 and kaki.y > 700.0:
+		_kembali = true
+		await _akar._jatuh(_pemain)
+		_kembali = false
 
 # ------------------------------------------------------------------ 1. LORONG
 func _masuk(b: Node) -> void:

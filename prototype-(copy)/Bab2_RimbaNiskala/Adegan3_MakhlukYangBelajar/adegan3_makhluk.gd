@@ -117,8 +117,8 @@ func _masuk(b: Node) -> void:
 	_akar.lagu_ke(-12.0, 1.5)
 	# mutan menyerang: giliran ludah dimulai (Aksa tanpa HP; mutan 3 HP)
 	bertarung = true
-	mutan.kejar(true)
-	mutan.terjang_ke(_kaki().x - 60.0)
+	arena.siapkan(_pemain, mutan, null)
+	arena.mulai()
 	_petunjuk("%s    %s Menghindar" % [PengaturanInput.prompt("resonansi", "Gelombang Resonansi"), PengaturanInput.teks("dash")], false, 7.0)   # naskah: "Sword Saber" (diganti keputusan tim, lihat SPEK)
 	_atur_tujuan("Hadapi organisme yang beradaptasi")          # BUKAN dari naskah (teks HUD)
 

@@ -167,3 +167,13 @@ func _animasi_tumbang() -> void:
 	var tw := create_tween()
 	tw.tween_property(self, "global_position:y", lantai_y - 10.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await _anim.animation_finished
+
+## Coba Lagi: pulihkan hanya keadaan gerak; lapisan/punggung (progres adaptasi) dipertahankan.
+func _pulihkan_khusus() -> void:
+	berpindah = false
+	diam_di_tempat = false
+	_tuju = global_position
+	_lapisan.visible = true
+	_lapisan.modulate = Color(WARNA_KERAS, 1.0 if lapisan_depan else 0.0)
+	_cahaya_punggung.energy = 0.0
+	_anim.play("melayang")

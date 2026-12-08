@@ -1,11 +1,12 @@
 # MUTAN PENERJANG (Bab 2 Adegan 5). Keputusan tim 7 Des 2026 (pengganti serigala kristal).
 # Jalur TANAH: memberi tanda (kepala bergetar, "!" dan garis lintasan) lalu menerjang lurus melewati posisi Aksa sampai
-# ujung ruang. [Shift] Menghindar / melompat = lolos; terkena = Aksa terdorong mundur (tanpa HP).
+# ujung ruang. [Shift] Menghindar / melompat = lolos; terkena = nyawa Aksa berkurang 1 (lihat arena_reflect.gd).
 # 3 HP, hanya berkurang oleh bola spora yang dipantulkan Aksa. Saat HP tersisa 1, ia MENGHINDAR SEKALI dari pantulan.
 # Gambar: Mushroom dari Monsters Creatures Fantasy (Luiz Melo, CC0) - penerjang_*.png.
 extends "res://Bab2_RimbaNiskala/Umum_Bab2/mutan_reflect.gd"
 
 signal terjang_selesai
+signal aksa_tertabrak(dari_x: float)     # arena mengurangi nyawa Aksa
 
 const TEX_DIAM := preload("res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/penerjang_diam.png")
 const TEX_LARI := preload("res://Bab2_RimbaNiskala/Umum_Bab2/Gambar/Mutan/penerjang_lari.png")
@@ -61,10 +62,7 @@ func _process(delta: float) -> void:
 			if not _pemain.get("menghindar"):
 				_sudah_tabrak = true
 				_bunyi(BUNYI_TABRAK, -6.0)
-				if _pemain.has_method("dorong_mundur"):
-					_pemain.dorong_mundur(global_position.x - hadap * 40.0, 300.0)
-				if _pemain.has_method("kedip_merah"):
-					_pemain.kedip_merah()
+				aksa_tertabrak.emit(global_position.x - hadap * 40.0)
 		if is_equal_approx(global_position.x, _x_akhir):
 			menerjang = false
 	elif hidup() and aktif and _siap <= 0.0 and _anim.animation in ["diam", "lari"]:
@@ -139,6 +137,13 @@ func _animasi_tumbang() -> void:
 	menerjang = false
 	_anim.play("tumbang")
 	await _anim.animation_finished
+
+func _pulihkan_khusus() -> void:
+	menerjang = false
+	_siap = 0.0
+	_sudah_tabrak = false
+	sudah_hindar = false
+	_anim.play("diam")
 
 func _draw() -> void:
 	super._draw()

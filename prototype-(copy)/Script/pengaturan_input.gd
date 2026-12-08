@@ -214,13 +214,13 @@ func _terapkan() -> void:
 func _buat_event(cfg: Dictionary) -> InputEvent:
 	if String(cfg.get("tipe", "")) == "axis":
 		var ev := InputEventJoypadMotion.new()
-		ev.axis = int(cfg.get("sumbu", JOY_AXIS_LEFT_X))
+		ev.axis = int(cfg.get("sumbu", JOY_AXIS_LEFT_X)) as JoyAxis
 		ev.axis_value = float(cfg.get("nilai", 1.0))
 		ev.device = -1
 		return ev
 
 	var tombol := InputEventJoypadButton.new()
-	tombol.button_index = int(cfg.get("tombol", JOY_BUTTON_A))
+	tombol.button_index = int(cfg.get("tombol", JOY_BUTTON_A)) as JoyButton
 	tombol.device = -1
 	return tombol
 
