@@ -12,7 +12,7 @@ static func hitung_durasi(teks: String) -> float:
 	return clampf(1.2 + teks.length() / 24.0, 2.0, 5.5)
 
 static func putar(induk: Node, baris: Array, sumber := {}, batal := Callable()) -> void:
-	Gelembung.lewati_diminta = false
+	Gelembung.reset_lewati()
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
 		return
