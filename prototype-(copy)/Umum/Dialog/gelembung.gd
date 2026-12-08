@@ -29,6 +29,7 @@ var _umur := 0.0
 var _mengetik := true
 var _selesai_tutup := false
 var _label_teks: Label
+var _petunjuk: Label
 var _tw: Tween
 var _jumlah := 0
 var _durasi := 3.0

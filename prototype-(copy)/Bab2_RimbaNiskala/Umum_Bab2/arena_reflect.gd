@@ -12,7 +12,8 @@
 #     HP terakhir Peludah TERLINDUNG selama Penerjang masih berdiri (Peludah satu-satunya sumber bola).
 #   - Anti-spam: tekan di luar zona = perisai pulih JEDA detik (bar abu-abu); menekan lagi selama pulih menambah
 #     PENALTI detik. Menekan terus-menerus membuat perisai tidak pernah siap saat bola tiba -> Aksa terkena.
-#   - Terkena bola / terjangan: Aksa terdorong mundur & berkedip (TANPA HP).
+#   - Terkena bola / terjangan: nyawa Aksa berkurang 1 (hati, sama seperti Fight Mode Bab 1); 0 = panel
+#     AKSA TUMBANG -> Coba Lagi (nyawa penuh, mutan hidup lagi di posisi awal) / Kembali ke Menu.
 # Penanda, panah pilihan & teks umpan balik digambar script (bukan aset).
 extends Node2D
 
@@ -20,8 +21,11 @@ signal mutan_tumbang(m)
 signal semua_tumbang
 signal perfect
 signal aksa_terkena
+signal ulang                  # adegan mereset hitungan/progres kecil setelah "Coba Lagi"
 
 const Spora := preload("res://Bab2_RimbaNiskala/Umum_Bab2/spora_peludah.gd")
+const Hati = preload("res://Umum/UI/hati.gd")
+const PilihanKalah = preload("res://Umum/UI/pilihan_kalah.gd")
 const FONT := preload("res://Umum/Font/Silkscreen-Regular.ttf")
 const BUNYI_PERFECT := preload("res://SFX/Combat/shield.wav")
 const BUNYI_NADA := preload("res://SFX/Resonansi/resonance_note_5.wav")
@@ -36,6 +40,7 @@ const PENALTI := 0.25          # tambahan pulih bila ditekan lagi saat pulih (an
 const TERBANG := 1.3           # lama bola spora terbang
 const WAKTU_PILIH := 2.0       # waktu memilih arah setelah perfect
 const LAMA_PANTUL := 0.42
+const NYAWA_AWAL := 3          # nyawa Aksa per pertarungan (hati, sama seperti Fight Mode Bab 1)
 const WARNA_ZONA := Color(1.0, 0.82, 0.3)
 const WARNA_UDARA := Color(0.35, 0.7, 1.0)
 const WARNA_TANAH := Color(1.0, 0.62, 0.15)
@@ -47,6 +52,12 @@ var berjalan := false
 var ditahan := false           # adegan menahan giliran berikutnya (mis. dialog)
 var hitung_perfect := 0
 var hitung_terkena := 0
+var hp_aksa := NYAWA_AWAL      # berkurang tiap terkena bola/terjangan; 0 = panel AKSA TUMBANG
+
+var _tumbang := false
+var _mulai_ke := 0             # penanda generasi giliran (cegah loop lama hidup lagi setelah Coba Lagi)
+var _ui: CanvasLayer
+var _hati: HBoxContainer
 
 var _spora                     # spora_peludah.gd
 var _jeda := 0.0
@@ -69,14 +80,20 @@ func _ready() -> void:
 	z_index = 30
 	z_as_relative = false
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	_bangun_hp()
 
 ## peludah wajib; penerjang boleh null (Adegan 3).
 func siapkan(p: CharacterBody2D, l, j) -> void:
 	pemain = p
 	peludah = l
 	penerjang = j
+	hp_aksa = NYAWA_AWAL
+	_gambar_hp()
 	for m in _semua():
+		m.simpan_posisi()
 		m.lenyap_selesai.connect(_saat_lenyap.bind(m))
+	if penerjang and penerjang.has_signal("aksa_tertabrak"):
+		penerjang.aksa_tertabrak.connect(_kena_terjang)
 
 func _semua() -> Array:
 	return [peludah, penerjang].filter(func(m): return m != null)
@@ -88,9 +105,10 @@ func mulai() -> void:
 	if berjalan:
 		return
 	berjalan = true
+	_mulai_ke += 1
 	for m in _semua():
 		m.aktif = true
-	_putaran()
+	_putaran(_mulai_ke)
 
 func berhenti() -> void:
 	berjalan = false
@@ -104,13 +122,13 @@ func _saat_lenyap(m) -> void:
 		semua_tumbang.emit()
 
 # ------------------------------------------------------------------ giliran
-func _putaran() -> void:
+func _putaran(ke: int) -> void:
 	await _tunggu(0.6)
-	while berjalan and not _hidup().is_empty():
+	while berjalan and _mulai_ke == ke and not _hidup().is_empty():
 		if peludah and peludah.hidup():
-			await _giliran_ludah()
+			await _giliran_ludah(ke)
 			await _tunggu(0.9)
-		if not berjalan:
+		if not berjalan or _mulai_ke != ke:
 			break
 		if penerjang and penerjang.hidup():
 			await penerjang.terjang()
@@ -128,37 +146,84 @@ func _kaki() -> Vector2:
 	var s := pemain.get_node("CollisionShape2D") as CollisionShape2D
 	return s.global_position + Vector2(0, (s.shape as CapsuleShape2D).height / 2.0 * s.global_scale.y)
 
-func _giliran_ludah() -> void:
+func _giliran_ludah(ke: int) -> void:
 	peludah.meludah()
 	var mulut: Vector2 = await peludah.ludah_lepas
-	if not berjalan or not peludah.hidup():
+	if _mulai_ke != ke or not berjalan or not peludah.hidup():
 		return
 	var s = Spora.new()
 	get_parent().add_child(s)
 	_ofs_dada = _kaki() - pemain.global_position + Vector2(0, -34)
 	s.luncur(mulut, pemain, _ofs_dada, TERBANG)
 	_spora = s
-	while is_instance_valid(s) and s.keadaan == Spora.Keadaan.LUNCUR:
+	while is_instance_valid(s) and s.keadaan == Spora.Keadaan.LUNCUR and _mulai_ke == ke:
 		if s.sisa() <= 0.0:
 			_aksa_terkena(s)
 			break
 		await get_tree().process_frame
-	while is_instance_valid(s) and s.keadaan == Spora.Keadaan.TAHAN:
+	while is_instance_valid(s) and s.keadaan == Spora.Keadaan.TAHAN and _mulai_ke == ke:
 		await get_tree().process_frame
-	while is_instance_valid(s) and s.keadaan == Spora.Keadaan.PANTUL:
+	while is_instance_valid(s) and s.keadaan == Spora.Keadaan.PANTUL and _mulai_ke == ke:
 		await get_tree().process_frame
 	_spora = null
 
 func _aksa_terkena(s) -> void:
+	_tulis("TERLAMBAT" if _jeda <= 0.0 else "PERISAI BELUM PULIH", Color(1.0, 0.45, 0.45))
+	_pemain_terkena(s.global_position.x)
+	if is_instance_valid(s):
+		s.pecah()
+
+## Terjangan Mutan Penerjang kena Aksa (signal aksa_tertabrak).
+func _kena_terjang(dari_x: float) -> void:
+	_pemain_terkena(dari_x, 300.0)
+
+## Berkurang 1 nyawa; 0 = panel kalah Coba Lagi / Kembali ke Menu.
+func _pemain_terkena(dari_x: float, kuat := 220.0) -> void:
+	if _tumbang:
+		return
 	hitung_terkena += 1
 	_bunyi(BUNYI_KENA_AKSA, -6.0)
-	_tulis("TERLAMBAT" if _jeda <= 0.0 else "PERISAI BELUM PULIH", Color(1.0, 0.45, 0.45))
 	if pemain.has_method("dorong_mundur"):
-		pemain.dorong_mundur(s.global_position.x, 220.0)
+		pemain.dorong_mundur(dari_x, kuat)
 	if pemain.has_method("kedip_merah"):
 		pemain.kedip_merah()
-	s.pecah()
+	hp_aksa = maxi(hp_aksa - 1, 0)
+	_gambar_hp()
 	aksa_terkena.emit()
+	if hp_aksa <= 0:
+		_tumbang_aksa()
+
+func _tumbang_aksa() -> void:
+	if _tumbang:
+		return
+	_tumbang = true
+	berhenti()
+	_memilih = false
+	if is_instance_valid(pemain):
+		pemain.set("terkunci", true)
+		if pemain.has_method("tumbang"):
+			pemain.tumbang()
+	var pilih: String = await PilihanKalah.tampilkan(self)
+	if pilih == "menu":
+		Engine.time_scale = 1.0
+		get_tree().change_scene_to_file("res://Scene/opening.tscn")
+		return
+	# Coba Lagi: nyawa penuh, mutan hidup lagi di posisi awal; progres adaptasi tetap (seperti Bab 1).
+	_tumbang = false
+	hp_aksa = NYAWA_AWAL
+	_gambar_hp()
+	if is_instance_valid(_spora):
+		_spora.queue_free()
+	_spora = null
+	_jeda = 0.0
+	for m in _semua():
+		m.pulihkan()
+	ulang.emit()
+	if is_instance_valid(pemain):
+		pemain.set("terkunci", false)
+		if pemain.has_method("bangkit"):
+			pemain.bangkit()
+	mulai()
 
 # ------------------------------------------------------------------ tombol
 func _unhandled_input(e: InputEvent) -> void:
@@ -269,6 +334,7 @@ func _pantulkan(s, m) -> void:
 
 # ------------------------------------------------------------------ tampilan
 func _process(delta: float) -> void:
+	_ui.visible = berjalan or _tumbang
 	_jeda = maxf(_jeda - delta, 0.0)
 	_kilat = maxf(_kilat - delta, 0.0)
 	_pesan_t = maxf(_pesan_t - delta, 0.0)
@@ -284,6 +350,56 @@ func _tulis(t: String, w: Color) -> void:
 	_pesan = t
 	_pesan_t = 0.9
 	_pesan_warna = w
+
+## Nyawa Aksa: panel pojok kanan atas, 3 hati piksel (sama seperti Fight Mode Bab 1).
+func _bangun_hp() -> void:
+	_ui = CanvasLayer.new()
+	_ui.layer = 45
+	_ui.visible = false
+	add_child(_ui)
+	var akar := Control.new()
+	akar.set_anchors_preset(Control.PRESET_FULL_RECT)
+	akar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(akar)
+	var hp := PanelContainer.new()
+	var gaya := StyleBoxFlat.new()
+	gaya.bg_color = Color(0.02, 0.03, 0.05, 0.78)
+	gaya.set_corner_radius_all(3)
+	gaya.content_margin_left = 7
+	gaya.content_margin_right = 7
+	gaya.content_margin_top = 4
+	gaya.content_margin_bottom = 4
+	hp.add_theme_stylebox_override("panel", gaya)
+	hp.anchor_left = 1.0
+	hp.anchor_right = 1.0
+	hp.offset_right = -8.0
+	hp.offset_top = 8.0
+	hp.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	akar.add_child(hp)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	hp.add_child(v)
+	var judul := Label.new()
+	judul.text = "AKSA"
+	judul.add_theme_font_size_override("font_size", 7)
+	judul.add_theme_color_override("font_color", Color(0.96, 0.91, 0.68))
+	judul.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(judul)
+	_hati = HBoxContainer.new()
+	_hati.add_theme_constant_override("separation", 3)
+	v.add_child(_hati)
+	_gambar_hp()
+
+func _gambar_hp() -> void:
+	if _hati == null:
+		return
+	for c in _hati.get_children():
+		c.queue_free()
+	for i in NYAWA_AWAL:
+		var h := Hati.new()
+		h.penuh = i < hp_aksa
+		_hati.add_child(h)
 
 func _draw() -> void:
 	if pemain == null:

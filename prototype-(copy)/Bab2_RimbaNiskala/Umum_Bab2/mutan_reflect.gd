@@ -1,7 +1,8 @@
 # DASAR MUTAN REFLECT (Bab 2 Adegan 3 & 5): dipakai mutan_peludah.gd & mutan_penerjang.gd.
 # Keputusan tim 7 Des 2026: Mutan Adaptif (serigala kristal) diganti dua tipe mutan dengan mekanik PERFECT REFLECT
-# (lihat arena_reflect.gd & SPEK_ADEGAN3/5.md). Mutan punya 3 HP (titik merah di atas kepala). Aksa tetap TANPA HP:
-# terkena serangan = terdorong mundur & berkedip. HP habis = cahaya meredup, jatuh, menjadi debu energi (naskah).
+# (lihat arena_reflect.gd & SPEK_ADEGAN3/5.md). Mutan punya 3 HP (titik merah di atas kepala). HP mutan habis =
+# cahaya meredup, jatuh, menjadi debu energi (naskah). Aksa punya 3 nyawa (hati, sama seperti Fight Mode Bab 1):
+# terkena serangan = nyawa berkurang, terdorong mundur & berkedip. Nyawa 0 = panel AKSA TUMBANG.
 extends Node2D
 
 signal kena_pantulan(sisa_hp: int)
@@ -27,8 +28,10 @@ var _anim: AnimatedSprite2D
 var _pemain: CharacterBody2D
 var _kilat := 0.0
 var _tinggi_hp := -60.0                 # posisi titik HP (lokal)
+var _posisi_awal := Vector2.ZERO        # dipakai pulihkan() saat Aksa memilih Coba Lagi
 
 func _ready() -> void:
+	_posisi_awal = global_position
 	var w := get_parent() as Node2D
 	while w and not w.name.begins_with("Wilayah") and w.get_parent() is Node2D:
 		w = w.get_parent() as Node2D
@@ -72,6 +75,25 @@ static func strip(sf: SpriteFrames, nama: String, tex: Texture2D, w: int, h: int
 func bangkit(lama := 1.0) -> void:
 	visible = true
 	create_tween().tween_property(self, "modulate:a", 1.0, lama)
+
+## Coba Lagi: hidup lagi dengan HP penuh di posisi awal (progres adaptasi TIDAK direset).
+func pulihkan() -> void:
+	hp = hp_maks
+	sudah_lenyap = false
+	aktif = false
+	visible = true
+	modulate = Color.WHITE
+	_kilat = 0.0
+	global_position = _posisi_awal
+	_pulihkan_khusus()
+	queue_redraw()
+
+## Tandai posisi sekarang sebagai titik hidup saat Coba Lagi (dipanggil arena saat giliran dimulai).
+func simpan_posisi() -> void:
+	_posisi_awal = global_position
+
+func _pulihkan_khusus() -> void:
+	pass
 
 func hidup() -> bool:
 	return hp > 0 and not sudah_lenyap

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Bab2_RimbaNiskala/alat_bantu/uji_bab2_a5_softlock.gd" id="1_uji"]
+
+[node name="UjiBab2A5Softlock" type="Node"]
+script = ExtResource("1_uji")
