@@ -104,10 +104,8 @@ func _pilih(kx: float, delta: float) -> String:
 	# 4. [E] di terminal (teks naskah)
 	var term := get_tree().current_scene.get_node_or_null("Koridor/Terminal")
 	var a2 := get_tree().current_scene.get_node_or_null("Adegan2")
-	if not selesai.has("interaksi") and term:
-		if (a2 and a2.terminal_selesai) or (_id == "interaksi" and _ditekan.has("interaksi")):
-			selesai["interaksi"] = true
-		elif (term.get_node("Prompt") as CanvasItem).visible:
+	if term and not (a2 and a2.terminal_selesai):
+		if (term.get_node("Prompt") as CanvasItem).visible:
 			return "interaksi"
 	# 5. berlari: lorong kabel memercik
 	if not selesai.has("lari"):

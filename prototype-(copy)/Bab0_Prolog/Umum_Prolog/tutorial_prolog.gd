@@ -64,17 +64,12 @@ func _pilih(kx: float) -> String:
 			selesai["gerak"] = true
 		elif _id == "gerak" or (a3 and a3.kendali and not _pemain.terkunci):
 			return "gerak"
-	# 2. [E] interaksi: saat prompt E pertama terlihat di kamar observasi
-	if not selesai.has("interaksi"):
-		if _id == "interaksi" and _ditekan.has("interaksi"):
-			selesai["interaksi"] = true
-		elif a3 and a3.pintu_terbuka:
-			selesai["interaksi"] = true
-		else:
-			for n in ["Kamar/ObjekKaca", "Kamar/Terminal", "Kamar/ObjekPanel"]:
-				var o := get_tree().current_scene.get_node_or_null(n)
-				if o and (o.get_node("Prompt") as CanvasItem).visible:
-					return "interaksi"
+	# 2. [E] interaksi: selalu tampil saat dekat objek yang belum selesai
+	if not (a3 and a3.pintu_terbuka):
+		for n in ["Kamar/ObjekKaca", "Kamar/Terminal", "Kamar/ObjekPanel"]:
+			var o := get_tree().current_scene.get_node_or_null(n)
+			if o and (o.get_node("Prompt") as CanvasItem).visible:
+				return "interaksi"
 	# 3. melompat: sebelum tumpukan brankar
 	if not selesai.has("lompat"):
 		if _id == "lompat" and _ditekan.has("lompat"):
