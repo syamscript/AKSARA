@@ -217,7 +217,7 @@ func _keluar_area(b: Node, nama: String) -> void:
 
 func _process(_d: float) -> void:
 	var tampil := _dekat != "" and not _sibuk and not _ui_terbuka() and not selesai
-	_prompt.visible = tampil
+	_prompt.visible = false
 	if tampil:
 		var x: float = 840.0 if _dekat == "konsol" else holo[_dekat].position.x
 		_prompt.position = Vector2(x, LANTAI_Y - (110.0 if _dekat == "konsol" else 128.0))

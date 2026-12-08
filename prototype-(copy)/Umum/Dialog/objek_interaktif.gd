@@ -37,9 +37,17 @@ func _atur_dekat(b: Node, dekat: bool) -> void:
 		_perbarui_prompt()
 
 func _perbarui_prompt() -> void:
+	# Ikon tombol di lingkungan disembunyikan secara visual, tetapi status
+	# visible tetap dipakai tutorial untuk mendeteksi pemain sedang dekat.
 	var p := get_node_or_null("Prompt") as CanvasItem
 	if p:
 		p.visible = _dekat and aktif and not (sekali and selesai)
+		p.modulate.a = 0.0
+
+
+## Dipakai tutorial untuk tahu apakah pemain sedang dekat objek ini.
+func sedang_dekat() -> bool:
+	return _dekat and aktif and not (sekali and selesai)
 
 func atur_aktif(ya: bool) -> void:
 	aktif = ya

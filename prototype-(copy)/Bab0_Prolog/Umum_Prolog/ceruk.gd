@@ -31,7 +31,7 @@ func _atur_dekat(b: Node, dekat: bool) -> void:
 		_perbarui()
 
 func _perbarui() -> void:
-	(get_node("Prompt") as CanvasItem).visible = _dekat and aktif and not tersembunyi
+	(get_node("Prompt") as CanvasItem).visible = false
 
 ## Apakah Aksa sedang bersembunyi di salah satu ceruk?
 static func ada_yang_bersembunyi(tree: SceneTree) -> bool:

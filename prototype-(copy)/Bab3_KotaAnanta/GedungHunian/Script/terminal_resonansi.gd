@@ -35,7 +35,7 @@ func _masuk(b: Node) -> void:
 	if not Aksi.pemain(b):
 		return
 	_dekat = true
-	$PromptE.visible = not aktif
+	$PromptE.visible = false
 	if not aktif and not _sudah_disapa:
 		_sudah_disapa = true
 		_nara("Terminal ini terkunci. Coba gunakan Resonansimu, Aksa.  %s" % PengaturanInput.teks("interaksi"))

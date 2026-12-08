@@ -16,7 +16,7 @@ extends CanvasLayer
 signal selesai
 
 const FONT_TEKS := preload("res://Umum/Font/PixelifySans.ttf")
-const FONT_NAMA := preload("res://Umum/Font/Silkscreen-Regular.ttf")
+const FONT_NAMA := preload("res://Umum/Font/PixelifySans.ttf")
 const BLIP := [preload("res://SFX/UI/dialog_blip_01.wav"), preload("res://SFX/UI/dialog_blip_02.wav")]
 
 const MUSIK := {
@@ -55,6 +55,7 @@ const BATAS_TAP := 0.35          # [E] ditahan lebih lama dari ini = untuk melew
 var musik: AudioStreamPlayer
 var _halaman: VBoxContainer
 var _petunjuk: Label
+var _latar: ColorRect
 var _berhenti := false
 var _lanjut := false
 var _tekan_e := -1.0
@@ -62,11 +63,11 @@ var _tekan_e := -1.0
 
 func _ready() -> void:
 	layer = 20
-	var latar := ColorRect.new()
-	latar.color = Color(0.024, 0.031, 0.047)
-	latar.size = Vector2(576, 324)
-	latar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(latar)
+	_latar = ColorRect.new()
+	_latar.color = Color(0.024, 0.031, 0.047)
+	_latar.size = Vector2(576, 324)
+	_latar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_latar)
 	_halaman = VBoxContainer.new()
 	_halaman.position = Vector2(56, 40)
 	_halaman.size = Vector2(LEBAR, TINGGI_HALAMAN)
@@ -78,13 +79,19 @@ func _ready() -> void:
 	_petunjuk.size = Vector2(120, 10)
 	_petunjuk.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_petunjuk.add_theme_font_override("font", FONT_NAMA)
-	_petunjuk.add_theme_font_size_override("font_size", 8)
+	_petunjuk.add_theme_font_size_override("font_size", 11)
 	_petunjuk.add_theme_color_override("font_color", Color(0.45, 0.5, 0.55))
 	_petunjuk.visible = false
 	add_child(_petunjuk)
 	musik = AudioStreamPlayer.new()
 	musik.volume_db = -60.0
 	add_child(musik)
+
+
+## Atur kepekatan latar (dipakai saat video/parallax latar prolog aktif).
+func atur_alpha_latar(alpha: float) -> void:
+	if _latar != null:
+		_latar.color.a = clampf(alpha, 0.0, 1.0)
 
 
 ## Hentikan pemutaran (dipakai saat pemain menahan [E] untuk melewati).
@@ -155,7 +162,7 @@ func _kartu_judul(teks: String) -> void:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.add_theme_font_override("font", FONT_NAMA)
-	l.add_theme_font_size_override("font_size", 16)
+	l.add_theme_font_size_override("font_size", 14)
 	l.add_theme_color_override("font_color", Color(0.75, 0.88, 0.9))
 	l.modulate.a = 0.0
 	add_child(l)
@@ -214,7 +221,7 @@ func _kilat(w: Color) -> void:
 func _baris(nama: String, teks: String, catatan: String, narasi: bool) -> void:
 	# baris lama meredup
 	for c in _halaman.get_children():
-		c.modulate.a = 0.4
+		c.modulate.a = 1.0
 	var kotak := HBoxContainer.new()
 	kotak.add_theme_constant_override("separation", 8)
 	var isi := RichTextLabel.new()
@@ -229,14 +236,14 @@ func _baris(nama: String, teks: String, catatan: String, narasi: bool) -> void:
 	isi.add_theme_font_size_override("italics_font_size", 11)
 	if narasi:
 		isi.add_theme_color_override("default_color", WARNA_NARASI)
-		isi.text = "[i][lb]" + teks.replace("[", "[lb]") + "][/i]"
+		isi.text = "[lb]" + teks.replace("[", "[lb]") + "]"
 	else:
 		var kepala := nama.split(" ")[0]
 		var lbl := Label.new()
 		lbl.custom_minimum_size = Vector2(92, 0)
 		lbl.text = nama + ("\n" + catatan if catatan != "" else "")
 		lbl.add_theme_font_override("font", FONT_NAMA)
-		lbl.add_theme_font_size_override("font_size", 8)
+		lbl.add_theme_font_size_override("font_size", 11)
 		lbl.add_theme_color_override("font_color", WARNA_NAMA.get(kepala, Color(0.8, 0.85, 0.9)))
 		kotak.add_child(lbl)
 		isi.add_theme_color_override("default_color", WARNA_NAMA["SISTEM"] if kepala == "SISTEM" else WARNA_TEKS)

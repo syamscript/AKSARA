@@ -30,13 +30,13 @@ func _ready() -> void:
 func _atur_dekat(b: Node, dekat: bool) -> void:
 	if Aksi.pemain(b):
 		_dekat = dekat
-		prompt.visible = _dekat and siap
+		prompt.visible = false
 
 func atur(nyala_baru: bool, siap_baru: bool) -> void:
 	nyala = nyala_baru
 	siap = siap_baru
 	gambar.texture = tekstur_nyala if (nyala or siap) else tekstur_mati
-	prompt.visible = _dekat and siap
+	prompt.visible = false
 
 func _process(delta: float) -> void:
 	_t += delta

@@ -6,6 +6,7 @@ const Aksi = preload("res://Umum/Dialog/aksi_input.gd")
 const Arsip = preload("res://Umum/Arsip/arsip.gd")
 const SFX_BUKA := preload("res://SFX/UI/pause_open.wav")
 const SFX_TUTUP := preload("res://SFX/UI/pause_close.wav")
+const FONT_MENU := preload("res://Umum/Font/Silkscreen-Regular.ttf")   # font UI menu (sama dengan menu jeda)
 
 var _panel: PanelContainer
 var _hitungan: Label
@@ -61,6 +62,10 @@ func _bangun_ui() -> void:
 	bingkai.offset_top = -ukuran.y / 2.0 + 8.0
 	bingkai.offset_bottom = ukuran.y / 2.0 + 8.0
 	add_child(bingkai)
+	# Seluruh teks jurnal (judul, daftar entri, isi, petunjuk) memakai font menu.
+	var tema := Theme.new()
+	tema.default_font = FONT_MENU
+	bingkai.theme = tema
 	var gambar := TextureRect.new()
 	gambar.texture = BINGKAI
 	gambar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

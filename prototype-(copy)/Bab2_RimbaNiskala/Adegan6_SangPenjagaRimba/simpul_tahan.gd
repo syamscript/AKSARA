@@ -72,7 +72,7 @@ func _penuh() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	var dekat := _dekat()
-	prompt.visible = keadaan == Keadaan.SIAP and dekat
+	prompt.visible = false
 	if keadaan == Keadaan.SIAP:
 		if dekat and Input.is_action_pressed("interaksi") and not Aksi.terkunci(self):
 			if not _suara.playing:

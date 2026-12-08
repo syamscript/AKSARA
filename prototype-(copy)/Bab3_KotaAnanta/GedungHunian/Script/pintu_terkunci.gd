@@ -33,7 +33,7 @@ func _ready() -> void:
 func _masuk(b: Node) -> void:
 	if Aksi.pemain(b):
 		_dekat = true
-		$PromptE.visible = terbuka
+		$PromptE.visible = false
 
 func _keluar(b: Node) -> void:
 	if Aksi.pemain(b):
@@ -47,7 +47,7 @@ func buka() -> void:
 	$KusenMati.visible = false
 	$KusenAktif.visible = true
 	PintuGeser.buka($DaunPintu, 0.9)
-	$PromptE.visible = _dekat
+	$PromptE.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Aksi.terkunci(self) or _sibuk:

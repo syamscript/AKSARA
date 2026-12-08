@@ -38,6 +38,11 @@ func _ready() -> void:
 func _atur_dekat(ya: bool) -> void:
 	_dekat = ya
 	$PromptR.visible = ya
+	$PromptR.modulate.a = 0.0
+
+
+func sedang_dekat() -> bool:
+	return _dekat
 
 func _process(delta: float) -> void:
 	_t += delta

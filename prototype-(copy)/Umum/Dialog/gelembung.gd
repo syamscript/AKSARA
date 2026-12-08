@@ -34,6 +34,7 @@ var _jumlah := 0
 var _durasi := 3.0
 var _menunggu := false
 var _tahan := 0.0
+var _petunjuk: Label
 
 static func tampil(induk: Node, posisi: Vector2, nama: String, teks: String, durasi := 3.0,
 		warna_nama := Color(0.95, 0.78, 0.42), gaya := "mengambang", ikon: Texture2D = null) -> Node2D:

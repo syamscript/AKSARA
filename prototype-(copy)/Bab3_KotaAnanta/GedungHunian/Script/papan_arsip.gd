@@ -23,7 +23,7 @@ func _ready() -> void:
 func _masuk(b: Node) -> void:
 	if Aksi.pemain(b):
 		_dekat = true
-		$PromptR.visible = true
+		$PromptR.visible = false
 
 func _keluar(b: Node) -> void:
 	if Aksi.pemain(b):
