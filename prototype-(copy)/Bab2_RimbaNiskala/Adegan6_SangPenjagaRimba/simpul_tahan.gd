@@ -26,6 +26,7 @@ var _suara: AudioStreamPlayer
 @onready var prompt: CanvasItem = $Prompt
 
 func _ready() -> void:
+	add_to_group("petunjuk_aksi")
 	Aksi.pastikan()
 	_suara = AudioStreamPlayer.new()
 	_suara.stream = BUNYI_ISI
@@ -50,6 +51,9 @@ func _dekat() -> bool:
 	var kaki := s.global_position + Vector2(0, (s.shape as CapsuleShape2D).height / 2.0 * s.global_scale.y)
 	var d := kaki - global_position
 	return absf(d.x) < jangkau.x and d.y > -10.0 and d.y < jangkau.y
+
+func sedang_dekat() -> bool:
+	return keadaan == Keadaan.SIAP and _dekat()
 
 ## Dipakai alat uji: isi penuh tanpa input.
 func isi_penuh() -> void:

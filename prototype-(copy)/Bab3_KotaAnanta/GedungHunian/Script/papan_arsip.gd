@@ -11,6 +11,7 @@ const Arsip = preload("res://Umum/Arsip/arsip.gd")
 var _dekat := false
 var _terbaca := false
 var _gelembung
+var tombol := "baca"               # tombol petunjuk interaksi (dibaca PetunjukInteraksi)
 
 func _ready() -> void:
 	add_to_group("interaktif")
@@ -29,6 +30,9 @@ func _keluar(b: Node) -> void:
 	if Aksi.pemain(b):
 		_dekat = false
 		$PromptR.visible = false
+
+func sedang_dekat() -> bool:
+	return _dekat
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Aksi.terkunci(self):

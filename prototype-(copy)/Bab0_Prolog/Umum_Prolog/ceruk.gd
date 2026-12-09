@@ -18,6 +18,7 @@ var _x_asal := 0.0
 
 func _ready() -> void:
 	add_to_group("ceruk")
+	add_to_group("petunjuk_aksi")
 	Aksi.pastikan()
 	var area := get_node("Area") as Area2D
 	area.body_entered.connect(func(b: Node) -> void: _atur_dekat(b, true))
@@ -39,6 +40,9 @@ static func ada_yang_bersembunyi(tree: SceneTree) -> bool:
 		if c.tersembunyi:
 			return true
 	return false
+
+func sedang_dekat() -> bool:
+	return aktif and _dekat
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not aktif or _pemain == null:

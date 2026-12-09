@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 Controller="*res://Script/controller.gd"
 Pengaturan="*res://Umum/Pengaturan/pengaturan.gd"
 PengaturanInput="*res://Script/pengaturan_input.gd"
+PetunjukInteraksi="*res://Umum/Dialog/petunjuk_interaksi.gd"
 MenuJeda="*res://Scene/pause.tscn"
 
 [display]

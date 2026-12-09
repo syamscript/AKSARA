@@ -21,6 +21,7 @@ var _t := 0.0
 @onready var prompt: CanvasItem = $Prompt
 
 func _ready() -> void:
+	add_to_group("petunjuk_aksi")
 	Aksi.pastikan()
 	var area := $Area as Area2D
 	area.body_entered.connect(func(b: Node) -> void: _atur_dekat(b, true))
@@ -51,6 +52,9 @@ func _process(delta: float) -> void:
 	else:
 		gambar.modulate = Color(0.75, 0.75, 0.78)
 	cahaya.energy = lerpf(cahaya.energy, target, 0.15)
+
+func sedang_dekat() -> bool:
+	return siap and _dekat
 
 func _unhandled_input(e: InputEvent) -> void:
 	if siap and _dekat and e.is_action_pressed("interaksi") and not e.is_echo() and not Aksi.terkunci(self):

@@ -62,6 +62,7 @@ var _putusan: PanelContainer
 var _spanduk: Label
 
 func _ready() -> void:
+	add_to_group("petunjuk_aksi")
 	Aksi.pastikan()
 	_bangun_ruang()
 	_bangun_ui()
@@ -214,6 +215,9 @@ func _masuk_area(b: Node, nama: String) -> void:
 func _keluar_area(b: Node, nama: String) -> void:
 	if Aksi.pemain(b) and _dekat == nama:
 		_dekat = ""
+
+func sedang_dekat() -> bool:
+	return _dekat != "" and not _sibuk and not _ui_terbuka() and not selesai
 
 func _process(_d: float) -> void:
 	var tampil := _dekat != "" and not _sibuk and not _ui_terbuka() and not selesai
